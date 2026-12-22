@@ -5,7 +5,7 @@ Modular low-poly characters (.glb) set in the Three Kingdoms era, from the game 
 ![preview: top row original characters, bottom row mixed parts](preview.png)
 
 - `parts/<character>/<slot>.glb`: head, outfit, shoes, plus helmet / armor / items where present
-- `anims/basic.glb`: Idle, Walk, Run, Fear (all parts share one 15-bone rig)
+- `anims/basic.glb` (soldiers) and `anims/<civilian>.glb`: Idle, Walk, Run, Fear (all parts share one 15-bone rig)
 - `manifest.json`: list of parts per character
 
 Load every part you want and play the same clip on each one (one AnimationMixer per part).

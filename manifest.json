@@ -39,5 +39,11 @@
    "outfit": "parts/grandmother/outfit.glb",
    "shoes": "parts/grandmother/shoes.glb"
   }
+ },
+ "anims": {
+  "farmer": "anims/farmer.glb",
+  "elder": "anims/elder.glb",
+  "woman": "anims/woman.glb",
+  "grandmother": "anims/grandmother.glb"
  }
 }
