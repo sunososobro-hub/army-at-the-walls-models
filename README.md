@@ -12,4 +12,10 @@ Load every part you want and play the same clip on each one (one AnimationMixer 
 
 Known limits (v1): civilians' hats are part of `head`, so hair can poke through a soldier helmet. Armor is fitted to the recruit body.
 
+## Headwear (swappable)
+
+![helmets and hairstyles](preview-heads.png)
+
+`manifest.headwear` lists 3 helmets and 3 hairstyles (`parts/common/`). Use one with `recruit/head_bare` in place of `head` + `helmet`. Styles are stylised, not historically verified.
+
 License: CC BY 4.0. Credit "Army at the Walls by sunososobro-hub".
