@@ -1,0 +1,43 @@
+{
+ "rig": "rig.glb",
+ "characters": {
+  "recruit": {
+   "armor": "parts/recruit/armor.glb",
+   "head": "parts/recruit/head.glb",
+   "helmet": "parts/recruit/helmet.glb",
+   "items": "parts/recruit/items.glb",
+   "outfit": "parts/recruit/outfit.glb",
+   "shoes": "parts/recruit/shoes.glb"
+  },
+  "veteran": {
+   "armor": "parts/veteran/armor.glb",
+   "head": "parts/veteran/head.glb",
+   "helmet": "parts/veteran/helmet.glb",
+   "items": "parts/veteran/items.glb",
+   "outfit": "parts/veteran/outfit.glb",
+   "shoes": "parts/veteran/shoes.glb"
+  },
+  "farmer": {
+   "head": "parts/farmer/head.glb",
+   "items": "parts/farmer/items.glb",
+   "outfit": "parts/farmer/outfit.glb",
+   "shoes": "parts/farmer/shoes.glb"
+  },
+  "elder": {
+   "head": "parts/elder/head.glb",
+   "items": "parts/elder/items.glb",
+   "outfit": "parts/elder/outfit.glb",
+   "shoes": "parts/elder/shoes.glb"
+  },
+  "woman": {
+   "head": "parts/woman/head.glb",
+   "outfit": "parts/woman/outfit.glb",
+   "shoes": "parts/woman/shoes.glb"
+  },
+  "grandmother": {
+   "head": "parts/grandmother/head.glb",
+   "outfit": "parts/grandmother/outfit.glb",
+   "shoes": "parts/grandmother/shoes.glb"
+  }
+ }
+}
