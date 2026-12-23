@@ -2,7 +2,9 @@
 
 Modular low-poly characters (.glb) set in the Three Kingdoms era, from the game Army at the Walls (兵臨城下).
 
-![preview: top row original characters, bottom row mixed parts](preview.png)
+All model files are in `models/`; paths below are relative to it. Commits before this layout keep them at the repo root.
+
+![preview: top row original characters, bottom row mixed parts](docs/preview.png)
 
 - `parts/<character>/<slot>.glb`: head, outfit, shoes, plus helmet / armor / items where present
 - `anims/basic.glb` (soldiers) and `anims/<civilian>.glb`: Idle, Walk, Run, Fear (all parts share one 15-bone rig)
@@ -18,11 +20,11 @@ Known limits (v1): civilians' hats are part of `head`, so hair can poke through 
 
 ## Headwear (swappable)
 
-![helmets and hairstyles](preview-heads.png)
+![helmets and hairstyles](docs/preview-heads.png)
 
 `manifest.headwear` lists 3 helmets and 3 hairstyles (`parts/common/`). Use one with `recruit/head_bare` in place of `head` + `helmet`. Styles are stylised, not historically verified.
 
-## Shapes (`mods/`)
+## Shapes (`models/mods/`)
 
 One `.glb` per shape the game otherwise draws from code: soldier figures (`soldier_t<team>_w<weapon>`; team 0 Wei, 1 Shu, 2 civilians; weapon 0 crossbow, 1 bow, 2 spear, 3 stone, 4 sword and shield, 5 unarmed), corpses, first-person hand and forearm, horse, ladder, bridge parts, arrows, mantlet. `mods/index.json` lists the files the game loads.
 
@@ -32,10 +34,10 @@ Edit in Blender, keep the file name, origin and axes, and export as glTF binary 
 
 `main` changes whenever the models are updated. To keep your game looking the same, load from a commit hash:
 
-`https://cdn.jsdelivr.net/gh/sunososobro-hub/army-at-the-walls-models@<commit hash>/manifest.json`
+`https://cdn.jsdelivr.net/gh/sunososobro-hub/army-at-the-walls-models@<commit hash>/models/manifest.json`
 
 ## Styles
 
-Files in the root folders are the default style. Another style goes in `styles/<name>/` with the same folder layout and file names.
+Files in `models/` are the default style. Another style goes in `styles/<name>/` with the same folder layout and file names.
 
 License: CC BY 4.0. Credit "Army at the Walls by sunososobro-hub".
