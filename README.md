@@ -8,6 +8,9 @@ Modular low-poly characters (.glb) set in the Three Kingdoms era, from the game 
 - `anims/basic.glb` (soldiers) and `anims/<civilian>.glb`: Idle, Walk, Run, Fear (all parts share one 15-bone rig)
 - `manifest.json`: list of parts per character
 
+- `lod/<Name>_mid.glb`, `lod/<Name>_far.glb`: merged low-detail characters (about 3000 and 500 triangles) with Idle, Walk, Run, Fear
+- `weapons/crossbow.glb`: first-person crossbow. Keep the part names (bolt, bow, fittings, stock, string_L, string_R, trigger)
+
 Load every part you want and play the same clip on each one (one AnimationMixer per part).
 
 Known limits (v1): civilians' hats are part of `head`, so hair can poke through a soldier helmet. Armor is fitted to the recruit body.
