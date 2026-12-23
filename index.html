@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Army at the Walls models</title>
+<style>body{margin:0;background:#b9b4aa;font:15px sans-serif;overflow:hidden}nav{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;padding:10px}select{font:inherit;padding:6px}#msg{padding:6px}canvas{display:block;touch-action:none}</style>
+<nav><select id="who" aria-label="角色"></select><select id="head" aria-label="頭飾"></select><select id="anim" aria-label="動作"></select><span id="msg"></span></nav>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $=id=>document.getElementById(id),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.outputEncoding=THREE.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,50),O=new THREE.OrbitControls(C,R.domElement);
+const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(2,3,4);S.add(new THREE.HemisphereLight(0xffffff,0x554433,.9),sun);
+C.position.set(0,1.3,4);O.target.set(0,.95,0);O.update();
+const fit=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};onresize=fit;fit();
+const L=new THREE.GLTFLoader(),cache={},load=u=>cache[u]||(cache[u]=new Promise((y,n)=>L.load(u,y,undefined,n)));
+const NAMES={recruit:'新兵（長兵）',veteran:'老兵',farmer:'農夫',woman:'婦人',elder:'老翁',grandmother:'老婦',helmet_iron:'鐵盔紅纓',helmet_leather:'皮盔',helmet_cloth:'紅布幘',hair_topknot:'頭頂髮髻',hair_loose:'披頭散髮',hair_bun:'腦後低髻'};
+const opt=(sel,v,t)=>sel.add(new Option(t||v,v));
+let man,group,mixers=[],run=0;
+async function show(){const my=++run,who=$('who').value,c=man.characters[who],hw=$('head').value;$('msg').textContent='載入中…';
+ const parts=Object.entries(c).filter(([k])=>k!=='head_bare'&&!(hw&&(k==='head'||k==='helmet'))).map(([,u])=>u);
+ if(hw)parts.push(c.head_bare,man.headwear[hw]);
+ try{const an=await load(man.anims[who]||'anims/basic.glb'),gs=await Promise.all(parts.map(load));if(my!==run)return;
+  if(group)S.remove(group);group=new THREE.Group();mixers=[];S.add(group);
+  const want=$('anim').value;$('anim').length=0;for(const a of an.animations)opt($('anim'),a.name);
+  const clip=an.animations.find(a=>a.name===want)||an.animations[0];$('anim').value=clip.name;
+  for(const g of gs){g.scene.traverse(o=>{if(o.isMesh)o.frustumCulled=false});group.add(g.scene);const m=new THREE.AnimationMixer(g.scene);m.clipAction(clip).reset().play();mixers.push(m)}
+  $('msg').textContent=''}catch(e){$('msg').textContent='載入失敗，請重新整理'}}
+fetch('manifest.json').then(r=>r.json()).then(m=>{man=m;for(const k in m.characters)opt($('who'),k,NAMES[k]);
+ opt($('head'),'','原本的頭');for(const k in m.headwear)opt($('head'),k,NAMES[k]);
+ $('who').onchange=()=>{const r=$('who').value==='recruit';$('head').hidden=!r;if(!r)$('head').value='';show()};$('head').onchange=$('anim').onchange=show;show()});
+const clk=new THREE.Clock();R.setAnimationLoop(()=>{const d=clk.getDelta();for(const m of mixers)m.update(d);R.render(S,C)});
+</script>
