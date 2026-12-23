@@ -1,0 +1,24 @@
+{
+ "rig": "../../base/rig.glb",
+ "characters": {
+  "player": {
+   "head": "../../base/parts/head.glb",
+   "hair": "../../base/parts/hair_short.glb",
+   "arms": "../../base/parts/arms.glb",
+   "jersey": "parts/player/jersey.glb",
+   "pants": "parts/player/pants.glb",
+   "shoes": "parts/player/shoes.glb",
+   "cap": "parts/player/cap.glb",
+   "glove": "parts/player/glove.glb"
+  }
+ },
+ "optional": ["cap", "glove", "hair"],
+ "recolor": {
+  "Jersey": "team colour (jersey, cap)",
+  "Sock": "team colour",
+  "Trim": "second colour (cuffs, neckband, placket, brim, soles)",
+  "Pants": "pants",
+  "Skin": "skin",
+  "Hair": "hair, brows"
+ }
+}

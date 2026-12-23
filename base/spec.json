@@ -1,0 +1,36 @@
+{
+  "about": "Shared rig and body spec. Metres, glTF axes: +Y up, +Z front. '.L'-side bones (shL, thL...) are at -X. Every bone rests with identity rotation.",
+  "ref_height": 1.86,
+  "bones": [
+    ["root",   null,     [0, 0, 0]],
+    ["pelvis", "root",   [0, 0.95, 0]],
+    ["spine",  "root",   [0, 0.95, 0]],
+    ["neck",   "spine",  [0, 1.65, 0]],
+    ["shL",    "spine",  [-0.3, 1.52, 0]],
+    ["elL",    "shL",    [-0.3, 1.23, 0]],
+    ["handL",  "elL",    [-0.3, 0.97, 0]],
+    ["shR",    "spine",  [0.3, 1.52, 0]],
+    ["elR",    "shR",    [0.3, 1.23, 0]],
+    ["handR",  "elR",    [0.3, 0.97, 0]],
+    ["thL",    "root",   [-0.11, 0.86, 0]],
+    ["knL",    "thL",    [-0.11, 0.46, 0]],
+    ["ftL",    "knL",    [-0.11, 0.08, 0]],
+    ["thR",    "root",   [0.11, 0.86, 0]],
+    ["knR",    "thR",    [0.11, 0.46, 0]],
+    ["ftR",    "knR",    [0.11, 0.08, 0]]
+  ],
+  "from_15_bone_rig": {
+    "Root": "root", "Chest": "spine", "Head": "neck",
+    "UpperArm.L": "shL", "Forearm.L": "elL", "Grip.L": "handL",
+    "UpperArm.R": "shR", "Forearm.R": "elR", "Grip.R": "handR",
+    "Thigh.L": "thL", "Shin.L": "knL", "Foot.L": "ftL",
+    "Thigh.R": "thR", "Shin.R": "knR", "Foot.R": "ftR"
+  },
+  "builds": {
+    "slim":   {"h": 1.78, "chest": 0.9,  "belly": 0.88, "hip": 0.92, "limb": 0.86, "neck": 0.92},
+    "normal": {"h": 1.82, "chest": 1,    "belly": 1,    "hip": 1,    "limb": 1,    "neck": 1},
+    "power":  {"h": 1.88, "chest": 1.14, "belly": 1.05, "hip": 1.08, "limb": 1.18, "neck": 1.12},
+    "heavy":  {"h": 1.85, "chest": 1.16, "belly": 1.32, "hip": 1.2,  "limb": 1.15, "neck": 1.16}
+  },
+  "materials": {"Skin": "#c99572", "Hair": "#1c1612", "EyeWhite": "#f2f0ea", "Iris": "#2a1d14"}
+}
