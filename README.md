@@ -34,7 +34,17 @@ Edit in Blender, keep the file name, origin and axes, and export as glTF binary 
 
 `main` changes whenever the models are updated. To keep your game looking the same, load from a commit hash:
 
-`https://cdn.jsdelivr.net/gh/sunososobro-hub/army-at-the-walls-models@<commit hash>/models/manifest.json`
+`https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<commit hash>/models/manifest.json`
+
+## Releasing to the game
+
+The game reads `version.json` from `main` at startup (`{"ref":"<commit sha>","dir":"models"}`) and loads models from `cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/<dir>`. No game redeploy is needed.
+
+1. Commit and push the model changes. Note the full 40-character sha of that commit.
+2. In a second commit, set `ref` in `version.json` to that sha and `dir` to `models` (commits before the `models/` layout use `""`). Push to `main`.
+3. Players get it within a few minutes (raw.githubusercontent.com caches for about 5 minutes). To roll back, set `ref` and `dir` to the previous values.
+
+This repo is public: never add Mixamo-derived animations or anything private.
 
 ## Styles
 
