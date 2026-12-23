@@ -30,8 +30,8 @@ def part(name, keep, planes, target, extra=()):
 
 
 export(None, os.path.join(a.out, 'rig.glb'), arm)
-part('body', lambda x, y, z: True, [], 9000, face())
-part('head', lambda x, y, z: y > 1.47 and abs(x) < .12, [((0, 1.47, 0), (0, 1, 0)), ((.12, 0, 0), (1, 0, 0)), ((-.12, 0, 0), (1, 0, 0))], 3000, face())
-part('arms', lambda x, y, z: abs(x) > ARM_GAP_X and y < 1.38, [((0, 1.38, 0), (0, 1, 0))], 2600)
-hair = shell(src, 'hair_short', base_mat('Hair'), [((0, 1.755, 0), (0, 1, -.55))], lambda x, y, z: y > 1.755 + .55 * z, .007, 4, 700, .008)
+part('body', lambda x, y, z: True, [], 6000, face())
+part('head', lambda x, y, z: y > 1.47 and abs(x) < .12, [((0, 1.47, 0), (0, 1, 0)), ((.12, 0, 0), (1, 0, 0)), ((-.12, 0, 0), (1, 0, 0))], 1700, face())
+part('arms', lambda x, y, z: abs(x) > ARM_GAP_X and y < 1.38, [((0, 1.38, 0), (0, 1, 0))], 1500)
+hair = shell(src, 'hair_short', base_mat('Hair'), [((0, 1.755, 0), (0, 1, -.55))], lambda x, y, z: y > 1.755 + .55 * z, .007, 4, 450, .008)
 export(hair, os.path.join(a.out, 'parts', 'hair_short.glb'), arm)

@@ -93,12 +93,27 @@ def remesh(ob, voxel, smooth=6):
     modify(ob, 'REMESH', mode='VOXEL', voxel_size=voxel); return modify(ob, 'SMOOTH', factor=.5, iterations=smooth)
 
 
+def union(ob):
+    """Drop everything inside. Sheets hidden just under the skin would otherwise dent the voxel remesh."""
+    c = bpy.data.objects.new('empty', bpy.data.meshes.new('empty')); bpy.context.collection.objects.link(c)
+    modify(ob, 'BOOLEAN', operation='UNION', solver='EXACT', use_self=True, object=c); bpy.data.objects.remove(c); return ob
+
+
+def relax(ob, amount, times):
+    """Smooth only where amount(x, y, z) > 0: blends the joins between primitives."""
+    bm = bmesh.new(); bm.from_mesh(ob.data); part = [(v, amount(*B(v.co))) for v in bm.verts]; part = [(v, k) for v, k in part if k > 0]
+    for _ in range(times):
+        new = [v.co.lerp(sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges), .5 * k) for v, k in part]
+        for (v, _k), co in zip(part, new): v.co = co
+    bm.to_mesh(ob.data); bm.free(); return ob
+
+
 def tris(ob): return sum(len(p.vertices) - 2 for p in ob.data.polygons)
 
 
 def reduce_to(ob, target):
     n = tris(ob)
-    if n > target: modify(ob, 'DECIMATE', ratio=target / n, use_symmetry=True, symmetry_axis='X')
+    if n > target: modify(ob, 'DECIMATE', ratio=target / n)
     return ob
 
 
@@ -132,13 +147,13 @@ def skin(ob, fn=weights):
 
 
 # ---------- the shared body ----------
-TORSO = [[.9, .165, .118], [1., .165, .118], [1.12, .172, .122], [1.3, .2, .134], [1.4, .222, .135], [1.46, .222, .125],
-         [1.51, .195, .108], [1.555, .13, .085], [1.61, .07, .06]]
-PELVIS = [[.76, .06, .05], [.81, .16, .105], [.9, .185, .122], [1., .168, .118], [1.04, .16, .112]]
+TORSO = [[.9, .165, .118], [1., .165, .118], [1.12, .172, .122], [1.3, .195, .134], [1.4, .208, .135], [1.46, .2, .12],
+         [1.5, .165, .098], [1.53, .115, .078], [1.56, .072, .064], [1.59, .052, .054]]
+PELVIS = [[.77, .03, .03], [.8, .1, .065], [.84, .165, .105], [.9, .185, .122], [1., .168, .118], [1.04, .16, .112]]
 LEG = [[.06, .036, .042], [.12, .037, .043], [.2, .046, .052], [.32, .058, .066], [.4, .052, .058], [.47, .058, .062],
-       [.62, .077, .082], [.8, .09, .093], [.98, .085, .08]]
+       [.62, .077, .082], [.8, .088, .093], [.88, .08, .088], [.98, .045, .05]]
 ARM = [[.96, .024, .028], [1., .027, .03], [1.13, .041, .042], [1.2, .04, .04], [1.24, .038, .039], [1.36, .05, .052],
-       [1.48, .058, .06], [1.54, .045, .048], [1.57, .02, .02]]
+       [1.47, .057, .06], [1.52, .042, .045], [1.545, .02, .02]]
 HEAD = [[1.632, .022, .02, .055], [1.645, .042, .042, .042], [1.67, .062, .07, .022], [1.7, .075, .09, .008], [1.75, .084, .104, 0],
         [1.79, .087, .108, -.005], [1.83, .078, .097, -.009], [1.853, .058, .072, -.011], [1.868, .025, .03, -.012]]
 
@@ -151,7 +166,7 @@ def body(build='normal', voxel=.0065):
     def torso(y):
         rx, rz = prof(TORSO, y); m = sm((y - 1.2) / .25); f = k['belly'] + (k['chest'] - k['belly']) * m
         return (0, y, (1 - m) * (k['belly'] - 1) * .045, rx * f, rz * f, 2.3)
-    loft(bm, [torso(y) for y in frange(.9, 1.61, 24)])
+    loft(bm, [torso(y) for y in frange(.9, 1.59, 24)])
     loft(bm, [(0, y, 0, *[r * k['hip'] for r in prof(PELVIS, y)], 2.2) for y in frange(.77, 1.04, 14)])
     loft(bm, [(0, y, -.008 + .1 * (y - 1.54) * .4, .054 * k['neck'], .054 * k['neck'], 2) for y in frange(1.48, 1.73, 8)])
     loft(bm, [(0, y, prof(HEAD, y)[2], prof(HEAD, y)[0], prof(HEAD, y)[1], 2.15) for y in frange(1.632, 1.868, 26)], n=40)
@@ -159,11 +174,12 @@ def body(build='normal', voxel=.0065):
     ball(bm, (0, 1.692, .092), (.021, .009, .01))                                      # lips
     ball(bm, (0, 1.782, .092), (.052, .009, .014))                                     # brow ridge
     for s in (-1, 1):
-        ball(bm, (s * .082, 1.405, .082 * k['chest']), (.085 * k['chest'], .06, .05))  # chest
+        ball(bm, (s * .085, 1.395, .078 * k['chest']), (.088 * k['chest'], .07, .062))  # chest
         ball(bm, (s * .085 * k['hip'], .875, -.065 * k['hip']), (.085, .085, .075))    # glutes
-        ball(bm, (s * .11, 1.55, -.02), (.12, .04, .055))                              # trapezius
-        ball(bm, (s * (SH_X - .012), 1.49, 0), (.068 * L, .078, .066 * L))             # shoulder cap
-        loft(bm, [(s * SH_X, y, 0, *[r * L for r in prof(ARM, y)], 2) for y in frange(.955, 1.57, 24)])
+        chain(bm, [(s * .04, 1.532, -.014), (s * .16, 1.492, -.008), (s * (SH_X - .02), 1.478, 0)], [.044, .052, .062])   # trapezius to shoulder
+        chain(bm, [(s * .14, 1.44, 0), (s * (SH_X - .02), 1.452, 0)], [.07, .056])      # armpit
+        ball(bm, (s * (SH_X - .008), 1.475, 0), (.066 * L, .076, .066 * L))            # shoulder cap
+        loft(bm, [(s * SH_X, y, 0, *[r * L for r in prof(ARM, y)], 2) for y in frange(.955, 1.545, 24)])
         loft(bm, [(s * HIP_X * (.9 + .1 * sm((y - .4) / .4)), y, -.004 * sm((.5 - y) / .2), *[r * L for r in prof(LEG, y)], 2)
                   for y in frange(.05, .97, 32)])
         FX = s * HIP_X * .9
@@ -174,7 +190,8 @@ def body(build='normal', voxel=.0065):
         for f, (z, r, ln) in enumerate([(.029, .0095, .078), (.0095, .01, .086), (-.010, .0095, .08), (-.028, .0082, .064)]):
             y = .888; chain(bm, [(X, y, z), (X + i * .006, y - ln * .5, z * 1.05), (X + i * .024, y - ln * .93, z * 1.05)], [r, r * .95, r * .8])
         chain(bm, [(X + i * .004, .95, .024), (X + i * .012, .915, .049), (X + i * .018, .885, .056)], [.014, .0115, .0095])
-    ob = remesh(to_object(bm, 'body', base_mat('Skin')), voxel, 5)
+    ob = remesh(union(to_object(bm, 'body', base_mat('Skin'))), voxel, 5)
+    relax(ob, lambda x, y, z: sm((y - .66) / .08) * sm((1.6 - y) / .05) * (1 if abs(x) < ARM_GAP_X else sm((y - 1.33) / .08)), 24)
     return skin(ob)
 
 
