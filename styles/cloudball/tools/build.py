@@ -24,10 +24,10 @@ def loose(x, y, z):
     return .008 + (o - .008) * (1 - sm((abs(x) - .15) / .04) * sm((y - 1.2) / .06) * sm((1.46 - y) / .05))   # room under the arm
 def jersey_keep(x, y, z): return collar(y, z) < NECK[1] and (y > CUFF if is_arm(x, y) else y > HEM)
 NP = (NECK, (0, 1, .45)); more = lambda d: lambda x, y, z: loose(x, y, z) + d
-top = shell(src, 'jersey', JERSEY, [at(CUFF), at(HEM), NP], jersey_keep, loose, 6, 2000)
+top = shell(src, 'jersey', JERSEY, [at(CUFF), at(HEM), NP], jersey_keep, loose, 6, 1350)
 cuffs = shell(src, 'cuffs', TRIM, [at(CUFF), at(CUFF + .014)], lambda x, y, z: is_arm(x, y) and CUFF < y < CUFF + .014, more(.0025), 0, 180, .012)
 neck = shell(src, 'neckband', TRIM, [NP, ((0, NECK[1] - .014, 0), (0, 1, .45))], lambda x, y, z: NECK[1] - .014 < collar(y, z) < NECK[1] and abs(x) < .2,
-             more(.0025), 0, 180, .012)
+             more(.005), 0, 300, .012)
 W = .0035
 placket = shell(src, 'placket', TRIM, [((-W, 0, 0), (1, 0, 0)), ((W, 0, 0), (1, 0, 0)), NP, at(HEM)],
                 lambda x, y, z: abs(x) < W and z > 0 and y > HEM and collar(y, z) < NECK[1], more(.0025), 6, 100, .006)
@@ -40,22 +40,22 @@ save(join('jersey', [top, cuffs, neck, placket, buttons]))
 KNEE, WAIST = .27, 1.02
 def baggy(x, y, z): return .013 + .009 * sm((.75 - y) / .3) * sm((y - KNEE) / .08)
 legs = lambda x, y: not is_arm(x, y)
-pants = shell(src, 'pants', PANTS, [at(KNEE), at(WAIST)], lambda x, y, z: KNEE < y < WAIST and legs(x, y), baggy, 14, 1500)
-belt = shell(src, 'belt', DARK, [at(.985), at(1.018)], lambda x, y, z: .985 < y < 1.018 and legs(x, y), .021, 0, 180, .012)
+pants = shell(src, 'pants', PANTS, [at(KNEE), at(WAIST)], lambda x, y, z: KNEE < y < WAIST and legs(x, y), baggy, 14, 1150)
+belt = shell(src, 'belt', DARK, [at(.985), at(1.018)], lambda x, y, z: .985 < y < 1.018 and legs(x, y), .021, 0, 300, .012)
 bm = bmesh.new(); bz = surface(belt)(0, 1.0); loft(bm, [(0, y, bz, .02, .005, 6) for y in (.984, 1.019)], n=16)
 buckle = skin(to_object(bm, 'buckle', material('Metal', '#b9bcc2', .35)))
 save(join('pants', [pants, belt, buckle]))
 
 # ---- socks and shoes ----
-sock = shell(src, 'sock', SOCK, [at(.07), at(.32)], lambda x, y, z: .07 < y < .32, .005, 2, 450)
-shoe = shell(src, 'shoe', DARK, [at(.098)], lambda x, y, z: y < .098, .011, 3, 700, .01, floor=.006)
-sole = shell(src, 'sole', TRIM, [at(.024)], lambda x, y, z: y < .024, .015, 0, 260, .01, floor=0)
+sock = shell(src, 'sock', SOCK, [at(.07), at(.32)], lambda x, y, z: .07 < y < .32, .005, 2, 300)
+shoe = shell(src, 'shoe', DARK, [at(.098)], lambda x, y, z: y < .098, .011, 3, 500, .01, floor=.006)
+sole = shell(src, 'sole', TRIM, [at(.024)], lambda x, y, z: y < .024, .015, 0, 180, .01, floor=0)
 save(join('shoes', [sock, shoe, sole]))
 
 # ---- cap: fitted to the shared head ----
 TILT = .15; BAND = 1.79
 crown = lambda x, y, z: .013 + .012 * sm((y - 1.8) / .06)
-cap = shell(src, 'cap', JERSEY, [((0, BAND, 0), (0, 1, -TILT))], lambda x, y, z: y > BAND + TILT * z, crown, 8, 500, .01)
+cap = shell(src, 'cap', JERSEY, [((0, BAND, 0), (0, 1, -TILT))], lambda x, y, z: y > BAND + TILT * z, crown, 8, 420, .01)
 co = [B(v.co) for v in cap.data.vertices]; low = [p for p in co if p.y < BAND + TILT * p.z + .012]
 RX, RZ = max(p.x for p in low) - .003, max(p.z for p in low) - .004; topv = max(co, key=lambda p: p.y)
 bm = bmesh.new(); NA, NR = 14, 3; grid = {}
@@ -80,7 +80,7 @@ ball(bm, (X - .004, .905, .01), (.034, .062, .062))
 for z0, z1, ln in ((.045, .062, .125), (.018, .024, .14), (-.01, -.014, .135), (-.036, -.05, .115)):
     chain(bm, [(X - .012, .9, z0), (X - .012, .9 - ln * .55, z1), (X + .016, .9 - ln, z1 * 1.05)], [.021, .02, .0165])
 chain(bm, [(X + .004, .93, .05), (X + .012, .885, .092), (X + .026, .835, .108)], [.022, .021, .017])
-glove = reduce_to(remesh(to_object(bm, 'glove', LEATHER), .0045, 4), 900)
+glove = reduce_to(remesh(to_object(bm, 'glove', LEATHER), .0045, 4), 680)
 bm = bmesh.new()                                                            # laced web between thumb and first finger
 for y, z0, z1 in ((.862, .066, .096), (.842, .066, .1), (.822, .066, .104), (.802, .066, .104)): chain(bm, [(X + .002, y, z0), (X + .016, y + .004, z1)], [.0062, .0062])
 for z in (.076, .09): chain(bm, [(X + .008, .872, z), (X + .01, .792, z)], [.0055, .0055])
