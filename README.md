@@ -67,7 +67,7 @@ models/               the Three Kingdoms style, in its original place
 
 ![cloudball: generic ballplayer](docs/cloudball-front.png)
 
-`styles/cloudball/` is the first style on the base: a generic ballplayer with no team name or logo, about 11,900 triangles with every part on. Recolour it through the material names listed under `recolor` in its manifest.
+`styles/cloudball/` is the first style on the base: a generic ballplayer with no team name or logo, about 11,700 triangles with every part on. Recolour it through the material names listed under `recolor` in its manifest.
 
 ### Naming parts
 
@@ -92,7 +92,7 @@ models/               the Three Kingdoms style, in its original place
 | Shin.L / .R | knL / knR |
 | Foot.L / .R | ftL / ftR |
 
-The same table is in `base/spec.json` (`from_15_bone_rig`). It maps names only: rest poses differ, so clips from `models/anims/` need retargeting. Every base bone rests with identity rotation. `thL`, `thR` and `pelvis` hang from `root`, not from `spine`.
+The same table is in `base/spec.json` (`from_15_bone_rig`). It maps names only: joint positions differ, and clips from `models/anims/` have not been tested on the base rig. Every base bone rests with identity rotation. `thL`, `thR` and `pelvis` hang from `root`, not from `spine`.
 
 ### Rebuild
 
@@ -104,6 +104,6 @@ blender -b --factory-startup -P styles/cloudball/tools/build.py
 blender -b --factory-startup -P base/tools/render_preview.py -- styles/cloudball/manifest.json docs/cloudball front,side,back,twist
 ```
 
-Add `-- --build slim|normal|power --out <dir>` to either build script for another physique (build names are in `base/spec.json`).
+Add `-- --build slim|normal|power|heavy --out <dir>` to either build script for another physique (build names are in `base/spec.json`).
 
 License: CC BY 4.0. Credit "Army at the Walls by sunososobro-hub".

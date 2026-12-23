@@ -24,10 +24,10 @@ def loose(x, y, z):
     return .008 + (o - .008) * (1 - sm((abs(x) - .15) / .04) * sm((y - 1.2) / .06) * sm((1.46 - y) / .05))   # room under the arm
 def jersey_keep(x, y, z): return collar(y, z) < NECK[1] and (y > CUFF if is_arm(x, y) else y > HEM)
 NP = (NECK, (0, 1, .45)); more = lambda d: lambda x, y, z: loose(x, y, z) + d
-top = shell(src, 'jersey', JERSEY, [at(CUFF), at(HEM), NP], jersey_keep, loose, 6, 1350)
-cuffs = shell(src, 'cuffs', TRIM, [at(CUFF), at(CUFF + .014)], lambda x, y, z: is_arm(x, y) and CUFF < y < CUFF + .014, more(.0025), 0, 180, .012)
+top = shell(src, 'jersey', JERSEY, [at(CUFF), at(HEM), NP], jersey_keep, loose, 6, 1350, 0)   # no hem: trim covers every edge
+cuffs = shell(src, 'cuffs', TRIM, [at(CUFF), at(CUFF + .014)], lambda x, y, z: is_arm(x, y) and CUFF < y < CUFF + .014, more(.0025), 0, 180, .014)
 neck = shell(src, 'neckband', TRIM, [NP, ((0, NECK[1] - .014, 0), (0, 1, .45))], lambda x, y, z: NECK[1] - .014 < collar(y, z) < NECK[1] and abs(x) < .2,
-             more(.005), 0, 300, .012)
+             more(.005), 0, 300, .017)
 W = .0035
 placket = shell(src, 'placket', TRIM, [((-W, 0, 0), (1, 0, 0)), ((W, 0, 0), (1, 0, 0)), NP, at(HEM)],
                 lambda x, y, z: abs(x) < W and z > 0 and y > HEM and collar(y, z) < NECK[1], more(.0025), 6, 100, .006)
