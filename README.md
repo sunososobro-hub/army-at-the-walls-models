@@ -15,6 +15,8 @@ All model files are in `models/`; paths below are relative to it. Commits before
 - `weapons/crossbow.glb`: first-person crossbow. Keep the part names (bolt, bow, fittings, stock, string_L, string_R, trigger)
 - `mh/wei_spear.glb`: realistic Wei spearman sample (textured, same 15-bone rig) with Idle, Walk, Run, Fear. Face shapes are morph targets, beards are separate meshes (`beard_*`), skin uses material `MHSkin`; keep these names and `scene.extras.faces` / `.beards`. Built on the MakeHuman base mesh (CC0 1.0), sources in `mh/SOURCES.json`
 - `mh/wei_sword.glb`, `mh/civ_*.glb`: sword-and-shield soldier and four civilians on the same pipeline, sharing `mh/tex/`; sources in `mh/SOURCES_kit.json` and `mh/SOURCES.json`.
+- `mh/army_armor.glb`, `mh/army_cloth.glb`: soldiers shared by both armies on the same pipeline. Robe (material `Cloth`) is neutral, tint it per army. Hand items are separate meshes `w_*` (show only what you need). Clips are prefixed: `xb_` crossbow, `bw_` bow, `st_` stone, `sp_` spear, `sw_` sword and shield, `em_` empty hands; all original, no Mixamo.
+- `mh/lod/soldier_t<team>_w<weapon>.glb`: low-poly versions (about 700-1100 triangles, vertex colors, `_ATAG` limb marks); `mh/lod/far_*.glb`: about 100 triangles
 
 Load every part you want and play the same clip on each one (one AnimationMixer per part).
 
