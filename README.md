@@ -13,6 +13,7 @@ All model files are in `models/`; paths below are relative to it. Commits before
 - `lod/<Name>_mid.glb`, `lod/<Name>_far.glb`: merged low-detail characters (about 3000 and 500 triangles) with Idle, Walk, Run, Fear
 - `weapons/sword.glb`, `weapons/shield.glb`: hand items; origin is the grip point, upright. Attach to the `Grip.R` / `Grip.L` bone
 - `weapons/crossbow.glb`: first-person crossbow. Keep the part names (bolt, bow, fittings, stock, string_L, string_R, trigger)
+- `mh/wei_spear.glb`: realistic Wei spearman sample (textured, same 15-bone rig) with Idle, Walk, Run, Fear. Face shapes are morph targets, beards are separate meshes (`beard_*`), skin uses material `MHSkin`; keep these names and `scene.extras.faces` / `.beards`. Built on the MakeHuman base mesh (CC0 1.0), sources in `mh/SOURCES.json`
 
 Load every part you want and play the same clip on each one (one AnimationMixer per part).
 
