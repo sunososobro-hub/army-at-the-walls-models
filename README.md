@@ -21,4 +21,10 @@ Known limits (v1): civilians' hats are part of `head`, so hair can poke through 
 
 `manifest.headwear` lists 3 helmets and 3 hairstyles (`parts/common/`). Use one with `recruit/head_bare` in place of `head` + `helmet`. Styles are stylised, not historically verified.
 
+## Pin a version
+
+`main` changes whenever the models are updated. To keep your game looking the same, load from a tag or a commit:
+
+`https://cdn.jsdelivr.net/gh/sunososobro-hub/army-at-the-walls-models@v1/manifest.json`
+
 License: CC BY 4.0. Credit "Army at the Walls by sunososobro-hub".
