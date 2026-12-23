@@ -9,6 +9,7 @@ Modular low-poly characters (.glb) set in the Three Kingdoms era, from the game 
 - `manifest.json`: list of parts per character
 
 - `lod/<Name>_mid.glb`, `lod/<Name>_far.glb`: merged low-detail characters (about 3000 and 500 triangles) with Idle, Walk, Run, Fear
+- `weapons/sword.glb`, `weapons/shield.glb`: hand items; origin is the grip point, upright. Attach to the `Grip.R` / `Grip.L` bone
 - `weapons/crossbow.glb`: first-person crossbow. Keep the part names (bolt, bow, fittings, stock, string_L, string_R, trigger)
 
 Load every part you want and play the same clip on each one (one AnimationMixer per part).
@@ -23,8 +24,12 @@ Known limits (v1): civilians' hats are part of `head`, so hair can poke through 
 
 ## Pin a version
 
-`main` changes whenever the models are updated. To keep your game looking the same, load from a tag or a commit:
+`main` changes whenever the models are updated. To keep your game looking the same, load from a commit hash:
 
-`https://cdn.jsdelivr.net/gh/sunososobro-hub/army-at-the-walls-models@v1/manifest.json`
+`https://cdn.jsdelivr.net/gh/sunososobro-hub/army-at-the-walls-models@<commit hash>/manifest.json`
+
+## Styles
+
+Files in the root folders are the default style. Another style goes in `styles/<name>/` with the same folder layout and file names.
 
 License: CC BY 4.0. Credit "Army at the Walls by sunososobro-hub".
