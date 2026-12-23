@@ -22,6 +22,12 @@ Known limits (v1): civilians' hats are part of `head`, so hair can poke through 
 
 `manifest.headwear` lists 3 helmets and 3 hairstyles (`parts/common/`). Use one with `recruit/head_bare` in place of `head` + `helmet`. Styles are stylised, not historically verified.
 
+## Shapes (`mods/`)
+
+One `.glb` per shape the game otherwise draws from code: soldier figures (`soldier_t<team>_w<weapon>`; team 0 Wei, 1 Shu, 2 civilians; weapon 0 crossbow, 1 bow, 2 spear, 3 stone, 4 sword and shield, 5 unarmed), corpses, first-person hand and forearm, horse, ladder, bridge parts, arrows, mantlet. `mods/index.json` lists the files the game loads.
+
+Edit in Blender, keep the file name, origin and axes, and export as glTF binary with vertex colors. `_ATAG` on soldiers marks limbs for animation; if it gets lost the game copies it from the nearest original vertex.
+
 ## Pin a version
 
 `main` changes whenever the models are updated. To keep your game looking the same, load from a commit hash:
