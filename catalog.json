@@ -29,11 +29,11 @@
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms-realistic",
-   "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
+   "ref": "4148f29079b5ac11525503e0c5ed39ce9c525feb",
    "license": "CC0 1.0",
    "credit": "",
-   "size_mb": 17.5,
-   "models": 51
+   "size_mb": 17.7,
+   "models": 54
   },
   "taiwan-lowpoly": {
    "name_zh": "台灣低模",
