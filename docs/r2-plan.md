@@ -66,6 +66,6 @@ manager.setURLModifier(u => {
 |---|---|
 | R2 開通 | 等 owner 按 |
 | 上傳程式 | 寫好，本機模擬測過，等開通後放上去 |
-| army-at-the-walls | 還沒改，第一個做（攻城 #263） |
+| army-at-the-walls | 程式寫好，假網路測過，等 R2 開通後實測再合併（攻城 #263） |
 | cloudball | 還沒改，第二個 |
 | yunlian-temple | 還沒查 |
