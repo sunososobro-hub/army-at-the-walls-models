@@ -18,6 +18,7 @@
   - `arrow_near`／`arrow`：齊射和插著的箭／單支飛箭，由 `tools/siege/arrows.py` 產生。箭頭朝 +z，原點在全長一半。插著的箭最多一萬多支，三角形別再加。遊戲只給一個顏色；`arrow_near` 檔裡帶一張自製貼圖，遊戲接了才看得到。形制屬推測。
   - `horse_leg_front`／`horse_leg_back`：馬的前腿、後腿，左右共用，由 `tools/siege/horse_legs.py` 產生。原點是擺動的轉軸，跟 `horse_leg` 同一點；`horse_leg` 是備用，不要刪。
   - `fp_hand`／`fp_forearm`：第一人稱的手和前臂，由 `tools/siege/arms.py` 產生。手改自 MakeHuman（CC0 1.0，來源同下面的 `SOURCES.json`），前臂自製；皮護臂是推測。
+  - `tex/fp_hand.webp`、`tex/fp_forearm.webp`：這兩個的完整貼圖（1024，自製，畫法在 `tools/siege/arms_paint.py`）。遊戲現在只吃頂點色，貼圖要等遊戲接上才看得到：只用 `map`、關掉頂點色、`flipY=false`，不要兩個相乘。
 - `hero_xbow.glb`（在 `styles/three-kingdoms-realistic/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
 
 ## 貼圖（A533）
