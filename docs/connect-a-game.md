@@ -32,6 +32,7 @@
 - **會動的模型**：零件要分開並保留名字。整件合併的只能當擺設。
 - **靠名字找零件的程式**：節點名、材質名是約定，寫進該風格的 README；找不到名字時要安全退回。
 - **jsDelivr 官方上限是 50 MB**：文件寫 GitHub 專案超過 50 MB 不支援，超過時可能回 403。2026-12-24 的 `main` 已經超過，當天實測抓單一檔案仍然成功，但不保證一直可以。所以網址準備兩個：先 jsDelivr，失敗就改 `https://raw.githubusercontent.com/sunososobro-hub/meshmoor/<ref>/...`，再失敗才用本機。放新檔前先想能不能小一點。量法：`git ls-tree -r -l HEAD | awk '{s+=$4} END {print s/1048576 " MB"}'`
+- **庫會拆成多個倉庫**：之後一個風格一個倉庫，新接的遊戲若用到 `styles/`，抓檔那層要照 [`split-plan.md`](split-plan.md) 支援版本檔的 `styles` 欄位，免得以後多部署一次。
 - **換一個檔卻全部重抓**：網址裡有 commit，`ref` 一換，沒改過的檔也會重新下載。可以讀 `https://api.github.com/repos/sunososobro-hub/meshmoor/git/trees/<ref>?recursive=1`（每人每小時 60 次，結果存 localStorage），跟遊戲記的 git blob sha 比，只抓有變的；讀不到就全部抓。做法見 cloudball `render/modlib.js`。
 - **程式用順序或名字蓋模型**：零件數跟遊戲不一樣就整件不要換，免得蓋錯零件。
 - **互相搭配的檔案要整組換**：身體、貼圖座標、皺褶這類檔，缺一個就整組用本機的。下載成功但內容壞掉，也要能退回本機再載一次。
