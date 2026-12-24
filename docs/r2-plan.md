@@ -91,4 +91,8 @@ styles/modern/                lowpoly/  realistic/
 | 版本檔也放到 R2 | 完成，每次推 `main` 自動更新 |
 | army-at-the-walls | 正式站已上（2026-12-24，army PR #288）。之前在測試站用真網址和真顯卡驗過，104 個檔全部來自 R2；owner 看過正式站沒問題 |
 | cloudball | 改好（cloudball PR #1860，合進 dev）。用真檔案的假 R2 驗過；現在庫裡的檔跟它內建的一樣，所以還沒有從真 R2 下載過。正式站還沒上，等 owner 同意 |
-| yunlian-temple | 還沒查 |
+| yunlian-temple | 還沒查，下一個做 |
+| zero-passenger | 還沒接。現在沒有模型檔，全部用程式畫 |
+| spell-poc | 還沒接。現在是 2D，先問 owner 要不要改 3D |
+
+剩下的工作和順序看 [issue #10](https://github.com/sunososobro-hub/meshmoor/issues/10)。
