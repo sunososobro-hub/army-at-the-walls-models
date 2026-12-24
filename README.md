@@ -24,7 +24,7 @@
 ![三國・低模的模型照片](docs/shots/three-kingdoms-lowpoly.webp)
 
 </details>
-<details><summary><b>三國・寫實</b>　9 個</summary><br>
+<details><summary><b>三國・寫實</b>　12 個</summary><br>
 
 ![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
 
