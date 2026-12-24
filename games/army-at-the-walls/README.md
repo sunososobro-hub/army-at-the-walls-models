@@ -19,6 +19,22 @@
   - `fp_hand`／`fp_forearm`：第一人稱的手和前臂，由 `tools/siege/arms.py` 產生。手改自 MakeHuman（CC0 1.0，來源同下面的 `SOURCES.json`），前臂自製；皮護臂是推測。
 - `hero_xbow.glb`（在 `styles/three-kingdoms-realistic/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
 
+## 貼圖（A533）
+
+換圖＝用同一個檔名蓋掉，推上去，再改 `version.json`。跟遊戲自帶的一樣就不會重抓；同一組裡有一張載不到或壞掉，整組用遊戲自帶的。長寬相同、最大 2048、四邊要能無縫接。
+
+| 組 | 檔案 | 用在哪 |
+|---|---|---|
+| 地面 | `base/textures/ground/loess_scrub_c`、`loess_yard_c`、`loess_bank_c`、`loess_stony_n`、`loess_stony_r`、`loess_fine_n` | 城外大地、城內街道、壕溝、凹凸、粗糙度、第二層凹凸 |
+| 城牆 | `styles/three-kingdoms-realistic/tex/rammed_wall_{base,normal,rough}`、`wall_walk_base` | 牆身、牆頂走道 |
+| 土屋 | 同上 `mud_wall_base` | 房屋、垛口、門墩 |
+| 屋瓦 | 同上 `roof_tile_base` | 屋頂 |
+| 木頭 | `base/textures/surface/wood_planks_c` | 柵欄、望樓、壕橋、雲梯 |
+| 樹葉 | `base/textures/surface/foliage_c` | 樹冠 |
+| 旗布 | `styles/three-kingdoms-realistic/tex/cloth_wei_base`、`cloth_shu_base` | 魏旗、蜀旗的布紋（只取明暗，不改旗色） |
+
+來源：19 張都是 owner 自己用 Gemini 生的圖（`_n`、`_r`、`_normal`、`_rough` 由底色圖算出來），CC0。`loess_stony_c`、`loess_fine_c`、`loess_fine_r` 這款遊戲沒用到。
+
 根目錄的 `version.json` 是舊版遊戲讀的，等正式站換成新版後就沒人用，先不要刪。
 
 ## 畫面設定（`config.json`）
