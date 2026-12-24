@@ -11,7 +11,15 @@ ZH = {'recruit': '新兵', 'veteran': '老兵', 'farmer': '農夫', 'woman': '�
       'sword': '刀', 'shield': '盾', 'rig': '共用骨架', 'wei_spear': '魏長矛兵', 'wei_sword': '魏刀盾兵', 'hero_xbow': '魏弩手（精細）', 'army_armor': '兩軍共用鐵甲兵', 'army_cloth': '兩軍共用布衣兵',
       'civ_farmer': '農夫', 'civ_woman': '婦人', 'civ_elder': '老翁', 'civ_grandmother': '老婦',
       'athlete_slim': '瘦', 'athlete_normal': '一般', 'athlete_power': '壯', 'athlete_heavy': '重量級', 'ground': '地面', 'surface': '表面', 'skin': '皮膚'}
-zh = lambda f: ZH.get(os.path.splitext(f)[0], os.path.splitext(f)[0])
+ZH.update({'arrow': '箭', 'arrow_near': '箭（近看）', 'bridge_deck_23': '橋板', 'bridge_rail_23': '橋欄', 'fp_forearm': '前臂', 'fp_hand': '手', 'horse_body': '馬身', 'horse_leg': '馬腿', 'ladder': '梯子',
+           'ladder_cart': '雲梯車', 'mantlet': '櫓（大盾）', 'millstone': '石磨', 'ram_beam': '撞木', 'ram_near': '衝車', 'roof_gable': '兩坡屋頂', 'roof_hip': '四坡屋頂', 'screen': '木幔', 'tent': '帳篷', 'tree': '樹', 'war_drum': '戰鼓', 'wheel_55': '車輪', 'crossbow': '弩'})
+TEAM, HOLD = ['魏', '蜀', '百姓'], ['弩', '弓', '矛', '石', '刀盾', '空手']
+
+def zh(f):
+    n = os.path.splitext(f)[0]; m = re.fullmatch(r'soldier_t(\d)_w(\d)(?:_v(\d))?', n); c = re.fullmatch(r'corpse_(\d)_t(\d)', n)
+    if m: return TEAM[int(m[1])] + '・' + HOLD[int(m[2])] + (f'（款{int(m[3]) + 1}）' if m[3] else '')
+    if c: return f'{TEAM[int(c[2])]}・倒地 {int(c[1]) + 1}'
+    return ZH.get(n, n)
 LOD = re.compile(r'_(mid|far)\.glb$')
 
 def parts(folder, want=lambda f: True, ext=('.glb',)):
@@ -62,17 +70,28 @@ def svg(T):
     line(f'M{mid} 60V80M{centers[0]} 100V80H{centers[-1]}V100' + ''.join(f'M{c} 80V100' for c in centers[1:-1]))
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="\'Noto Sans TC\',\'PingFang TC\',\'Microsoft JhengHei\',sans-serif"><title>meshmoor 零件樹</title><rect width="{W}" height="{H}" fill="#fff"/>{"".join(o)}</svg>\n'
 
-def lists(T):
-    out = []
-    for t, unit, st in T:
-        for s, kinds in st:
-            if not kinds or not s: continue
-            out.append(f'<details><summary><b>{t}・{s}</b>　{total(kinds)} 個</summary>\n\n' + '\n'.join(f'- **{k[0]}**（{size(k)}）：{("；" if len(k) > 2 else "、").join(k[1])}' for k in kinds) + '\n\n</details>')
-    return '\n'.join(out)
+def lists():
+    """one fold-out per shelf with its photo (docs/shots, made by tools/shots.mjs)"""
+    count = lambda S: sum(len(k[1]) for k in S['kinds'] if k[0] != '組好的樣子')
+    return '\n'.join(f"<details{' open' if i == 0 else ''}><summary><b>{S['title']}</b>　{count(S)} 個</summary><br>\n\n![{S['title']}的模型照片](docs/shots/{S['id']}.webp)\n\n</details>" for i, S in enumerate(shelves()) if os.path.exists(P('docs/shots', S['id'] + '.webp')))
+
+def shelves():
+    """every model with its file, for tools/shots.mjs: [{id, title, kinds: [[kind, [[name, file], ...]], ...]}]"""
+    L, R, A, C = 'styles/three-kingdoms-lowpoly', 'styles/three-kingdoms-realistic', 'games/army-at-the-walls', 'games/cloudball'
+    ls = lambda d, want=lambda f: True: [[zh(f), f'{d}/{f}'] for f in sorted(os.listdir(P(d))) if f.endswith('.glb') and not LOD.search(f) and want(f)]
+    idx = lambda d: [[c['zh'], [[i['zh'], f"{d}/{i['file']}"] for i in c['items'].values()]] for c in json.load(open(P(d, 'index.json'), encoding='utf8'))['categories'].values()]
+    out = [('taiwan-lowpoly', '台灣・低模', idx('styles/taiwan-lowpoly')), ('taiwan-realistic', '台灣・寫實', idx('styles/taiwan-realistic')),
+           ('three-kingdoms-lowpoly', '三國・低模', [['組好的樣子', [[zh(n.lower()), f'{L}/lod/{n}_mid.glb'] for n in ('Recruit', 'Veteran', 'Farmer', 'Woman', 'Elder', 'Grandmother')]]]
+            + [[zh(d), ls(f'{L}/parts/{d}')] for d in ZH if os.path.isdir(P(L, 'parts', d))] + [['頭飾', ls(L + '/parts/common')], ['兵器', ls(L + '/weapons')]]),
+           ('three-kingdoms-realistic', '三國・寫實', [['士兵', ls(R, lambda f: not f.startswith('civ_'))], ['百姓', ls(R, lambda f: f.startswith('civ_'))]]),
+           ('modern-realistic', '現代・寫實', [['運動員', ls('styles/modern-realistic')]])]
+    if os.path.isdir(P(A, 'mods')): out.append(('siege', '還沒歸位：攻城', [['攻城', ls(A + '/mods') + ls(A + '/weapons')]]))
+    if os.path.isdir(P(C, 'shapes')): out.append(('baseball', '還沒歸位：棒球', [['棒球', [[i['name_zh'], f"{C}/{i['file']}"] for i in json.load(open(P(C, 'index.json'), encoding='utf8'))['models']]]]))
+    return [dict(id=a, title=b, kinds=c) for a, b, c in out]
 
 def main():
     T = tree(); open(P('docs/tree.svg'), 'w', encoding='utf8').write(svg(T))
     s = open(P('README.md'), encoding='utf8').read(); a, b = '<!-- tree:start -->', '<!-- tree:end -->'
-    if a in s: s = s[:s.index(a) + len(a)] + '\n' + lists(T) + '\n' + s[s.index(b):]; open(P('README.md'), 'w', encoding='utf8').write(s)
+    if a in s: s = s[:s.index(a) + len(a)] + '\n' + lists() + '\n' + s[s.index(b):]; open(P('README.md'), 'w', encoding='utf8').write(s)
 
 if __name__ == '__main__': main()
