@@ -1,6 +1,6 @@
 """Near Wei sword-and-shield soldier (issue #31): new helmet, lamellar armour and belt for wei_sword.glb, with painted textures.
   python3 tools/siege/armor.py <folder that holds the OLD wei_sword.glb and tex/> <output folder>
-Old files: git show c6697b4:styles/three-kingdoms-realistic/... (the armour must still be the strip version; faces, beards, sword and shield may differ).
+Old files: git show 9798e52:styles/three-kingdoms-realistic/... (the armour must still be the strip version; faces, beards, sword and shield may differ).
 The old armour rows give the shape, the shading and the bone weights; every row is rebuilt as separate overlapping plates. Everything else in the file is copied as it is.
 Everything here is painted by this file (CC0). Plate size, cord colour, brow band, belt hook place and shoulder straps are guesses (推測)."""
 import json, os, struct, sys, numpy as np, cv2

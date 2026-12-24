@@ -9,7 +9,7 @@
 ## 模型長這樣（點開看照片）
 
 <!-- tree:start -->
-<details open><summary><b>台灣・低模</b>　159 個</summary><br>
+<details open><summary><b>台灣・低模</b>　114 個</summary><br>
 
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
@@ -29,7 +29,7 @@
 ![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
 
 </details>
-<details><summary><b>現代・寫實</b>　4 個</summary><br>
+<details><summary><b>現代・寫實</b>　30 個</summary><br>
 
 ![現代・寫實的模型照片](docs/shots/modern-realistic.webp)
 
