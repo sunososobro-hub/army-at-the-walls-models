@@ -9,6 +9,9 @@
 | `guests_zombie` | 同樣 6 人的殭屍版，位置跟 `guests` 完全一樣 | 還沒做 |
 | `crew_and_hands` | 男女船員、滅火器、第一人稱的活人手和殭屍手 | 只有滅火器做了 |
 | `mood` | 走廊氣氛 | 給燈光參考 |
+| `liner_exterior` | 整艘船：側面、俯視、斜角 | 完成，`tools/cruise/ship.py` 的 `ocean_liner`（煙囪改成奶油色加黃銅環，避免像現有船公司） |
+| `street` `crew_passage` `top_deck` | 室內大街、員工通道、頂樓甲板 | 完成，同一支程式 |
+| `shopfront` `shop_windows` `skylight_floor` `balcony_wall` | 店面、櫥窗、天窗和地板、陽台牆 | 直接裁成貼圖，`tools/cruise/ship_textures.py` |
 
 ## 人物要做的（8 人＋2 雙手）
 
