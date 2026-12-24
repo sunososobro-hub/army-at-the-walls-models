@@ -4,7 +4,8 @@ Shared 3D models and textures for our games, stored as a pyramid: the lower the 
 
 ```
 games/     3  one game only             army-at-the-walls
-styles/    2  one look, several games   three-kingdoms-realistic, three-kingdoms-lowpoly, modern-realistic
+styles/    2  one look, several games   three-kingdoms-realistic, three-kingdoms-lowpoly, modern-realistic,
+                                        taiwan-lowpoly, taiwan-realistic
 base/      1  any game, any style       textures: ground, surface, skin
 ```
 
@@ -14,6 +15,8 @@ base/      1  any game, any style       textures: ground, surface, skin
 | [`styles/modern-realistic/`](styles/modern-realistic/README.md) | realistic, present day | athlete in four builds |
 | `styles/three-kingdoms-realistic/` | realistic, textured, 3rd century China | soldiers, civilians, low-poly versions for distance |
 | `styles/three-kingdoms-lowpoly/` | stylised low-poly, same era | modular characters, headwear, sword, shield, animations |
+| [`styles/taiwan-lowpoly/`](styles/taiwan-lowpoly/README.md) | low-poly, Taiwanese old street and temple | 108 scenery models: buildings, trees, lanterns, vehicles, figures, props |
+| [`styles/taiwan-realistic/`](styles/taiwan-realistic/README.md) | textured stone and bronze, same setting | 10 temple pieces: stone lions, dragon column, furnace, incense burner |
 | `games/army-at-the-walls/` | that game only | shapes the game replaces by name, first-person crossbow |
 
 ## Where a new file goes
@@ -85,4 +88,4 @@ If you move files between layers, update `MODLIB.layers` in the game too.
 
 ## License
 
-CC BY 4.0, credit "Army at the Walls by sunososobro-hub", except files marked CC0 in `base/README.md`, `styles/modern-realistic/README.md` and the `SOURCES*.json` files. For cloudball's grass and dirt textures credit "cloudball (https://github.com/sunososobro-hub/cloudball)".
+CC BY 4.0, credit "Army at the Walls by sunososobro-hub" (for `styles/taiwan-*`: "Yunlian Temple by sunososobro-hub"), except files marked CC0 in `base/README.md`, `styles/modern-realistic/README.md` and the `SOURCES*.json` files. For cloudball's grass and dirt textures credit "cloudball (https://github.com/sunososobro-hub/cloudball)".

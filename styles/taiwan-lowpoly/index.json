@@ -1,0 +1,1196 @@
+{
+ "units": "metres",
+ "front": "+z",
+ "categories": {
+  "nature": {
+   "zh": "植物石頭",
+   "items": {
+    "bamboo": {
+     "zh": "竹子",
+     "file": "nature/bamboo.glb",
+     "tris": 1092,
+     "size": [
+      1.02,
+      4.15,
+      1.2
+     ],
+     "mid": "nature/bamboo_mid.glb",
+     "far": "nature/bamboo_far.glb"
+    },
+    "banyan": {
+     "zh": "榕樹",
+     "file": "nature/banyan.glb",
+     "tris": 524,
+     "size": [
+      10.54,
+      14.93,
+      10.62
+     ]
+    },
+    "broadleaf": {
+     "zh": "闊葉樹",
+     "file": "nature/broadleaf.glb",
+     "tris": 164,
+     "size": [
+      0.66,
+      1.02,
+      0.79
+     ]
+    },
+    "cedar": {
+     "zh": "杉樹",
+     "file": "nature/cedar.glb",
+     "tris": 129,
+     "size": [
+      4.33,
+      15.12,
+      5.0
+     ]
+    },
+    "cherry_tree": {
+     "zh": "櫻花樹",
+     "file": "nature/cherry_tree.glb",
+     "tris": 1704,
+     "size": [
+      5.5,
+      5.76,
+      5.06
+     ],
+     "mid": "nature/cherry_tree_mid.glb",
+     "far": "nature/cherry_tree_far.glb"
+    },
+    "court_tree": {
+     "zh": "庭院樹",
+     "file": "nature/court_tree.glb",
+     "tris": 1172,
+     "size": [
+      4.08,
+      10.5,
+      3.92
+     ],
+     "mid": "nature/court_tree_mid.glb",
+     "far": "nature/court_tree_far.glb"
+    },
+    "fern": {
+     "zh": "蕨",
+     "file": "nature/fern.glb",
+     "tris": 12,
+     "size": [
+      2.15,
+      0.7,
+      2.17
+     ]
+    },
+    "flower_pot_large": {
+     "zh": "大花盆",
+     "file": "nature/flower_pot_large.glb",
+     "tris": 1832,
+     "size": [
+      0.72,
+      0.72,
+      0.71
+     ],
+     "mid": "nature/flower_pot_large_mid.glb",
+     "far": "nature/flower_pot_large_far.glb"
+    },
+    "flower_pot_shop": {
+     "zh": "店面花盆",
+     "file": "nature/flower_pot_shop.glb",
+     "tris": 1304,
+     "size": [
+      0.56,
+      0.77,
+      0.53
+     ],
+     "mid": "nature/flower_pot_shop_mid.glb",
+     "far": "nature/flower_pot_shop_far.glb"
+    },
+    "flower_pot_street": {
+     "zh": "老街花盆",
+     "file": "nature/flower_pot_street.glb",
+     "tris": 1192,
+     "size": [
+      0.48,
+      0.74,
+      0.48
+     ],
+     "mid": "nature/flower_pot_street_mid.glb",
+     "far": "nature/flower_pot_street_far.glb"
+    },
+    "palm": {
+     "zh": "椰子樹",
+     "file": "nature/palm.glb",
+     "tris": 172,
+     "size": [
+      6.2,
+      8.22,
+      6.81
+     ]
+    },
+    "pine": {
+     "zh": "松樹",
+     "file": "nature/pine.glb",
+     "tris": 960,
+     "size": [
+      2.68,
+      3.9,
+      3.09
+     ],
+     "mid": "nature/pine_mid.glb",
+     "far": "nature/pine_far.glb"
+    },
+    "sea_rock": {
+     "zh": "海岸岩石",
+     "file": "nature/sea_rock.glb",
+     "tris": 1520,
+     "size": [
+      6.49,
+      5.71,
+      6.26
+     ],
+     "mid": "nature/sea_rock_mid.glb",
+     "far": "nature/sea_rock_far.glb"
+    },
+    "tetrapod": {
+     "zh": "消波塊",
+     "file": "nature/tetrapod.glb",
+     "tris": 32,
+     "size": [
+      1.44,
+      1.44,
+      1.44
+     ]
+    },
+    "tree_round": {
+     "zh": "圓樹",
+     "file": "nature/tree_round.glb",
+     "tris": 1108,
+     "size": [
+      3.24,
+      4.22,
+      3.8
+     ],
+     "mid": "nature/tree_round_mid.glb",
+     "far": "nature/tree_round_far.glb"
+    }
+   }
+  },
+  "buildings": {
+   "zh": "建築攤位",
+   "items": {
+    "cabin_snowy": {
+     "zh": "雪地木屋",
+     "file": "buildings/cabin_snowy.glb",
+     "tris": 284,
+     "size": [
+      7.45,
+      5.99,
+      6.52
+     ]
+    },
+    "house_brick_old": {
+     "zh": "老街屋",
+     "file": "buildings/house_brick_old.glb",
+     "tris": 7606,
+     "size": [
+      6.8,
+      5.85,
+      6.33
+     ]
+    },
+    "house_tin": {
+     "zh": "鐵皮屋",
+     "file": "buildings/house_tin.glb",
+     "tris": 292,
+     "size": [
+      5.5,
+      4.55,
+      4.62
+     ]
+    },
+    "hut": {
+     "zh": "小屋",
+     "file": "buildings/hut.glb",
+     "tris": 74,
+     "size": [
+      4.2,
+      5.29,
+      3.85
+     ]
+    },
+    "market_stall": {
+     "zh": "夜市攤",
+     "file": "buildings/market_stall.glb",
+     "tris": 2940,
+     "size": [
+      3.12,
+      2.04,
+      2.84
+     ]
+    },
+    "pavilion": {
+     "zh": "涼亭",
+     "file": "buildings/pavilion.glb",
+     "tris": 7992,
+     "size": [
+      4.88,
+      5.11,
+      4.88
+     ],
+     "mid": "buildings/pavilion_mid.glb",
+     "far": "buildings/pavilion_far.glb"
+    },
+    "shop_bimo": {
+     "zh": "筆墨鋪",
+     "file": "buildings/shop_bimo.glb",
+     "tris": 1282,
+     "size": [
+      4.6,
+      4.73,
+      4.74
+     ]
+    },
+    "shop_flower": {
+     "zh": "花店",
+     "file": "buildings/shop_flower.glb",
+     "tris": 5226,
+     "size": [
+      4.6,
+      4.73,
+      5.62
+     ]
+    },
+    "shop_generic": {
+     "zh": "雜貨行",
+     "file": "buildings/shop_generic.glb",
+     "tris": 1864,
+     "size": [
+      4.6,
+      4.75,
+      5.15
+     ]
+    },
+    "shop_jinzhi": {
+     "zh": "金紙香燭店",
+     "file": "buildings/shop_jinzhi.glb",
+     "tris": 1998,
+     "size": [
+      4.6,
+      7.53,
+      5.15
+     ]
+    },
+    "shop_noodle": {
+     "zh": "古早味麵店",
+     "file": "buildings/shop_noodle.glb",
+     "tris": 1496,
+     "size": [
+      4.6,
+      4.73,
+      6.43
+     ]
+    },
+    "shop_sign_tea": {
+     "zh": "茶字招牌",
+     "file": "buildings/shop_sign_tea.glb",
+     "tris": 266,
+     "size": [
+      1.04,
+      0.84,
+      0.26
+     ],
+     "mid": "buildings/shop_sign_tea_mid.glb",
+     "far": "buildings/shop_sign_tea_far.glb"
+    },
+    "shop_sweet": {
+     "zh": "甜點餅鋪",
+     "file": "buildings/shop_sweet.glb",
+     "tris": 1402,
+     "size": [
+      4.6,
+      4.73,
+      5.09
+     ]
+    },
+    "shop_tea": {
+     "zh": "珍珠茶坊",
+     "file": "buildings/shop_tea.glb",
+     "tris": 1790,
+     "size": [
+      4.6,
+      7.53,
+      4.73
+     ]
+    },
+    "stall_old": {
+     "zh": "老攤子",
+     "file": "buildings/stall_old.glb",
+     "tris": 5404,
+     "size": [
+      2.81,
+      2.33,
+      2.44
+     ],
+     "mid": "buildings/stall_old_mid.glb",
+     "far": "buildings/stall_old_far.glb"
+    }
+   }
+  },
+  "temple": {
+   "zh": "廟宇",
+   "items": {
+    "column": {
+     "zh": "紅柱",
+     "file": "temple/column.glb",
+     "tris": 1420,
+     "size": [
+      0.8,
+      5,
+      0.8
+     ],
+     "mid": "temple/column_mid.glb",
+     "far": "temple/column_far.glb"
+    },
+    "dragon_column": {
+     "zh": "龍柱",
+     "file": "temple/dragon_column.glb",
+     "tris": 2712,
+     "size": [
+      1.51,
+      4.61,
+      1.48
+     ]
+    },
+    "gold_ingot": {
+     "zh": "元寶",
+     "file": "temple/gold_ingot.glb",
+     "tris": 156,
+     "size": [
+      0.47,
+      0.16,
+      0.16
+     ]
+    },
+    "incense_burner_bronze": {
+     "zh": "三足香爐",
+     "file": "temple/incense_burner_bronze.glb",
+     "tris": 596,
+     "size": [
+      0.73,
+      1.21,
+      0.64
+     ]
+    },
+    "jinlu_furnace": {
+     "zh": "金爐",
+     "file": "temple/jinlu_furnace.glb",
+     "tris": 2510,
+     "size": [
+      4.54,
+      7.69,
+      4.54
+     ]
+    },
+    "lighthouse": {
+     "zh": "燈塔",
+     "file": "temple/lighthouse.glb",
+     "tris": 1076,
+     "size": [
+      3.4,
+      10.86,
+      3.4
+     ]
+    },
+    "lotus_lamp": {
+     "zh": "蓮花燈",
+     "file": "temple/lotus_lamp.glb",
+     "tris": 626,
+     "size": [
+      0.48,
+      0.43,
+      0.48
+     ]
+    },
+    "offering_table_red": {
+     "zh": "供桌",
+     "file": "temple/offering_table_red.glb",
+     "tris": 1172,
+     "size": [
+      1.46,
+      1.04,
+      0.66
+     ]
+    },
+    "pagoda_roof_ornament": {
+     "zh": "屋頂寶塔",
+     "file": "temple/pagoda_roof_ornament.glb",
+     "tris": 614,
+     "size": [
+      1.28,
+      4.49,
+      1.28
+     ]
+    },
+    "stone_lion_large": {
+     "zh": "大石獅",
+     "file": "temple/stone_lion_large.glb",
+     "tris": 2352,
+     "size": [
+      1.12,
+      2.3,
+      1.47
+     ],
+     "mid": "temple/stone_lion_large_mid.glb",
+     "far": "temple/stone_lion_large_far.glb"
+    },
+    "stone_lion_small": {
+     "zh": "小石獅",
+     "file": "temple/stone_lion_small.glb",
+     "tris": 2264,
+     "size": [
+      0.66,
+      1.37,
+      0.81
+     ],
+     "mid": "temple/stone_lion_small_mid.glb",
+     "far": "temple/stone_lion_small_far.glb"
+    }
+   }
+  },
+  "lighting": {
+   "zh": "燈籠路燈",
+   "items": {
+    "hex_lantern_post": {
+     "zh": "六角宮燈",
+     "file": "lighting/hex_lantern_post.glb",
+     "tris": 1132,
+     "size": [
+      0.9,
+      2.23,
+      1.04
+     ],
+     "mid": "lighting/hex_lantern_post_mid.glb",
+     "far": "lighting/hex_lantern_post_far.glb"
+    },
+    "lamp_post_harbor": {
+     "zh": "港口路燈",
+     "file": "lighting/lamp_post_harbor.glb",
+     "tris": 636,
+     "size": [
+      0.4,
+      2.39,
+      0.4
+     ],
+     "mid": "lighting/lamp_post_harbor_mid.glb",
+     "far": "lighting/lamp_post_harbor_far.glb"
+    },
+    "lamp_post_xmas": {
+     "zh": "聖誕路燈",
+     "file": "lighting/lamp_post_xmas.glb",
+     "tris": 1258,
+     "size": [
+      0.57,
+      3.67,
+      0.53
+     ],
+     "mid": "lighting/lamp_post_xmas_mid.glb",
+     "far": "lighting/lamp_post_xmas_far.glb"
+    },
+    "lantern_festival": {
+     "zh": "節慶燈籠",
+     "file": "lighting/lantern_festival.glb",
+     "tris": 1988,
+     "size": [
+      0.41,
+      0.89,
+      0.38
+     ],
+     "mid": "lighting/lantern_festival_mid.glb",
+     "far": "lighting/lantern_festival_far.glb"
+    },
+    "lantern_riverside": {
+     "zh": "河畔燈籠",
+     "file": "lighting/lantern_riverside.glb",
+     "tris": 1828,
+     "size": [
+      0.32,
+      0.9,
+      0.3
+     ],
+     "mid": "lighting/lantern_riverside_mid.glb",
+     "far": "lighting/lantern_riverside_far.glb"
+    },
+    "lantern_round": {
+     "zh": "圓燈籠",
+     "file": "lighting/lantern_round.glb",
+     "tris": 1728,
+     "size": [
+      0.41,
+      0.58,
+      0.41
+     ],
+     "mid": "lighting/lantern_round_mid.glb",
+     "far": "lighting/lantern_round_far.glb"
+    },
+    "lantern_shop": {
+     "zh": "店面燈籠",
+     "file": "lighting/lantern_shop.glb",
+     "tris": 1312,
+     "size": [
+      0.33,
+      0.49,
+      0.32
+     ],
+     "mid": "lighting/lantern_shop_mid.glb",
+     "far": "lighting/lantern_shop_far.glb"
+    },
+    "lantern_street": {
+     "zh": "老街燈籠",
+     "file": "lighting/lantern_street.glb",
+     "tris": 1312,
+     "size": [
+      0.33,
+      0.49,
+      0.31
+     ],
+     "mid": "lighting/lantern_street_mid.glb",
+     "far": "lighting/lantern_street_far.glb"
+    },
+    "lantern_temple": {
+     "zh": "廟燈籠",
+     "file": "lighting/lantern_temple.glb",
+     "tris": 1992,
+     "size": [
+      0.58,
+      1.34,
+      0.55
+     ],
+     "mid": "lighting/lantern_temple_mid.glb",
+     "far": "lighting/lantern_temple_far.glb"
+    },
+    "stone_lantern": {
+     "zh": "石燈籠",
+     "file": "lighting/stone_lantern.glb",
+     "tris": 836,
+     "size": [
+      1.4,
+      2.38,
+      1.4
+     ],
+     "mid": "lighting/stone_lantern_mid.glb"
+    },
+    "stone_lantern_large": {
+     "zh": "大石燈籠",
+     "file": "lighting/stone_lantern_large.glb",
+     "tris": 1048,
+     "size": [
+      1.76,
+      2.49,
+      1.76
+     ],
+     "mid": "lighting/stone_lantern_large_mid.glb"
+    }
+   }
+  },
+  "festival": {
+   "zh": "節慶",
+   "items": {
+    "dragon_dance": {
+     "zh": "舞龍",
+     "file": "festival/dragon_dance.glb",
+     "tris": 3472,
+     "size": [
+      1.55,
+      2.86,
+      9.38
+     ]
+    },
+    "lion_dance": {
+     "zh": "舞獅",
+     "file": "festival/lion_dance.glb",
+     "tris": 750,
+     "size": [
+      0.92,
+      1.71,
+      2.28
+     ]
+    },
+    "puppet_elder": {
+     "zh": "布袋戲：長者",
+     "file": "festival/puppet_elder.glb",
+     "tris": 912,
+     "size": [
+      0.61,
+      0.97,
+      0.61
+     ]
+    },
+    "puppet_hero": {
+     "zh": "布袋戲：主角",
+     "file": "festival/puppet_hero.glb",
+     "tris": 1094,
+     "size": [
+      0.61,
+      1.21,
+      0.61
+     ]
+    },
+    "puppet_rival": {
+     "zh": "布袋戲：對手",
+     "file": "festival/puppet_rival.glb",
+     "tris": 976,
+     "size": [
+      0.61,
+      1.01,
+      0.61
+     ]
+    },
+    "snowman": {
+     "zh": "雪人",
+     "file": "festival/snowman.glb",
+     "tris": 505,
+     "size": [
+      1.5,
+      3.21,
+      1.5
+     ]
+    },
+    "xmas_tree_big": {
+     "zh": "大聖誕樹",
+     "file": "festival/xmas_tree_big.glb",
+     "tris": 1796,
+     "size": [
+      11.19,
+      16.09,
+      10.64
+     ],
+     "mid": "festival/xmas_tree_big_mid.glb",
+     "far": "festival/xmas_tree_big_far.glb"
+    },
+    "xmas_tree_small": {
+     "zh": "小聖誕樹",
+     "file": "festival/xmas_tree_small.glb",
+     "tris": 1248,
+     "size": [
+      3.0,
+      5.49,
+      2.85
+     ],
+     "mid": "festival/xmas_tree_small_mid.glb",
+     "far": "festival/xmas_tree_small_far.glb"
+    }
+   }
+  },
+  "figures": {
+   "zh": "神像人像",
+   "items": {
+    "arhat_sit_banana_leaf": {
+     "zh": "羅漢：芭蕉",
+     "file": "figures/arhat_sit_banana_leaf.glb",
+     "tris": 656,
+     "size": [
+      1.77,
+      1.8,
+      1.16
+     ]
+    },
+    "arhat_sit_chin_hand": {
+     "zh": "羅漢：托腮",
+     "file": "figures/arhat_sit_chin_hand.glb",
+     "tris": 600,
+     "size": [
+      1.26,
+      1.37,
+      1.12
+     ]
+    },
+    "arhat_sit_lotus_open_hands": {
+     "zh": "羅漢：開掌",
+     "file": "figures/arhat_sit_lotus_open_hands.glb",
+     "tris": 624,
+     "size": [
+      1.26,
+      1.37,
+      1.12
+     ]
+    },
+    "arhat_sit_side_earpick": {
+     "zh": "羅漢：挖耳",
+     "file": "figures/arhat_sit_side_earpick.glb",
+     "tris": 612,
+     "size": [
+      1.26,
+      1.37,
+      1.12
+     ]
+    },
+    "arhat_sit_tiger_head": {
+     "zh": "羅漢：伏虎",
+     "file": "figures/arhat_sit_tiger_head.glb",
+     "tris": 896,
+     "size": [
+      1.77,
+      1.37,
+      1.98
+     ]
+    },
+    "arhat_stand_bowl_up": {
+     "zh": "羅漢：舉缽",
+     "file": "figures/arhat_stand_bowl_up.glb",
+     "tris": 676,
+     "size": [
+      1.05,
+      2.22,
+      1.0
+     ]
+    },
+    "arhat_stand_pagoda": {
+     "zh": "羅漢：托塔",
+     "file": "figures/arhat_stand_pagoda.glb",
+     "tris": 676,
+     "size": [
+      1.03,
+      2.46,
+      1.04
+     ]
+    },
+    "arhat_stand_raft": {
+     "zh": "羅漢：渡筏",
+     "file": "figures/arhat_stand_raft.glb",
+     "tris": 640,
+     "size": [
+      1.67,
+      2.22,
+      0.98
+     ]
+    },
+    "arhat_stand_staff_broom": {
+     "zh": "羅漢：持杖掃帚",
+     "file": "figures/arhat_stand_staff_broom.glb",
+     "tris": 756,
+     "size": [
+      1.37,
+      2.51,
+      1.18
+     ]
+    },
+    "kaizhang_king": {
+     "zh": "開漳聖王",
+     "file": "figures/kaizhang_king.glb",
+     "tris": 522,
+     "size": [
+      1.3,
+      2.12,
+      1.1
+     ]
+    },
+    "maitreya": {
+     "zh": "彌勒佛",
+     "file": "figures/maitreya.glb",
+     "tris": 1720,
+     "size": [
+      1.59,
+      2.07,
+      1.03
+     ]
+    },
+    "moai": {
+     "zh": "摩艾",
+     "file": "figures/moai.glb",
+     "tris": 1222,
+     "size": [
+      1.33,
+      2.64,
+      1.33
+     ],
+     "mid": "figures/moai_mid.glb",
+     "far": "figures/moai_far.glb"
+    }
+   }
+  },
+  "vehicles": {
+   "zh": "交通工具",
+   "items": {
+    "bicycle": {
+     "zh": "腳踏車",
+     "file": "vehicles/bicycle.glb",
+     "tris": 232,
+     "size": [
+      0.5,
+      0.97,
+      1.66
+     ]
+    },
+    "boat_festive": {
+     "zh": "聖誕船",
+     "file": "vehicles/boat_festive.glb",
+     "tris": 352,
+     "size": [
+      1.96,
+      2.87,
+      6.12
+     ]
+    },
+    "cablecar_cabin": {
+     "zh": "纜車車廂",
+     "file": "vehicles/cablecar_cabin.glb",
+     "tris": 216,
+     "size": [
+      2.14,
+      3.5,
+      2.34
+     ]
+    },
+    "ferry_small": {
+     "zh": "小渡船",
+     "file": "vehicles/ferry_small.glb",
+     "tris": 144,
+     "size": [
+      1.9,
+      2.5,
+      4.85
+     ]
+    },
+    "hang_glider": {
+     "zh": "滑翔翼",
+     "file": "vehicles/hang_glider.glb",
+     "tris": 82,
+     "size": [
+      10.4,
+      2.06,
+      3.9
+     ]
+    },
+    "helicopter_on_pad": {
+     "zh": "直升機與停機坪",
+     "file": "vehicles/helicopter_on_pad.glb",
+     "tris": 552,
+     "size": [
+      11.02,
+      3.15,
+      11.0
+     ]
+    },
+    "paraglider_canopy": {
+     "zh": "降落傘",
+     "file": "vehicles/paraglider_canopy.glb",
+     "tris": 32,
+     "size": [
+      6.83,
+      3.7,
+      5.2
+     ]
+    },
+    "scooter": {
+     "zh": "機車",
+     "file": "vehicles/scooter.glb",
+     "tris": 280,
+     "size": [
+      0.62,
+      1.02,
+      1.72
+     ]
+    },
+    "surfboard": {
+     "zh": "衝浪板",
+     "file": "vehicles/surfboard.glb",
+     "tris": 76,
+     "size": [
+      0.56,
+      0.25,
+      2.35
+     ]
+    }
+   }
+  },
+  "animals": {
+   "zh": "動物",
+   "items": {
+    "dolphin": {
+     "zh": "海豚",
+     "file": "animals/dolphin.glb",
+     "tris": 165,
+     "size": [
+      1.15,
+      1.04,
+      3.4
+     ]
+    },
+    "hawk": {
+     "zh": "老鷹",
+     "file": "animals/hawk.glb",
+     "tris": 136,
+     "size": [
+      4.2,
+      0.26,
+      1.65
+     ]
+    },
+    "tiger_deity": {
+     "zh": "虎爺",
+     "file": "animals/tiger_deity.glb",
+     "tris": 1176,
+     "size": [
+      0.48,
+      0.66,
+      0.74
+     ]
+    }
+   }
+  },
+  "outdoor": {
+   "zh": "戶外家具",
+   "items": {
+    "basketball_hoop": {
+     "zh": "籃球架",
+     "file": "outdoor/basketball_hoop.glb",
+     "tris": 188,
+     "size": [
+      1.8,
+      3.83,
+      1.65
+     ]
+    },
+    "bench_stone": {
+     "zh": "石腳長椅",
+     "file": "outdoor/bench_stone.glb",
+     "tris": 684,
+     "size": [
+      1.5,
+      0.89,
+      0.44
+     ],
+     "mid": "outdoor/bench_stone_mid.glb"
+    },
+    "folding_chair": {
+     "zh": "椅子",
+     "file": "outdoor/folding_chair.glb",
+     "tris": 120,
+     "size": [
+      0.36,
+      0.74,
+      0.38
+     ]
+    },
+    "gift_box": {
+     "zh": "禮物盒",
+     "file": "outdoor/gift_box.glb",
+     "tris": 48,
+     "size": [
+      1.02,
+      1.2,
+      1.02
+     ]
+    },
+    "picnic_table": {
+     "zh": "野餐桌",
+     "file": "outdoor/picnic_table.glb",
+     "tris": 70,
+     "size": [
+      1.8,
+      0.78,
+      1.54
+     ]
+    },
+    "railing": {
+     "zh": "石欄杆",
+     "file": "outdoor/railing.glb",
+     "tris": 580,
+     "size": [
+      2.08,
+      0.86,
+      0.38
+     ],
+     "mid": "outdoor/railing_mid.glb"
+    },
+    "stool_red": {
+     "zh": "紅板凳",
+     "file": "outdoor/stool_red.glb",
+     "tris": 368,
+     "size": [
+      0.34,
+      0.42,
+      0.34
+     ],
+     "mid": "outdoor/stool_red_mid.glb"
+    },
+    "surfboard_rack": {
+     "zh": "衝浪板架",
+     "file": "outdoor/surfboard_rack.glb",
+     "tris": 84,
+     "size": [
+      2.4,
+      2.05,
+      0.39
+     ]
+    },
+    "table_wood": {
+     "zh": "木桌",
+     "file": "outdoor/table_wood.glb",
+     "tris": 596,
+     "size": [
+      1.4,
+      0.78,
+      0.79
+     ],
+     "mid": "outdoor/table_wood_mid.glb"
+    },
+    "telescope_coin": {
+     "zh": "投幣望遠鏡",
+     "file": "outdoor/telescope_coin.glb",
+     "tris": 216,
+     "size": [
+      0.46,
+      1.37,
+      0.7
+     ]
+    },
+    "tent": {
+     "zh": "帳篷",
+     "file": "outdoor/tent.glb",
+     "tris": 7,
+     "size": [
+      2.4,
+      1.6,
+      2.21
+     ]
+    }
+   }
+  },
+  "handheld": {
+   "zh": "手持小物",
+   "items": {
+    "bowl": {
+     "zh": "碗",
+     "file": "handheld/bowl.glb",
+     "tris": 92,
+     "size": [
+      0.15,
+      0.17,
+      0.16
+     ]
+    },
+    "box": {
+     "zh": "紙箱",
+     "file": "handheld/box.glb",
+     "tris": 24,
+     "size": [
+      0.27,
+      0.19,
+      0.2
+     ]
+    },
+    "broom": {
+     "zh": "掃把",
+     "file": "handheld/broom.glb",
+     "tris": 44,
+     "size": [
+      0.21,
+      1.2,
+      0.08
+     ]
+    },
+    "brush": {
+     "zh": "毛筆",
+     "file": "handheld/brush.glb",
+     "tris": 36,
+     "size": [
+      0.02,
+      0.22,
+      0.02
+     ]
+    },
+    "camera": {
+     "zh": "相機（掛脖）",
+     "file": "handheld/camera.glb",
+     "tris": 80,
+     "size": [
+      0.32,
+      0.44,
+      0.19
+     ]
+    },
+    "helmet": {
+     "zh": "安全帽",
+     "file": "handheld/helmet.glb",
+     "tris": 242,
+     "size": [
+      0.26,
+      0.15,
+      0.25
+     ]
+    },
+    "jar": {
+     "zh": "罈子",
+     "file": "handheld/jar.glb",
+     "tris": 104,
+     "size": [
+      0.17,
+      0.22,
+      0.18
+     ]
+    },
+    "snack_cup": {
+     "zh": "杯裝點心",
+     "file": "handheld/snack_cup.glb",
+     "tris": 76,
+     "size": [
+      0.09,
+      0.13,
+      0.09
+     ]
+    },
+    "snack_haw": {
+     "zh": "糖葫蘆",
+     "file": "handheld/snack_haw.glb",
+     "tris": 296,
+     "size": [
+      0.05,
+      0.35,
+      0.05
+     ]
+    },
+    "snack_ice": {
+     "zh": "冰棒",
+     "file": "handheld/snack_ice.glb",
+     "tris": 28,
+     "size": [
+      0.05,
+      0.29,
+      0.02
+     ]
+    },
+    "snack_sausage": {
+     "zh": "烤香腸",
+     "file": "handheld/snack_sausage.glb",
+     "tris": 164,
+     "size": [
+      0.04,
+      0.31,
+      0.04
+     ]
+    },
+    "tea_basket": {
+     "zh": "茶簍（背）",
+     "file": "handheld/tea_basket.glb",
+     "tris": 256,
+     "size": [
+      0.34,
+      0.5,
+      0.61
+     ]
+    },
+    "umbrella": {
+     "zh": "紙傘",
+     "file": "handheld/umbrella.glb",
+     "tris": 462,
+     "size": [
+      1.07,
+      1.06,
+      1.12
+     ]
+    }
+   }
+  }
+ }
+}
