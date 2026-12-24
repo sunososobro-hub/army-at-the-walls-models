@@ -132,7 +132,7 @@ def bridge_deck_23():
         if odd in (9, 31): xr *= .86                       # two planks broken off short
         if odd in (20, 43): xl *= .90
         new = odd in (14, 31, 37); st = rnd.randrange(10); vo = rnd.random() * .2; b = .014
-        base = mul((.34, .235, .135), rnd.uniform(.9, 1.05)) if new else mul(((.150, .092, .052), (.205, .180, .150), (.115, .076, .048), (.185, .122, .070), (.150, .132, .112), (.090, .066, .046))[(odd * 5 + rnd.randrange(3)) % 6], rnd.uniform(.85, 1.2))      # red, silvered, wet, plain, grey, dark boards
+        base = mul((.34, .235, .135), rnd.uniform(.9, 1.05)) if new else mul(((.150, .084, .046), (.200, .196, .186), (.090, .060, .040), (.200, .128, .070), (.128, .126, .120), (.062, .046, .034))[(odd * 5 + rnd.randrange(3)) % 6], rnd.uniform(.85, 1.2))      # red, silvered, wet, plain, grey, dark boards
         grime = {k: rnd.uniform(0, .45 if new else .85) * (1 if abs(k) == 1 else .25) for k in (-2, -1, 1, 2)}; age = {k: rnd.uniform(.78, 1.2) for k in grime}
         def col(p, base=base, grime=grime, age=age):              # dried loess in the two wheel ruts, a different amount on every board
             k = (1 if abs(p[0]) < 1.2 else 2) * (1 if p[0] > 0 else -1); c = mix(mul(base, age[k]), LOESS, grime[k])
@@ -150,15 +150,16 @@ def bridge_deck_23():
         for s, x in ((1, xr), (-1, xl)): q = [(X(x, 1), .085, e(z1, x)), (X(x, -1), .085, e(z0, x)), (X(x, -1), h(x), e(z0, x)), (X(x, 1), h(x), e(z1, x))]; m.poly(q if s > 0 else q[::-1], [grain(st, k, v) for k, v in ((1, .1), (0, .1), (0, .14), (1, .14))][::s], 20)
         m.kind = 'iron'
         if z < HL - .02:                                       # one dark strip closes the joint to the next plank
-            m.c = (.012, .009, .007); q = [(-1.72, .118, z - .03), (-1.72, .118, z + .03), (1.72, .118, z + .03), (1.72, .118, z - .03)]; m.poly(q, [grain(st, .5, .5)] * 4, 20, DOWN)
+            m.c = (.012, .009, .007); q = [(-1.52, .118, z - .03), (-1.52, .118, z + .03), (1.52, .118, z + .03), (1.52, .118, z - .03)]; m.poly(q, [grain(st, .5, .5)] * 4, 20, DOWN)
         for x in (SX[0], SX[2]): zz = (z0 + z1) / 2 + rnd.uniform(-.3, .3) * (z1 - z0); m.nail((x + rnd.uniform(-.05, .05), h(x) + .0025, zz), (0, 1, 0), .021, 0, rnd.random())
         w = z1 - z0; flat = lambda x, zz, up=.003: (x, h(x) + up, zz); m.c = (.016, .011, .008)
         if n % 5 != 2:                                         # drying crack, open at one end or in the middle of the board
             x = rnd.choice((xl + .03, xr - .9, rnd.uniform(-1.2, .3))); L = rnd.uniform(.45, 1.0); zz = z0 + w * rnd.uniform(.25, .75); m.poly([flat(x, zz - .006), flat(x + L * .3, zz + .010), flat(min(x + L, xr - .02), zz + rnd.uniform(-.01, .01))], [grain(st, .5, .5)] * 3, 20)
         if n % 4 == 1:                                         # arrow hole, split along the grain
             x = rnd.uniform(-1.4, 1.4); zz = z0 + w * rnd.uniform(.3, .7); m.poly([flat(x - .055, zz), flat(x, zz + .012), flat(x + .065, zz), flat(x, zz - .012)], [grain(st, .5, .5)] * 4, 20)
-        if n % 5 in (0, 3) and not new and w > .3:             # muddy sole prints of the men who hauled it
-            m.kind = 'mud'; m.c = mul(LOESS, rnd.uniform(.8, 1.25)); x = rnd.uniform(-.5, .5); zz = (z0 + z1) / 2; a = rnd.uniform(-.35, .35); T = lambda u, v: flat(x + u * math.cos(a) - v * math.sin(a), zz + u * math.sin(a) + v * math.cos(a), .0035); m.poly([T(*q) for q in ((-.032, -.125), (-.047, .06), (-.020, .130), (.024, .125), (.045, .05), (.034, -.125))], [iron(.3, .3)] * 6, 20); m.kind = 'iron'
+        if n % 5 in (0, 3) and not new and w > .3:             # wet sole prints of the men who hauled it
+            m.c = mul(mix(base, (.10, .072, .045), .5), .62); x = rnd.uniform(-.5, .5); zz = (z0 + z1) / 2; a = rnd.uniform(-.35, .35); T = lambda u, v: flat(x + u * math.cos(a) - v * math.sin(a), zz + u * math.sin(a) + v * math.cos(a), .0035)
+            m.kind = 'mud'; m.poly([T(*q) for q in ((-.030, -.120), (-.032, -.045), (.030, -.045), (.030, -.120))], [grain(st, .5, .5)] * 4, 20); m.poly([T(*q) for q in ((-.036, -.030), (-.046, .06), (-.014, .130), (.032, .115), (.040, .0))], [grain(st, .5, .5)] * 5, 20); m.kind = 'iron'
     m.poly([(0, .175, 2), (.02, .165, 2.02), (-.02, .165, 2.02)], [grain(0, .5, .5)] * 3)   # one splinter keeps the outer size
     return m
 
@@ -196,13 +197,17 @@ def mantlet():
         hi, lo = rows[-1], rows[0]; m.poly([hi[4], hi[3], hi[2], hi[1], hi[0], pt(a, T, B), pt(b, T, B)], [grain(st, .5, .5)] * 7, 20)
         for x, s in ((a, -1), (b, 1)): q = [pt(x, bot, f + ch), pt(x, T, f + ch), pt(x, T, B), pt(x, bot, B)]; m.poly(q if s > 0 else q[::-1], [grain(st, .5, .5)] * 4, 20)
         m.t2 = face('back'); L = [bot, -.52 + rnd.uniform(-.08, .08), T]
-        for y0, y1 in zip(L, L[1:]): m.poly([pt(a, y0, B), pt(b, y0, B), pt(b, y1, B), pt(a, y1, B)], [grain(st, .5, .5)] * 4, 20, lambda p, bias=bias: (.25 * stain(p), bias * .7 - .2 + .5 * stain(p) - (.9 if p[1] < -.8 else 0), 1))
+        for y0, y1 in zip(L, L[1:]): m.poly([pt(a, y0, B), pt(b, y0, B), pt(b, y1, B), pt(a, y1, B)], [grain(st, .5, .5)] * 4, 20, lambda p, bias=bias: (.6 * stain(p), bias * 1.3 - .5 + 1.1 * stain(p) - (1.6 if p[1] < -.8 else 0), 1))
         m.t2 = face('front')
         m.poly([lo[0], lo[1], lo[3], lo[4], pt(b, bot, B), pt(a, bot, B)], [grain(st, .5, .5)] * 6, 20)
         x = a + (b - a) * rnd.choice((.28, .72)); up = False; y0, y1 = (T, T - rnd.uniform(.2, .38)) if up else (bot, bot + rnd.uniform(.18, .34)); z = f - .007 if not up else f - .004; w = .007; tip = (x + .012, y1, z)   # drying crack from one end
         q = [(x - w, y0, z + (.012 if up else 0)), (x + w, y0, z + (.012 if up else 0)), tip]; m.poly(q if up else q[::-1], [grain(st, .5, .5)] * 3, 20, DOWN)
     for x, r, y, stub in BOARD_HOLES:                      # arrow holes, split along the grain
         zz = F - .0125; m.poly([(x - r * .8, y, zz), (x, y + r * 3.2, zz), (x + r * .8, y, zz), (x, y - r * 3.8, zz)], [grain(0, .5, .5)] * 4, 20, DOWN)
+    m.t2 = face('back')                                    # behind: joints, drying cracks, three points that came through
+    for x in E[1:-1]: m.poly([(x - .005, -.92, B + .0012), (x + .005, -.92, B + .0012), (x + .004, .89, B + .0012), (x - .004, .89, B + .0012)], [grain(0, .5, .5)] * 4, 20, DOWN)
+    for i in range(6): x = E[i] + (E[i + 1] - E[i]) * rnd.uniform(.3, .7); y = rnd.choice((.90, -.93)); m.poly([(x, y * .99, B + .0015), (x + (.011 if y < 0 else -.011), y * .99, B + .0015), (x + rnd.uniform(-.02, .02), y - math.copysign(rnd.uniform(.35, .75), y), B + .0015)], [grain(0, .5, .5)] * 3, 20, DOWN)
+    for x, r, y, stub in [q for q in BOARD_HOLES if q[1] > .0142]: m.poly([(x - r * .7, y, B + .0015), (x, y - r * 2.6, B + .0015), (x + r * .7, y, B + .0015), (x, y + r * 2.6, B + .0015)], [grain(0, .5, .5)] * 4, 20, DOWN)
     m.t2 = None
     for y, w in ((.60, .085), (-.02, .075), (-.66, .09)):  # front battens and their nails
         d = rnd.uniform(-.012, .012); m.beam((-.625, y + d, -.052), (.625, y - d, -.052), w, .034, (0, 0, -1), rnd, ch=.006)
