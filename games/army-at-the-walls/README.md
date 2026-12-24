@@ -17,6 +17,7 @@
   - `millstone`：軸是 y。`war_drum`：軸是 y，遊戲會轉成橫的；鼓架不在檔案裡。
   - `fp_hand`／`fp_forearm`：第一人稱的手和前臂，由 `tools/siege/arms.py` 產生。手改自 MakeHuman（CC0 1.0，來源同下面的 `SOURCES.json`），前臂自製；皮護臂是推測。
 - `hero_xbow.glb`（在 `styles/three-kingdoms-realistic/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
+- 兵的臉（`mh/` 的 `army_armor`、`army_cloth`、`wei_spear`、`wei_sword`）：由 `tools/siege/faces.py` 產生。四檔共用 `tex/army_face_base.jpg`、`tex/army_face_normal.jpg`（一張圖四種皮膚：年輕、曬黑鬍渣、刀疤、老兵）和 `tex/army_beard.png`。六個頭型照舊由遊戲挑；第 i 個頭型該用哪一格寫在 `scene.extras.faceCells[i]`＝要加到臉部 UV 的 `[du, dv]`（只加 u < `headUV[0]` 且 v < `headUV[1]` 的頂點，手和眼睛不動），`vet[i]` 是老兵。遊戲沒接時全部用第 1 格。
 
 根目錄的 `version.json` 是舊版遊戲讀的，等正式站換成新版後就沒人用，先不要刪。
 
