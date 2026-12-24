@@ -23,6 +23,8 @@
   "fp_hand",
   "horse_body",
   "horse_leg",
+  "horse_leg_back",
+  "horse_leg_front",
   "ladder",
   "ladder_cart",
   "mantlet",
