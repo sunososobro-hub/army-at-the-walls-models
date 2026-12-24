@@ -21,9 +21,9 @@ Y, X = np.mgrid[0:N, 0:N].astype(np.float32) / N; ss = lambda a, b, v: np.clip((
 g = .6 * fbm(1, 24, 2, 4) + .4 * fbm(2, 4, 1, 3); pores = ss(.62, .8, fbm(3, 128, 6, 2)); wood = ramp(ss(.1, .9, g), '431b10', '5c2816', '6f331c', '7f4025')
 wear = ss(.66, .85, fbm(4, 3, 3)); save('mahogany_c', mix(wood * (1 - .35 * pores[..., None]), H('9a6a45'), wear * .18)); normal('mahogany_n', -pores * .5 + g * .3, 1.6); orm('mahogany_orm', .38 + .25 * fbm(5, 4, 4) + .15 * wear, 0)
 # aged brass
-p = fbm(6, 4, 4, 6); save('brass_c', mix(ramp(p, '7d5c2b', '977239', 'a98343', 'b99350'), H('3d3320'), ss(.65, .95, fbm(7, 5, 5)) * .4)); orm('brass_orm', .28 + .4 * fbm(8, 5, 5), .95)
+p = fbm(6, 4, 4, 6); save('brass_c', mix(ramp(p, '7d5c2b', '977239', 'a98343', 'b99350'), H('3d3320'), ss(.65, .95, fbm(7, 5, 5)) * .4)); orm('brass_orm', .28 + .4 * fbm(8, 5, 5), .5)
 # steel, brushed across U
-b = fbm(9, 3, 160, 2); s = fbm(10, 3, 3, 6); save('steel_c', ramp(.5 * b + .5 * s, '7b7f80', '9a9e9e', 'b1b4b3')); orm('steel_orm', .3 + .35 * s + .1 * b, .9)
+b = fbm(9, 3, 160, 2); s = fbm(10, 3, 3, 6); save('steel_c', ramp(.5 * b + .5 * s, '7b7f80', '9a9e9e', 'b1b4b3')); orm('steel_orm', .3 + .35 * s + .1 * b, .35)
 def painted(name, base, dark, under, seed, chips=.8, rough=.5):
     a = fbm(seed, 3, 3, 5); d = fbm(seed + 1, 6, 6, 6); ch = ss(chips, chips + .03, d); c = mix(ramp(a, dark, base, base), H(under), ch); save(name + '_c', c); orm(name + '_orm', rough + .2 * a + .25 * ch, 0)
 painted('cream', 'e2d7bd', 'c3b491', '8a7a5c', 20, .93, .55); painted('locker', '7d857a', '656d63', '6b3e22', 24, .87, .5); painted('enamel_red', 'b3231d', '8c1712', '3a211b', 28, .9, .35)
