@@ -157,8 +157,8 @@ def bridge_deck_23():
             x = rnd.choice((xl + .03, xr - .9, rnd.uniform(-1.2, .3))); L = rnd.uniform(.45, 1.0); zz = z0 + w * rnd.uniform(.25, .75); m.poly([flat(x, zz - .006), flat(x + L * .3, zz + .010), flat(min(x + L, xr - .02), zz + rnd.uniform(-.01, .01))], [grain(st, .5, .5)] * 3, 20)
         if n % 4 == 1:                                         # arrow hole, split along the grain
             x = rnd.uniform(-1.4, 1.4); zz = z0 + w * rnd.uniform(.3, .7); m.poly([flat(x - .055, zz), flat(x, zz + .012), flat(x + .065, zz), flat(x, zz - .012)], [grain(st, .5, .5)] * 4, 20)
-        if n % 5 in (0, 3) and not new and w > .3:             # wet sole prints of the men who hauled it
-            m.c = mul(mix(base, (.10, .072, .045), .5), .62); x = rnd.uniform(-.5, .5); zz = (z0 + z1) / 2; a = rnd.uniform(-.35, .35); T = lambda u, v: flat(x + u * math.cos(a) - v * math.sin(a), zz + u * math.sin(a) + v * math.cos(a), .0035)
+        if n % 7 in (0, 3) and not new and w > .3:             # wet sole prints of the men who hauled it
+            m.c = mul(mix(base, (.10, .072, .045), .35), .74); x = rnd.uniform(-.5, .5); zz = (z0 + z1) / 2; a = rnd.uniform(-.35, .35); T = lambda u, v: flat(x + u * math.cos(a) - v * math.sin(a), zz + u * math.sin(a) + v * math.cos(a), .0035)
             m.kind = 'mud'; m.poly([T(*q) for q in ((-.030, -.120), (-.032, -.045), (.030, -.045), (.030, -.120))], [grain(st, .5, .5)] * 4, 20); m.poly([T(*q) for q in ((-.036, -.030), (-.046, .06), (-.014, .130), (.032, .115), (.040, .0))], [grain(st, .5, .5)] * 5, 20); m.kind = 'iron'
     m.poly([(0, .175, 2), (.02, .165, 2.02), (-.02, .165, 2.02)], [grain(0, .5, .5)] * 3)   # one splinter keeps the outer size
     return m
