@@ -21,7 +21,7 @@ P = {
  'civ_elder': dict(body=dict(muscle=.30, weight=.22, age=1., height_m=1.62, face={'head/head-oval': .5, 'cheek/*-cheek-inner-decr': .9, 'cheek/*-cheek-volume-decr': .5, 'cheek/*-cheek-bones-incr': .5, 'eyes/*-eye-bag-incr': .5, 'nose/nose-scale-vert-incr': .5, 'nose/nose-hump-incr': .4}), shapes=soft(plain(F.FACES), .5),
    tint=dict(robe='#c4b592', trim='#77695a', sash='#5f564c', pants='#6d6255', wrap='#a99c80', shoe='#6a5c4c', cloth='#77695a', hairc='#e6e2d8', skirt='#c4b592'), skin=dict(age=1., tan=.30, red=.55, stubble=.25, brow=1.1, fold=.1, dirt=.25, scar=0, grey=1., seed=73), flip=True),
  'civ_woman': dict(body=dict(sex='female', muscle=.45, weight=.45, age=.08, height_m=1.56, face={}), shapes=kit.F_WOMAN,
-   tint=dict(robe='#6f7a82', trim='#b9aa88', sash='#8a5a4c', pants='#66707f', wrap='#a99c80', shoe='#6a5c4c', cloth='#b8a988', skirt='#8c7860', hairc='#3a312c'), skin=dict(age=.0, tan=.18, red=.9, stubble=0, brow=.62, fold=.5, dirt=.30, scar=0, grey=0, seed=83), flip=True),
+   tint=dict(robe='#696e70', trim='#b9aa88', sash='#8a5a4c', pants='#66707f', wrap='#a99c80', shoe='#6a5c4c', cloth='#b8a988', skirt='#8c7860', hairc='#3a312c'), skin=dict(age=.0, tan=.18, red=.9, stubble=0, brow=.62, fold=.5, dirt=.30, scar=0, grey=0, seed=83), flip=True),
  'civ_grandmother': dict(body=dict(sex='female', muscle=.30, weight=.55, age=1., height_m=1.48, face={'head/head-round': .5, 'eyes/*-eye-bag-incr': .5, 'cheek/*-cheek-volume-incr': .4, 'mouth/mouth-angles-down': .3}), shapes=soft(kit.F_WOMAN, .7),
    tint=dict(robe='#8b7257', trim='#54493f', sash='#5b5148', pants='#6d6255', wrap='#a99c80', shoe='#6a5c4c', cloth='#6f7a82', skirt='#7d5a4c', hairc='#d2ccc0'), skin=dict(age=.95, tan=.45, red=.85, stubble=0, brow=.55, fold=.05, dirt=.25, scar=0, grey=.85, seed=97), flip=False),
 }
@@ -92,7 +92,7 @@ class Panel:
     def put(s, I):
         x, y, w, h = R[s.reg]; f = lambda a: cv2.resize(a.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA); h_ = gf(s.H, .7); N = np.stack([-np.gradient(h_, axis=1) / s.mx, np.gradient(h_, axis=0) / s.my, np.ones_like(h_)], -1); N = f(N / np.linalg.norm(N, axis=-1, keepdims=True)); cav = s.H - gf(s.H, 7); ao = np.clip(1 + .16 * np.clip(cav, -3, .6), .55, 1)
         I[0][y:y + h, x:x + w] = f(np.clip(s.C * (.45 + .55 * ao)[..., None], 0, 1)); I[1][y:y + h, x:x + w] = N / np.linalg.norm(N, axis=-1, keepdims=True); I[2][y:y + h, x:x + w] = np.dstack([f(ao), f(np.clip(s.rough, 0, 1)), np.zeros((h, w))])
-BROWN, GREY, PALE, DARK = (.70, .58, .47), (.66, .72, .76), (1.16, 1.12, 1.02), (.52, .47, .42)
+BROWN, GREY, PALE, DARK = (.80, .69, .58), (.74, .78, .80), (1.14, 1.11, 1.03), (.68, .62, .56)
 def cloths():
     I = [np.full((A, A, 3), .7), np.zeros((A, A, 3)), np.zeros((A, A, 3))]; I[1][..., 2] = 1; I[2][...] = (1, .93, 0); r = np.random.default_rng(5); j = lambda k: r.normal(0, k)
     W = 599.                                                                          # front and back: 600 x 600 mm, neck at the top, belt about y 540
@@ -118,7 +118,7 @@ def cloths():
     p = Panel('wrap', 7).weave(1.1); v = (p.Y + p.X * .10 + 2 * p.n(30)) / 25.; f_ = v - np.floor(v); p.H += 1.6 * f_ - 1.0 * np.exp(-(f_ / .06) ** 2); p.C *= (1 - .42 * np.exp(-(f_ / .10) ** 2) - .10 * (1 - f_))[..., None]; p.stain(.7).hem(227, .8, 120).put(I)
     p = Panel('hair', 8); s1, s2 = p.n((26, .8)), p.n((40, 2.2)); p.C = np.ones_like(p.C) * np.clip(.70 + .12 * s1 + .12 * s2 + .06 * p.n((30, 5)), .3, 1)[..., None]; p.H = .25 * s1 + .5 * s2; p.rough[:] = .62; p.put(I)
     p = Panel('shoe', 9); a, c = np.sin(p.X * 2 * np.pi / 9 + 1.2 * p.n(16)), np.sin(p.Y * 2 * np.pi / 7 + 1.2 * p.n(16)); q = np.where((np.floor(p.X / 9) + np.floor(p.Y / 7)) % 2 > 0, a, c); p.H = .8 * q + .15 * p.n((.8, 5)); p.C *= (.86 + .14 * q + .06 * p.n((.8, 6)))[..., None]; p.stain(.8).put(I)
-    p = Panel('wood', 10); g = p.n((1.1, 60)); g2 = p.n((2.5, 120)); p.C = mix(np.broadcast_to(col(122, 92, 62), p.C.shape), col(70, 50, 34), np.clip(.45 + .25 * g + .3 * g2, 0, 1)); p.H = .3 * g + .4 * g2; p.rough[:] = .72; p.put(I)
+    p = Panel('wood', 10); g = p.n((1.1, 60)); g2 = p.n((2.5, 120)); p.C = mix(np.broadcast_to(col(100, 74, 50), p.C.shape), col(56, 40, 28), np.clip(.45 + .25 * g + .3 * g2, 0, 1)); p.H = .3 * g + .4 * g2; p.rough[:] = .72; p.put(I)
     p = Panel('collar', 11).weave(.9); e = np.minimum(p.Y, p.Y.max() - p.Y); q = np.exp(-((e - 7) / 1.2) ** 2); p.H -= .5 * q; p.C = mix(p.C, p.C * .5, q * (np.sin(p.X * 2 * np.pi / 8) > .1) * .8); p.H += np.minimum(e, 6) * .25; p.crumple(.5, (8, 30)).stain(.55).put(I)
     p = Panel('rope', 12); v = p.Y / p.Y.max(); f_ = (p.X / 17. + v * 2.4 + .1 * p.n(20)) % 1; q = np.sin(np.pi * f_); p.H = 3. * q + .3 * p.n((1, 7)); p.C *= (.55 + .45 * q ** .6 + .10 * p.n((1, 9)))[..., None]; p.put(I)
     p = Panel('wool', 13).weave(1.1); v = p.Y / p.Y.max(); w_ = (v * 3.1 + .20 * np.sin(p.X / 60.) + .10 * p.n((14, 60))) % 1; p.H += 3. * np.sin(np.pi * w_) ** .7; p.C *= (.60 + .40 * np.sin(np.pi * w_) ** .5)[..., None]; p.stain(.4).put(I)       # twisted headcloth roll
@@ -246,7 +246,7 @@ def person(name):
     # long skirts: the two halves must not cross in front, so spread the body's movement round the hem
     for t in ('longskirt', 'longrobe'):
         k = base['tag'] == t
-        if k.any(): Q = b.PC[t]['P']; d = base['V'][k].reshape(Q.shape) - Q; d = gf(d[:, :-1], (0, 6, 0), mode=('nearest', 'wrap', 'nearest')); base['V'][k] = (Q + np.concatenate([d, d[:, :1]], 1)).reshape(-1, 3)
+        if k.any(): Q = b.PC[t]['P']; d = base['V'][k].reshape(Q.shape) - Q; d = gf(d[:, :-1], (0, 6, 0), mode=('nearest', 'wrap', 'nearest')); base['V'][k] = (Q + np.concatenate([d, d[:, :1]], 1)).reshape(-1, 3); c = gf(base['C'][k].reshape(Q.shape)[:, :-1], (.7, 5, 0), mode=('nearest', 'wrap', 'nearest')); base['C'][k] = np.concatenate([c, c[:, :1]], 1).reshape(-1, 3)
     # the body these clothes sit on
     X = m.pose(m.morph(dict(e['body'], face=dict(e['body']['face'], **shapes[0][0]))), fist=e['fist'], relax=e['relax'])[0]; X = X - [0, X[b.used, 1].min(), 0]
     gone = lambda t: t in ('torso', 'yoke', 'neckband') or t.startswith(('sleeve', 'cuff', 'collar')); robe = np.array([gone(t) and not t.startswith('collar') for t in base['tag']]); hv, hf, belt = jacket(base, X, J, .010 if name != 'civ_farmer' else .003, NY)
