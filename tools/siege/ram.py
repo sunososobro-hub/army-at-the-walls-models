@@ -9,8 +9,8 @@ from glbkit import Mesh
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
 WOOD, HIDE, IRON = 0, 1, 3
 CELL = {WOOD: (0, .5), HIDE: (.5, .5), IRON: (.5, 0)}
-W1, W2, W3, FE, RP = '#6a4c31', '#543a26', '#3f2c1d', '#45433f', '#b09a70'
-HIDES = ['#7a5539', '#5f4530', '#6c4a30', '#836144', '#523c2b']
+W1, W2, W3, FE, RP = '#645040', '#4f3e31', '#3b2e25', '#3a3735', '#a3977c'
+HIDES = ['#6f5a48', '#574739', '#62503f', '#7a6654', '#4a3e34']
 hexc = lambda c: np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]) if isinstance(c, str) else np.array(c, float)
 mix = lambda a, b, t: hexc(a) * (1 - t) + hexc(b) * t
 V = lambda *a: np.array(a, float)
@@ -149,7 +149,7 @@ def ram_beam():
     """one trunk, adzed to ten faces, iron-shod nose, rope bands where the slings rub"""
     m = Paint(9); N = 10; w = [m.rnd.uniform(.965, 1.03) for _ in range(N * 9)]; t = [m.rnd.uniform(.82, 1.12) for _ in range(N)]
     rad = lambda z: .31 - (z + 4.7) / 9.6 * .035
-    m.turn([(rad(z), z, '#5a412c') for z in (-4.5, -2.6, -.2, 2.2, 4.86)] + [(rad(4.9) - .02, 4.9, '#8a6a48')], N, 'z', crease=15, cell=WOOD, wob=lambda k, i: w[k + min(i, 4) * 2], board=True, tint=lambda k, i: t[k])
+    m.turn([(rad(z), z, '#574537') for z in (-4.5, -2.6, -.2, 2.2, 4.86)] + [(rad(4.9) - .02, 4.9, '#8a6a48')], N, 'z', crease=15, cell=WOOD, wob=lambda k, i: w[k + min(i, 4) * 2], board=True, tint=lambda k, i: t[k])
     f, b, d = '#4a4844', '#5a5751', '#353330'                # nose: sleeve, two raised hoops, blunt forged point
     m.turn([(.0, -5.7, b), (.11, -5.665, b), (.27, -5.36, f), (.335, -5.2, d), (.358, -5.2, b), (.358, -5.08, d), (.335, -5.08, f), (.335, -4.62, d), (.355, -4.62, b), (.352, -4.5, d), (.30, -4.5, d)], 12, 'z', crease=28, caps=False)
     for z, n in ((-4.95, 6), (-4.75, 6)):
@@ -189,7 +189,7 @@ def ram_near():
     for z in (-3.7, 3.7): m.beam((0, 3.12, z), (0, 4.24, z), .17, .17, W2, up=(0, 0, 1), ch=0, ends=(0, 0))
     for z in (-2.9, 2.9):
         m.beam((-1.9, .66, z), (1.9, .66, z), .16, .16, W3, ch=0, ends=(0, 0))
-        for s in (-1, 1): m.beam((s * 1.65, .8, z - .17), (s * 1.65, .8, z + .17), .2, .12, W3, ch=0); wheel(m, .67, (s * 2, .66, z), .19, .085, 10, s)
+        for s in (-1, 1): m.beam((s * 1.65, .8, z - .17), (s * 1.65, .8, z + .17), .2, .12, W3, ch=0); wheel(m, .662, (s * 2, .665, z), .19, .085, 10, s)
     for k in range(6):                                      # rafters; the end pairs cross above the ridge
         z = -4.1 + k * 1.64; end = k in (0, 5)
         for s in (-1, 1):
