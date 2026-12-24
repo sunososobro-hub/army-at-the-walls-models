@@ -126,7 +126,7 @@ def wheel(m, r, at, hub, rim, spokes, both, clamps=5):
         (xa, ra), (xb, rb) = lay[i], lay[(i + 1) % 6]
         for k in range(N):
             a, b = 2 * math.pi * k / N, 2 * math.pi * (k + 1) / N; fe = i in (1, 2, 3); f = k // 4; bd = (f * 2 + .1) / 10; g = k % 4 / 4
-            m.poly([pt(xa, ra, a), pt(xa, ra, b), pt(xb, rb, b), pt(xb, rb, a)][::-1], None if fe else [(bd, g), (bd, g + .25), (bd + .08, g + .25), (bd + .08, g)][::-1], 30, c=hexc(FE) * (1.15 if i == 2 else .95) if fe else hexc(W2) * tone[f] * (.7 if i == 5 else 1), cell=IRON if fe else WOOD)
+            m.poly([pt(xa, ra, a), pt(xa, ra, b), pt(xb, rb, b), pt(xb, rb, a)][::-1], None if fe else [(bd, g), (bd, g + .25), (bd + .08, g + .25), (bd + .08, g)][::-1], 30, c=mix(FE, '#4a3527', .35) * (.95 if i == 2 else .8) if fe else hexc(W2) * tone[f] * (.7 if i == 5 else 1), cell=IRON if fe else WOOD)
     sides = (-1, 1) if both == 0 else (both,)
     for s in sides:                                         # clamps over the joints between felloes
         for k in range(clamps):
@@ -150,7 +150,7 @@ def ram_beam():
     m = Paint(9); N = 10; w = [m.rnd.uniform(.965, 1.03) for _ in range(N * 9)]; t = [m.rnd.uniform(.82, 1.12) for _ in range(N)]
     rad = lambda z: .31 - (z + 4.7) / 9.6 * .035
     m.turn([(rad(z), z, '#574537') for z in (-4.5, -2.6, -.2, 2.2, 4.86)] + [(rad(4.9) - .02, 4.9, '#8a6a48')], N, 'z', crease=15, cell=WOOD, wob=lambda k, i: w[k + min(i, 4) * 2], board=True, tint=lambda k, i: t[k])
-    f, b, d = '#4a4844', '#5a5751', '#353330'                # nose: sleeve, two raised hoops, blunt forged point
+    f, b, d = '#3d3a36', '#4b4742', '#2b2926'                # nose: sleeve, two raised hoops, blunt forged point
     m.turn([(.0, -5.7, b), (.11, -5.665, b), (.27, -5.36, f), (.335, -5.2, d), (.358, -5.2, b), (.358, -5.08, d), (.335, -5.08, f), (.335, -4.62, d), (.355, -4.62, b), (.352, -4.5, d), (.30, -4.5, d)], 12, 'z', crease=28, caps=False)
     for z, n in ((-4.95, 6), (-4.75, 6)):
         for k in range(n):
@@ -247,15 +247,15 @@ def ram_far():
         for j in range(2):
             for k in range(5):
                 q = [slope(s, z, v, .04) for z, v in ((zs[k], vs[j]), (zs[k + 1], vs[j]), (zs[k + 1], vs[j + 1]), (zs[k], vs[j + 1]))]; q = [V(p[0], 2.9 + RISE * v - (.09 if v == .5 else 0), p[2]) for p, v in zip(q, (vs[j], vs[j], vs[j + 1], vs[j + 1]))]
-                m.part(); m.poly(q if s < 0 else q[::-1], [(k / 5, 0), (k / 5 + .2, 0), (k / 5 + .2, .5), (k / 5, .5)] if s < 0 else [(k / 5, .5), (k / 5 + .2, .5), (k / 5 + .2, 0), (k / 5, 0)], 30, c=hexc(HIDES[(k * 2 + j * 3 + (s > 0)) % 5]) * 1.0, cell=HIDE)
+                m.part(); m.poly(q if s < 0 else q[::-1], [(k / 5, 0), (k / 5 + .2, 0), (k / 5 + .2, .5), (k / 5, .5)] if s < 0 else [(k / 5, .5), (k / 5 + .2, .5), (k / 5 + .2, 0), (k / 5, 0)], 30, c=hexc(HIDES[(k * 2 + j * 3 + (s > 0)) % 5]), cell=HIDE)
         q = [(s * EAVE, 2.86, -HALF), (s * EAVE, 2.86, HALF), (0, 4.4, HALF), (0, 4.4, -HALF)]; m.part(); m.poly(q if s > 0 else q[::-1], None, 20, c='#241a12', cell=HIDE)
         for k in range(5):
             z0 = -4.2 + k * 1.72; d = 1.22 + .28 * ((k * 37) % 5) / 5; q = [(s * EAVE, 2.86, z0), (s * EAVE, 2.86, z0 + 1.62), (s * EAVE, 2.86 - d, z0 + 1.62), (s * EAVE, 2.86 - d, z0)]
-            m.part(); m.poly(q if s > 0 else q[::-1], None, 20, c=hexc(HIDES[(k + 2 * (s > 0)) % 5]) * .78, cell=HIDE); m.part(); m.poly([(s * 2.23, y, z) for _, y, z in (q[::-1] if s > 0 else q)], None, 20, c='#2e2218', cell=HIDE)
+            m.part(); m.poly(q if s > 0 else q[::-1], None, 20, c=hexc(HIDES[(k + 2 * (s > 0)) % 5]) * .6, cell=HIDE); m.part(); m.poly([(s * 2.23, y, z) for _, y, z in (q[::-1] if s > 0 else q)], None, 20, c='#2e2218', cell=HIDE)
         for z in (-2.9, 2.9):
             n = 10; ring = lambda x: [V(x, .665 + .665 * math.cos(2 * math.pi * k / n), z + .665 * math.sin(2 * math.pi * k / n)) for k in range(n)]; a, b = ring(s * 1.9), ring(s * 2.1); m.part()
-            for k in range(n): q = [a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]]; m.poly(q if s < 0 else q[::-1], None, 30, c=hexc(FE) * .8, cell=IRON)
-            m.poly(b[::-1] if s < 0 else b, None, 20, c=hexc(W3) * .85, cell=IRON)
+            for k in range(n): q = [a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]]; m.poly(q if s < 0 else q[::-1], None, 30, c=hexc(FE) * .6, cell=IRON)
+            m.poly(b[::-1] if s < 0 else b, None, 20, c=hexc(W3) * .55, cell=IRON)
     for z in (-3.7, 3.7): m.beam((-1.6, 3.02, z), (1.6, 3.02, z), .22, .22, W2, ch=0, ends=(0, 0))
     m.beam((0, 4.4, -HALF), (0, 4.4, HALF), .23, .23, W2, ch=0); return m
 
