@@ -21,6 +21,18 @@ MATS = {
 }
 for i, c in enumerate([(.42, .12, .13), (.80, .72, .55), (.16, .19, .24), (.62, .45, .18), (.28, .14, .25), (.45, .36, .28), (.14, .25, .22)]): MATS[f'Costume{i}'] = dict(c='linen_c', r=.93, m=.4, col=c, two=1)
 
+# where a model is filed when its kind has sub-folders (docs/tree-rules.md: more than 20 parts in one folder = split)
+PLACE = {n: d for d, names in {
+ "furniture/cabin": "double_bed wardrobe shower_stall bookcase",
+ "furniture/dining": "buffet_table round_table kitchen_counter kitchen_cupboard bar_counter bar_shelf",
+ "furniture/leisure": "folding_screen roulette_table slot_machine theatre_seat stage_curtain stage_flat costume_rack prop_trunk display_case sun_lounger",
+ "furniture/service": "staff_locker laundry_cart roll_cage cargo_crates towel_cart",
+ "interiors/walls": "wall_cream wall_cream_rail wall_mahogany wall_crew wall_tile wall_deck shop_window_jewels shop_window_bar shop_window_clothes shop_window_perfume",
+ "interiors/structure": "gallery_edge skylight pipe_rack grand_stair service_stair column",
+ "interiors/deck": "swimming_pool hot_tub funnel water_slide helipad"
+}.items() for n in names.split()}
+PLACE_ZH = {"furniture/cabin": "家具・客房", "furniture/dining": "家具・餐廳吧台", "furniture/leisure": "家具・娛樂", "furniture/service": "家具・員工", "interiors/walls": "船艙・牆", "interiors/structure": "船艙・結構", "interiors/deck": "船艙・頂樓設備"}
+
 class Model:
     def __init__(s, name): s.name = name; s.parts = {}; s.M = [(np.eye(3), np.zeros(3))]; s.node = 'body'; s.pivot = {'body': np.zeros(3)}; s.rng = np.random.default_rng(sum(map(ord, name)))
     @contextmanager

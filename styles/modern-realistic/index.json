@@ -2,335 +2,6 @@
  "units": "metres",
  "front": "+z",
  "categories": {
-  "furniture": {
-   "zh": "家具",
-   "items": {
-    "double_bed": {
-     "zh": "雙人床",
-     "file": "furniture/double_bed.glb",
-     "tris": 6954,
-     "size": [
-      1.61,
-      1.16,
-      2.14
-     ],
-     "parts": [],
-     "note": "床底淨高 0.34 m，躲得下人"
-    },
-    "wardrobe": {
-     "zh": "衣櫃",
-     "file": "furniture/wardrobe.glb",
-     "tris": 5244,
-     "size": [
-      1.6,
-      2.21,
-      0.8
-     ],
-     "parts": [
-      "door_L",
-      "door_R"
-     ],
-     "note": "兩片門是獨立零件 door_L、door_R，軸心在外側"
-    },
-    "shower_stall": {
-     "zh": "淋浴間",
-     "file": "furniture/shower_stall.glb",
-     "tris": 3760,
-     "size": [
-      1.31,
-      2.28,
-      1.31
-     ],
-     "parts": [
-      "curtain"
-     ],
-     "note": "浴簾是獨立零件 curtain"
-    },
-    "staff_locker": {
-     "zh": "員工置物櫃",
-     "file": "furniture/staff_locker.glb",
-     "tris": 5020,
-     "size": [
-      1.35,
-      2.05,
-      0.54
-     ],
-     "parts": [
-      "door_0",
-      "door_1",
-      "door_2"
-     ],
-     "note": "三片門是獨立零件 door_0 到 door_2"
-    },
-    "laundry_cart": {
-     "zh": "洗衣推車",
-     "file": "furniture/laundry_cart.glb",
-     "tris": 8888,
-     "size": [
-      1.22,
-      1.05,
-      0.81
-     ],
-     "parts": [
-      "sheets"
-     ],
-     "note": "床單是獨立零件 sheets"
-    },
-    "buffet_table": {
-     "zh": "自助餐台",
-     "file": "furniture/buffet_table.glb",
-     "tris": 8848,
-     "size": [
-      1.6,
-      1.42,
-      1.14
-     ],
-     "parts": [],
-     "note": "寬 1.6 m，可以左右一直接下去；桌巾垂到地"
-    },
-    "round_table": {
-     "zh": "圓餐桌",
-     "file": "furniture/round_table.glb",
-     "tris": 7828,
-     "size": [
-      1.6,
-      1.22,
-      1.61
-     ],
-     "parts": [],
-     "note": "桌巾垂到地，桌底躲得下人"
-    },
-    "kitchen_counter": {
-     "zh": "料理台",
-     "file": "furniture/kitchen_counter.glb",
-     "tris": 3718,
-     "size": [
-      1.65,
-      1.22,
-      0.81
-     ],
-     "parts": [],
-     "note": "寬 1.6 m，可以左右接"
-    },
-    "kitchen_cupboard": {
-     "zh": "高櫥櫃",
-     "file": "furniture/kitchen_cupboard.glb",
-     "tris": 4196,
-     "size": [
-      1.38,
-      2.2,
-      0.68
-     ],
-     "parts": [
-      "door_0",
-      "door_1"
-     ],
-     "note": "下櫃兩片拉門是獨立零件 door_0、door_1"
-    },
-    "roulette_table": {
-     "zh": "輪盤賭桌",
-     "file": "furniture/roulette_table.glb",
-     "tris": 5728,
-     "size": [
-      1.62,
-      0.99,
-      1.06
-     ],
-     "parts": [
-      "wheel"
-     ],
-     "note": "輪盤是獨立零件 wheel，繞 y 軸轉"
-    },
-    "slot_machine": {
-     "zh": "吃角子老虎機",
-     "file": "furniture/slot_machine.glb",
-     "tris": 5798,
-     "size": [
-      0.7,
-      1.93,
-      0.58
-     ],
-     "parts": [
-      "lever"
-     ],
-     "note": "拉桿是獨立零件 lever，轉軸在底部"
-    },
-    "folding_screen": {
-     "zh": "黃銅屏風",
-     "file": "furniture/folding_screen.glb",
-     "tris": 14712,
-     "size": [
-      1.61,
-      1.96,
-      0.2
-     ],
-     "parts": [],
-     "note": "四片摺屏，展開約 1.6 m"
-    },
-    "theatre_seat": {
-     "zh": "劇院座椅",
-     "file": "furniture/theatre_seat.glb",
-     "tris": 4390,
-     "size": [
-      0.66,
-      1.05,
-      0.64
-     ],
-     "parts": [
-      "seat"
-     ],
-     "note": "椅墊是獨立零件 seat，可以翻起來"
-    },
-    "stage_curtain": {
-     "zh": "舞台布幕",
-     "file": "furniture/stage_curtain.glb",
-     "tris": 8654,
-     "size": [
-      1.6,
-      2.99,
-      0.26
-     ],
-     "parts": [],
-     "note": "寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上"
-    },
-    "costume_rack": {
-     "zh": "戲服架",
-     "file": "furniture/costume_rack.glb",
-     "tris": 12352,
-     "size": [
-      1.81,
-      1.92,
-      0.61
-     ],
-     "parts": [
-      "costumes"
-     ],
-     "note": "衣服是獨立零件 costumes"
-    },
-    "prop_trunk": {
-     "zh": "道具箱",
-     "file": "furniture/prop_trunk.glb",
-     "tris": 5688,
-     "size": [
-      1.37,
-      0.83,
-      0.79
-     ],
-     "parts": [
-      "lid"
-     ],
-     "note": "蓋子是獨立零件 lid，軸心在後緣"
-    },
-    "stage_flat": {
-     "zh": "舞台佈景板",
-     "file": "furniture/stage_flat.glb",
-     "tris": 5018,
-     "size": [
-      1.52,
-      2.6,
-      0.85
-     ],
-     "parts": [],
-     "note": "畫布正面朝 +z，背面有斜撐和沙包"
-    },
-    "roll_cage": {
-     "zh": "不鏽鋼籠車",
-     "file": "furniture/roll_cage.glb",
-     "tris": 2816,
-     "size": [
-      1.2,
-      1.79,
-      0.8
-     ],
-     "parts": [],
-     "note": "裡面堆紙箱和床單，躲得下人"
-    },
-    "cargo_crates": {
-     "zh": "貨箱堆",
-     "file": "furniture/cargo_crates.glb",
-     "tris": 2288,
-     "size": [
-      1.48,
-      1.96,
-      1.24
-     ],
-     "parts": [],
-     "note": "高 2 m"
-    },
-    "sun_lounger": {
-     "zh": "日光浴椅",
-     "file": "furniture/sun_lounger.glb",
-     "tris": 1616,
-     "size": [
-      0.84,
-      0.95,
-      2.09
-     ],
-     "parts": [],
-     "note": "椅面高 0.38 m，底下躲得下人；頭朝 -z"
-    },
-    "bar_counter": {
-     "zh": "吧台",
-     "file": "furniture/bar_counter.glb",
-     "tris": 1212,
-     "size": [
-      1.6,
-      1.43,
-      0.88
-     ],
-     "parts": [],
-     "note": "寬 1.6 m，可以左右接；客人在 +z"
-    },
-    "bar_shelf": {
-     "zh": "酒櫃",
-     "file": "furniture/bar_shelf.glb",
-     "tris": 618,
-     "size": [
-      1.64,
-      2.55,
-      0.54
-     ],
-     "parts": [],
-     "note": "高 2.4 m，靠牆，會發光"
-    },
-    "display_case": {
-     "zh": "玻璃展示櫃",
-     "file": "furniture/display_case.glb",
-     "tris": 1436,
-     "size": [
-      1.3,
-      1.04,
-      0.68
-     ],
-     "parts": [],
-     "note": "寬 1.3 m"
-    },
-    "bookcase": {
-     "zh": "書櫃",
-     "file": "furniture/bookcase.glb",
-     "tris": 4664,
-     "size": [
-      1.64,
-      2.55,
-      0.54
-     ],
-     "parts": [],
-     "note": "高 2.5 m"
-    },
-    "towel_cart": {
-     "zh": "毛巾車",
-     "file": "furniture/towel_cart.glb",
-     "tris": 1056,
-     "size": [
-      1.54,
-      1.26,
-      0.8
-     ],
-     "parts": [],
-     "note": "堆滿毛巾，後面躲得下人"
-    }
-   }
-  },
   "nature": {
    "zh": "植物石頭",
    "items": {
@@ -826,263 +497,6 @@
     }
    }
   },
-  "interiors": {
-   "zh": "船艙構件",
-   "items": {
-    "wall_cream": {
-     "zh": "船艙牆板",
-     "file": "interiors/wall_cream.glb",
-     "tris": 454,
-     "size": [
-      1.6,
-      3.4,
-      0.12
-     ],
-     "parts": [],
-     "note": "奶油色，客房和走廊用"
-    },
-    "wall_cream_rail": {
-     "zh": "走廊牆板",
-     "file": "interiors/wall_cream_rail.glb",
-     "tris": 558,
-     "size": [
-      1.6,
-      3.4,
-      0.13
-     ],
-     "parts": [],
-     "note": "奶油色，有黃銅扶手"
-    },
-    "wall_mahogany": {
-     "zh": "桃花心木牆板",
-     "file": "interiors/wall_mahogany.glb",
-     "tris": 632,
-     "size": [
-      1.6,
-      3.4,
-      0.12
-     ],
-     "parts": [],
-     "note": "中間是暗紅錦緞"
-    },
-    "wall_crew": {
-     "zh": "員工層鋼牆",
-     "file": "interiors/wall_crew.glb",
-     "tris": 234,
-     "size": [
-      1.6,
-      3.4,
-      0.14
-     ],
-     "parts": [],
-     "note": "白漆鋼板，深藍踢腳，有扶手管"
-    },
-    "wall_tile": {
-     "zh": "白磁磚牆",
-     "file": "interiors/wall_tile.glb",
-     "tris": 92,
-     "size": [
-      1.6,
-      3.4,
-      0.04
-     ],
-     "parts": [],
-     "note": "廚房、洗衣房、浴室用"
-    },
-    "wall_deck": {
-     "zh": "船殼外牆",
-     "file": "interiors/wall_deck.glb",
-     "tris": 182,
-     "size": [
-      1.6,
-      3.4,
-      0.11
-     ],
-     "parts": [],
-     "note": "頂樓甲板用，白漆鋼板有鉚釘"
-    },
-    "shop_window_jewels": {
-     "zh": "珠寶店面櫥窗",
-     "file": "interiors/shop_window_jewels.glb",
-     "tris": 1718,
-     "size": [
-      1.63,
-      3.4,
-      0.32
-     ],
-     "parts": [],
-     "note": "櫥窗會發光"
-    },
-    "shop_window_bar": {
-     "zh": "酒吧店面櫥窗",
-     "file": "interiors/shop_window_bar.glb",
-     "tris": 1718,
-     "size": [
-      1.63,
-      3.4,
-      0.32
-     ],
-     "parts": [],
-     "note": "櫥窗會發光"
-    },
-    "shop_window_clothes": {
-     "zh": "服飾店面櫥窗",
-     "file": "interiors/shop_window_clothes.glb",
-     "tris": 1718,
-     "size": [
-      1.63,
-      3.4,
-      0.32
-     ],
-     "parts": [],
-     "note": "櫥窗會發光"
-    },
-    "shop_window_perfume": {
-     "zh": "香水店面櫥窗",
-     "file": "interiors/shop_window_perfume.glb",
-     "tris": 1718,
-     "size": [
-      1.63,
-      3.4,
-      0.32
-     ],
-     "parts": [],
-     "note": "櫥窗會發光"
-    },
-    "gallery_edge": {
-     "zh": "迴廊邊",
-     "file": "interiors/gallery_edge.glb",
-     "tris": 948,
-     "size": [
-      1.6,
-      1.7,
-      0.24
-     ],
-     "parts": [],
-     "note": "黃銅欄杆加大理石樓板邊，地板面在 y=0，樓板厚 0.6 m 往下"
-    },
-    "skylight": {
-     "zh": "彩繪玻璃天窗",
-     "file": "interiors/skylight.glb",
-     "tris": 512,
-     "size": [
-      8.3,
-      1.37,
-      4.9
-     ],
-     "parts": [],
-     "note": "長 4.8 m、寬 8 m 一段，拱形，會發光；邊緣在 y=0"
-    },
-    "pipe_rack": {
-     "zh": "天花板管線",
-     "file": "interiors/pipe_rack.glb",
-     "tris": 1126,
-     "size": [
-      1.6,
-      0.23,
-      2.7
-     ],
-     "parts": [],
-     "note": "員工層，1.6 m 一段沿 x 接；頂在 y=0"
-    },
-    "grand_stair": {
-     "zh": "大樓梯",
-     "file": "interiors/grand_stair.glb",
-     "tris": 5748,
-     "size": [
-      5.28,
-      5.04,
-      6.56
-     ],
-     "parts": [],
-     "note": "寬 4.8 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
-    },
-    "service_stair": {
-     "zh": "員工樓梯",
-     "file": "interiors/service_stair.glb",
-     "tris": 2312,
-     "size": [
-      1.56,
-      4.97,
-      6.43
-     ],
-     "parts": [],
-     "note": "寬 1.6 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
-    },
-    "column": {
-     "zh": "大理石圓柱",
-     "file": "interiors/column.glb",
-     "tris": 408,
-     "size": [
-      0.58,
-      3.4,
-      0.58
-     ],
-     "parts": [],
-     "note": "高 3.4 m"
-    },
-    "swimming_pool": {
-     "zh": "泳池",
-     "file": "interiors/swimming_pool.glb",
-     "tris": 456,
-     "size": [
-      11.12,
-      1.37,
-      11.12
-     ],
-     "parts": [],
-     "note": "11.2 x 11.2 m，池邊高 0.5 m，水會發光"
-    },
-    "hot_tub": {
-     "zh": "按摩池",
-     "file": "interiors/hot_tub.glb",
-     "tris": 504,
-     "size": [
-      3.04,
-      0.7,
-      3.42
-     ],
-     "parts": [],
-     "note": "直徑 3 m，池邊高 0.7 m"
-    },
-    "funnel": {
-     "zh": "煙囪",
-     "file": "interiors/funnel.glb",
-     "tris": 1712,
-     "size": [
-      6.0,
-      13.8,
-      10.14
-     ],
-     "parts": [],
-     "note": "奶油色加黃銅環，橢圓，高 13 m"
-    },
-    "water_slide": {
-     "zh": "螺旋滑水道",
-     "file": "interiors/water_slide.glb",
-     "tris": 4292,
-     "size": [
-      6.23,
-      10.13,
-      6.23
-     ],
-     "parts": [],
-     "note": "高 9 m，佔地直徑約 6 m"
-    },
-    "helipad": {
-     "zh": "停機坪標線",
-     "file": "interiors/helipad.glb",
-     "tris": 676,
-     "size": [
-      9.1,
-      0.14,
-      9.12
-     ],
-     "parts": [],
-     "note": "直徑 9 m，平貼地面"
-    }
-   }
-  },
   "machines": {
    "zh": "機器",
    "items": {
@@ -1248,6 +662,617 @@
        0.255
       ]
      }
+    }
+   }
+  },
+  "furniture/cabin": {
+   "zh": "家具・客房",
+   "items": {
+    "double_bed": {
+     "zh": "雙人床",
+     "file": "furniture/cabin/double_bed.glb",
+     "tris": 6954,
+     "size": [
+      1.61,
+      1.16,
+      2.14
+     ],
+     "parts": [],
+     "note": "床底淨高 0.34 m，躲得下人"
+    },
+    "wardrobe": {
+     "zh": "衣櫃",
+     "file": "furniture/cabin/wardrobe.glb",
+     "tris": 5244,
+     "size": [
+      1.6,
+      2.21,
+      0.8
+     ],
+     "parts": [
+      "door_L",
+      "door_R"
+     ],
+     "note": "兩片門是獨立零件 door_L、door_R，軸心在外側"
+    },
+    "shower_stall": {
+     "zh": "淋浴間",
+     "file": "furniture/cabin/shower_stall.glb",
+     "tris": 3760,
+     "size": [
+      1.31,
+      2.28,
+      1.31
+     ],
+     "parts": [
+      "curtain"
+     ],
+     "note": "浴簾是獨立零件 curtain"
+    },
+    "bookcase": {
+     "zh": "書櫃",
+     "file": "furniture/cabin/bookcase.glb",
+     "tris": 4664,
+     "size": [
+      1.64,
+      2.55,
+      0.54
+     ],
+     "parts": [],
+     "note": "高 2.5 m"
+    }
+   }
+  },
+  "furniture/dining": {
+   "zh": "家具・餐廳吧台",
+   "items": {
+    "buffet_table": {
+     "zh": "自助餐台",
+     "file": "furniture/dining/buffet_table.glb",
+     "tris": 8848,
+     "size": [
+      1.6,
+      1.42,
+      1.14
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右一直接下去；桌巾垂到地"
+    },
+    "round_table": {
+     "zh": "圓餐桌",
+     "file": "furniture/dining/round_table.glb",
+     "tris": 7828,
+     "size": [
+      1.6,
+      1.22,
+      1.61
+     ],
+     "parts": [],
+     "note": "桌巾垂到地，桌底躲得下人"
+    },
+    "kitchen_counter": {
+     "zh": "料理台",
+     "file": "furniture/dining/kitchen_counter.glb",
+     "tris": 3718,
+     "size": [
+      1.65,
+      1.22,
+      0.81
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右接"
+    },
+    "kitchen_cupboard": {
+     "zh": "高櫥櫃",
+     "file": "furniture/dining/kitchen_cupboard.glb",
+     "tris": 4196,
+     "size": [
+      1.38,
+      2.2,
+      0.68
+     ],
+     "parts": [
+      "door_0",
+      "door_1"
+     ],
+     "note": "下櫃兩片拉門是獨立零件 door_0、door_1"
+    },
+    "bar_counter": {
+     "zh": "吧台",
+     "file": "furniture/dining/bar_counter.glb",
+     "tris": 1212,
+     "size": [
+      1.6,
+      1.43,
+      0.88
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右接；客人在 +z"
+    },
+    "bar_shelf": {
+     "zh": "酒櫃",
+     "file": "furniture/dining/bar_shelf.glb",
+     "tris": 618,
+     "size": [
+      1.64,
+      2.55,
+      0.54
+     ],
+     "parts": [],
+     "note": "高 2.4 m，靠牆，會發光"
+    }
+   }
+  },
+  "furniture/leisure": {
+   "zh": "家具・娛樂",
+   "items": {
+    "folding_screen": {
+     "zh": "黃銅屏風",
+     "file": "furniture/leisure/folding_screen.glb",
+     "tris": 14712,
+     "size": [
+      1.61,
+      1.96,
+      0.2
+     ],
+     "parts": [],
+     "note": "四片摺屏，展開約 1.6 m"
+    },
+    "roulette_table": {
+     "zh": "輪盤賭桌",
+     "file": "furniture/leisure/roulette_table.glb",
+     "tris": 5728,
+     "size": [
+      1.62,
+      0.99,
+      1.06
+     ],
+     "parts": [
+      "wheel"
+     ],
+     "note": "輪盤是獨立零件 wheel，繞 y 軸轉"
+    },
+    "slot_machine": {
+     "zh": "吃角子老虎機",
+     "file": "furniture/leisure/slot_machine.glb",
+     "tris": 5798,
+     "size": [
+      0.7,
+      1.93,
+      0.58
+     ],
+     "parts": [
+      "lever"
+     ],
+     "note": "拉桿是獨立零件 lever，轉軸在底部"
+    },
+    "theatre_seat": {
+     "zh": "劇院座椅",
+     "file": "furniture/leisure/theatre_seat.glb",
+     "tris": 4390,
+     "size": [
+      0.66,
+      1.05,
+      0.64
+     ],
+     "parts": [
+      "seat"
+     ],
+     "note": "椅墊是獨立零件 seat，可以翻起來"
+    },
+    "stage_curtain": {
+     "zh": "舞台布幕",
+     "file": "furniture/leisure/stage_curtain.glb",
+     "tris": 8654,
+     "size": [
+      1.6,
+      2.99,
+      0.26
+     ],
+     "parts": [],
+     "note": "寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上"
+    },
+    "stage_flat": {
+     "zh": "舞台佈景板",
+     "file": "furniture/leisure/stage_flat.glb",
+     "tris": 5018,
+     "size": [
+      1.52,
+      2.6,
+      0.85
+     ],
+     "parts": [],
+     "note": "畫布正面朝 +z，背面有斜撐和沙包"
+    },
+    "costume_rack": {
+     "zh": "戲服架",
+     "file": "furniture/leisure/costume_rack.glb",
+     "tris": 12352,
+     "size": [
+      1.81,
+      1.92,
+      0.61
+     ],
+     "parts": [
+      "costumes"
+     ],
+     "note": "衣服是獨立零件 costumes"
+    },
+    "prop_trunk": {
+     "zh": "道具箱",
+     "file": "furniture/leisure/prop_trunk.glb",
+     "tris": 5688,
+     "size": [
+      1.37,
+      0.83,
+      0.79
+     ],
+     "parts": [
+      "lid"
+     ],
+     "note": "蓋子是獨立零件 lid，軸心在後緣"
+    },
+    "display_case": {
+     "zh": "玻璃展示櫃",
+     "file": "furniture/leisure/display_case.glb",
+     "tris": 1436,
+     "size": [
+      1.3,
+      1.04,
+      0.68
+     ],
+     "parts": [],
+     "note": "寬 1.3 m"
+    },
+    "sun_lounger": {
+     "zh": "日光浴椅",
+     "file": "furniture/leisure/sun_lounger.glb",
+     "tris": 1616,
+     "size": [
+      0.84,
+      0.95,
+      2.09
+     ],
+     "parts": [],
+     "note": "椅面高 0.38 m，底下躲得下人；頭朝 -z"
+    }
+   }
+  },
+  "furniture/service": {
+   "zh": "家具・員工",
+   "items": {
+    "staff_locker": {
+     "zh": "員工置物櫃",
+     "file": "furniture/service/staff_locker.glb",
+     "tris": 5020,
+     "size": [
+      1.35,
+      2.05,
+      0.54
+     ],
+     "parts": [
+      "door_0",
+      "door_1",
+      "door_2"
+     ],
+     "note": "三片門是獨立零件 door_0 到 door_2"
+    },
+    "laundry_cart": {
+     "zh": "洗衣推車",
+     "file": "furniture/service/laundry_cart.glb",
+     "tris": 8888,
+     "size": [
+      1.22,
+      1.05,
+      0.81
+     ],
+     "parts": [
+      "sheets"
+     ],
+     "note": "床單是獨立零件 sheets"
+    },
+    "roll_cage": {
+     "zh": "不鏽鋼籠車",
+     "file": "furniture/service/roll_cage.glb",
+     "tris": 2816,
+     "size": [
+      1.2,
+      1.79,
+      0.8
+     ],
+     "parts": [],
+     "note": "裡面堆紙箱和床單，躲得下人"
+    },
+    "cargo_crates": {
+     "zh": "貨箱堆",
+     "file": "furniture/service/cargo_crates.glb",
+     "tris": 2288,
+     "size": [
+      1.48,
+      1.96,
+      1.24
+     ],
+     "parts": [],
+     "note": "高 2 m"
+    },
+    "towel_cart": {
+     "zh": "毛巾車",
+     "file": "furniture/service/towel_cart.glb",
+     "tris": 1056,
+     "size": [
+      1.54,
+      1.26,
+      0.8
+     ],
+     "parts": [],
+     "note": "堆滿毛巾，後面躲得下人"
+    }
+   }
+  },
+  "interiors/walls": {
+   "zh": "船艙・牆",
+   "items": {
+    "wall_cream": {
+     "zh": "船艙牆板",
+     "file": "interiors/walls/wall_cream.glb",
+     "tris": 454,
+     "size": [
+      1.6,
+      3.4,
+      0.12
+     ],
+     "parts": [],
+     "note": "奶油色，客房和走廊用"
+    },
+    "wall_cream_rail": {
+     "zh": "走廊牆板",
+     "file": "interiors/walls/wall_cream_rail.glb",
+     "tris": 558,
+     "size": [
+      1.6,
+      3.4,
+      0.13
+     ],
+     "parts": [],
+     "note": "奶油色，有黃銅扶手"
+    },
+    "wall_mahogany": {
+     "zh": "桃花心木牆板",
+     "file": "interiors/walls/wall_mahogany.glb",
+     "tris": 632,
+     "size": [
+      1.6,
+      3.4,
+      0.12
+     ],
+     "parts": [],
+     "note": "中間是暗紅錦緞"
+    },
+    "wall_crew": {
+     "zh": "員工層鋼牆",
+     "file": "interiors/walls/wall_crew.glb",
+     "tris": 234,
+     "size": [
+      1.6,
+      3.4,
+      0.14
+     ],
+     "parts": [],
+     "note": "白漆鋼板，深藍踢腳，有扶手管"
+    },
+    "wall_tile": {
+     "zh": "白磁磚牆",
+     "file": "interiors/walls/wall_tile.glb",
+     "tris": 92,
+     "size": [
+      1.6,
+      3.4,
+      0.04
+     ],
+     "parts": [],
+     "note": "廚房、洗衣房、浴室用"
+    },
+    "wall_deck": {
+     "zh": "船殼外牆",
+     "file": "interiors/walls/wall_deck.glb",
+     "tris": 182,
+     "size": [
+      1.6,
+      3.4,
+      0.11
+     ],
+     "parts": [],
+     "note": "頂樓甲板用，白漆鋼板有鉚釘"
+    },
+    "shop_window_jewels": {
+     "zh": "珠寶店面櫥窗",
+     "file": "interiors/walls/shop_window_jewels.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_bar": {
+     "zh": "酒吧店面櫥窗",
+     "file": "interiors/walls/shop_window_bar.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_clothes": {
+     "zh": "服飾店面櫥窗",
+     "file": "interiors/walls/shop_window_clothes.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_perfume": {
+     "zh": "香水店面櫥窗",
+     "file": "interiors/walls/shop_window_perfume.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    }
+   }
+  },
+  "interiors/structure": {
+   "zh": "船艙・結構",
+   "items": {
+    "gallery_edge": {
+     "zh": "迴廊邊",
+     "file": "interiors/structure/gallery_edge.glb",
+     "tris": 948,
+     "size": [
+      1.6,
+      1.7,
+      0.24
+     ],
+     "parts": [],
+     "note": "黃銅欄杆加大理石樓板邊，地板面在 y=0，樓板厚 0.6 m 往下"
+    },
+    "skylight": {
+     "zh": "彩繪玻璃天窗",
+     "file": "interiors/structure/skylight.glb",
+     "tris": 512,
+     "size": [
+      8.3,
+      1.37,
+      4.9
+     ],
+     "parts": [],
+     "note": "長 4.8 m、寬 8 m 一段，拱形，會發光；邊緣在 y=0"
+    },
+    "pipe_rack": {
+     "zh": "天花板管線",
+     "file": "interiors/structure/pipe_rack.glb",
+     "tris": 1126,
+     "size": [
+      1.6,
+      0.23,
+      2.7
+     ],
+     "parts": [],
+     "note": "員工層，1.6 m 一段沿 x 接；頂在 y=0"
+    },
+    "grand_stair": {
+     "zh": "大樓梯",
+     "file": "interiors/structure/grand_stair.glb",
+     "tris": 5748,
+     "size": [
+      5.28,
+      5.04,
+      6.56
+     ],
+     "parts": [],
+     "note": "寬 4.8 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
+    },
+    "service_stair": {
+     "zh": "員工樓梯",
+     "file": "interiors/structure/service_stair.glb",
+     "tris": 2312,
+     "size": [
+      1.56,
+      4.97,
+      6.43
+     ],
+     "parts": [],
+     "note": "寬 1.6 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
+    },
+    "column": {
+     "zh": "大理石圓柱",
+     "file": "interiors/structure/column.glb",
+     "tris": 408,
+     "size": [
+      0.58,
+      3.4,
+      0.58
+     ],
+     "parts": [],
+     "note": "高 3.4 m"
+    }
+   }
+  },
+  "interiors/deck": {
+   "zh": "船艙・頂樓設備",
+   "items": {
+    "swimming_pool": {
+     "zh": "泳池",
+     "file": "interiors/deck/swimming_pool.glb",
+     "tris": 456,
+     "size": [
+      11.12,
+      1.37,
+      11.12
+     ],
+     "parts": [],
+     "note": "11.2 x 11.2 m，池邊高 0.5 m，水會發光"
+    },
+    "hot_tub": {
+     "zh": "按摩池",
+     "file": "interiors/deck/hot_tub.glb",
+     "tris": 504,
+     "size": [
+      3.04,
+      0.7,
+      3.42
+     ],
+     "parts": [],
+     "note": "直徑 3 m，池邊高 0.7 m"
+    },
+    "funnel": {
+     "zh": "煙囪",
+     "file": "interiors/deck/funnel.glb",
+     "tris": 1712,
+     "size": [
+      6.0,
+      13.8,
+      10.14
+     ],
+     "parts": [],
+     "note": "奶油色加黃銅環，橢圓，高 13 m"
+    },
+    "water_slide": {
+     "zh": "螺旋滑水道",
+     "file": "interiors/deck/water_slide.glb",
+     "tris": 4292,
+     "size": [
+      6.23,
+      10.13,
+      6.23
+     ],
+     "parts": [],
+     "note": "高 9 m，佔地直徑約 6 m"
+    },
+    "helipad": {
+     "zh": "停機坪標線",
+     "file": "interiors/deck/helipad.glb",
+     "tris": 676,
+     "size": [
+      9.1,
+      0.14,
+      9.12
+     ],
+     "parts": [],
+     "note": "直徑 9 m，平貼地面"
     }
    }
   }
