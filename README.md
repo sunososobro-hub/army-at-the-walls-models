@@ -9,12 +9,12 @@
 ## 模型長這樣（點開看照片）
 
 <!-- tree:start -->
-<details open><summary><b>台灣・低模</b>　159 個</summary><br>
+<details open><summary><b>台灣・低模</b>　114 個</summary><br>
 
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
 </details>
-<details><summary><b>台灣・寫實</b>　12 個</summary><br>
+<details><summary><b>台灣・寫實</b>　11 個</summary><br>
 
 ![台灣・寫實的模型照片](docs/shots/taiwan-realistic.webp)
 
