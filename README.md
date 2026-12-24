@@ -25,10 +25,10 @@ you change a model ──push──> meshmoor (originals, history, inventory, do
 A pyramid: the higher the layer, the more common it is. 越上層越共用。
 
 ```
-   base/               1  common: any game, any style    textures: ground, surface, skin
-  styles/              2  one look, several games        three-kingdoms-realistic, three-kingdoms-lowpoly,
-                                                                    modern-realistic, taiwan-lowpoly, taiwan-realistic
- games/              3  NOT common: one game only      army-at-the-walls, cloudball, yunlian-temple
+1  base/     common: any game, any style   textures: ground, surface, skin
+2  styles/   one look, several games       three-kingdoms-realistic, three-kingdoms-lowpoly,
+                                           modern-realistic, taiwan-lowpoly, taiwan-realistic
+3  games/    NOT common: one game only     army-at-the-walls, cloudball, yunlian-temple
 ```
 
 `games/` is not shared stock. It is here only so that a game's own models get the same history and automatic copy to R2, and to hold `version.json` (which commit the game uses). Never load a file from another game's folder.
