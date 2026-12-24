@@ -1,0 +1,275 @@
+{
+ "models": [
+  {
+   "name_zh": "球棒",
+   "file": "shapes/gear/bat.glb",
+   "triangles": 192,
+   "size_m": [
+    0.068,
+    0.855,
+    0.068
+   ],
+   "parts": [
+    "bat"
+   ]
+  },
+  {
+   "name_zh": "手套",
+   "file": "shapes/gear/glove.glb",
+   "triangles": 932,
+   "size_m": [
+    0.063,
+    0.244,
+    0.172
+   ],
+   "parts": [
+    "leather",
+    "web"
+   ]
+  },
+  {
+   "name_zh": "球",
+   "file": "shapes/gear/ball.glb",
+   "triangles": 252,
+   "size_m": [
+    0.084,
+    0.084,
+    0.082
+   ],
+   "parts": [
+    "ball"
+   ]
+  },
+  {
+   "name_zh": "捕手與主審面罩",
+   "file": "shapes/gear/mask.glb",
+   "triangles": 120,
+   "size_m": [
+    0.24,
+    0.19,
+    0.083
+   ],
+   "parts": [
+    "bars",
+    "pads"
+   ]
+  },
+  {
+   "name_zh": "全壘打標竿",
+   "file": "shapes/park/foulpole.glb",
+   "triangles": 32,
+   "size_m": [
+    0.36,
+    18,
+    0.36
+   ],
+   "parts": [
+    "pole"
+   ]
+  },
+  {
+   "name_zh": "燈塔",
+   "file": "shapes/park/tower.glb",
+   "triangles": 44,
+   "size_m": [
+    9,
+    46,
+    1.6
+   ],
+   "parts": [
+    "mast",
+    "lamp"
+   ]
+  },
+  {
+   "name_zh": "記分板外殼",
+   "file": "shapes/park/scoreboard.glb",
+   "triangles": 24,
+   "size_m": [
+    27,
+    13,
+    1
+   ],
+   "parts": [
+    "housing",
+    "leg"
+   ]
+  },
+  {
+   "name_zh": "主隊休息區",
+   "file": "shapes/park/dugout_home.glb",
+   "triangles": 180,
+   "size_m": [
+    14.3,
+    2.45,
+    2.05
+   ],
+   "parts": [
+    "shell"
+   ]
+  },
+  {
+   "name_zh": "客隊休息區",
+   "file": "shapes/park/dugout_road.glb",
+   "triangles": 180,
+   "size_m": [
+    14.3,
+    2.45,
+    2.05
+   ],
+   "parts": [
+    "shell"
+   ]
+  },
+  {
+   "name_zh": "打擊準備區",
+   "file": "shapes/park/ondeck.glb",
+   "triangles": 160,
+   "size_m": [
+    1.524,
+    0.018,
+    1.524
+   ],
+   "parts": [
+    "mat",
+    "ring"
+   ]
+  },
+  {
+   "name_zh": "中外野黑幕",
+   "file": "shapes/park/batterseye.glb",
+   "triangles": 48,
+   "size_m": [
+    32.005,
+    19.5,
+    1.049
+   ],
+   "parts": [
+    "screen"
+   ]
+  },
+  {
+   "name_zh": "投手丘",
+   "file": "shapes/park/mound.glb",
+   "triangles": 832,
+   "size_m": [
+    5.5,
+    0.254,
+    5.5
+   ],
+   "parts": [
+    "mound"
+   ]
+  },
+  {
+   "name_zh": "主隊休息區（最高畫質）",
+   "file": "shapes/props/homeDugout.glb",
+   "triangles": 2796,
+   "size_m": [
+    14.34,
+    5.78,
+    2.05
+   ],
+   "parts": "g0 to g109"
+  },
+  {
+   "name_zh": "客隊休息區（最高畫質）",
+   "file": "shapes/props/roadDugout.glb",
+   "triangles": 3452,
+   "size_m": [
+    14.34,
+    5.78,
+    2.05
+   ],
+   "parts": "g0 to g126"
+  },
+  {
+   "name_zh": "壘包、本壘板、投手板（最高畫質）",
+   "file": "shapes/props/bases.glb",
+   "triangles": 33052,
+   "size_m": [
+    39.848,
+    0.682,
+    39.804
+   ],
+   "parts": "g0 to g12"
+  },
+  {
+   "name_zh": "主隊牛棚（最高畫質）",
+   "file": "shapes/props/homeBullpen.glb",
+   "triangles": 33674,
+   "size_m": [
+    89.7,
+    7.4,
+    18.5
+   ],
+   "parts": "g0 to g54"
+  },
+  {
+   "name_zh": "客隊牛棚（最高畫質）",
+   "file": "shapes/props/roadBullpen.glb",
+   "triangles": 33674,
+   "size_m": [
+    89.7,
+    7.4,
+    18.5
+   ],
+   "parts": "g0 to g54"
+  },
+  {
+   "name_zh": "主隊側攝影坑（最高畫質）",
+   "file": "shapes/props/homeWell.glb",
+   "triangles": 5820,
+   "size_m": [
+    2.57,
+    2.4,
+    1.62
+   ],
+   "parts": "g0 to g106"
+  },
+  {
+   "name_zh": "客隊側攝影坑（最高畫質）",
+   "file": "shapes/props/roadWell.glb",
+   "triangles": 5820,
+   "size_m": [
+    2.57,
+    2.4,
+    1.62
+   ],
+   "parts": "g0 to g106"
+  },
+  {
+   "name_zh": "主隊打擊準備區（最高畫質）",
+   "file": "shapes/props/homeOnDeck.glb",
+   "triangles": 3860,
+   "size_m": [
+    2.6,
+    0.19,
+    2.6
+   ],
+   "parts": "g0 to g18"
+  },
+  {
+   "name_zh": "客隊打擊準備區（最高畫質）",
+   "file": "shapes/props/roadOnDeck.glb",
+   "triangles": 4340,
+   "size_m": [
+    2.6,
+    0.19,
+    2.6
+   ],
+   "parts": "g0 to g19"
+  },
+  {
+   "name_zh": "中外野黑幕（最高畫質）",
+   "file": "shapes/props/batterseye.glb",
+   "triangles": 2656,
+   "size_m": [
+    32.047,
+    29.25,
+    123.36
+   ],
+   "parts": "g0 to g9"
+  }
+ ]
+}
