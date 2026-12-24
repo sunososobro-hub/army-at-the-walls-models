@@ -154,8 +154,8 @@ def beards(X, style, _):
     for sx in (1, -1):
         for k in (0, 1): t = np.linspace(.0, .50, 7); card(sx * t, np.interp(t, [0, .2, .5], [y1 + .0085, y1 + .0080, y1 - .0005]) - .0022 * k, np.interp(t, [0, .25, .5], [.0085, .0100, .0170]), lip[::1 if (sx > 0) ^ (k > 0) else -1], side=sx * .32, puff=.0022 + .0008 * k, rows=3, layer=k)
     if style != 'mustache':
-        L = dict(goatee=.024, full=.030, long=.080)[style]; w = .40 if style == 'goatee' else .52
-        for k in range(3): t = np.linspace(-w, w, 9) * (1 - .12 * k); card(t, y0 - .010 - .008 * k - .006 * (t / w) ** 2, L * (.50 + .50 * np.cos(t / w * 1.35)) * (1 - .12 * k), chin[::-1 if k == 1 else 1], side=0., lift=.0022, puff=.0035 + .0010 * k, rows=5, fwd=.004 if style == 'long' else .002, layer=k)
+        L = dict(goatee=.024, full=.030, long=.080)[style]; w = .36 if style == 'goatee' else .64
+        for k in range(3): t = np.linspace(-w, w, 9) * (1 - .12 * k); card(t, y0 - .0055 - .0075 * k - .005 * (1 - (t / w) ** 2) * (k == 0), np.maximum(L * np.exp(-(t / .30) ** 2), .020) * (1 - .12 * k), chin[::-1 if k == 1 else 1], side=0., lift=.0022, puff=.0035 + .0010 * k, rows=5, fwd=.004 if style == 'long' else .002, layer=k)
     if style in ('full', 'long'):
         for sx in (1, -1):
             for k in range(5): t = np.linspace(.30, 1.34 - .05 * k, 8); card(sx * t, np.interp(t, [.30, .7, 1.05, 1.30], [y0 + .002, y0 + .014, mc[1] + .022, mc[1] + .052]) - .0095 * k, np.interp(t, [.30, .8, 1.30], [.024, .021, .017]), chin[::1 if (sx > 0) ^ (k % 2 == 1) else -1], lift=.0016, puff=.0020 + .0003 * k, rows=3, layer=k)
