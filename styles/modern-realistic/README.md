@@ -28,9 +28,27 @@ CC0 1.0, original work: designed with the owner's own AI-generated reference ima
 
 `vehicles/ocean_liner.glb` is the whole ship from outside: 330 m, bow towards +z, waterline at y = 0. The other parts build four walkable decks (crew passage, indoor street, cabins, top deck).
 
-- Wall pieces (`interiors/wall_*`, `shop_window_*`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
+- Wall pieces (`interiors/walls/`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
 - `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/cruise/lod.mjs`.
 - Rebuild: `python3 tools/cruise/ship_textures.py styles/modern-realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`.
 
 All original, CC0. Layout follows how large liners are arranged in general; no real ship, name or logo is copied.
 
+## Off-road truck and river valley (19)
+
+An old off-road truck and a grey slate valley in the rain. `index.json` lists sizes, triangle counts, movable parts and their pivots. Most have `_mid` and `_far` copies. Pictures are inside the files, except the leaves and bark in `nature/tex/`.
+
+**Truck** (`vehicles/offroad_*`), our own design: no real make, badge or plate.
+- `offroad_body` comes without wheels. Recolour with the colour of material `Paint` (default yellow). Moves: `door_l`, `door_r` (about y), `tailgate` (hinge at its foot, about x), `hood`.
+- `offroad_wheel` turns about x, outside towards +x; turn it 180 degrees about y for the right side. Places: x = +-0.80, y = 0.44, z = 1.20 (front) and -1.15 (rear).
+- `offroad_roof_rack` goes at (0, 1.846, -0.68).
+- `offroad_cockpit` is the inside seen by the driver, same origin as the body. Hide the body's `cabin` and `windshield` when it is in. Eye about (0.36, 1.50, -0.12) looking to +z. Moves: `wiper_l`, `wiper_r` (about the glass normal), `steering_wheel`, `mirror`.
+
+**Props**: `crate_tool` (moves: `lid`), `duffel_bag`, `radio_mobile` (loose part `mic`), `tow_rope`.
+
+**Valley** (`nature/`)
+- `slate_bank` is a 6 x 4 m patch with sunken edges: overlap them. `slate_cliff` (14 x 9 m) and `forest_slope` (90 x 62 m, for 40 m away or more) have a front only; put trees in front of the slope.
+- Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms-realistic/nature`.
+- Water, spray, drops on the glass and mist belong to the game.
+
+CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`).
