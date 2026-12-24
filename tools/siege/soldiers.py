@@ -174,7 +174,7 @@ def soldier(team, w):
 def shield(S, team):
     """same board and size; lacquered face with two straps like the near one, plain wood and a grip bar behind"""
     rim, face, back, boss = S; o = rest_mid(rim); dk = hexc('#33291f'); col = hexc(ROBE[team]) if team < 2 else hexc('#8a7450'); rim['C'][:] = dk; back['F'] = back['F'][:, ::-1]   # (its back used to be turned inwards: from behind the shield could not be seen)
-    y = (face['V'][:, 1] - o[1]) / .33; x = np.abs(face['V'][:, 0] - o[0]) / .21; face['C'] = col * (1.06 - .20 * np.clip(x, 0, 1) - .12 * np.clip(-y, 0, 1))[:, None] * jit((len(y),), .05); back['C'] = hexc('#6a4e34') * jit((len(back['V']),), .14); boss['C'] = IRON * np.linspace(.55, 1.15, 3).repeat(7)[:, None] if len(boss['C']) == 21 else boss['C']
+    y = (face['V'][:, 1] - o[1]) / .33; x = np.abs(face['V'][:, 0] - o[0]) / .21; face['C'] = col * (1.06 - .20 * np.clip(x, 0, 1) - .12 * np.clip(-y, 0, 1))[:, None] * jit((len(y),), .05); back['C'] = hexc('#54402c') * jit((len(back['V']),), .14); boss['C'] = IRON * np.linspace(.55, 1.15, 3).repeat(7)[:, None] if len(boss['C']) == 21 else boss['C']
     tag = face['T'][0]; L = [rim, face, back, boss]; zc = lambda x_: face['V'][np.argmin(np.abs(face['V'][:, 0] - o[0] - x_) + np.abs(face['V'][:, 1] - o[1])), 2]
     for dy in (.20, -.20): p = [[o[0] + a, o[1] + dy, zc(a) + .012] for a in (-.075, 0, .075)]; L.append(sheet([[[*q[:1], q[1] + s, q[2]] for q in p] for s in (.013, -.013)], [dk, dk], tag, inside=[o[0], o[1] + dy, -9]))
     zb = back['V'][:, 2].min(); L.append(sheet([[[o[0] + a, o[1] + s, zb + b] for a, b in ((-.016, .03), (0, -.012), (.016, .03))] for s in (.26, -.26)], [dk * 1.5, dk * 1.5], tag, inside=[o[0], o[1], 9])); return L
