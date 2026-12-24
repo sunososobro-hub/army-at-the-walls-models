@@ -127,27 +127,6 @@
      "mid": "temple/stone_lion_small_mid.glb"
     }
    }
-  },
-  "people": {
-   "zh": "人物",
-   "items": {
-    "harbor_signaller": {
-     "zh": "港口信號員阿潮",
-     "file": "people/harbor_signaller.glb",
-     "tris": 33376,
-     "size": [
-      0.48,
-      1.66,
-      0.43
-     ],
-     "clips": [
-      "Idle",
-      "Walk",
-      "Run",
-      "Fear"
-     ]
-    }
-   }
   }
  }
 }
