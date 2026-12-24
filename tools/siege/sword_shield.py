@@ -121,7 +121,7 @@ def shield():
         def f(p):
             w = min(.6, wear(p) * chip); mud = max(0, 1 - (p[1] - Y0) / .22) * (.35 + .65 * noise(p, 14)) * .45; q = c * (.78 + .45 * noise(p + 9, 9)); q = q * (1 - w) + A(.10, .058, .032) * w; return q * (1 - mud) + A(.125, .088, .05) * mud
         return f
-    RED, BLACK, FIELD, OCHRE = A(.13, .023, .012), A(.012, .010, .009), A(.018, .050, .082), A(.23, .135, .042)
+    RED, BLACK, FIELD, OCHRE = A(.13, .023, .012), A(.012, .010, .009), A(.013, .037, .061), A(.23, .135, .042)
     # face: red border, thin pale line, then the field (material Cloth = the colour of the army)
     k.piece(); r1, r2, r3 = inset(.016), inset(.044), inset(.051)
     k.grid([ring(r1, 0), ring(r2, .0014)], 'Leather', lac(RED), 60); k.grid([ring(r2, .0014), ring(r3, .0014)], 'Leather', lac(OCHRE, .8), 60)
