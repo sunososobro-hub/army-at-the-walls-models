@@ -1,12 +1,11 @@
-"""Keep catalog.json (the map: style -> repository, folder, version) right.
+"""Keep catalog.json (the inventory of shelves) right.
   python3 tools/catalog.py            check: every ref and folder exists, sizes are current
-  python3 tools/catalog.py --update   point changed shelves of this repository at the last pushed commit (origin/main), refresh sizes
-Shelves in other repositories are listed but not measured here: edit their ref and size_mb by hand when they change."""
+  python3 tools/catalog.py --update   point changed shelves at the last pushed commit (origin/main), refresh sizes"""
 import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FILE = os.path.join(ROOT, 'catalog.json')
 HERE = 'sunososobro-hub/meshmoor'
-WARN_MB, MB = 800, 1048576       # GitHub recommends staying under 1 GB. jsDelivr's 50 MB no longer decides: games download from R2 (docs/r2-plan.md)
+WARN_MB, MB = 800, 1048576       # GitHub recommends staying under 1 GB.
 git = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True)
 
 def folder(ref, path):
@@ -20,13 +19,12 @@ cat = json.load(open(FILE, encoding='utf8')); update = '--update' in sys.argv; b
 head = git('rev-parse', 'origin/main').stdout.strip()
 for name, s in cat['shelves'].items():
     if not re.fullmatch('[0-9a-f]{40}', s.get('ref', '')): bad.append(f'{name}: ref is not a full commit'); continue
-    if s['repo'] != HERE: continue
     new, old = folder(head, s['path']), folder(s['ref'], s['path'])
     if update and new and (not old or old[0] != new[0]): s['ref'], old = head, new
     if not old: bad.append(f'{name}: {s["path"]} is not in commit {s["ref"][:7]}'); continue
     if update: s['size_mb'], s['models'] = old[1:]
     elif (s.get('size_mb'), s.get('models')) != old[1:]: bad.append(f'{name}: size or model count is stale, run --update')
-    if new and new[0] != old[0]: warn.append(f'{name}: main has newer files than the map')
+    if new and new[0] != old[0]: warn.append(f'{name}: main has newer files than the inventory')
 total = sum(int(l.split(None, 4)[3]) for l in git('ls-tree', '-r', '-l', head).stdout.splitlines()) / MB
 if total > WARN_MB: warn.append(f'{HERE}: {total:.0f} MB in one repository (GitHub recommends under 1000)')
 if update: open(FILE, 'w', encoding='utf8').write(json.dumps(cat, ensure_ascii=False, indent=1) + '\n')

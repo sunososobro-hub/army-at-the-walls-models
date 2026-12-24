@@ -1,9 +1,31 @@
 # meshmoor
 
-Shared 3D models and textures for our games, stored as a pyramid: the lower the layer, the more games can use it.
+**The model factory.** Shared 3D models and textures for our games are made, changed and kept here. Every push to `main` is copied automatically to Cloudflare R2, and games load from there.
+
+**模型工廠**：在這裡改模型、留舊版；推到 `main` 就自動送到 R2，玩家從 R2 下載。這裡不是路由，R2 也不用手動維護。
+
+> Switch-over in progress: the copy to R2 is on, the games are being moved to it one by one (status: [`docs/r2-plan.md`](docs/r2-plan.md)). Until then live games still load from jsDelivr and GitHub, so this repository stays public.
 
 ```
-games/     3  one game only             army-at-the-walls
+you change a model ──push──> meshmoor (originals, history, inventory, docs)
+                                 │ automatic
+                                 v
+                             Cloudflare R2 (finished files) ──> games ──> players
+```
+
+| I want to | Go to |
+|---|---|
+| see what models exist | [`catalog.json`](catalog.json), the inventory |
+| change or add a model | "Where a new file goes" and "Release a model" below |
+| connect a game | [`docs/connect-a-game.md`](docs/connect-a-game.md) (Chinese) |
+| know how R2 works, and what is switched on so far | [`docs/r2-plan.md`](docs/r2-plan.md) (Chinese) |
+
+## Shelves
+
+The lower the layer, the more games can use it.
+
+```
+games/     3  one game only             army-at-the-walls, cloudball, yunlian-temple
 styles/    2  one look, several games   three-kingdoms-realistic, three-kingdoms-lowpoly, modern-realistic,
                                         taiwan-lowpoly, taiwan-realistic
 base/      1  any game, any style       textures: ground, surface, skin
@@ -19,16 +41,15 @@ base/      1  any game, any style       textures: ground, surface, skin
 | [`styles/taiwan-realistic/`](styles/taiwan-realistic/README.md) | textured stone and bronze, same setting | 11 temple pieces: stone lions, dragon column, furnace, incense burner |
 | `games/yunlian-temple/` | that game only | `version.json`: which commit of this library the live temple uses |
 | `games/army-at-the-walls/` | that game only | shapes the game replaces by name, first-person crossbow |
+| [`games/cloudball/`](games/cloudball/README.md) | that game only | bodies, gear and park shapes the game loads by name |
 
-## Use the models in your project
+## Release a model
 
-1. Open [`catalog.json`](catalog.json), the map: every style with its repository, folder, version, licence and file list.
-2. Build the address: `https://cdn.jsdelivr.net/gh/<repo>@<ref>/<path>/<file>`. Example:
-   `https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@69e50d98b95a772b893795042e4e36e347b11ed4/styles/taiwan-lowpoly/buildings/house_tin.glb`
-3. Write `repo` and `ref` into your project. The map can change, a commit never does, so your game keeps looking the same. Do not read the map every time your game starts.
-4. Credit what `credit` says.
+1. Change the model and push to `main`. Note the full 40-character commit, and wait until the `r2` check on that commit is green.
+2. In a second commit, put that commit in `games/<game>/version.json`: `{"ref":"<commit>"}`. Players get it in about 5 minutes.
+3. Something wrong? Put the previous commit back.
 
-Our own games download from a Cloudflare R2 copy of this repository, with jsDelivr and GitHub as backups ([plan](docs/r2-plan.md), Chinese). Styles stay in this one repository.
+Run `python3 tools/catalog.py --update` after adding or changing models, then push `catalog.json`. Never force-push: released games point at old commits.
 
 ## Where a new file goes
 
@@ -78,28 +99,13 @@ One `.glb` per shape the game otherwise draws from code: soldier figures (`soldi
 
 Edit in Blender, keep the file name, origin and axes, and export as glTF binary with vertex colors. `_ATAG` on soldiers marks limbs for animation; if it gets lost the game copies it from the nearest original vertex.
 
-## Connecting a game
+## Use the models in another project
 
-Read [`docs/connect-a-game.md`](docs/connect-a-game.md) (Chinese): one deploy, then models go live by changing one line in `games/<game>/version.json`.
+Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project and credit what `credit` says. A commit never changes, so your project keeps looking the same. Address: `https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/<path>/<file>`.
 
-## Pin a version
+## Old files kept on purpose
 
-`main` changes whenever files are updated or moved. To keep your game looking the same, load from a commit hash:
-
-`https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<commit hash>/styles/three-kingdoms-lowpoly/manifest.json`
-
-## Releasing to Army at the Walls
-
-The game reads `version.json` from `main` at startup and loads models from `cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/`.
-
-- `{"ref":"<commit sha>","dir":"models"}`: commits from before this folder layout.
-- `{"ref":"<commit sha>","dir":"","layout":2}`: commits with this layout. **Only use it once the live game includes the layered loader (`MODLIB.layers` in `game/index.html`)**; older builds cannot find the files and fall back to their built-in models.
-
-1. Commit and push the model changes. Note the full 40-character sha.
-2. In a second commit, set `version.json` to that sha and push to `main`.
-3. Players get it within a few minutes (raw.githubusercontent.com caches for about 5 minutes). To roll back, restore the previous `version.json`.
-
-If you move files between layers, update `MODLIB.layers` in the game too.
+`version.json` in the root is read only by an older live build of Army at the Walls. Do not edit or delete it until that build is replaced.
 
 ## License
 

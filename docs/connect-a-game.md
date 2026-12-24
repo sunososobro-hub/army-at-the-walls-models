@@ -7,8 +7,6 @@
 ```
 遊戲開場 ─讀→ games/<遊戲>/version.json（main 最新）─得到→ ref
          ─抓→ models.jovenven.com（R2，見 r2-plan.md）
-         ─不通→ cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/styles/...
-         ─不通→ raw.githubusercontent.com/sunososobro-hub/meshmoor/<ref>/styles/...
 抓不到   ─退→ 遊戲自帶的模型（或原本用程式畫的）
 ```
 
@@ -20,7 +18,7 @@
 
 ## 步驟
 
-1. **盤點**：先看地圖 `catalog.json`，找每個風格在哪個資料夾。列出遊戲用到的模型，分三種：本來就載 glb／用程式畫的／沒在用的。先看庫裡有沒有現成的，有就用，不要重放一份。
+1. **盤點**：先看庫存表 `catalog.json`，找每個風格在哪個資料夾。列出遊戲用到的模型，分三種：本來就載 glb／用程式畫的／沒在用的。先看庫裡有沒有現成的，有就用，不要重放一份。
 2. **抽出**：缺的才放進庫裡，位置照根目錄 README「Where a new file goes」。同一資料夾風格要一致，附 `index.json`（中文名、檔案、面數、尺寸）和 README。
 3. **統一規格**：公尺、底部 y = 0、正面 +z、標準 glTF 顏色（線性）；中、遠距離版叫 `<名>_mid.glb`、`<名>_far.glb`。
 4. **接線**：只在「抓檔」那一層改網址，不要逐個模型改。遊戲內名字到庫內路徑用一張對照表。
@@ -33,8 +31,7 @@
 - **會染色的模型**：遊戲逐個染色的（白底乘顏色），庫裡要放白底版，否則顏色會疊兩次。
 - **會動的模型**：零件要分開並保留名字。整件合併的只能當擺設。
 - **靠名字找零件的程式**：節點名、材質名是約定，寫進該風格的 README；找不到名字時要安全退回。
-- **jsDelivr 官方上限是 50 MB**：文件寫 GitHub 專案超過 50 MB 不支援，超過時可能回 403。2026-12-24 的 `main` 已經超過，當天實測抓單一檔案仍然成功，但不保證一直可以。所以 R2 後面還要準備兩個備援：先 jsDelivr，失敗就改 `https://raw.githubusercontent.com/sunososobro-hub/meshmoor/<ref>/...`，再失敗才用本機。放新檔前先想能不能小一點。量法：`git ls-tree -r -l HEAD | awk '{s+=$4} END {print s/1048576 " MB"}'`
-- **下載位置改用 Cloudflare R2**：不拆倉庫了，也不要做版本檔的 `styles` 欄位。順序是 R2 → jsDelivr → GitHub → 本機，接法照 [`r2-plan.md`](r2-plan.md)。R2 開通前（見那份的「進度」）先抓不到是正常的，會自動走 jsDelivr。
+- **只從 R2 下載**：順序是 R2 → 遊戲內建，不要再接 jsDelivr 或 GitHub。接法和目前進度看 [`r2-plan.md`](r2-plan.md)；下載網址還沒接上之前，抓不到是正常的。
 - **換一個檔卻全部重抓**：網址裡有 commit，`ref` 一換，沒改過的檔也會重新下載。可以讀 `https://api.github.com/repos/sunososobro-hub/meshmoor/git/trees/<ref>?recursive=1`（每人每小時 60 次，結果存 localStorage），跟遊戲記的 git blob sha 比，只抓有變的；讀不到就全部抓。做法見 cloudball `render/modlib.js`。
 - **程式用順序或名字蓋模型**：零件數跟遊戲不一樣就整件不要換，免得蓋錯零件。
 - **互相搭配的檔案要整組換**：身體、貼圖座標、皺褶這類檔，缺一個就整組用本機的。下載成功但內容壞掉，也要能退回本機再載一次。
@@ -64,7 +61,7 @@
 
 ## 接好之後：改模型的日常流程
 
-1. 改模型，推到 `main`，記下 commit sha，等 GitHub Actions 的 `r2` 變綠（R2 開通前跳過這步）
+1. 改模型，推到 `main`，記下 commit sha，等 GitHub Actions 的 `r2` 變綠
 2. 把 `games/<遊戲>/version.json` 的 `ref` 換成那個 sha，推到 `main`。玩家約 5 分鐘內看到
 3. 改壞了就把 `ref` 換回舊的
 

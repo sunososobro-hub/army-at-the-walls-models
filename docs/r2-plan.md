@@ -1,20 +1,22 @@
-# 模型放哪裡：一個倉庫，加 Cloudflare R2
+# 工廠和門市：meshmoor 與 Cloudflare R2
 
-狀態見最下面的「進度」。取代作廢的 [`split-plan.md`](split-plan.md)。
+目前做到哪裡，看最下面的「進度」。取代作廢的 [`split-plan.md`](split-plan.md)。
 
-## 為什麼
+## 分工
 
-jsDelivr 寫的上限是每個 GitHub 倉庫 50 MB，這裡 2026-12-24 已經 73 MB。現在還抓得到，但不保證。owner 不想開一堆模型倉庫，所以：
-
-- **這個倉庫**放原稿、說明、地圖，照風格分資料夾。改模型只改這裡。
-- **R2** 放給遊戲下載的那一份，`main` 一更新就自動上傳。不要手動改 R2。
+- **meshmoor＝工廠**：原稿、舊版本、庫存表、說明。改模型只改這裡。它不是路由，玩家下載不經過它。
+- **R2＝門市**：給遊戲下載的成品。`main` 一更新就自動上傳，不要手動改。
 - Google 雲端硬碟只備份大檔原稿，不給遊戲下載。
+
+不直接改 R2，因為 R2 沒有歷史：蓋掉就救不回來，幾個視窗同時改也不會有人被擋下來。
 
 ## 遊戲抓檔順序
 
-R2 → jsDelivr → raw.githubusercontent.com → 遊戲內建。哪一層不通就換下一層，畫面不能壞。
+R2 → 遊戲內建。只維護這一套（owner 2026-12-24：不要維持兩套）。R2 抓不到就用內建模型，畫面不能壞。
 
-版本檔照舊：`https://raw.githubusercontent.com/sunososobro-hub/meshmoor/main/games/<遊戲>/version.json`，內容照舊是 `{"ref":"<40 碼 commit>"}`。退回舊版＝把 `ref` 換回去。
+已上線的舊版遊戲還在用 jsDelivr 和 GitHub，所以**各遊戲的新版都上正式站之前，這個倉庫要維持公開**。
+
+版本檔目前在：`https://raw.githubusercontent.com/sunososobro-hub/meshmoor/main/games/<遊戲>/version.json`，內容照舊是 `{"ref":"<40 碼 commit>"}`。退回舊版＝把 `ref` 換回去。之後會跟著搬到 R2，遊戲就完全不用連 GitHub。
 
 ## R2 裡面長怎樣
 
@@ -32,7 +34,7 @@ R2 → jsDelivr → raw.githubusercontent.com → 遊戲內建。哪一層不通
 
 ## 遊戲怎麼接
 
-1. 讀到 `ref` 後抓 `r/<ref>.json`。抓不到（沒開、逾時、還沒傳完）就整批走 jsDelivr，跟以前一樣。
+1. 讀到 `ref` 後抓 `r/<ref>.json`。抓不到（沒開、逾時、還沒傳完）就整批用遊戲內建的模型。
 2. 程式裡照樣用「看得懂的網址」`https://models.jovenven.com/<ref>/<路徑>`，在 three.js 的 `LoadingManager.setURLModifier` 一個地方換成 `o/…`。
 
 ```js
@@ -52,8 +54,8 @@ manager.setURLModifier(u => {
 `.github/workflows/r2.yml` → `tools/r2/upload.py` → `tools/r2/worker.js`（Cloudflare Worker `meshmoor-upload`）→ R2 的 `meshmoor` 空間。
 
 - 不用保管密碼：GitHub 每次執行會發一張幾分鐘就過期的身分證明，Worker 只收這個倉庫 `main` 的。
-- 上傳失敗，GitHub 的 Actions 頁會是紅的，重跑一次就會補齊。玩家不受影響，會走 jsDelivr。
-- 推完模型，**等 Actions 變綠再改版本檔**，不然那幾分鐘玩家會走備援。
+- 上傳失敗，GitHub 的 Actions 頁會是紅的，重跑一次就會補齊。版本檔還沒改的話，玩家不受影響。
+- 推完模型，**等 Actions 變綠再改版本檔**，不然那幾分鐘玩家看到的是內建模型。
 
 ## 順序（不能顛倒）
 
@@ -67,6 +69,7 @@ manager.setURLModifier(u => {
 | R2 開通 | 完成（2026-12-24），空間 `meshmoor` 已建 |
 | 下載網址 `models.jovenven.com` | 還沒接上，等 owner 點頭 |
 | 自動上傳 | 完成，第一次執行成功 |
-| army-at-the-walls | 程式寫好，假網路測過，等下載網址接上後實測再合併（攻城 #263） |
+| 版本檔也放到 R2 | 還沒做 |
+| army-at-the-walls | 走 R2 的程式寫好、假網路測過；還要拿掉 jsDelivr 和 GitHub，等網址接上後實測再合併（攻城 #263） |
 | cloudball | 還沒改，第二個 |
 | yunlian-temple | 還沒查 |

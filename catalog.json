@@ -1,12 +1,11 @@
 {
- "about": "Map of the model library. Find a style here, then load <repo>@<ref>/<path>/<file>. Copy repo and ref into your game: the map may change, a commit does not.",
- "url": "https://cdn.jsdelivr.net/gh/{repo}@{ref}/{path}/{file}",
- "url_backup": "https://raw.githubusercontent.com/{repo}/{ref}/{path}/{file}",
+ "about": "Inventory of the model factory: every shelf, its folder, look, licence and size. ref = the last commit that changed the shelf. Games do not read this file; they load from R2 by the commit in games/<game>/version.json (docs/r2-plan.md).",
+ "repo": "sunososobro-hub/meshmoor",
+ "url": "https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@{ref}/{path}/{file}",
  "shelves": {
   "base": {
    "name_zh": "通用貼圖",
    "look": "textures for any style",
-   "repo": "sunososobro-hub/meshmoor",
    "path": "base",
    "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
    "license": "see base/README.md (CC0 or CC BY 4.0 per file)",
@@ -18,7 +17,6 @@
   "three-kingdoms-lowpoly": {
    "name_zh": "三國低模",
    "look": "stylised low-poly, 3rd century China",
-   "repo": "sunososobro-hub/meshmoor",
    "path": "styles/three-kingdoms-lowpoly",
    "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
    "license": "CC BY 4.0",
@@ -30,7 +28,6 @@
   "three-kingdoms-realistic": {
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
-   "repo": "sunososobro-hub/meshmoor",
    "path": "styles/three-kingdoms-realistic",
    "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
    "license": "CC BY 4.0",
@@ -41,7 +38,6 @@
   "taiwan-lowpoly": {
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
-   "repo": "sunososobro-hub/meshmoor",
    "path": "styles/taiwan-lowpoly",
    "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
    "license": "CC BY 4.0",
@@ -53,7 +49,6 @@
   "taiwan-realistic": {
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
-   "repo": "sunososobro-hub/meshmoor",
    "path": "styles/taiwan-realistic",
    "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
    "license": "CC BY 4.0",
@@ -65,7 +60,6 @@
   "modern-realistic": {
    "name_zh": "現代寫實",
    "look": "realistic, present day",
-   "repo": "sunososobro-hub/meshmoor",
    "path": "styles/modern-realistic",
    "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
    "license": "CC0 1.0",
