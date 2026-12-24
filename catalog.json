@@ -18,11 +18,11 @@
    "name_zh": "三國低模",
    "look": "stylised low-poly, 3rd century China",
    "path": "styles/three-kingdoms-lowpoly",
-   "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
+   "ref": "28e8b3c4ebd85532cbe41da24146e1e3ea104fdb",
    "license": "CC0 1.0",
    "credit": "",
    "list": "manifest.json",
-   "size_mb": 21.0,
+   "size_mb": 20.8,
    "models": 53
   },
   "three-kingdoms-realistic": {
