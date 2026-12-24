@@ -1,26 +1,35 @@
-"""Scaling ladder and its wheeled base (issue 12).  python3 tools/siege/ladders.py [ladder|ladder_cart]
+"""Scaling ladder and its wheeled base (issues 12, 36).  python3 tools/siege/ladders.py [ladder|ladder_cart]
 The game multiplies vertex colour x its 2x2 picture atlas x one brown tint (#8a6a44), front faces only. So: colours here are display values made for that tint
 (iron is bluish to come out grey), uv points into an atlas cell: WOOD = tex/wood.jpg (ten planks side by side, grain along v), PLAIN = grey noise.
+TEXCOORD_1 lies on our own trim sheet mods/tex/ladder.webp (ladders_paint.py). The game ignores it until it is hooked up: uv = uv2, map = that picture, vertex colours and tint stay.
 Fixed by the game: rungs at y = .35 + .4 n, rails at x = +-.42, rail length 12.6, climbers on the +z side, wall on the -z side."""
 import json, math, os, random, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
+from ladders_paint import ROWS, ENDS
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
 WOOD, HIDE, PLAIN = (0, .5), (.5, .5), (.5, 0)
-OAK, OAK2, END, ROPE, IRON = (.96, .97, .98), (.84, .85, .87), (1.06, 1.05, 1.0), (1.22, 1.28, 1.30), (.46, .54, .74)
+OAK, OAK2, END, ROPE, IRON, HOOK = (.82, .94, 1.13), (.69, .79, .95), (.92, .96, .98), (1.34, 1.68, 2.05), (.60, .75, 1.10), (.80, 1.00, 1.44)
 A = np.array
 
 class Painted(Mesh):
     """Mesh + a colour per corner and atlas uv. self.c = colour, or a function point -> colour."""
-    def __init__(self, seed=1): super().__init__(); self.cols = []; self.c = OAK; self.tile = WOOD; self.rnd = random.Random(seed)
+    def __init__(self, seed=1): super().__init__(); self.cols = []; self.uv2 = []; self.mat = None; self.c = OAK; self.tile = WOOD; self.rnd = random.Random(seed); self.rnd2 = random.Random(seed + 50); self.shift = 0
+    def sheet(self, raw, pts):
+        """place on the trim sheet; raw: the uv before it goes into the atlas cell. self.mat = (row, function raw -> along, across); None = timber face, or sawn end / iron by colour"""
+        if self.mat: row, f = self.mat; q = [f(u, v) for u, v in raw]
+        elif self.tile == WOOD: k = math.floor(sum(u for u, _ in raw) / len(raw) * 10 + 1e-6); row = f'wood{(k * 5 + self.shift) % 6}'; q = [(v * .8 + self.shift * .137, (u * 10 - k - .1) / .8) for u, v in raw]
+        else:
+            lo, hi = A(raw).min(0), A(raw).max(0); row = 'end'; e = self.rnd2.randrange(ENDS); q = [((e + .04 + .92 * (u - lo[0]) / max(hi - lo)) / ENDS, .04 + .92 * (v - lo[1]) / max(hi - lo)) for u, v in raw]
+        y, h = ROWS[row]; return [(a, (y + .5 + (h - 1) * min(1, max(0, b))) / 1024) for a, b in q]
     def poly(self, pts, uvs=None, crease=40, nrm=None):
         n = len(self.tris)
         if uvs is None:                                    # end grain, iron, rope: flat projection on the main plane, 1 m = 1 cell
             q = A(pts, float); k = np.argmax(abs(np.cross(q[1] - q[0], q[2] - q[0]))); ax = [i for i in range(3) if i != k]; q = q[:, ax] - q[:, ax].min(0); o = self.rnd.random() * .4; uvs = [(o + a, o + b) for a, b in q]
-        uvs = [(self.tile[0] + .012 + .476 * min(1, max(0, u)), self.tile[1] + .012 + .476 * min(1, max(0, v))) for u, v in uvs]
+        w = self.sheet(uvs, pts); uvs = [(self.tile[0] + .012 + .476 * min(1, max(0, u)), self.tile[1] + .012 + .476 * min(1, max(0, v))) for u, v in uvs]
         super().poly(pts, uvs, crease, nrm); c = [self.c(A(p)) if callable(self.c) else self.c for p in pts]
-        for i in range(1, len(self.tris) - n + 1): self.cols.append((c[0], c[i], c[i + 1]))
+        for i in range(1, len(self.tris) - n + 1): self.cols.append((c[0], c[i], c[i + 1])); self.uv2.append((w[0], w[i], w[i + 1]))
     def beam(self, a, b, w, h, up=(0, 0, 1), segs=1, bev=.012, caps=(1, 1), tone=OAK, end=END, wob=0, sag=0):
         """hewn timber from a to b, w across, h along `up`, eight-sided when bev > 0; one plank of the picture per face, grain along it"""
         a, b, up = A(a, float), A(b, float), A(up, float); L = np.linalg.norm(b - a); d = (b - a) / L; up = up - d * (up @ d); up /= np.linalg.norm(up); s = np.cross(up, d)
@@ -29,7 +38,7 @@ class Painted(Mesh):
         for i in range(segs + 1):
             t = i / segs; o = (s * self.rnd.uniform(-wob, wob) + up * self.rnd.uniform(-wob, wob)) if 0 < i < segs else 0
             R.append([tuple(a + d * L * t + o + s * p + up * q - A([0, sag * 4 * t * (1 - t), 0])) for p, q in prof])
-        ln = max(1.4, L / segs); keep = self.c, self.tile; self.tile = WOOD; self.c = self.shade(base)
+        ln = max(1.4, L / segs); keep = self.c, self.tile, self.mat; self.shift = self.rnd2.randrange(6); self.tile, self.mat = (PLAIN, ('hook', lambda u, v: (v * .2, u * 10 % 1))) if tone == IRON else (WOOD, None); self.c = self.shade(base)
         for i in range(segs):
             va, vb = (v0, v0 + L / segs / ln); 
             if i % 2: va, vb = vb, va
@@ -37,10 +46,10 @@ class Painted(Mesh):
                 pl = (k * 3 + i // 2 * 0 + int(abs(a[0] * 7 + a[1] * 5))) % 10; ua, ub = (pl + .1) / 10, (pl + .9) / 10
                 if bev and k % 2: ua, ub = (pl + .1) / 10, (pl + .3) / 10
                 m = (k + 1) % n; self.poly([R[i][k], R[i][m], R[i + 1][m], R[i + 1][k]], [(ua, va), (ub, va), (ub, vb), (ua, vb)], 30)
-        self.c, self.tile = self.shade(end), PLAIN
+        self.c, self.tile, self.mat = self.shade(end), PLAIN, self.mat
         if caps[0]: self.poly(R[0][::-1], None, 10)
         if caps[1]: self.poly(R[-1], None, 10)
-        self.c, self.tile = keep; return self
+        self.c, self.tile, self.mat = keep; return self
     def shade(self, base): f = self.dirt; return lambda p: tuple(v * k for v, k in zip(base, f(p)))
     dirt = staticmethod(lambda p: (1, 1, 1))
     def tube(self, P, r, n=5, tone=ROPE, tip=0, cap=False):
@@ -51,7 +60,11 @@ class Painted(Mesh):
             u = prev if prev is not None else (A([1., 0, 0]) if abs(d[0]) < .8 else A([0, 0, 1.])); u = u - d * (u @ d); u /= np.linalg.norm(u); prev = u; v = np.cross(d, u)
             rows.append([tuple(p + r[i] * (math.cos(2 * math.pi * k / n) * u + math.sin(2 * math.pi * k / n) * v)) for k in range(n + 1)])
         if tip: rows.append([tuple(P[-1] + d * tip)] * (n + 1))
-        self.c, self.tile = self.shade(tone), PLAIN; self.grid(rows, None, 80, True)
+        self.c, self.tile = self.shade(tone), WOOD if tone == ROPE else PLAIN; keep = self.mat; l = [0]
+        for p, q in zip(P, P[1:]): l.append(l[-1] + np.linalg.norm(q - p))
+        if tip: l.append(l[-1] + tip)
+        iron = tone in (IRON, HOOK); k = 1 if iron else .333; j = self.rnd2.random(); self.mat = ('hook' if iron else 'rope' if tone == ROPE else 'wood2', lambda u, v: (v * 4 / (.9 if iron else .77) + j, (u - .01) / .08 * k))
+        self.grid(rows, [[(.01 + .08 * q / n, a / 4) for q in range(n + 1)] for a in l], 80, True); self.mat = keep; self.tile = PLAIN
         if cap: self.poly(rows[0][:n][::-1], None, 10); self.poly(rows[-1][:n], None, 10)
     def band(self, c, w, h, t, tone=IRON, axis=1, grow=.006):
         """iron strap round a timber lying along `axis`; w, h: the timber's section; t: strap width"""
@@ -60,11 +73,13 @@ class Painted(Mesh):
             r = []
             for x, y in Q: p = A(c, float); p[i] += x; p[j] += y; p[axis] += e * t / 2; r.append(tuple(p))
             rows.append(r)
-        self.c, self.tile = self.shade(tone), PLAIN; self.grid(rows, None, 20, True)
+        self.c, self.tile = self.shade(tone), PLAIN; keep = self.mat; j = self.rnd2.random(); self.mat = ('iron', lambda u, v: (u + j, v)); d = [0, h, h + w, 2 * h + w, 2 * h + 2 * w]
+        self.grid(rows, [[(2 * a, e) for a in d] for e in (0, 1)], 20, True); self.mat = keep
     def nail(self, p, d, r=.014):
         d = A(d, float); u = np.cross(d, [0, 0, 1.] if abs(d[2]) < .9 else [1., 0, 0]); v = np.cross(d, u); p = A(p, float); R = [tuple(p + r * (math.cos(k * math.pi / 2) * u + math.sin(k * math.pi / 2) * v)) for k in range(4)]
-        self.c, self.tile = self.shade(tuple(v * 1.15 for v in IRON)), PLAIN
+        self.c, self.tile = self.shade(tuple(v * 1.15 for v in IRON)), PLAIN; keep = self.mat; self.mat = ('hook', lambda u, v: (u, v))
         for k in range(4): self.poly([R[k], R[(k + 1) % 4], tuple(p + d * r * .7)], None, 80)
+        self.mat = keep
     def ao(self, reach=.5, rays=48, k=.75):
         """darken corners that other parts close in on: rays from every corner, brute force"""
         self.normals(); T = A([t[0] for t in self.tris], float); N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12; e1, e2, o0 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0], T[:, 0]
@@ -81,21 +96,21 @@ class Painted(Mesh):
             self.cols[i] = tuple(new)
     def save(self, path, name):
         V, I = [], []; out = {}; nor = self.normals()
-        for t, c, n3 in zip(self.tris, self.cols, nor):
-            for p, uv, col, n in zip(t[0], t[1], c, n3):
-                lin = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in col]; v = (*p, *n, *lin, *uv); k = tuple(np.round(v, 4))
+        for t, c, n3, w3 in zip(self.tris, self.cols, nor, self.uv2):
+            for p, uv, col, n, w in zip(t[0], t[1], c, n3, w3):
+                lin = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in col]; v = (*p, *n, *lin, *uv, *w); k = tuple(np.round(v, 4))
                 if k not in out: out[k] = len(V); V.append(v)
                 I.append(out[k])
-        V = A(V, np.float32); I = A(I, np.uint16); assert len(V) < 65535; parts = [V[:, :3], V[:, 3:6], V[:, 6:9], V[:, 9:], I]; views, off, raw = [], 0, b''
-        for i, q in enumerate(parts): b = q.tobytes(); views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == 4 else 34962}); b += b'\0' * (-len(b) % 4); raw += b; off += len(b)
-        acc = [{'bufferView': i, 'componentType': 5126, 'count': len(V), 'type': t} for i, t in enumerate(('VEC3', 'VEC3', 'VEC3', 'VEC2'))] + [{'bufferView': 4, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}]; acc[0].update(min=V[:, :3].min(0).tolist(), max=V[:, :3].max(0).tolist())
+        V = A(V, np.float32); I = A(I, np.uint16); assert len(V) < 65535; parts = [V[:, :3], V[:, 3:6], V[:, 6:9], V[:, 9:11], V[:, 11:], I]; views, off, raw = [], 0, b''
+        for i, q in enumerate(parts): b = q.tobytes(); views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == 5 else 34962}); b += b'\0' * (-len(b) % 4); raw += b; off += len(b)
+        acc = [{'bufferView': i, 'componentType': 5126, 'count': len(V), 'type': t} for i, t in enumerate(('VEC3', 'VEC3', 'VEC3', 'VEC2', 'VEC2'))] + [{'bufferView': 5, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}]; acc[0].update(min=V[:, :3].min(0).tolist(), max=V[:, :3].max(0).tolist())
         j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [{'name': 'Paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}],
-             'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2, 'TEXCOORD_0': 3}, 'indices': 4, 'material': 0}]}], 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': off}]}
+             'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2, 'TEXCOORD_0': 3, 'TEXCOORD_1': 4}, 'indices': 5, 'material': 0}]}], 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': off}]}
         js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
         with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + off) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', off, b'BIN\0') + raw)
         print(f'{name}: {len(I) // 3} triangles, {len(V)} vertices, box {V[:, :3].min(0).round(3)} {V[:, :3].max(0).round(3)}')
     def normals(self):
-        keep = [i for i, t in enumerate(self.tris) if np.linalg.norm(np.cross(np.subtract(t[0][1], t[0][0]), np.subtract(t[0][2], t[0][0]))) > 1e-10]; self.tris = [self.tris[i] for i in keep]; self.cols = [self.cols[i] for i in keep]
+        keep = [i for i, t in enumerate(self.tris) if np.linalg.norm(np.cross(np.subtract(t[0][1], t[0][0]), np.subtract(t[0][2], t[0][0]))) > 1e-10]; self.tris = [self.tris[i] for i in keep]; self.cols = [self.cols[i] for i in keep]; self.uv2 = [self.uv2[i] for i in keep]
         F = [np.cross(np.subtract(p[1], p[0]), np.subtract(p[2], p[0])) for p, *_ in self.tris]; U = [f / np.linalg.norm(f) for f in F]; near = {}; key = lambda p: tuple(np.round(A(p) * 1e4).astype(int)); out = []
         for i, t in enumerate(self.tris):
             for p in t[0]: near.setdefault(key(p), set()).add(i)
@@ -114,21 +129,21 @@ def ladder():
     for s in (-1, 1):
         m.beam((s * X, 0, 0), (s * X, L, 0), W, H, segs=7, bev=0, wob=.004)
         for y in (.13, 4.16, 8.36): m.band((s * X, y, 0), .118, H, .09 if y < 1 else .13)
-        hook = [(s * X, L - .32, -.075), (s * X, L + .285, -.27), (s * X, L + .22, -.52), (s * X, L - .02, -.66)]; m.tube(hook, [.030, .036, .032, .026], 4, IRON, tip=.15)
+        hook = [(s * X, L - .32, -.075), (s * X, L + .10, -.13), (s * X, L + .235, -.23), (s * X, L + .272, -.36), (s * X, L + .22, -.49), (s * X, L - .02, -.645)]; m.tube(hook, [.030, .036, .036, .034, .030, .024], 5, HOOK, tip=.15)
     m.beam((-.48, L - .06, 0), (.48, L - .06, 0), .16, .12, up=(0, 1, 0), bev=0, tone=OAK2)
     for i in range(31):
         y = .35 + .4 * i; j = m.rnd.uniform(.9, 1.08); r = .035
         ring = lambda x, q: [(x, y + q * math.sin(a), q * math.cos(a)) for a in [math.pi / 2 * (k + .5) for k in range(5)]]       # square stick with eased edges, worn in the middle
         rows = [ring(-X + .03, r * 1.25), ring(0, r * 1.16), ring(X - .03, r * 1.25)]; pl = i * 7 % 10
-        base = lambda p: (.62 if abs(p[0]) > .3 else 1.06) * j; m.c = lambda p, b=base: tuple(v * d * b(p) for v, d in zip(OAK, dirt(p))); m.tile = WOOD
-        m.grid(rows, [[((pl + .1 + .2 * k) / 10, v) for k in range(5)] for v in (.03 * (i % 5), .35, .7)], 100, False)
+        base = lambda p: (.86 if abs(p[0]) > .3 else 1.30) * j; m.mat = (f'rung{i % 2}', lambda u, v, a=.03 * (i % 5), f=i % 4 > 1: ((lambda t: 1 - t if f else t)(.004 + .992 * (v - a) / (.7 - a)), (u * 10 - pl - .1) / .8)); m.c = lambda p, b=base: tuple(v * d * b(p) for v, d in zip(OAK, dirt(p))); m.tile = WOOD
+        m.grid(rows, [[((pl + .1 + .2 * k) / 10, v) for k in range(5)] for v in (.03 * (i % 5), .015 * (i % 5) + .35, .7)], 100, False); m.mat = None
         for s in (-1, 1):                                  # rope, three strands side by side: one full turn climbing round the pole and a second pass that makes the crosses
-            x, z, t = W / 2 + .006, H / 2 + .006, .024; f = m.rnd.uniform(.85, 1.08); m.c, m.tile = m.shade(tuple(v * f for v in ROPE)), WOOD; lo, hi = y - .058, y + .058; pl = m.rnd.randrange(7)
+            x, z, t = W / 2 + .006, H / 2 + .006, .024; f = m.rnd.uniform(.85, 1.08); m.c, m.tile = m.shade(tuple(v * f for v in ROPE)), WOOD; m.mat = ('rope', lambda u, v: (v, (u * 10 - pl + .02) / 3.04)); lo, hi = y - .058, y + .058; pl = m.rnd.randrange(7)
             def strap(a, b, crease=100):
                 P = [(s * X + p[0], p[1] + d, p[2]) for p, d in ((a, -t), (b, -t), (b, t), (a, t))]; v = m.rnd.random() * .6; ua, ub = (pl - .02) / 10, (pl + 3.02) / 10; m.poly(P, [(ua, v), (ua, v + .3), (ub, v + .3), (ub, v)], crease)
             strap((-x, lo, z), (x, hi, z)); strap((x, hi, z), (x, hi, -z)); strap((x, hi, -z), (-x, lo, -z)); strap((-x, lo, -z), (-x, lo, z))
-            strap((-x, hi, z + .003), (x, lo, z + .003), 10); strap((x, lo, -z - .003), (-x, hi, -z - .003), 10)
-    m.ao(.22, 32, .5); return m
+            strap((-x, hi, z + .003), (x, lo, z + .003), 10); strap((x, lo, -z - .003), (-x, hi, -z - .003), 10); m.mat = None
+    m.ao(.22, 32, .32); return m
 
 def wheel(m, cx, cz, r=.365, w=.12, side=1):
     """spoked wheel, axis x: nave with two iron hoops, 12 spokes, thick felloes, linchpin"""
@@ -142,7 +157,7 @@ def wheel(m, cx, cz, r=.365, w=.12, side=1):
             n = len(m.tris); m.poly(q, [((pl + .1) / 10, v), ((pl + .1) / 10, v + .2), ((pl + .9) / 10, v + .2), ((pl + .9) / 10, v)], 30); m.cols[n:] = [(ce[0], ce[1], ce[2]), (ce[0], ce[2], ce[3])]
     for k in range(12): a = 2 * math.pi * (k + .5) / 12; m.beam(pt(0, .07, a), pt(0, ri + .01, a), .042, .034, up=(1, 0, 0), bev=0, caps=(0, 0), tone=OAK)
     def nave(prof, tone, tile, n=10):
-        m.c, m.tile = m.shade(tone), tile; R = [[pt(x, q, 2 * math.pi * k / n) for k in range(n + 1)] for x, q in prof]; m.grid(R, [[(.5 + .04 * k, .1 + i * .12) for k in range(n + 1)] for i in range(len(prof))] if tile == PLAIN else [[(.31 + .008 * k, i * .1) for k in range(n + 1)] for i in range(len(prof))], 35, True)
+        m.c, m.tile = m.shade(tone), tile; R = [[pt(x, q, 2 * math.pi * k / n) for k in range(n + 1)] for x, q in prof]; m.mat = ('hook', lambda u, v: ((u - .5) * 1.6, v)) if tile == PLAIN else None; m.grid(R, [[(.5 + .04 * k, .1 + i * .12) for k in range(n + 1)] for i in range(len(prof))] if tile == PLAIN else [[(.31 + .008 * k, i * .1) for k in range(n + 1)] for i in range(len(prof))], 35, True); m.mat = None
     nave([(-.10, .0), (-.10, .062), (-.05, .088), (.05, .088), (.115, .06), (.115, .036)], OAK, WOOD)
     for s, q in ((-1, .079), (1, .079)): x = s * .07; nave([(x - .016, q - .012), (x - .014, q + .008), (x + .014, q + .008), (x + .016, q - .012)], IRON, PLAIN)
 
@@ -175,7 +190,7 @@ def ladder_cart():
     for i in range(9): prof += [(-.215 + i * .05, .098), (-.19 + i * .05, .118)]
     prof += [(.235, .098), (.24, .086)]
     for i in range(len(prof) - 1):
-        f = lambda q: tuple(v * (.45 if q < .1 else 1) for v in ROPE); a, b = prof[i], prof[i + 1]; n = len(m.tris); m.c, m.tile = ROPE, PLAIN; m.grid([ring(*a), ring(*b)], None, 60, True); base = A([a[0], b[0]])
+        f = lambda q: tuple(v * (.45 if q < .1 else 1) for v in ROPE); a, b = prof[i], prof[i + 1]; n = len(m.tris); m.c, m.tile = ROPE, WOOD; h = .5 if a[1] > .1 else 0; m.mat = ('rope', lambda u, v, h=h: (u * 8.5, .333 * (h + v / 2))); m.grid([ring(*a), ring(*b)], [[(k / 100, v) for k in range(11)] for v in (0, 1)], 60, True); m.mat = None; base = A([a[0], b[0]])
         for t in range(n, len(m.tris)): m.cols[t] = tuple(tuple(v * d for v, d in zip(f(a[1] if abs(p[0] - a[0]) < 1e-6 else b[1]), m.dirt(p))) for p in m.tris[t][0])
     for s in (-1, 1):                                      # hand bars through the drum
         for a in (.5, 2.07): c, q = math.cos(a), math.sin(a); m.beam((s * .42, y - .30 * c, z - .30 * q), (s * .42, y + .30 * c, z + .30 * q), .036, .036, up=(1, 0, 0), bev=0, tone=END)
