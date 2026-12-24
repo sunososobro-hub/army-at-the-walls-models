@@ -18,4 +18,4 @@ The game also takes `base/textures/ground`, `surface` and `skin` from the same c
 
 Look before releasing: `https://dev.cloudball-3uy.pages.dev/play.html?lib=main` (newest here) or `?lib=<commit>`; `?lib=0` = built-in.
 
-Shapes: CC BY 4.0, credit "cloudball (https://github.com/sunososobro-hub/cloudball)". No team names, logos or songs here.
+Shapes: CC0. No team names, logos or songs here.

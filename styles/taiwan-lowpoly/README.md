@@ -46,4 +46,4 @@
 - `<name>_mid.glb` and `<name>_far.glb` are lower-detail versions; the game switches at about 30 m and 80 m
 - Colours are standard glTF, so they look right in Blender and in three.js with sRGB output. The copies inside the Yunlian Temple repo hold unconverted numbers; the game converts them when it loads
 - Static, no animations. Original work: drawn by the game's code, or remodelled from it in Blender
-- CC BY 4.0, credit "Yunlian Temple by sunososobro-hub"
+- CC0 1.0, no credit needed

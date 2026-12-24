@@ -1,5 +1,9 @@
 # meshmoor 零件工廠
 
+**放心下載，不用擔心。** 全部是 CC0：可以商用、可以改、可以轉傳，不用問，也不用標名字。想標的話，寫 meshmoor 就好。
+
+*Free for anything: CC0. Commercial use, changes and re-sharing are all fine. No need to ask or credit; "meshmoor" is welcome if you want to.*
+
 ![零件樹：先分題材，再分低模或寫實，再分種類](docs/tree.svg)
 
 ## 模型長這樣（點開看照片）
@@ -65,7 +69,7 @@ Run `python3 tools/catalog.py --update` after adding or changing models, then pu
 
 ### Use the models in another project
 
-Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project and credit what `credit` says. Address: `https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/<path>/<file>`. A commit never changes, so your project keeps looking the same.
+Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project. No credit needed. Address: `https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/<path>/<file>`. A commit never changes, so your project keeps looking the same.
 
 `version.json` in the root is read only by an older live build of Army at the Walls. Leave it until that build is replaced.
 
@@ -73,4 +77,4 @@ Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project
 
 ## License
 
-CC BY 4.0, credit "Army at the Walls by sunososobro-hub" (for `styles/taiwan-*`: "Yunlian Temple by sunososobro-hub"), except files marked CC0 in `base/README.md`, `styles/modern-realistic/README.md` and the `SOURCES*.json` files. For cloudball's grass and dirt textures credit "cloudball (https://github.com/sunososobro-hub/cloudball)".
+[CC0 1.0](LICENSE), the whole repository since 2026-12-24 (earlier commits said CC BY 4.0; the owner releases those files under CC0 too). Where the CC0 sources we built on came from: `base/README.md`, `styles/modern-realistic/README.md` and the `SOURCES*.json` files.

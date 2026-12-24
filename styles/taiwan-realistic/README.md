@@ -7,6 +7,6 @@
 - `<name>_mid.glb` is a lower-detail version with smaller textures
 - Colours are standard glTF, so they look right in Blender and in three.js with sRGB output. The copies inside the Yunlian Temple repo hold unconverted numbers; the game converts them when it loads
 - Static, no animations. Original work: drawn by the game's code, or remodelled from it in Blender
-- CC BY 4.0, credit "Yunlian Temple by sunososobro-hub"
+- CC0 1.0, no credit needed
 
 雲蓮寺正在用：`jinlu_furnace`、`incense_burner`、`carved_dragon_slab`、`dragon_column`、`dragon_column_left`、`lotus_throne`、`ridge_dragons`（含 `_mid`）。檔名、尺寸、原點、方向不要改；近、中兩個版本要一起改。石獅和石燈籠寺廟用的是 `taiwan-lowpoly` 的版本。

@@ -2,7 +2,7 @@
 
 ![preview](../../../docs/preview-nature.jpg)
 
-公尺、+y 朝上、底部 y = 0。清單、面數、尺寸看 `index.json`。授權 CC BY 4.0，credit「Army at the Walls by sunososobro-hub」。
+公尺、+y 朝上、底部 y = 0。清單、面數、尺寸看 `index.json`。授權 CC0，不用標名字。
 
 ## 枯草 `dry_grass_*`
 
