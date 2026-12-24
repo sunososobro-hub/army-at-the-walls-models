@@ -2,7 +2,7 @@
 Fixed by the game: point at +z, origin at half length, outer boxes .05 x .05 x 1.3 and .03 x .03 x .95; the game stretches nothing but shrinks stuck ones to .6.
 A stuck arrow is buried to its middle, so the tail (feathers, nock, thread) is what the player sees up close: detail and texels go there.
 Shape: Han arrows from the Juyan forts had a three-edged head, a bamboo shaft lacquered and bound with thread at both ends, and three feathers
-(from memory, not checked: 推測). Sizes are about 1.6 x life because the game's are.
+(from memory, not checked: 推測). Sizes are about 1.6 x life because the game's are; the shaft is a little stout so that a volley still reads from afar.
 The game paints both in ONE flat colour today; the picture inside arrow_near.glb shows once the game uses it.
   python3 tools/siege/arrows.py      rebuilds both glb files in games/army-at-the-walls/mods"""
 import json, math, os, struct, sys
@@ -30,7 +30,7 @@ def picture():
     # feather: quill at the bottom row, barbs swept back to the tail, grey-brown goose with darker bars, a few splits
     h = 88; yy, xx = np.mgrid[0:h, 0:W].astype(np.float32); k = 1 - yy / (h - 1); q = xx + k * 46
     line = noise(1, W + 64, 1.1, .1)[0]; b = line[np.clip(q.astype(int), 0, W + 63)][..., None]; bar = .5 + .5 * np.sin(q / W * 2 * math.pi * 5.5 + .6)[..., None]
-    f = rgb(150, 141, 126) * (1 - .34 * bar ** 2) * (1 + .10 * b) * (1 + .06 * noise(h, W, 20, 12)[..., None]); f *= (.80 + .26 * k)[..., None]
+    f = rgb(184, 174, 156) * (1 - .34 * bar ** 2) * (1 + .10 * b) * (1 + .06 * noise(h, W, 20, 12)[..., None]); f *= (.80 + .26 * k)[..., None]
     split = np.zeros((h, W, 1), np.float32)
     for c, dp in ((120, .5), (262, .7), (401, .45)): split = np.maximum(split, (np.exp(-((q - c - 23) / 1.6) ** 2) * (k > 1 - dp))[..., None])
     f *= 1 - .5 * split; f[k < .07] = rgb(120, 100, 70); im[100:188] = f
@@ -45,12 +45,12 @@ def tube(m, rings, n, uv, turn=0):
     m.grid(P, [[uv(k, i) for k in range(n + 1)] for i in range(len(rings))], 50, True); return P
 
 def near():
-    m = Mesh(); L = .65; r = .0105; R = span(.05); n = 6; turn = FIN[0]; neck = .52
-    sh = [(r * .8, -L), (r * 1.18, -L + .012), (r, -L + .09), (r, neck - .10), (r * 1.22, neck)]
+    m = Mesh(); L = .65; r = .0138; R = span(.05); n = 6; turn = FIN[0]; neck = .52
+    sh = [(r * .8, -L), (r * 1.12, -L + .012), (r, -L + .09), (r, neck - .10), (r * 1.12, neck)]
     P = tube(m, sh, n, lambda k, i: ((sh[i][1] + L) / (neck + L) * .994 + .003, (4 + 90 * k / n) / H), turn)
     m.poly([P[0][k] for k in range(n)][::-1], [(.004, .1)] * n, 20)
     # three-edged head: edges in line with the feathers, hollow faces between
-    e, c = .021, .0095; hd = [([r * 1.2] * n, neck - .001), ([e, c] * 3, neck + .022), ([e * .72, c * .82] * 3, neck + .078), ([.0004] * n, L)]
+    e, c = .0245, .0125; hd = [([r * 1.1] * n, neck - .001), ([e, c] * 3, neck + .022), ([e * .72, c * .82] * 3, neck + .078), ([.0004] * n, L)]
     tube(m, hd, n, lambda k, i: (.02 + .96 * (hd[i][1] - neck) / (L - neck), (194 + 58 * (k % 2)) / H), turn)
     # feathers: both sides, low at the front, full height near the back, cut at a slant
     z0, z1 = -L + .070, -L + .295; out = [(0, z0), (.93, z0 - .022), (1, z0 + .035), (.62, z0 + .150), (0, z1)]
@@ -60,8 +60,8 @@ def near():
     return m
 
 def far():
-    m = Mesh(); L = .475; r = .0068; R = span(.03); n = 3; turn = FIN[0] + math.pi / 3; neck = .375
-    zero = lambda k, i: (k / n, i); tube(m, [(r, -L), (r, neck)], n, zero, turn); P = tube(m, [(.0135, neck), (.0002, L)], n, zero, FIN[0])
+    m = Mesh(); L = .475; r = .0088; R = span(.03); n = 3; turn = FIN[0] + math.pi / 3; neck = .375
+    zero = lambda k, i: (k / n, i); tube(m, [(r, -L), (r, neck)], n, zero, turn); P = tube(m, [(.0158, neck), (.0002, L)], n, zero, FIN[0])
     m.poly([P[0][k] for k in range(n)][::-1], None, 20)
     for a in FIN:
         q = [pt(r * .4, a, -L + .20), pt(R, a, -L), pt(r * .4, a, -L)]; s = (-math.sin(a), math.cos(a), 0)
