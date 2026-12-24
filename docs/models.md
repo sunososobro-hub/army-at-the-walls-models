@@ -26,7 +26,7 @@ Known limits (v1): civilians' hats are part of `head`, so hair can poke through 
 
 Built on the MakeHuman base mesh (CC0 1.0), same 15-bone rig; sources in `SOURCES.json` and `SOURCES_kit.json`.
 
-- `wei_spear.glb`: Wei spearman with Idle, Walk, Run, Fear. Face shapes are morph targets, beards are separate meshes (`beard_*`), skin uses material `MHSkin`; keep these names and `scene.extras.faces` / `.beards`
+- `wei_spear.glb`: Wei spearman with Idle, Walk, Run, Fear. Face shapes are morph targets, beards are separate meshes (`beard_*`), skin uses material `MHSkin`; keep these names and `scene.extras.faces` / `.beards`. Armour, helmet, spear and cloth are made by `tools/siege/spearman.py`
 - `wei_sword.glb`, `civ_*.glb`: sword-and-shield soldier and four civilians, sharing `tex/`
 - `army_armor.glb`, `army_cloth.glb`: soldiers shared by both armies. Robe (material `Cloth`) is neutral, tint it per army. Hand items are separate meshes `w_*` (show only what you need). Clips are prefixed: `xb_` crossbow, `bw_` bow, `st_` stone, `sp_` spear, `sw_` sword and shield, `em_` empty hands; all original, no Mixamo
 - [`nature/`](../styles/three-kingdoms-realistic/nature/README.md): 5 dry grass clumps and 3 rocks, each with `_mid` and `_far`; the ground textures that go with them (mud, dry grass, gravel, cliff rock) are in `base/textures/ground/`
