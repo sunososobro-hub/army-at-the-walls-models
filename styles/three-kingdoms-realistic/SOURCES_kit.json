@@ -465,6 +465,18 @@
    "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/nose/nose-scale-horiz-decr.target",
    "bytes": 5074,
    "sha256": "1227e6f513d202585e40045fe4234778597bb591ac492e7f9313347cd9a9f2ec"
+  },
+  {
+   "file": "makehuman/data/targets/macrodetails/universal-female-old-averagemuscle-maxweight.target",
+   "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/macrodetails/universal-female-old-averagemuscle-maxweight.target",
+   "bytes": 157586,
+   "sha256": "c7ff884ece15a4ea161bf9843c9668261e486135aa4c408ecc88dd7e5bc366b2"
+  },
+  {
+   "file": "makehuman/data/targets/macrodetails/universal-female-old-minmuscle-maxweight.target",
+   "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/macrodetails/universal-female-old-minmuscle-maxweight.target",
+   "bytes": 197647,
+   "sha256": "788850da7e8e75f74f37003a91473270d84a6e599b5851ed7a6fecafff8fdbd8"
   }
  ]
 }

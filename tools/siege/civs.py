@@ -222,14 +222,6 @@ def ribbon(hv, hf, pts, width, lift, seg, end=0., axis=None):
     V, N = Pt.reshape(-1, 3), N.reshape(-1, 3); bad = (np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]]) * N[f].sum(1)).sum(1) < 0; f[bad] = f[bad][:, ::-1]; v = np.array([0, .04, .3, .7, .96, 1]); return V, f, rect('collar', np.tile(np.linspace(0, 1, k), r), np.repeat(v, k)), N
 
 # ---------------------------------------------------------------- putting a person together
-piece_w = b.piece_w
-def skirt_w(p, V):
-    """long skirts: a wide, soft change from one leg to the other, so the front does not fold into itself"""
-    if p.get('bone') != 'longskirt': return piece_w(p, V)
-    B = {n: i for i, n in enumerate(m.BONES)}; w = np.zeros((len(V), 15)); y = V[:, 1]; k = .80 * b.smooth(0, .70, np.clip((.97 - y) / .45, 0, 1)); r = .5 + .5 * np.tanh(V[:, 0] / .16); s_ = .60 * b.smooth(.56, .22, y); c = b.smooth(.93, 1.10, y)
-    for sd, f in (('R', r), ('L', 1 - r)): w[:, B['Thigh.' + sd]] = k * f * (1 - s_); w[:, B['Shin.' + sd]] = k * f * s_
-    w[:, 1] = c * (1 - k); w[:, 0] = (1 - c) * (1 - k); return w
-b.piece_w = skirt_w
 AT = [(('longskirt', 'longrobe'), 'long'), (('jhem', 'skirt'), 'short'), (('trouser',), 'trouser'), (('wrap', 'garter'), 'wrap'), (('shoe', 'sole'), 'shoe'), (('hair', 'topknot', 'lowbun'), 'hair'), (('headroll',), 'wool'), (('staff', 'cane'), 'wood')]
 def place(tag, name):
     if tag.endswith('_pin') : return 'wood'
