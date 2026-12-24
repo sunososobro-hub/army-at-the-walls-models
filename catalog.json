@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
+   "ref": "83b8b3a11c0b96dfb96e3387a5cec507b34b9829",
    "license": "see base/README.md (CC0 or CC BY 4.0 per file)",
    "credit": "cloudball (https://github.com/sunososobro-hub/cloudball)",
    "list": "README.md",
-   "size_mb": 9.0,
+   "size_mb": 23.0,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -29,11 +29,11 @@
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms-realistic",
-   "ref": "69e50d98b95a772b893795042e4e36e347b11ed4",
+   "ref": "83b8b3a11c0b96dfb96e3387a5cec507b34b9829",
    "license": "CC BY 4.0",
    "credit": "Army at the Walls by sunososobro-hub",
-   "size_mb": 16.4,
-   "models": 27
+   "size_mb": 17.4,
+   "models": 51
   },
   "taiwan-lowpoly": {
    "name_zh": "台灣低模",
