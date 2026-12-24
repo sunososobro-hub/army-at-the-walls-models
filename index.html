@@ -19,6 +19,8 @@ let man,group,mixers=[],run=0;
 const center=()=>{const b=new THREE.Box3().setFromObject(group),c=b.getCenter(new THREE.Vector3()),r=Math.max(.1,b.getSize(new THREE.Vector3()).length()/2);C.near=r/50;C.far=r*30;C.position.set(c.x+r*1.6,c.y+r,c.z+r*2.6);C.updateProjectionMatrix();O.target.copy(c);O.update()};
 async function showWorld(){const my=++run,it=world.categories[$('cat').value].items[$('who').value];$('msg').textContent='載入中…';
  try{const g=await load(it.url);if(my!==run)return;if(group)S.remove(group);mixers=[];group=new THREE.Group();group.add(g.scene);S.add(group);center();
+  const A=$('anim'),want=A.value,an=g.animations;A.hidden=!an.length;A.length=0;for(const a of an)opt(A,a.name);if(an.length){const c=an.find(a=>a.name===want)||an[0];A.value=c.name;const m=new THREE.AnimationMixer(g.scene);m.clipAction(c).reset().play();mixers.push(m)}
+  g.scene.traverse(o=>{o.frustumCulled=false});
   $('msg').textContent=it.tris+' 面・'+it.size.join(' × ')+' m'}catch(e){if(my===run)$('msg').textContent='載入失敗，請重新整理'}}
 async function show(){const my=++run,who=$('who').value,c=man.characters[who],hw=$('head').value;$('msg').textContent='載入中…';
  const parts=Object.entries(c).filter(([k])=>k!=='head_bare'&&!(hw&&(k==='head'||k==='helmet'))).map(([,u])=>u);
@@ -37,6 +39,6 @@ Promise.all(['styles/three-kingdoms-lowpoly/manifest.json','styles/taiwan-lowpol
  ws.forEach((w,i)=>{const dir=['taiwan-lowpoly','taiwan-realistic'][i];for(const [k,c] of Object.entries(w.categories)){for(const it of Object.values(c.items))it.url=new URL('styles/'+dir+'/'+it.file,location.href).href;world.categories[dir+'/'+k]={zh:c.zh+(i?'・精細':''),items:c.items}}});
  opt($('cat'),'','人物');for(const [k,c] of Object.entries(world.categories))opt($('cat'),k,c.zh+'（'+Object.keys(c.items).length+'）');
  opt($('head'),'','原本的頭');for(const k in m.headwear)opt($('head'),k,NAMES[k]);
- $('who').onchange=()=>{if($('cat').value)return showWorld();const r=$('who').value==='recruit';$('head').hidden=!r;if(!r)$('head').value='';show()};$('head').onchange=$('anim').onchange=show;$('cat').onchange=pickCat;pickCat()});
+ $('who').onchange=()=>{if($('cat').value)return showWorld();const r=$('who').value==='recruit';$('head').hidden=!r;if(!r)$('head').value='';show()};$('head').onchange=show;$('anim').onchange=()=>$('cat').value?showWorld():show();$('cat').onchange=pickCat;pickCat()});
 const clk=new THREE.Clock();R.setAnimationLoop(()=>{const d=clk.getDelta();for(const m of mixers)m.update(d);R.render(S,C)});
 </script>
