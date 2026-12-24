@@ -109,7 +109,7 @@ def sword():
 
 def shield():
     k = Kit(); X, Y0, Y1, HW = -.062, -.2775, .4815, .2245; H = Y1 - Y0; cy = .102
-    half = [(0, .14), (0, .34), (0, .54), (0, .74), (.006, .90), (.022, .975), (.06, .995), (.14, .988), (.22, .981), (.30, .974), (.38, .971), (.46, .973), (.54, .978), (.62, .987), (.735, 1.0), (.775, .985), (.803, .93), (.826, .84), (.85, .74), (.878, .655), (.91, .60), (.945, .555), (.972, .50), (.99, .41), (1.0, .25), (1.0, .09)]   # half width up the side: square foot, faint waist, double shoulder
+    half = [(0, .05), (0, .26), (0, .50), (0, .74), (.006, .90), (.022, .975), (.06, .995), (.14, .988), (.22, .981), (.30, .974), (.38, .971), (.46, .973), (.54, .978), (.62, .987), (.735, 1.0), (.775, .985), (.803, .93), (.826, .84), (.85, .74), (.878, .655), (.91, .60), (.945, .555), (.972, .50), (.99, .41), (1.0, .25), (1.0, .09)]   # half width up the side: square foot, faint waist, double shoulder
     out = [(X + w * HW, Y0 + v * H) for v, w in half]; out += [(2 * X - x, y) for x, y in out[::-1]]; n = len(out); out = np.array(out)   # counter-clockwise seen from the front
     d = np.roll(out, -1, 0) - np.roll(out, 1, 0); nrm = np.stack([d[:, 1], -d[:, 0]], 1); nrm /= np.linalg.norm(nrm, axis=1)[:, None]
     zf = lambda x, y: .3270 - .043 * abs((x - X) / HW) ** 1.7 - .006 * ((y - cy) / (H / 2)) ** 2      # the face bows forward: water runs off, arrows glance
