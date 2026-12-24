@@ -161,18 +161,18 @@ def hand(path):
         for i, wide in ((1, .0045), (2, .0036)):
             dr = uni(uni(J[i] - J[i - 1]) + uni(J[i + 1] - J[i])); s = (R - J[i]) @ dr; up = uni(np.cross(dr, ax)); up = up * (1 if f == 1 or up @ back > 0 else -1)
             if f == 1: up = -up if (NR[(own == 1) & (np.abs(s) < .004)] @ up * ((R - J[i])[(own == 1) & (np.abs(s) < .004)] @ up)).sum() < 0 else up
-            top = step(.15, .75, NR @ up) * m; d += top * bump(s, 0, wide) * (.0011 if i == 1 else .0006); red += top * bump(s, 0, wide * 1.5) * .8                      # bony joint
-            for c in (-.0042, -.0012, .0018): cr = top * bump(s, c + .0006 * np.sin(f * 2.1 + i), .00055); d -= cr * .00035; dark += cr * .35                             # skin folds on the joint
+            top = step(.15, .75, NR @ up) * m; d += top * bump(s, 0, wide) * (.0013 if i == 1 else .0007); red += top * bump(s, 0, wide * 1.5) * .8                      # bony joint
+            for c in (-.0042, -.0012, .0018): cr = top * bump(s, c + .0006 * np.sin(f * 2.1 + i), .00055); d -= cr * .00035; dark += cr * .6                             # skin folds on the joint
             low = step(-.05, -.6, NR @ up) * m; cr = low * bump(s, 0, .0009); d -= cr * .0007; dark += cr * .7                                                            # crease on the inside
         dr = uni(J[3] - J[2]); L = np.linalg.norm(J[3] - J[2]); s = (R - J[2]) @ dr / L; side = uni(np.cross(back if f > 1 else ax_n(R, NR, own, J, dr), dr)); up = uni(np.cross(dr, side)); la = (R - J[2]) @ side; r = .0072 if f == 1 else .0052 if f == 5 else .0060
         e = ((np.abs(la) / r) ** 3.2 + (np.abs(s - .77) / .30) ** 3.2) ** (1 / 3.2); face = step(.05, .35, NR @ up) * (own == f)
-        nail = np.maximum(nail, step(1.0, .90, e) * face); rim = bump(e, 1.03, .07) * face; d -= rim * .0005; dark += rim * .6; red += (own == f) * step(.55, 1, s) * .45
+        nail = np.maximum(nail, step(1.0, .90, e) * face); rim = bump(e, 1.03, .07) * face; d -= rim * .0005; dark += rim * .9; red += (own == f) * step(.55, 1, s) * .45
     for f, top, w in ((2, .0013, .0052), (3, .0018, .0054), (4, .0013, .0050), (5, .0011, .0046)):                                                                        # knuckle heads and the tendons behind them
         K = loc[f][0]; x = R - K; s = x @ -axis; la = x[:, 0]; g = step(.2, .7, bk); kn = np.exp(-(la / w) ** 2 - ((s + .001) / .0062) ** 2) * g; d += kn * top; red += kn * .75
-        base = B['wrist'][1] + [(-.004, 0, .004, .008)[f - 2], 0, 0]; t = np.clip(alongH / .1, 0, 1); cx = base[0] + (K[0] - base[0]) * t; ten = bump(R[:, 0], cx, .0021) * step(.030, .06, alongH) * step(.103, .092, alongH) * g; d += ten * .0010
-        if f < 5: v = (K[0] + loc[f + 1][0][0]) / 2; va = np.exp(-((R[:, 0] - v) / .0034) ** 2 - ((s + .000) / .010) ** 2) * g; d -= va * .0010; dark += va * .22
+        base = B['wrist'][1] + [(-.004, 0, .004, .008)[f - 2], 0, 0]; t = np.clip(alongH / .1, 0, 1); cx = base[0] + (K[0] - base[0]) * t; ten = bump(R[:, 0], cx, .0021) * step(.030, .06, alongH) * step(.103, .092, alongH) * g; d += ten * .0014
+        if f < 5: v = (K[0] + loc[f + 1][0][0]) / 2; va = np.exp(-((R[:, 0] - v) / .0034) ** 2 - ((s + .000) / .010) ** 2) * g; d -= va * .0014; dark += va * .30
     for x0, w0, ph, a, b in ((.012, .006, .5, .02, .085), (-.012, .005, 2.2, .025, .08)):                                                                                # two veins
-        cx = B['wrist'][1][0] + x0 + w0 * np.sin(alongH * 75 + ph) * .5; ve = bump(R[:, 0], cx, .0013) * step(a, a + .012, alongH) * step(b, b - .015, alongH) * step(.4, .8, bk); d += ve * .0006
+        cx = B['wrist'][1][0] + x0 + w0 * np.sin(alongH * 75 + ph) * .5; ve = bump(R[:, 0], cx, .0013) * step(a, a + .012, alongH) * step(b, b - .015, alongH) * step(.4, .8, bk); d += ve * .0009; dark += ve * .10
     for c0, k0 in ((.082, -.25), (.068, .45)): cr = step(-.35, -.7, bk) * bump(alongH - c0 - k0 * R[:, 0], 0, .0011) * (np.abs(R[:, 0]) < .036) * (own != 1); d -= cr * .0007; dark += cr * .5    # palm lines
     heel = np.exp(-((alongH - .030) / .020) ** 2 - ((R[:, 0] - B['wrist'][1][0] - .022) / .014) ** 2) * step(0, -.6, bk); d += heel * .0022                                                         # heel of the hand
     rng = np.random.default_rng(5); G = rng.normal(size=(24, 3)); grain = sum(np.sin(R @ (g / np.linalg.norm(g) * f0) + p0) for g, f0, p0 in zip(G, rng.uniform(250, 900, 24), rng.uniform(0, 6.3, 24))) / 24 ** .5
@@ -184,7 +184,7 @@ def hand(path):
     p, t = blender(H, I, 0, TRIS); n = normals(p, t); tr = cKDTree(H); dd, ii = tr.query(p, 10); w = np.exp(-(dd / .0006) ** 2) * np.clip((N[ii] * n[:, None]).sum(2), 1e-3, 1) ** 2 + 1e-9; w /= w.sum(1)[:, None]; g = lambda a: (a[ii] * w).sum(1); n = np.einsum('nk,nkj->nj', w, N[ii]); n /= np.linalg.norm(n, axis=1)[:, None]
     ao = shade(p, n, p, t, .03); red, dark, nail, grain, bk = map(g, (red, dark, nail, grain, bk))
     C = np.tile(lin('#c4936c'), (len(p), 1)); mix = lambda C, h, k: C + (lin(h) - C) * np.clip(k, 0, 1)[:, None]
-    C = mix(C, '#cfa184', step(-.2, -.8, bk) * .6); C = mix(C, '#b8714f', red * .55); C *= (1 + .07 * grain)[:, None]; C = mix(C, '#5c3420', dark); C = mix(C, '#d3ab8c', nail * .85)
+    C = mix(C, '#cfa184', step(-.2, -.8, bk) * .6); C = mix(C, '#b0654a', red * .6); C *= (1 + .11 * grain)[:, None]; C = mix(C, '#5c3420', dark); C = mix(C, '#d3ab8c', nail * .85)
     occ = np.clip(.16 + .84 * ao ** .85, 0, 1); C = C * np.stack([occ ** .85, occ, occ ** 1.1], 1); uv = (p[:, [0, 2]] - p[:, [0, 2]].min(0)) / np.ptp(p[:, [0, 2]], 0)
     write(path, 'fp_hand', p, n, uv, C, t)
 def ax_n(R, NR, own, J, dr):
@@ -214,16 +214,16 @@ def forearm(path):
             for j in range(w - 1): a = k + i * w + j; T.extend([(a, a + 1, a + w + 1), (a, a + w + 1, a + w)])
     def paint(lo, hi, shade=lambda a, y: 1.):
         lo, hi = lin(lo), lin(hi); return lambda A, Y, f: (lo + (hi - lo) * np.clip(f, 0, 1)[..., None]) * np.broadcast_to(shade(A, Y), A.shape)[..., None]
-    surf(sleeve, paint('#132246', '#4a72b8', lambda a, y: 1 - .55 * bump(y, .082, .018)), np.r_[-.5, -.44, -.39, -.35, -.31, -.27, np.linspace(-.232, .052, 10), .078])
+    surf(sleeve, paint('#132246', '#4a72b8', lambda a, y: 1 - .55 * bump(y, .082, .018)), np.r_[-.5, -.44, -.39, -.35, -.31, -.27, np.linspace(-.232, .052, 10), .084])
     hide = paint('#3b2616', '#6e4a2c', lambda a, y: (1 - .35 * bump(y, .125, .02) - .35 * bump(y, .325, .02) - .25 * bump(y, .225, .02)) * (1 - .3 * bump(np.cos(a - SEAM), 1, .06)))
     lip = lambda A, Y, f: np.broadcast_to(lin('#2a1a0f'), A.shape + (3,)).copy(); side = ring[1:]; side = np.r_[side, ring[0] + 2 * np.pi]                  # the hide stops at the lacing gap
-    surf(lambda a, y: (np.interp(y, [.070, .074], [.0015, .0050]), np.ones_like(a)), lip, [.070, .074], close=False, th=side)
+    surf(lambda a, y: (np.interp(y, [.070, .074], [-.0010, .0050]), np.ones_like(a)), lip, [.070, .074], close=False, th=side)
     surf(leather, hide, [.074, .090, .108, .170, .225, .285, .345, .386], close=False, th=side)
-    surf(lambda a, y: (np.interp(y, [.386, .390], [.0052, .0015]), np.ones_like(a)), lip, [.386, .390], close=False, th=side)
-    surf(lambda a, y: (.0012 + 0 * a, .3 + 0 * a), paint('#131f3d', '#22386b'), [.070, .390], close=False, th=np.r_[ring[0] - .25, ring[:2], ring[1] + .25])                                  # sleeve seen through the gap
+    surf(lambda a, y: (np.interp(y, [.386, .390], [.0052, .0002]), np.ones_like(a)), lip, [.386, .390], close=False, th=side)
+    surf(lambda a, y: (.0042 + 0 * a, .3 + 0 * a), paint('#131f3d', '#22386b'), [.070, .390], close=False, th=np.r_[ring[0] - .25, ring[:2], ring[1] + .25])                                  # sleeve seen through the gap
     for y in (.128, .322):                                                                                      # two straps drawn tight over it
         for ys, up in (((y - .014, y - .012), (.0002, .0026)), ((y - .012, y + .012), (.0026, .0026)), ((y + .012, y + .014), (.0026, .0002))): surf(lambda a, q, ys=ys, up=up: (leather(a, q)[0] + np.interp(q, ys, up), np.ones_like(a * q)), paint('#2c1b10', '#4a2f1b'), ys)
-    surf(cuff, paint('#14244a', '#4a72b8', lambda a, y: 1 - .6 * bump(y, .388, .012)), [.386, .400, .413, .427, .440])
+    surf(cuff, paint('#14244a', '#4a72b8', lambda a, y: 1 - .6 * bump(y, .388, .012)), [.374, .397, .412, .427, .440])
     hem = lambda th, y: (cuff(th, .440)[0] * np.interp(y, [.440, .446, .450], [1, .96, .62]), np.ones_like(th * y)); surf(hem, paint('#8f8468', '#b3a684'), [.440, .446, .450])      # linen edge
     k = n0(); m = SEG; inn = [((.0395 + .0016), .450, .30), (.0355, .434, .10)]                                                                         # turned-in lining, then the wrist that fills the hole
     for (r, y, g) in inn: V.append(np.stack([r * np.sin(ring), np.full(m, y), r * np.cos(ring)], 1)); N.append(np.stack([-np.sin(ring) * .5, np.full(m, .85), -np.cos(ring) * .5], 1)); C.append(np.tile(lin('#9a8c6c') * g, (m, 1))); U.append(np.stack([ring / 6.3, np.full(m, y + .5)], 1))
@@ -239,12 +239,12 @@ def forearm(path):
         for s in (-1, 1): q = p + sd * s * wide / 2; q[:, 1] /= ARM; V.append(q); nn = up + sd * s * .5; nn[:, 1] *= ARM; N.append(nn / np.linalg.norm(nn, axis=1)[:, None]); C.append(np.tile(lin(col), (len(p), 1))); U.append(np.zeros((len(p), 2)))
         m = len(p)
         for i in range(m - 1): T.extend([(k + i, k + i + 1, k + m + i + 1), (k + i, k + m + i + 1, k + m + i)])
-    ys = np.r_[.092, np.linspace(.152, .298, 6), .358]; h = .0075
+    ys = np.r_[.092, np.linspace(.152, .298, 6), .358]; h = .0068
     for a, b in list(zip(ys[1:-1], ys[2:-1])):
-        for s in (1, -1): strip([(SEAM - s * .30, a, .0058), (SEAM, (a + b) / 2, h + (.0008 if s > 0 else 0)), (SEAM + s * .30, b, .0058)], .0034, '#a8895a' if s > 0 else '#8a6e45')
+        for s in (1, -1): strip([(SEAM - s * .30, a, .0052), (SEAM, (a + b) / 2, h + (.0008 if s > 0 else 0)), (SEAM + s * .30, b, .0052)], .0034, '#a8895a' if s > 0 else '#8a6e45')
     for y in (.128, .322):                                                                                      # knots: two short tails and a lump on each strap
-        for a1, y1 in ((.42, -.030), (.30, -.040)): strip([(SEAM + .05, y, .0098), (SEAM + a1 * .6, y + y1 * .5, .0102), (SEAM + a1, y + y1, .0068)], .0060, '#5a3a22')
-        for q in (-1, 1): strip([(SEAM - .15, y + q * .006, .0082), (SEAM, y + q * .004, .0125), (SEAM + .15, y - q * .006, .0082)], .0085, '#4d311c')
+        for a1, y1 in ((.42, -.030), (.30, -.040)): strip([(SEAM + .05, y, .0088), (SEAM + a1 * .6, y + y1 * .5, .0080), (SEAM + a1, y + y1, .0056)], .0060, '#5a3a22')
+        for q in (-1, 1): strip([(SEAM - .15, y + q * .006, .0082), (SEAM, y + q * .004, .0102), (SEAM + .15, y - q * .006, .0082)], .0085, '#4d311c')
     V, N, C, U, T = np.concatenate(V), np.concatenate(N), np.concatenate(C), np.concatenate(U), np.array(T); g = np.cross((V[T[:, 1]] - V[T[:, 0]]) * [1, ARM, 1], (V[T[:, 2]] - V[T[:, 0]]) * [1, ARM, 1]); bad = (g * [1, 1 / ARM, 1] * N[T].sum(1)).sum(1) < 0; T[bad] = T[bad][:, ::-1]
     write(path, 'fp_forearm', V, N, U, np.clip(C, 0, 1), T)
 
