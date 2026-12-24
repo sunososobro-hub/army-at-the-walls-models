@@ -11,7 +11,7 @@ lerp = lambda a, b, t: tuple(x + (y - x) * t for x, y in zip(a, b))
 
 def tent():
     """round army tent, 8 poles: cloth sags between the poles, valance, open door with tied-back flaps, guy ropes. Radius 1, height 1."""
-    m = Mesh(); N, S = 8, 2; R, EAVE, WALL, TOP = .74, .8, .33, .93; off = math.pi / N
+    m = Mesh(); N, S = 8, 2; R, EAVE, WALL, TOP = .76, .82, .43, .94; off = math.pi / N
     def ring(r, y, sag, ysag=0):
         P = []
         for k in range(N * S + 1):
@@ -19,7 +19,7 @@ def tent():
             P.append(((r * (1 - sag * f)) * math.sin(a), y - ysag * f, (r * (1 - sag * f)) * math.cos(a)))
         return P
     chord = 1 - math.cos(math.pi / N)
-    roof = [ring(EAVE, WALL - .005, chord, .012), ring(.5, .53, chord + .06, .02), ring(.24, .745, chord + .05, .01), ring(.055, TOP, chord)]
+    roof = [ring(EAVE, WALL - .005, chord, .012), ring(.5, .6, chord + .06, .02), ring(.24, .775, chord + .05, .01), ring(.055, TOP, chord)]
     m.grid(roof, None, 24, True)
     m.poly(ring(.055, TOP, chord)[:-1], None, 20)
     val = [ring(EAVE + .006, WALL - .075, chord, -.022), roof[0]]; m.grid(val, None, 24, True); m.grid([val[0], ring(R, WALL - .03, chord)], None, 10, False, DARK)
