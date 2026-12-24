@@ -1,0 +1,4 @@
+{
+  "mobile":  { "nearK": 16, "enterM": 22, "midK": 60,  "farK": 150,  "fps": 40, "btnIn": 40, "fogK": 1 },
+  "desktop": { "nearK": 16, "enterM": 22, "midK": 300, "farK": 1200, "fps": 50, "fogK": 1 }
+}
