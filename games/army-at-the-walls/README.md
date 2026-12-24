@@ -15,9 +15,48 @@
   - `tree`、`tent`：高 1、半徑 1，遊戲再逐棵拉到實際大小；底部 y = 0。`roof_gable`、`roof_hip`：底面 1×1、高 1，同樣會被拉伸，UV 要保留。
   - `ram_near`／`ram_far`：衝車近看／遠看；`ram_beam`：撞木，單獨會前後擺，原點在懸吊點，撞頭朝 -z。
   - `millstone`：軸是 y。`war_drum`：軸是 y，遊戲會轉成橫的；鼓架不在檔案裡。
+  - `horse_leg_front`／`horse_leg_back`：馬的前腿、後腿，左右共用，由 `tools/siege/horse_legs.py` 產生。原點是擺動的轉軸，跟 `horse_leg` 同一點；`horse_leg` 是備用，不要刪。
   - `fp_hand`／`fp_forearm`：第一人稱的手和前臂，由 `tools/siege/arms.py` 產生。手改自 MakeHuman（CC0 1.0，來源同下面的 `SOURCES.json`），前臂自製；皮護臂是推測。
   - `tex/fp_hand.webp`、`tex/fp_forearm.webp`：這兩個的完整貼圖（1024，自製，畫法在 `tools/siege/arms_paint.py`）。遊戲現在只吃頂點色，貼圖要等遊戲接上才看得到：只用 `map`、關掉頂點色、`flipY=false`，不要兩個相乘。
 - `hero_xbow.glb`（在 `styles/three-kingdoms-realistic/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
+
+## 貼圖（A533）
+
+換圖＝用同一個檔名蓋掉，推上去，再改 `version.json`。跟遊戲自帶的一樣就不會重抓；同一組裡有一張載不到或壞掉，整組用遊戲自帶的。長寬相同、最大 2048、四邊要能無縫接。
+
+| 組 | 檔案 | 用在哪 |
+|---|---|---|
+| 地面 | `base/textures/ground/loess_scrub_c`、`loess_yard_c`、`loess_bank_c`、`loess_stony_n`、`loess_stony_r`、`loess_fine_n` | 城外大地、城內街道、壕溝、凹凸、粗糙度、第二層凹凸 |
+| 城牆 | `styles/three-kingdoms-realistic/tex/rammed_wall_{base,normal,rough}`、`wall_walk_base` | 牆身、牆頂走道 |
+| 土屋 | 同上 `mud_wall_base` | 房屋、垛口、門墩 |
+| 屋瓦 | 同上 `roof_tile_base` | 屋頂 |
+| 木頭 | `base/textures/surface/wood_planks_c` | 柵欄、望樓、壕橋、雲梯 |
+| 樹葉 | `base/textures/surface/foliage_c` | 樹冠 |
+| 旗布 | `styles/three-kingdoms-realistic/tex/cloth_wei_base`、`cloth_shu_base` | 魏旗、蜀旗的布紋（只取明暗，不改旗色） |
+
+來源：19 張都是 owner 自己用 Gemini 生的圖（`_n`、`_r`、`_normal`、`_rough` 由底色圖算出來），CC0。`loess_stony_c`、`loess_fine_c`、`loess_fine_r` 這款遊戲沒用到。
+
+## 音效（`sounds.json`，A534）
+
+加一個音效：音檔（mp3、ogg、wav、m4a）丟進這裡的 `sfx/`（只有這款用）或 `base/sfx/`（別款也能用），在 `sounds.json` 加一行，推上去，再改 `version.json`。
+
+`"用途": {"files": ["a.mp3", "b.mp3"], "vol": 0.8}`：`files` 多個就隨機挑一個；`vol` 0–1.5。單檔 3 MB、60 秒以內。
+
+| 用途 | 什麼時候響 | 現在 |
+|---|---|---|
+| `charge` | 蜀軍衝鋒的底聲，一直循環，人越多越大聲（要頭尾接得起來） | 有 |
+| `battle_start` | 擂鼓開戰那一刻 | 有 |
+| `parley_a`、`parley_b`、`parley_c` | 勸降三段喊話：靳詳、郝昭、郝昭「箭不識」 | 有 |
+| `hit_cry` | 附近有人中箭或中刀倒下 | 還沒有 |
+| `wall_climb` | 蜀兵登上城頭 | 還沒有 |
+| `gate_break` | 南門被撞破 | 還沒有 |
+| `retreat` | 蜀軍鳴金退兵 | 還沒有 |
+| `ladder_fall` | 雲梯倒下 | 還沒有 |
+
+- 勸降三段的長度要跟原本一樣（5.07、10.06、10.06 秒，差 0.1 秒內），不然不會用新檔：兩人連線靠這個長度對時間。
+- 上面沒有的用途名也可以加，給台詞用。
+- 前五個載不到會用遊戲自帶的；其他的就安靜。
+- 來源：現有 5 個都是 owner 用 Gemini 生影片抽出的聲音，CC0。
 
 根目錄的 `version.json` 是舊版遊戲讀的，等正式站換成新版後就沒人用，先不要刪。
 
