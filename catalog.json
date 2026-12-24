@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
+   "ref": "4900115dcd3bdf32a30b61b97976453c74a6f594",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 23.0,
+   "size_mb": 27.0,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -29,10 +29,10 @@
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms-realistic",
-   "ref": "43bdbf3cc262d1c7b06f00c8e1b1bd66cdd8e66e",
+   "ref": "4900115dcd3bdf32a30b61b97976453c74a6f594",
    "license": "CC0 1.0",
    "credit": "",
-   "size_mb": 19.6,
+   "size_mb": 22.2,
    "models": 54
   },
   "taiwan-lowpoly": {
