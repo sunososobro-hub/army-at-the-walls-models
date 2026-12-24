@@ -28,7 +28,7 @@ CC0 1.0, original work: designed with the owner's own AI-generated reference ima
 
 `vehicles/ocean_liner.glb` is the whole ship from outside: 330 m, bow towards +z, waterline at y = 0. The other parts build four walkable decks (crew passage, indoor street, cabins, top deck).
 
-- Wall pieces (`interiors/wall_*`, `shop_window_*`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
+- Wall pieces (`interiors/walls/`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
 - `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/cruise/lod.mjs`.
 - Rebuild: `python3 tools/cruise/ship_textures.py styles/modern-realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`.
 

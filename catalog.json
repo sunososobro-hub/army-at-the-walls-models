@@ -29,10 +29,10 @@
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms-realistic",
-   "ref": "5b094eb472717a83efa1409db1bd762ad89fe7de",
+   "ref": "99cd5c41316e48f3a71613d3f9694fc9ad613f15",
    "license": "CC0 1.0",
    "credit": "",
-   "size_mb": 22.1,
+   "size_mb": 22.9,
    "models": 54
   },
   "taiwan-lowpoly": {
@@ -61,7 +61,7 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern-realistic",
-   "ref": "efd516e6973aeff25a82f1b6b44e9afa885b88b6",
+   "ref": "5e38de80b2c5b385ed8ddbe2b872ba55a4cc70cb",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
