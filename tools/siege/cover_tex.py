@@ -45,7 +45,7 @@ def bridge():
     for k in range(7):                                       # planks; x = across the bridge, -1.8 .. 1.8 m
         c = crack(board([0, 5, 2, 7, 3, 8, 4][k], N, H, flip=k % 2), 3).transpose(1, 0, 2) * .76; u = np.abs(np.linspace(-1.8, 1.8, N))[None] * np.ones((H, 1)); y = np.mgrid[0:H, 0:N][0]; e = np.minimum(y, H - 1 - y)
         n = fbm(H, N, 3, 40); fine = fbm(H, N, 14, 170, 3); tread = np.exp(-(u / .62) ** 2); c *= (1 + .16 * tread * (n - .2))[..., None]                                    # feet polish the middle
-        rut = np.exp(-((u - .80) / .16) ** 2); mud = step(.42, .66, .55 * n + .30 * fine + .42 * rut + .10 * tread - .06)                                                       # wheel ruts and dried loess
+        rut = np.exp(-((u - .80) / .19) ** 2); mud = step(.40, .80, .60 * n + .34 * fine + .34 * rut + .10 * tread - .10)                                                       # wheel ruts and dried loess
         c = lerp(c, np.array([1.02, .90, .70]) * (.72 + .42 * fine)[..., None], .72 * mud); c *= (1 - .22 * (mud * (1 - mud) * 4))[..., None]                                    # darker line where the mud dried
         wet = step(.60, .74, fbm(H, N, 1.5, 9)); c *= (1 - .26 * wet)[..., None]; c *= (1 - .45 * (1 - step(0, 7, e + 5 * (fine - .5))))[..., None]; c *= (1 + .16 * np.exp(-((e - 9) / 3) ** 2))[..., None]
         c = c.transpose(1, 0, 2)
@@ -59,7 +59,7 @@ def small(C, R, tint=None):
     t = tint or {k: (1, 1, 1) for k in ('rope', 'iron', 'end', 'mud')}; box = lambda k: (R[k][3] - R[k][1], R[k][2] - R[k][0])
     def put(k, v): x0, y0, x1, y1 = R[k]; C[y0:y1, x0:x1] = v * np.array(t[k])
     h, w = box('rope'); y, x = np.mgrid[0:h, 0:w]; r = np.sin(((x / 21 + y / h * 1.6) % 1) * np.pi) ** .6; put('rope', (.38 + .52 * r + .16 * (fbm(h, w, 8, 200, 2) - .5))[..., None] * (1.05, .99, .86))
-    h, w = box('iron'); f = fbm(h, w, 5, 70); rust = step(.48, .68, fbm(h, w, 3, 36)); put('iron', lerp((.66 + .5 * (f - .5))[..., None] * np.array([.98, 1, 1.03]), (.62 + .5 * (f - .5))[..., None] * np.array([1.45, .95, .62]), .85 * rust))
+    h, w = box('iron'); f = fbm(h, w, 5, 70); rust = step(.48, .68, fbm(h, w, 3, 36)); put('iron', lerp((.66 + .5 * (f - .5))[..., None] * np.array([.98, 1, 1.03]), (.62 + .5 * (f - .5))[..., None] * np.array([1.28, .95, .72]), .75 * rust))
     if 'end' in R:
         h, w = box('end'); y, x = np.mgrid[0:h, 0:w]; d = np.hypot(x - w / 2, (y + h * .8) * 2.2) + 5 * fbm(h, w, 2, 8); put('end', (.66 + .16 * np.sin(d / 2.6) - .3 * step(.7, .85, fbm(h, w, 2, 60, 2)))[..., None] * (1.06, .98, .84))
         h, w = box('mud'); put('mud', (.70 + .32 * fbm(h, w, 5, 40))[..., None] * (1.02, .97, .86))
@@ -81,12 +81,12 @@ def hide(h, w, k):
 
 def shield():
     """front (enemy side) weathered grey, shot at, muddy; back warm, dry, polished by hands"""
-    C = np.zeros((N, N, 3)); Wd = {'front': (.36, .295, .225), 'back': (.50, .365, .235)}
+    C = np.zeros((N, N, 3)); Wd = {'front': (.36, .295, .225), 'back': (.445, .345, .235)}
     for side in ('front', 'back'):
         x0, y0, x1, y1 = SHIELD[side]; h, w = y1 - y0, x1 - x0; P = np.zeros((h, w, 3)); px = lambda x: int(round((x + .625) / 1.25 * w)); py = lambda y: (.96 - y) / 1.91 * h; y, x = np.mgrid[0:h, 0:w]; yy, xx = .96 - y / h * 1.91, x / w * 1.25 - .625
         for i in range(6):
             a, b = px(BOARDS[i]) if i else 0, px(BOARDS[i + 1]) if i < 5 else w; c = crack(board([1, 8, 5, 0, 9, 3][i], h, b - a, 1.55 if side == 'front' else 1.3, side == 'back'), 2); tone = ((1.02, .80, 1.22, .92, .74, 1.10) if side == 'front' else (.92, 1.08, .86, 1.10, .95, 1.02))[i]
-            gx = np.arange(b - a); e = np.minimum(gx, b - a - 1 - gx)[None] + 4 * (fbm(h, b - a, 60, 3, 2) - .5); c = c * tone * (1 - .62 * (1 - step(0, 5, e)))[..., None] * (1 + .22 * np.exp(-((e - 7) / 2.5) ** 2))[..., None]; hue = (.05, -.04, .02, .08, -.05, 0)[i]; P[:, a:b] = c * np.array(Wd[side]) * np.array([1 + hue, 1, 1 - hue])
+            gx = np.arange(b - a); e = np.minimum(gx, b - a - 1 - gx)[None] + 4 * (fbm(h, b - a, 60, 3, 2) - .5); c = c * tone * (1 - .62 * (1 - step(0, 5, e)))[..., None] * (1 + .22 * np.exp(-((e - 7) / 2.5) ** 2))[..., None]; hue = (.03, -.04, .01, .04, -.05, 0)[i]; P[:, a:b] = c * np.array(Wd[side]) * np.array([1 + hue, 1, 1 - hue])
         n, fine = fbm(h, w, 8, 6), fbm(h, w, 70, 46, 3)
         for by, bw in (((.60, .0425), (-.02, .0375), (-.66, .045)) if side == 'front' else ((.62, .045), (-.62, .045))): P *= (1 - .55 * step(-.05, 0, yy - by + bw) * (yy < by) - .25 * step(-.03, 0, -(yy - by - bw)) * (yy > by))[..., None]     # shade and dirt round the battens
         if side == 'front':
@@ -101,7 +101,7 @@ def shield():
         for q, r, z, stub in BOARD_HOLES:
             if side == 'front': P = hole(P, (q + .625) / 1.25 * w, py(z), r * 410, stub)
             elif r > .0125: P = hole(P, (q + .625) / 1.25 * w, py(z), r * 230, False, 1.6)
-        g = step(-.40, -.93, yy + .30 * (n - .5) + .16 * (fine - .5)); P = lerp(P, np.array([.47, .375, .255]) * (.72 + .5 * fine)[..., None], (.80 if side == 'front' else .55) * g); sp = step(.66, .74, fbm(h, w, 60, 40, 2)) * step(.35, -.7, yy); P = lerp(P, np.array([.47, .375, .255]), .7 * sp)
+        g = step(-.40, -.93, yy + .30 * (n - .5) + .16 * (fine - .5)); P = lerp(P, np.array([.47, .375, .255]) * (.72 + .5 * fine)[..., None], (.80 if side == 'front' else .55) * g); sp = step(.66, .74, fbm(h, w, 60, 40, 2)) * step(.35, -.7, yy); P = lerp(P, np.array([.44, .355, .245]) * (.75 + .5 * fine)[..., None], .6 * sp)
         C[y0:y1, x0:x1] = P * (1 - .5 * step(.90, .96, yy) * .5)[..., None]
     for k in range(4): x0, y0, x1, y1 = SHIELD['plank%d' % k]; h = y1 - y0; c = crack(board([2, 6, 4, 7][k], N, h, 1.4), 2).transpose(1, 0, 2); y = np.mgrid[0:h, 0:N][0]; e = np.minimum(y, h - 1 - y); C[y0:y1, x0:x1] = c * np.array([(.33, .265, .20), (.44, .325, .215), (.40, .29, .185), (.36, .27, .18)][k]) * (.7 + .3 * step(0, 6, e) + .25 * np.exp(-((e - 6) / 3) ** 2))[..., None]
     small(C, SHIELD, {'rope': (.70, .56, .38), 'iron': (.36, .35, .35)}); return C
