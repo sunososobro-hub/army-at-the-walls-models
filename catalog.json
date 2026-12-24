@@ -50,12 +50,12 @@
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan-realistic",
-   "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
+   "ref": "c28ccdf92a4756b67f7c088427983c18dadf8d7c",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 3.1,
-   "models": 22
+   "size_mb": 6.3,
+   "models": 23
   },
   "modern-realistic": {
    "name_zh": "現代寫實",
