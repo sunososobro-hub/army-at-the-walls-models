@@ -1,12 +1,12 @@
 {
   "mobile": {
-    "nearK": 16, "enterM": 22, "midK": 60, "farK": 150, "fps": 40,
+    "nearK": 16, "enterM": 22, "midK": 60, "farK": 150, "gaitM": 80, "fps": 40,
     "fogK": 1, "expK": 1, "sunK": 1, "skyK": 1, "shadowK": 1,
     "smokeK": 1, "dustN": 1, "dustK": 1, "fireK": 1,
     "btnIn": 40, "btnUp": 0, "btnK": 1, "btnA": 1
   },
   "desktop": {
-    "nearK": 16, "enterM": 22, "midK": 300, "farK": 1200, "fps": 50,
+    "nearK": 16, "enterM": 22, "midK": 300, "farK": 1200, "gaitM": 220, "fps": 50,
     "fogK": 1, "expK": 1, "sunK": 1, "skyK": 1, "shadowK": 1,
     "smokeK": 1, "dustN": 1, "dustK": 1, "fireK": 1
   }
