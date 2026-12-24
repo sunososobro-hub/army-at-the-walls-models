@@ -148,7 +148,7 @@ def soldier(team, w):
         q = P[s]; y = q['V'][:, 1]; q['C'][:] = PANTS; q['C'][y < .475] = PANTS * .72; q['V'][y > .58, 0] *= .93; k = y < .425; q['C'][k] = WRAP * (1 + .10 * np.sin(y[k] * 90))[:, None]; q['C'][y < .105] = SHOE; q['C'] *= (1 - .22 * np.clip(1 - y / .30, 0, 1))[:, None]; L.append(q)
     for s in ('face', 'handL', 'handR'): L.append(P[s])
     if kind == 'c':
-        L.append(P['helmet']); L.append(skirt(P['skirt']['V'], .985, robe, civ)); t = np.linspace(0, 2 * np.pi, 13); b = P['torso']['V']; b = b[np.abs(b[:, 1] - 1.0) < .06]; bx, bz = np.abs(b[:, 0]).max() + .010, np.abs(b[:, 2]).max() - .002
+        L.append(P['helmet']); L.append(skirt(P['skirt']['V'], .985, robe, civ)); t = np.linspace(0, 2 * np.pi, 13); b = P['torso']['V']; b = b[np.abs(b[:, 1] - 1.0) < .06]; bx, bz = np.abs(b[:, 0]).max() + .010, np.abs(b[:, 2]).max() + .002
         L.append(tube([(.965, bx + .008, bz + .008, DARK * 1.0), (1.04, bx + .002, bz + .002, DARK * 1.45)], 12))
         lap = []   # crossed collar, left over right
         for x, y in ((.055, 1.41), (.015, 1.29), (-.055, 1.17), (-.10, 1.05)):
@@ -191,7 +191,7 @@ def far(team):
     # far_n is multiplied by a (mostly blue) coat colour in the game: warm greys come out as iron, not as more blue
     R, I = (np.full(3, .86), np.array([.72, .60, .46])) if n else (hexc(ROBE[team]) * .85, IRON)
     SK, PT, WR, SO = (np.array([1., .84, .62]), PANTS, np.array([.80, .66, .47]), np.array([.40, .33, .26])) if n else (hexc('#a9765a'), PANTS * .75, WRAP * .8, SHOE); L = []; h = np.pi / 6
-    L.append(tube([(.55, .230, .162, R * .72), (.80, .195, .150, R * .9)], 5, th0=np.pi / 5)); L.append(tube([(.745, .228, .156, I * 1.15), (1.02, .175, .125, I * .75)], 6, th0=h)); L.append(tube([(.98, .195, .140, I * .85), (1.36, .215, .135, I * 1.15)], 6, th0=h))
+    L.append(tube([(.55, .230, .156, R * .72), (.80, .195, .150, R * .9)], 5, th0=np.pi / 5)); L.append(tube([(.745, .228, .156, I * 1.15), (1.02, .175, .125, I * .75)], 6, th0=h)); L.append(tube([(.98, .195, .140, I * .85), (1.36, .215, .135, I * 1.15)], 6, th0=h))
     L.append(tube([(1.335, .232, .150, R * .85), (1.50, .070, .065, R * 1.1)], 6, th0=h)); t5 = np.pi / 5; hd = tube([(1.47, .140, .135, I * .8), (1.635, .122, .125, I)], 5, th0=t5); k = hd['V'][:, 2] > .08; hd['C'][k] = SK * np.where(hd['V'][k, 1] > 1.55, 1., .72)[:, None]; hd['V'][k] *= [.72, 1, .86]; L.append(hd)
     L.append(tube([(1.625, .135, .142, I * .7), (1.735, .092, .095, I * 1.2)], 5, th0=t5)); L.append(tube([(1.735, .092, .095, I * 1.2), (1.80, 0, 0, I * 1.3)], 5, th0=t5))
     for s in (1, -1):
