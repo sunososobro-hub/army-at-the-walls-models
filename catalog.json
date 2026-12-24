@@ -29,7 +29,7 @@
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms-realistic",
-   "ref": "99cd5c41316e48f3a71613d3f9694fc9ad613f15",
+   "ref": "d76f94d7ca4fad58cec26246e4ec2968d5bf33fd",
    "license": "CC0 1.0",
    "credit": "",
    "size_mb": 22.9,
@@ -61,15 +61,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern-realistic",
-   "ref": "5e38de80b2c5b385ed8ddbe2b872ba55a4cc70cb",
+   "ref": "d76f94d7ca4fad58cec26246e4ec2968d5bf33fd",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 19.4,
-   "models": 91
+   "size_mb": 49.3,
+   "models": 142
   }
  }
 }
