@@ -124,6 +124,7 @@ class Model:
                 if 'n' in d: q['normalTexture'] = T(d['n'])
                 if 'a' in d: q['alphaMode'] = 'BLEND'; q['doubleSided'] = True
                 if 'em' in d: q['emissiveFactor'] = list(d['em'])
+                if 'et' in d: q['emissiveTexture'] = T(d['et'])
                 if d.get('two'): q['doubleSided'] = True
                 J['materials'].append(q); mi[n] = len(J['materials']) - 1
             return mi[n]

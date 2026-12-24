@@ -20,6 +20,8 @@
   - `horse_leg_front`／`horse_leg_back`：馬的前腿、後腿，左右共用，由 `tools/siege/horse_legs.py` 產生。原點是擺動的轉軸，跟 `horse_leg` 同一點；`horse_leg` 是備用，不要刪。
   - `fp_hand`／`fp_forearm`：第一人稱的手和前臂，由 `tools/siege/arms.py` 產生。手改自 MakeHuman（CC0 1.0，來源同下面的 `SOURCES.json`），前臂自製；皮護臂是推測。
   - `tex/fp_hand.webp`、`tex/fp_forearm.webp`：這兩個的完整貼圖（1024，自製，畫法在 `tools/siege/arms_paint.py`）。遊戲現在只吃頂點色，貼圖要等遊戲接上才看得到：只用 `map`、關掉頂點色、`flipY=false`，不要兩個相乘。
+  - `bridge_deck_23`、`bridge_rail_23`、`mantlet`、`screen`：壕橋的橋面、欄杆，櫓，橋頭木幔，由 `tools/siege/cover.py` 產生；敵側是 -z，橋面最高 0.175。櫓和木幔的形制屬推測。
+  - `tex/bridge_kit.webp`（橋面、欄杆、木幔）、`tex/mantlet.webp`（櫓）：完整貼圖（1024，自製，木紋取自庫裡的 `wood_planks_c.jpg`，畫法在 `tools/siege/cover_tex.py`），遊戲接了才看得到，都是 `flipY=false`。`bridge_kit` 用第二組 UV（`TEXCOORD_1`）、照舊乘頂點色；`mantlet` 用 `TEXCOORD_0`、只用 `map`，材質顏色給白、不開頂點色。
 - `hero_xbow.glb`（在 `styles/three-kingdoms-realistic/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
 - 兵的臉（`mh/` 的 `army_armor`、`army_cloth`、`wei_spear`、`wei_sword`）：由 `tools/siege/faces.py` 產生。四檔共用 `tex/army_face_base.jpg`、`tex/army_face_normal.jpg`（一張圖四種皮膚：年輕、曬黑鬍渣、刀疤、老兵）和 `tex/army_beard.png`。六個頭型照舊由遊戲挑；第 i 個頭型該用哪一格寫在 `scene.extras.faceCells[i]`＝要加到臉部 UV 的 `[du, dv]`（只加 u < `headUV[0]` 且 v < `headUV[1]` 的頂點，手和眼睛不動），`vet[i]` 是老兵。遊戲沒接時全部用第 1 格。
 
