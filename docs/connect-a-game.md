@@ -11,7 +11,7 @@
 ```
 
 - **每個遊戲一個版本檔**：`games/<遊戲>/version.json`，內容 `{"ref":"<完整 40 碼 commit sha>"}`。各上各的線，互不影響。（army-at-the-walls 的舊版讀根目錄的 `version.json`，新版已改讀自己的；根目錄那份等它正式站換新版後才能刪。）
-- 版本檔從 `https://raw.githubusercontent.com/sunososobro-hub/meshmoor/main/games/<遊戲>/version.json` 讀，約 5 分鐘快取。
+- 版本檔改這裡的 `games/<遊戲>/version.json`，推上去約一分半後複製到 R2；遊戲讀 `https://models.jovenven.com/v/<遊戲>/version.json`，瀏覽器最多記 1 分鐘。
 - **正式版只認版本檔，不追 main 最新**，否則改到一半的模型會直接出現在玩家眼前。只有開發模式可以追 main。
 - 模型一律保留本機退路：CDN 斷線、版本檔壞掉、單一模型壞掉，畫面都要跟沒接之前一樣。
 - 走近或用到才載，不要在開場全部抓完。
@@ -31,8 +31,8 @@
 - **會染色的模型**：遊戲逐個染色的（白底乘顏色），庫裡要放白底版，否則顏色會疊兩次。
 - **會動的模型**：零件要分開並保留名字。整件合併的只能當擺設。
 - **靠名字找零件的程式**：節點名、材質名是約定，寫進該風格的 README；找不到名字時要安全退回。
-- **只從 R2 下載**：順序是 R2 → 遊戲內建，不要再接 jsDelivr 或 GitHub。接法和目前進度看 [`r2-plan.md`](r2-plan.md)；下載網址還沒接上之前，抓不到是正常的。
-- **換一個檔卻全部重抓**：網址裡有 commit，`ref` 一換，沒改過的檔也會重新下載。可以讀 `https://api.github.com/repos/sunososobro-hub/meshmoor/git/trees/<ref>?recursive=1`（每人每小時 60 次，結果存 localStorage），跟遊戲記的 git blob sha 比，只抓有變的；讀不到就全部抓。做法見 cloudball `render/modlib.js`。
+- **只從 R2 下載**：順序是 R2 → 遊戲內建，不要再接 jsDelivr 或 GitHub。接法和目前進度看 [`r2-plan.md`](r2-plan.md)。
+- **換一個檔卻全部重抓**：走 R2 就不會。檔案用內容命名，沒改過的檔網址不變，瀏覽器會直接用記住的。
 - **程式用順序或名字蓋模型**：零件數跟遊戲不一樣就整件不要換，免得蓋錯零件。
 - **互相搭配的檔案要整組換**：身體、貼圖座標、皺褶這類檔，缺一個就整組用本機的。下載成功但內容壞掉，也要能退回本機再載一次。
 - **瀏覽器有預先載入（preload）的本機檔**：改抓庫裡的版本後，本機那份會白抓一次，不影響畫面。

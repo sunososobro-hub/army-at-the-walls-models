@@ -37,8 +37,8 @@ R2 → 遊戲內建。只維護這一套（owner 2026-12-24：不要維持兩套
 
 ## 遊戲怎麼接
 
-1. 讀到 `ref` 後抓 `r/<ref>.json`。抓不到（沒開、逾時、還沒傳完）就整批用遊戲內建的模型。
-2. 程式裡照樣用「看得懂的網址」`https://models.jovenven.com/<ref>/<路徑>`，在 three.js 的 `LoadingManager.setURLModifier` 一個地方換成 `o/…`。
+1. 先讀 `v/<遊戲>/version.json` 拿到 `ref`，再抓 `r/<ref>.json`。測試站改讀 `v/main.json`，一次拿到最新清單。抓不到（沒開、逾時、還沒傳完）就整批用遊戲內建的模型。
+2. 參考做法：army-at-the-walls 的 `MODLIB`（`game/index.html`）。程式裡照樣用「看得懂的網址」`https://models.jovenven.com/<ref>/<路徑>`，在 three.js 的 `LoadingManager.setURLModifier` 一個地方換成 `o/…`。
 
 ```js
 const R2 = 'https://models.jovenven.com/';
@@ -73,7 +73,7 @@ styles/modern/                lowpoly/  realistic/
 
 - `games/` 要拿掉。攻城的 59 個 glb 搬到 `three-kingdoms/lowpoly/`，棒球的 22 個搬到 `modern/lowpoly/`；球員身體的專用檔回 cloudball 倉庫。
 - 版本檔和遊戲設定不是零件，跟著搬到 R2，不放在這棵樹裡。
-- **現在不要搬**：遊戲的程式寫死舊路徑，測試站又直接抓 `main`。先讓遊戲新舊位置都看得懂並上正式站，再搬。跟改走 R2 一起做，遊戲只改一次。
+- **現在不要搬**：已上線的舊版遊戲還直接讀這個倉庫的舊路徑。三個遊戲走 R2 的新版都上正式站後再搬，搬的時候在 `MOVED` 加一行，遊戲不用再改。
 - `modern-realistic` 的 glb 用 `../../base/` 抓貼圖，搬深一層後要改成 `../../../base/`。
 
 ## 順序（不能顛倒）
@@ -89,6 +89,6 @@ styles/modern/                lowpoly/  realistic/
 | 下載網址 `models.jovenven.com` | 接上了（2026-12-24） |
 | 自動上傳 | 完成，第一次執行成功 |
 | 版本檔也放到 R2 | 完成，每次推 `main` 自動更新 |
-| army-at-the-walls | 走 R2 的程式寫好、假網路測過；還要拿掉 jsDelivr 和 GitHub，等網址接上後實測再合併（攻城 #263） |
+| army-at-the-walls | 已合進 dev，測試站用真網址和真顯卡驗過（104 個檔全部來自 R2）。等 owner 同意上正式站 |
 | cloudball | 還沒改，第二個 |
 | yunlian-temple | 還沒查 |
