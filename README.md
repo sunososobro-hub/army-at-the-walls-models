@@ -20,6 +20,16 @@ base/      1  any game, any style       textures: ground, surface, skin
 | `games/yunlian-temple/` | that game only | `version.json`: which commit of this library the live temple uses |
 | `games/army-at-the-walls/` | that game only | shapes the game replaces by name, first-person crossbow |
 
+## Use the models in your project
+
+1. Open [`catalog.json`](catalog.json), the map: every style with its repository, folder, version, licence and file list.
+2. Build the address: `https://cdn.jsdelivr.net/gh/<repo>@<ref>/<path>/<file>`. Example:
+   `https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@69e50d98b95a772b893795042e4e36e347b11ed4/styles/taiwan-lowpoly/buildings/house_tin.glb`
+3. Write `repo` and `ref` into your project. The map can change, a commit never does, so your game keeps looking the same. Do not read the map every time your game starts.
+4. Credit what `credit` says.
+
+Styles may move to their own repository when this one gets full ([plan](docs/split-plan.md), Chinese). This address stays; only the map changes.
+
 ## Where a new file goes
 
 1. Only one game can use it (loaded by name, first-person hand, special marks): `games/<game>/`.
