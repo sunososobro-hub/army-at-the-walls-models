@@ -31,7 +31,7 @@ A pyramid: the higher the layer, the more common it is. 越上層越共用。
 3  games/    NOT common: one game only     army-at-the-walls, cloudball, yunlian-temple
 ```
 
-`games/` is not shared stock. It is here only so that a game's own models get the same history and automatic copy to R2, and to hold `version.json` (which commit the game uses). Never load a file from another game's folder.
+`games/` is going away: its models move into the tree by what they are ([plan](docs/r2-plan.md)). Until then it holds one game's own models and `version.json` (which commit the game uses). Never load a file from another game's folder.
 
 | Folder | Look | What is inside |
 |---|---|---|
@@ -55,12 +55,9 @@ Run `python3 tools/catalog.py --update` after adding or changing models, then pu
 
 ## Where a new file goes
 
-1. Bottom layer. Only one game can use it (loaded by name, first-person hand, special marks): `games/<game>/`.
-2. Middle layer. It has a recognisable era or look: `styles/<era>-<look>/`. Never mix two looks in one folder; make a new one.
-3. Top layer. Neither: `base/`.
-4. When a second game starts using a file, move it up one layer: copy it there, release every game that uses it, and leave the old file until no live game needs it.
-5. A file may refer only to its own folder or a more common layer above it, never down or sideways.
-6. Logos, team names, songs and Mixamo-derived animations never go in this repo; it is public.
+Follow [`docs/tree-rules.md`](docs/tree-rules.md) (Chinese): folders are nodes, parts are leaves, and a part is sorted by what it is, not by which game uses it. The folders below still have their old names; until they are moved, put new files in the old places.
+
+Logos, team names, songs and Mixamo-derived animations never go in this repo; it is public.
 
 ## styles/three-kingdoms-lowpoly
 
