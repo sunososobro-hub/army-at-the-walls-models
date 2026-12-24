@@ -15,8 +15,9 @@ base/      1  any game, any style       textures: ground, surface, skin
 | [`styles/modern-realistic/`](styles/modern-realistic/README.md) | realistic, present day | athlete in four builds |
 | `styles/three-kingdoms-realistic/` | realistic, textured, 3rd century China | soldiers, civilians, low-poly versions for distance |
 | `styles/three-kingdoms-lowpoly/` | stylised low-poly, same era | modular characters, headwear, sword, shield, animations |
-| [`styles/taiwan-lowpoly/`](styles/taiwan-lowpoly/README.md) | low-poly, Taiwanese old street and temple | 108 scenery models: buildings, trees, lanterns, vehicles, figures, props |
-| [`styles/taiwan-realistic/`](styles/taiwan-realistic/README.md) | textured stone and bronze, same setting | 10 temple pieces: stone lions, dragon column, furnace, incense burner |
+| [`styles/taiwan-lowpoly/`](styles/taiwan-lowpoly/README.md) | low-poly, Taiwanese old street and temple | 114 scenery models: buildings, trees, lanterns, vehicles, figures, props |
+| [`styles/taiwan-realistic/`](styles/taiwan-realistic/README.md) | textured stone and bronze, same setting | 11 temple pieces: stone lions, dragon column, furnace, incense burner |
+| `games/yunlian-temple/` | that game only | `version.json`: which commit of this library the live temple uses |
 | `games/army-at-the-walls/` | that game only | shapes the game replaces by name, first-person crossbow |
 
 ## Where a new file goes

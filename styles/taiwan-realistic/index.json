@@ -27,6 +27,17 @@
      ],
      "mid": "temple/dragon_column_mid.glb"
     },
+    "dragon_column_left": {
+     "zh": "龍柱・左旋",
+     "file": "temple/dragon_column_left.glb",
+     "tris": 4499,
+     "size": [
+      1.95,
+      11,
+      2.46
+     ],
+     "mid": "temple/dragon_column_left_mid.glb"
+    },
     "incense_burner": {
      "zh": "天公爐",
      "file": "temple/incense_burner.glb",
