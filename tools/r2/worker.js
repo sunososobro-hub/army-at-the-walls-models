@@ -1,8 +1,9 @@
 /* meshmoor-upload: the only door into the R2 bucket (docs/r2-plan.md). Players never touch this Worker, they read the bucket's own domain.
  * There is no password to keep: GitHub signs a short-lived token (OIDC) for the workflow run, and only a push to main of this repository is let in.
- * Objects are only ever added. Nothing here deletes or overwrites, so a released version cannot change or disappear. */
+ * Files (o/) and lists (r/) are only ever added: nothing here deletes or overwrites them, so a released version cannot change or disappear.
+ * Only the small pointers in v/ (which version is live, a game's settings) are replaced, and browsers keep those for a minute at most. */
 const REPO = 'sunososobro-hub/meshmoor', OWNER_ID = '243713070', AUD = 'meshmoor-upload', ISS = 'https://token.actions.githubusercontent.com';
-const KEY = /^(o\/[0-9a-f]{40}(\.[a-z0-9]{1,8})?|r\/[0-9a-f]{40}\.json)$/, MAX_BYTES = 90e6, SKEW_S = 60;
+const KEY = /^(o\/[0-9a-f]{40}(\.[a-z0-9]{1,8})?|r\/[0-9a-f]{40}\.json)$/, LIVE = /^v\/([a-z0-9-]+\/(version|config)|main)\.json$/, MAX_BYTES = 90e6, SKEW_S = 60;
 const TYPES = { glb: 'model/gltf-binary', gltf: 'model/gltf+json', json: 'application/json', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', md: 'text/plain; charset=utf-8', txt: 'text/plain; charset=utf-8' };
 const say = (o, status = 200) => Response.json(o, { status });
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -26,11 +27,11 @@ export default {
       const have = []; let cursor; do { const l = await env.BUCKET.list({ cursor }); have.push(...l.objects.map(o => o.key)); cursor = l.truncated ? l.cursor : null } while (cursor);
       return say({ have });
     }
-    if (req.method !== 'PUT' || !KEY.test(key)) return say({ error: 'bad request' }, 400);
+    const live = LIVE.test(key); if (req.method !== 'PUT' || !live && !KEY.test(key)) return say({ error: 'bad request' }, 400);
     const sha256 = req.headers.get('x-sha256') || '', size = Number(req.headers.get('content-length'));
     if (!/^[0-9a-f]{64}$/.test(sha256) || !size || size > MAX_BYTES) return say({ error: 'needs x-sha256 and a sane content-length' }, 400);
-    const put = await env.BUCKET.put(key, req.body, { sha256, onlyIf: new Headers({ 'if-none-match': '*' }),
-      httpMetadata: { contentType: TYPES[key.split('.')[1]] || 'application/octet-stream', cacheControl: 'public, max-age=31536000, immutable' } });
+    const put = await env.BUCKET.put(key, req.body, { sha256, ...(live ? {} : { onlyIf: new Headers({ 'if-none-match': '*' }) }),
+      httpMetadata: { contentType: TYPES[key.split('.')[1]] || 'application/octet-stream', cacheControl: live ? 'public, max-age=60' : 'public, max-age=31536000, immutable' } });
     return say({ key, stored: !!put });      /* false = it was already there, left alone */
   },
 };

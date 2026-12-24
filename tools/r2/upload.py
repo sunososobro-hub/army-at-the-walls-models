@@ -2,14 +2,19 @@
   python3 tools/r2/upload.py --dry-run     what would be stored, no network
 Bucket layout:
   o/<git blob sha>.<ext>   one file. Same content = same name, so an unchanged file is stored once however many commits use it
-  r/<commit>.json          {"ref": commit, "files": {path: "<git blob sha>.<ext>"}}, written last, so a list never names a missing file
-Every commit of main gets a list; the ones already in the bucket are skipped."""
+  r/<commit>.json          {"ref": commit, "files": {path: "<git blob sha>.<ext>"}}, written after its files, so a list never names a missing file
+  v/<game>/version.json    copy of games/<game>/version.json: the commit the live game uses. Same for config.json. Replaced on every push
+  v/main.json              the list of the newest commit, for test sites
+Every commit of main gets a list; the ones already in the bucket are skipped.
+A moved folder goes into MOVED: lists then name its files at the old place too, so games keep working and need no new release."""
 import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 URL = os.environ.get('UPLOAD_URL', 'https://meshmoor-upload.sunososobro.workers.dev')
 SKIP = ('docs/', 'tools/', '.github/')          # not game files; files in the repository root are skipped too
+MOVED = {}                                      # {'new/folder/': 'old/folder/'}
+LIVE = ('version.json', 'config.json')
 TRIES, TOKEN_S, JOBS = 4, 240, 8                # GitHub tokens live 5 minutes
 git = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, check=True).stdout
 
@@ -21,7 +26,22 @@ def files_of(commit):
         if kind != 'blob' or mode == '120000' or '/' not in path or path.startswith(SKIP): continue
         ext = os.path.splitext(path)[1].lower()
         out[path] = sha + (ext if ext[1:].isalnum() and len(ext) <= 9 else '')
+    for new, old in MOVED.items():
+        for path in [p for p in out if p.startswith(new)]: out.setdefault(old + path[len(new):], out[path])
     return out
+
+def live_files():
+    """the pointers in v/, checked: a broken version file must not reach players"""
+    head = git('rev-parse', 'HEAD').decode().strip(); out = {'v/main.json': pack({'ref': head, 'files': files_of(head)})}
+    for path in git('ls-tree', '-r', '--name-only', 'HEAD', 'games/').decode().split('\n'):
+        p = path.split('/')
+        if len(p) != 3 or p[2] not in LIVE: continue
+        body = git('show', 'HEAD:' + path); v = json.loads(body)
+        if p[2] == 'version.json': subprocess.run(['git', '-C', ROOT, 'merge-base', '--is-ancestor', v['ref'], 'HEAD'], check=True)      # only commits of main have a list
+        out[f'v/{p[1]}/{p[2]}'] = body
+    return out
+
+pack = lambda o: json.dumps(o, separators=(',', ':')).encode()
 
 _token = ['', 0.0]
 def token():
@@ -41,15 +61,16 @@ def call(method, key, body=None):
             time.sleep(2 ** n)
 
 def main():
-    dry = '--dry-run' in sys.argv; have = set() if dry else set(call('GET', 'have')['have'])
+    live = live_files(); dry = '--dry-run' in sys.argv; have = set() if dry else set(call('GET', 'have')['have'])
     commits = [c for c in git('rev-list', '--reverse', 'HEAD').decode().split() if f'r/{c}.json' not in have]
     lists = {c: files_of(c) for c in commits}
     names = sorted({f for l in lists.values() for f in l.values()} - {k[2:] for k in have if k.startswith('o/')})
-    print(f'{len(commits)} commits and {len(names)} files to store')
+    print(f'{len(commits)} commits and {len(names)} files to store; live: {", ".join(sorted(live))}')
     if dry: return
     with ThreadPoolExecutor(JOBS) as pool:
         list(pool.map(lambda n: call('PUT', 'o/' + n, git('cat-file', 'blob', n.split('.')[0])), names))
-        list(pool.map(lambda c: call('PUT', f'r/{c}.json', json.dumps({'ref': c, 'files': lists[c]}, separators=(',', ':')).encode()), commits))
+        list(pool.map(lambda c: call('PUT', f'r/{c}.json', pack({'ref': c, 'files': lists[c]})), commits))
+    for k, body in live.items(): call('PUT', k, body)
     print('done')
 
 if __name__ == '__main__': main()
