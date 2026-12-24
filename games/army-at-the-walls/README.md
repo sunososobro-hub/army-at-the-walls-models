@@ -14,6 +14,7 @@
 - `mods/`：遊戲用程式畫的造型，同名檔會蓋掉程式版；`index.json` 沒列的不載。只換形狀，材質、貼圖、染色仍由遊戲給，所以 `tree`、`tent`、`roof_*`、`millstone`、`war_drum` 沒有顏色，`ram_*` 的顏色在頂點色裡。
   - `tree`、`tent`：高 1、半徑 1，遊戲再逐棵拉到實際大小；底部 y = 0。`roof_gable`、`roof_hip`：底面 1×1、高 1，同樣會被拉伸，UV 要保留。
   - `ram_near`／`ram_far`：衝車近看／遠看；`ram_beam`：撞木，單獨會前後擺，原點在懸吊點，撞頭朝 -z。
+  - `tex/siege_kit.webp`、`tex/siege_kit_n.webp`：衝車三個檔和 `wheel_55` 的完整貼圖（1024，畫法在 `tools/siege/ram_tex.py`；木紋取自下面的 `wood_planks_c`，其餘自製）。格子位置跟遊戲的圖集一樣，**要跟頂點色相乘**、`flipY` 保持預設。遊戲現在用自己的圖集，這兩張要等遊戲接上才看得到；只給這四個用，別的模型的鐵件會取到木頭斷面和繩子那塊。`wheel_55` 是壕橋的輪子，雲梯車的輪子畫在 `ladder_cart` 裡。
   - `millstone`：軸是 y。`war_drum`：軸是 y，遊戲會轉成橫的；鼓架不在檔案裡。
   - `tent`、`war_drum`、`millstone`、`roof_gable`、`roof_hip` 由 `tools/siege/camp.py` 產生，貼圖由 `camp_tex.py` 畫：`tex/tent.webp`、`tex/war_drum.webp`、`tex/millstone.webp`（完整貼圖，只用 `map`、材質白色、`flipY=false`）；`tex/roof_tile.webp`（瓦片，跟原本的瓦一樣重複 3×3，乘上兩個屋頂檔裡的 `COLOR_0`）。遊戲接上前仍是一個顏色。鼓的花紋、帳篷的補丁和布幅是推測。
   - `arrow_near`／`arrow`：齊射和插著的箭／單支飛箭，由 `tools/siege/arrows.py` 產生。箭頭朝 +z，原點在全長一半。插著的箭最多一萬多支，三角形別再加。遊戲只給一個顏色；`arrow_near` 檔裡帶一張自製貼圖，遊戲接了才看得到。形制屬推測。
