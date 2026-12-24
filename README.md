@@ -48,10 +48,6 @@ The game reads `version.json` from `main` at startup (`{"ref":"<commit sha>","di
 2. In a second commit, set `ref` in `version.json` to that sha and `dir` to `models` (commits before the `models/` layout use `""`). Push to `main`.
 3. Players get it within a few minutes (raw.githubusercontent.com caches for about 5 minutes). To roll back, set `ref` and `dir` to the previous values.
 
-## Game settings
-
-`config/army-at-the-walls.json` holds display settings the game reads from `main` at startup (live in about 5 minutes, no redeploy): `nearK` realistic soldiers near the camera, `enterM` their radius in metres, `midK` / `farK` mid and far crowd limits, `fps` below this the game reduces detail by itself, `btnIn` pixels the phone buttons sit in from the right edge. Out-of-range values are clamped.
-
 This repo is public: never add Mixamo-derived animations or anything private.
 
 ## Styles
