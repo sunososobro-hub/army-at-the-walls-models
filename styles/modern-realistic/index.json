@@ -232,6 +232,102 @@
      ],
      "parts": [],
      "note": "畫布正面朝 +z，背面有斜撐和沙包"
+    },
+    "roll_cage": {
+     "zh": "不鏽鋼籠車",
+     "file": "furniture/roll_cage.glb",
+     "tris": 2816,
+     "size": [
+      1.2,
+      1.79,
+      0.8
+     ],
+     "parts": [],
+     "note": "裡面堆紙箱和床單，躲得下人"
+    },
+    "cargo_crates": {
+     "zh": "貨箱堆",
+     "file": "furniture/cargo_crates.glb",
+     "tris": 2288,
+     "size": [
+      1.48,
+      1.96,
+      1.24
+     ],
+     "parts": [],
+     "note": "高 2 m"
+    },
+    "sun_lounger": {
+     "zh": "日光浴椅",
+     "file": "furniture/sun_lounger.glb",
+     "tris": 1616,
+     "size": [
+      0.84,
+      0.95,
+      2.09
+     ],
+     "parts": [],
+     "note": "椅面高 0.38 m，底下躲得下人；頭朝 -z"
+    },
+    "bar_counter": {
+     "zh": "吧台",
+     "file": "furniture/bar_counter.glb",
+     "tris": 1212,
+     "size": [
+      1.6,
+      1.43,
+      0.88
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右接；客人在 +z"
+    },
+    "bar_shelf": {
+     "zh": "酒櫃",
+     "file": "furniture/bar_shelf.glb",
+     "tris": 618,
+     "size": [
+      1.64,
+      2.55,
+      0.54
+     ],
+     "parts": [],
+     "note": "高 2.4 m，靠牆，會發光"
+    },
+    "display_case": {
+     "zh": "玻璃展示櫃",
+     "file": "furniture/display_case.glb",
+     "tris": 1436,
+     "size": [
+      1.3,
+      1.04,
+      0.68
+     ],
+     "parts": [],
+     "note": "寬 1.3 m"
+    },
+    "bookcase": {
+     "zh": "書櫃",
+     "file": "furniture/bookcase.glb",
+     "tris": 4664,
+     "size": [
+      1.64,
+      2.55,
+      0.54
+     ],
+     "parts": [],
+     "note": "高 2.5 m"
+    },
+    "towel_cart": {
+     "zh": "毛巾車",
+     "file": "furniture/towel_cart.glb",
+     "tris": 1056,
+     "size": [
+      1.54,
+      1.26,
+      0.8
+     ],
+     "parts": [],
+     "note": "堆滿毛巾，後面躲得下人"
     }
    }
   },
@@ -248,6 +344,30 @@
       1.95
      ],
      "parts": []
+    },
+    "planter_tree": {
+     "zh": "木箱盆樹",
+     "file": "nature/planter_tree.glb",
+     "tris": 950,
+     "size": [
+      1.39,
+      2.04,
+      1.08
+     ],
+     "parts": [],
+     "note": "柚木花箱加修剪過的小樹，高約 2 m"
+    },
+    "round_planter": {
+     "zh": "圓形花台",
+     "file": "nature/round_planter.glb",
+     "tris": 798,
+     "size": [
+      1.76,
+      1.95,
+      1.72
+     ],
+     "parts": [],
+     "note": "中央大街用，直徑 1.5 m，外圈能坐"
     }
    }
   },
@@ -331,6 +451,47 @@
      ],
      "parts": [],
      "note": "寬 1.5 m、高 1.85 m，擋住視線"
+    },
+    "watertight_door": {
+     "zh": "水密門",
+     "file": "fittings/watertight_door.glb",
+     "tris": 1672,
+     "size": [
+      1.6,
+      3.4,
+      0.28
+     ],
+     "parts": [
+      "leaf"
+     ],
+     "note": "門片是獨立零件 leaf，軸心在左邊"
+    },
+    "fire_box": {
+     "zh": "消防箱",
+     "file": "fittings/fire_box.glb",
+     "tris": 1024,
+     "size": [
+      0.63,
+      3.4,
+      0.22
+     ],
+     "parts": [],
+     "note": "掛牆，背面在 z=0"
+    },
+    "elevator_door": {
+     "zh": "電梯門",
+     "file": "fittings/elevator_door.glb",
+     "tris": 1520,
+     "size": [
+      1.6,
+      3.4,
+      0.15
+     ],
+     "parts": [
+      "leaf_L",
+      "leaf_R"
+     ],
+     "note": "門片是獨立零件 leaf_L、leaf_R"
     }
    }
   },
@@ -348,6 +509,54 @@
      ],
      "parts": [],
      "note": "掛天花板用，頂面在 y=0，燈往下；燈罩材質叫 Lamp，會自發光"
+    },
+    "tube_lamp": {
+     "zh": "日光燈管",
+     "file": "lighting/tube_lamp.glb",
+     "tris": 184,
+     "size": [
+      1.3,
+      0.2,
+      0.2
+     ],
+     "parts": [],
+     "note": "頂在 y=0"
+    },
+    "chandelier": {
+     "zh": "枝形吊燈",
+     "file": "lighting/chandelier.glb",
+     "tris": 1268,
+     "size": [
+      0.96,
+      1.0,
+      0.97
+     ],
+     "parts": [],
+     "note": "頂在 y=0，往下 1.1 m"
+    },
+    "wall_sconce": {
+     "zh": "壁燈",
+     "file": "lighting/wall_sconce.glb",
+     "tris": 174,
+     "size": [
+      0.19,
+      0.3,
+      0.26
+     ],
+     "parts": [],
+     "note": "背面在 z=0"
+    },
+    "lamp_post": {
+     "zh": "串燈柱",
+     "file": "lighting/lamp_post.glb",
+     "tris": 864,
+     "size": [
+      4.9,
+      2.6,
+      0.2
+     ],
+     "parts": [],
+     "note": "柱高 2.6 m，往 +x 拉 4.8 m 的燈串"
     }
    }
   },
@@ -367,6 +576,333 @@
       "lever"
      ],
      "note": "壓把是獨立零件 lever"
+    },
+    "dropped_luggage": {
+     "zh": "散落的行李",
+     "file": "props/dropped_luggage.glb",
+     "tris": 536,
+     "size": [
+      1.27,
+      0.48,
+      0.61
+     ],
+     "parts": [],
+     "note": "兩個皮箱，一個翻倒"
+    }
+   }
+  },
+  "interiors": {
+   "zh": "船艙構件",
+   "items": {
+    "wall_cream": {
+     "zh": "船艙牆板",
+     "file": "interiors/wall_cream.glb",
+     "tris": 454,
+     "size": [
+      1.6,
+      3.4,
+      0.12
+     ],
+     "parts": [],
+     "note": "奶油色，客房和走廊用"
+    },
+    "wall_cream_rail": {
+     "zh": "走廊牆板",
+     "file": "interiors/wall_cream_rail.glb",
+     "tris": 558,
+     "size": [
+      1.6,
+      3.4,
+      0.13
+     ],
+     "parts": [],
+     "note": "奶油色，有黃銅扶手"
+    },
+    "wall_mahogany": {
+     "zh": "桃花心木牆板",
+     "file": "interiors/wall_mahogany.glb",
+     "tris": 632,
+     "size": [
+      1.6,
+      3.4,
+      0.12
+     ],
+     "parts": [],
+     "note": "中間是暗紅錦緞"
+    },
+    "wall_crew": {
+     "zh": "員工層鋼牆",
+     "file": "interiors/wall_crew.glb",
+     "tris": 234,
+     "size": [
+      1.6,
+      3.4,
+      0.14
+     ],
+     "parts": [],
+     "note": "白漆鋼板，深藍踢腳，有扶手管"
+    },
+    "wall_tile": {
+     "zh": "白磁磚牆",
+     "file": "interiors/wall_tile.glb",
+     "tris": 92,
+     "size": [
+      1.6,
+      3.4,
+      0.04
+     ],
+     "parts": [],
+     "note": "廚房、洗衣房、浴室用"
+    },
+    "wall_deck": {
+     "zh": "船殼外牆",
+     "file": "interiors/wall_deck.glb",
+     "tris": 182,
+     "size": [
+      1.6,
+      3.4,
+      0.11
+     ],
+     "parts": [],
+     "note": "頂樓甲板用，白漆鋼板有鉚釘"
+    },
+    "shop_window_jewels": {
+     "zh": "珠寶店面櫥窗",
+     "file": "interiors/shop_window_jewels.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_bar": {
+     "zh": "酒吧店面櫥窗",
+     "file": "interiors/shop_window_bar.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_clothes": {
+     "zh": "服飾店面櫥窗",
+     "file": "interiors/shop_window_clothes.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_perfume": {
+     "zh": "香水店面櫥窗",
+     "file": "interiors/shop_window_perfume.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "gallery_edge": {
+     "zh": "迴廊邊",
+     "file": "interiors/gallery_edge.glb",
+     "tris": 948,
+     "size": [
+      1.6,
+      1.7,
+      0.24
+     ],
+     "parts": [],
+     "note": "黃銅欄杆加大理石樓板邊，地板面在 y=0，樓板厚 0.6 m 往下"
+    },
+    "skylight": {
+     "zh": "彩繪玻璃天窗",
+     "file": "interiors/skylight.glb",
+     "tris": 512,
+     "size": [
+      8.3,
+      1.37,
+      4.9
+     ],
+     "parts": [],
+     "note": "長 4.8 m、寬 8 m 一段，拱形，會發光；邊緣在 y=0"
+    },
+    "pipe_rack": {
+     "zh": "天花板管線",
+     "file": "interiors/pipe_rack.glb",
+     "tris": 1126,
+     "size": [
+      1.6,
+      0.23,
+      2.7
+     ],
+     "parts": [],
+     "note": "員工層，1.6 m 一段沿 x 接；頂在 y=0"
+    },
+    "grand_stair": {
+     "zh": "大樓梯",
+     "file": "interiors/grand_stair.glb",
+     "tris": 5748,
+     "size": [
+      5.28,
+      5.04,
+      6.56
+     ],
+     "parts": [],
+     "note": "寬 4.8 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
+    },
+    "service_stair": {
+     "zh": "員工樓梯",
+     "file": "interiors/service_stair.glb",
+     "tris": 2312,
+     "size": [
+      1.56,
+      4.97,
+      6.43
+     ],
+     "parts": [],
+     "note": "寬 1.6 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
+    },
+    "column": {
+     "zh": "大理石圓柱",
+     "file": "interiors/column.glb",
+     "tris": 408,
+     "size": [
+      0.58,
+      3.4,
+      0.58
+     ],
+     "parts": [],
+     "note": "高 3.4 m"
+    },
+    "swimming_pool": {
+     "zh": "泳池",
+     "file": "interiors/swimming_pool.glb",
+     "tris": 456,
+     "size": [
+      11.12,
+      1.37,
+      11.12
+     ],
+     "parts": [],
+     "note": "11.2 x 11.2 m，池邊高 0.5 m，水會發光"
+    },
+    "hot_tub": {
+     "zh": "按摩池",
+     "file": "interiors/hot_tub.glb",
+     "tris": 504,
+     "size": [
+      3.04,
+      0.7,
+      3.42
+     ],
+     "parts": [],
+     "note": "直徑 3 m，池邊高 0.7 m"
+    },
+    "funnel": {
+     "zh": "煙囪",
+     "file": "interiors/funnel.glb",
+     "tris": 1712,
+     "size": [
+      6.0,
+      13.8,
+      10.14
+     ],
+     "parts": [],
+     "note": "奶油色加黃銅環，橢圓，高 13 m"
+    },
+    "water_slide": {
+     "zh": "螺旋滑水道",
+     "file": "interiors/water_slide.glb",
+     "tris": 4292,
+     "size": [
+      6.23,
+      10.13,
+      6.23
+     ],
+     "parts": [],
+     "note": "高 9 m，佔地直徑約 6 m"
+    },
+    "helipad": {
+     "zh": "停機坪標線",
+     "file": "interiors/helipad.glb",
+     "tris": 676,
+     "size": [
+      9.1,
+      0.14,
+      9.12
+     ],
+     "parts": [],
+     "note": "直徑 9 m，平貼地面"
+    }
+   }
+  },
+  "machines": {
+   "zh": "機器",
+   "items": {
+    "engine_block": {
+     "zh": "發電機組",
+     "file": "machines/engine_block.glb",
+     "tris": 1828,
+     "size": [
+      3.18,
+      3.2,
+      1.3
+     ],
+     "parts": [],
+     "note": "長 3.2 m"
+    },
+    "washing_machine": {
+     "zh": "洗衣機",
+     "file": "machines/washing_machine.glb",
+     "tris": 984,
+     "size": [
+      1.3,
+      1.95,
+      1.08
+     ],
+     "parts": [],
+     "note": "工業用"
+    }
+   }
+  },
+  "vehicles": {
+   "zh": "交通工具",
+   "items": {
+    "lifeboat": {
+     "zh": "救生艇",
+     "file": "vehicles/lifeboat.glb",
+     "tris": 1196,
+     "size": [
+      1.64,
+      3.07,
+      4.64
+     ],
+     "parts": [],
+     "note": "長 1.6 x 8 m 掛在吊架上，艇在離地 1.2 m；人躲在帆布下"
+    },
+    "ocean_liner": {
+     "zh": "超大型郵輪",
+     "file": "vehicles/ocean_liner.glb",
+     "tris": 20800,
+     "size": [
+      50.0,
+      80.5,
+      333.5
+     ],
+     "parts": [],
+     "note": "全長 330 m，船頭朝 +z；水線在 y=0，水下 9 m。遠景和選單用"
     }
    }
   }
