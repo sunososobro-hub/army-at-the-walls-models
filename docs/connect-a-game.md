@@ -31,6 +31,11 @@
 - **會染色的模型**：遊戲逐個染色的（白底乘顏色），庫裡要放白底版，否則顏色會疊兩次。
 - **會動的模型**：零件要分開並保留名字。整件合併的只能當擺設。
 - **靠名字找零件的程式**：節點名、材質名是約定，寫進該風格的 README；找不到名字時要安全退回。
+- **jsDelivr 有 50 MB 上限**：整個 commit 的檔案加起來超過 50 MB，jsDelivr 會拒絕（403），不只大檔，是全部。2026-12-24 的 `main` 已經 58 MB，所以網址要準備兩個：先 jsDelivr，失敗就改 `https://raw.githubusercontent.com/sunososobro-hub/meshmoor/<ref>/...`，再失敗才用本機。放新檔前先想能不能小一點。量法：`git ls-tree -r -l HEAD | awk '{s+=$4} END {print s/1048576 " MB"}'`
+- **換一個檔卻全部重抓**：網址裡有 commit，`ref` 一換，沒改過的檔也會重新下載。可以讀 `https://api.github.com/repos/sunososobro-hub/meshmoor/git/trees/<ref>?recursive=1`（每人每小時 60 次，結果存 localStorage），跟遊戲記的 git blob sha 比，只抓有變的；讀不到就全部抓。做法見 cloudball `render/modlib.js`。
+- **程式用順序或名字蓋模型**：零件數跟遊戲不一樣就整件不要換，免得蓋錯零件。
+- **互相搭配的檔案要整組換**：身體、貼圖座標、皺褶這類檔，缺一個就整組用本機的。下載成功但內容壞掉，也要能退回本機再載一次。
+- **瀏覽器有預先載入（preload）的本機檔**：改抓庫裡的版本後，本機那份會白抓一次，不影響畫面。
 - **授權**：這裡是公開 repo。不放 Mixamo 動作、商標、隊名、來源不明的檔案。
 
 ## 驗收
