@@ -22,15 +22,15 @@ def scratches(h, w, n, L, ang, spread):
     s = np.zeros((h, w), np.float32)
     for _ in range(n): x, y, a, l = rng.uniform(0, w), rng.uniform(0, h), rng.normal(ang, spread), rng.uniform(.2, 1) * L; cv2.line(s, (int(x), int(y)), (int(x + l * np.cos(a)), int(y + l * np.sin(a))), float(rng.uniform(.2, .9)), 1, cv2.LINE_AA)
     return s
-IRON, IRON2, SHINE, RUST, RUST2, SOOT = map(rgb, ('#636a71', '#7f868c', '#cfd2d2', '#7d4a2c', '#4a2c1e', '#1c1a1a'))
-CORD, CORD2, LEATHER, LEATHER2, GOLD, GOLD2 = map(rgb, ('#8a3024', '#431512', '#6b3f24', '#38200f', '#c79a4a', '#6e4d1e'))
+IRON, IRON2, SHINE, RUST, RUST2, SOOT = map(rgb, ('#4f555c', '#6d747a', '#c4c8c8', '#7d4a2c', '#4a2c1e', '#1c1a1a'))
+CORD, CORD2, LEATHER, LEATHER2, GOLD, GOLD2 = map(rgb, ('#9a3224', '#451411', '#6b3f24', '#38200f', '#c79a4a', '#6e4d1e'))
 def iron(h, w, edge, near, tone, px):
     """forged iron: edge = mm from the rim, near = 0..1 dirt around holes and cords"""
     A = mix(np.broadcast_to(IRON, (h, w, 3)), IRON2, np.clip(.35 + .5 * tone + .16 * fbm(h, w, 9 / px) + .05 * noise(h, w, .8 / px), 0, 1))
     rust = step(.95, 2.1, fbm(h, w, 6 / px) + .9 * np.exp(-np.maximum(edge, 0) / 1.4) + .9 * near - .3 * tone); A = mix(A, mix(np.broadcast_to(RUST, (h, w, 3)), RUST2, np.clip(.5 + .4 * noise(h, w, 1.5 / px), 0, 1)), .75 * rust)
     grime = np.clip(.75 * near + .10 * step(.2, 1.6, fbm(h, w, 12 / px)), 0, 1); A = mix(A, SOOT, .75 * grime)
     wear = np.exp(-((edge - .9) / .55) ** 2) * step(-1.1, .6, noise(h, w, 3 / px)); A = mix(A, SHINE, .75 * wear * (1 - .7 * rust)); sc = scratches(h, w, int(h * w * px * px / 90), 14 / px, 1.2, .8); A = mix(A, SHINE, .30 * sc)
-    return A, np.clip(.36 + .40 * rust + .30 * grime - .12 * wear + .04 * noise(h, w, 3 / px), .2, .95), np.clip(.55 * (1 - rust) * (1 - .8 * grime), 0, 1), .10 * fbm(h, w, 5 / px) + .025 * noise(h, w, 1. / px) - .05 * sc
+    return A, np.clip(.41 + .38 * rust + .30 * grime - .12 * wear + .04 * noise(h, w, 3 / px), .2, .95), np.clip(.65 * (1 - rust) * (1 - .8 * grime), 0, 1), .10 * fbm(h, w, 5 / px) + .025 * noise(h, w, 1. / px) - .05 * sc
 def cord(X, Y, x0, y0, x1, y1, r):
     """height 0..1 and twist of a cord drawn from one point to another (mm)"""
     d = np.array([x1 - x0, y1 - y0]); L = np.hypot(*d); d = d / L; s = (X - x0) * d[0] + (Y - y0) * d[1]; t = (X - x0) * -d[1] + (Y - y0) * d[0]; q = np.clip(s, 0, L); D = np.hypot(s - q, t); return np.sqrt(np.clip(1 - (D / r) ** 2, 0, 1)), np.sin((s + np.abs(t) * 1.0) * 3.6)
