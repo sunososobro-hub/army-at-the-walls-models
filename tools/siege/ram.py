@@ -177,7 +177,7 @@ def ram_beam():
     """one trunk, adzed to ten faces, iron-shod nose, rope bands where the slings rub"""
     m = Paint(9); N = 10; w = [m.rnd.uniform(.965, 1.03) for _ in range(N * 9)]; t = [m.rnd.uniform(.82, 1.12) for _ in range(N)]
     rad = lambda z: .31 - (z + 4.7) / 9.6 * .035
-    m.turn([(rad(z), z, '#6a5f52') for z in (-4.5, -2.6, -.2, 2.2, 4.86)] + [(rad(4.9) - .02, 4.9, CUT)], N, 'z', crease=15, cell=WOOD, wob=lambda k, i: w[k + min(i, 4) * 2], board=True, tint=lambda k, i: t[k])
+    m.turn([(rad(z), z, '#5c554c') for z in (-4.5, -2.6, -.2, 2.2, 4.86)] + [(rad(4.9) - .02, 4.9, CUT)], N, 'z', crease=15, cell=WOOD, wob=lambda k, i: w[k + min(i, 4) * 2], board=True, tint=lambda k, i: t[k])
     f, b, d = '#383c42', '#464b52', '#262a2f'                # nose: sleeve, two raised hoops, blunt forged point
     m.turn([(.0, -5.7, b), (.11, -5.665, b), (.27, -5.36, f), (.335, -5.2, d), (.358, -5.2, b), (.358, -5.08, d), (.335, -5.08, f), (.335, -4.62, d), (.355, -4.62, b), (.352, -4.5, d), (.30, -4.5, d)], 12, 'z', crease=28, caps=False)
     m.wear = lambda p: step(-5.2, -5.5, p[2]) * .9 + .25 * step(.345, .356, math.hypot(p[0], p[1])) * (p[2] < -4.4)      # the point is beaten bright, hoops rubbed
