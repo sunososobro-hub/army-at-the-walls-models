@@ -64,8 +64,9 @@ manager.setURLModifier(u => {
 
 | 項目 | 狀態 |
 |---|---|
-| R2 開通 | 等 owner 按 |
-| 上傳程式 | 寫好，本機模擬測過，等開通後放上去 |
-| army-at-the-walls | 程式寫好，假網路測過，等 R2 開通後實測再合併（攻城 #263） |
+| R2 開通 | 完成（2026-12-24），空間 `meshmoor` 已建 |
+| 下載網址 `models.jovenven.com` | 還沒接上，等 owner 點頭 |
+| 自動上傳 | 完成，第一次執行成功 |
+| army-at-the-walls | 程式寫好，假網路測過，等下載網址接上後實測再合併（攻城 #263） |
 | cloudball | 還沒改，第二個 |
 | yunlian-temple | 還沒查 |
