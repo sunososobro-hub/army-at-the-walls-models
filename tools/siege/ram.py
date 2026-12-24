@@ -13,7 +13,7 @@ WOOD, HIDE, IRON = 0, 1, 3
 CELL = {WOOD: (0, .5), HIDE: (.5, .5), IRON: (.5, 0)}
 W1, W2, W3, FE, RP = '#6b6052', '#574d42', '#40382f', '#34383e', '#9c9078'
 CUT, RUST, BRIGHT, MUD, CRACK = '#75664f', '#6b3a20', '#a9adb2', '#77654a', '#15110d'       # sawn end, rust, struck steel, dried loess, drying crack
-HIDES = ['#8f8673', '#453930', '#7d7260', '#9b927e', '#5f4b3a', '#37332f', '#857a69']
+HIDES = ['#8f8673', '#453930', '#7d7260', '#8f8572', '#5f4b3a', '#37332f', '#857a69']
 HAIR = ('#453930', '#5f4b3a', '#37332f')
 GRAIN, ROPE = ((.76, .73), (1, 1)), ((.76, 0), (1, .64))      # corners inside the iron cell
 hexc = lambda c: np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]) if isinstance(c, str) else np.array(c, float)
@@ -260,7 +260,7 @@ def ram_near():
                         if j == 0: v += .05 * e ** 4 + .034 * J[j][i]                              # rounded, ragged lower edge
                         if i in (0, nu) and -4.3 < z < 4.3: z += .05 * J[j][i] - (.05 if j == 0 else 0) * (1 if g > .5 else -1)
                         rim = i in (0, nu) or j == 0; a.append(slope(s, z, v, off + (0 if rim else .012 * J[j][i]))); b.append(uv(g, h))
-                        q = a[-1]; wet = step(.35, .9, run[i] * (1 - .55 * h) + .35 * (noise(q, 2.3, 4) - .5)); x = mix(c * (.86 + .34 * noise(q, 3.1, 9)), '#3f3427', .5 * wet); x = mix(x, '#b3a88f', (.0 if hair else .45) * step(.55, .8, noise(q, 1.4, 21)) * (1 - wet)); cc.append(x * (.68 if rim else 1))
+                        q = a[-1]; wet = step(.35, .9, run[i] * (1 - .55 * h) + .35 * (noise(q, 2.3, 4) - .5)); x = mix(c * (.86 + .34 * noise(q, 3.1, 9)), '#3f3427', .5 * wet); x = mix(x, '#a89d85', (.0 if hair else .4) * step(.55, .8, noise(q, 1.4, 21)) * (1 - wet)); cc.append(x * (.68 if rim else 1))
                     P.append(a); C.append(cc); U.append(b)
                 m.part(); m.sheet(P, U, C, HIDE, flip=s < 0); arrows(m, at0, r, hair, 1 + r.randrange(2)); n = unit((s * RISE, EAVE, 0)); edge = [P[0]]
                 if hi: edge = [[q[0] for q in P[::-1]] + P[0][1:] + [q[-1] for q in P[1:]]]
