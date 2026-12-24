@@ -155,11 +155,10 @@ def beards(X, style, _):
         for k in (0, 1): t = np.linspace(.0, .50, 7); card(sx * t, np.interp(t, [0, .2, .5], [y1 + .0085, y1 + .0080, y1 - .0005]) - .0022 * k, np.interp(t, [0, .25, .5], [.0085, .0100, .0170]), lip[::1 if (sx > 0) ^ (k > 0) else -1], side=sx * .32, puff=.0022 + .0008 * k, rows=3, layer=k)
     if style != 'mustache':
         L = dict(goatee=.024, full=.030, long=.080)[style]; w = .40 if style == 'goatee' else .52
-        for k in range(3): t = np.linspace(-w, w, 9) * (1 - .12 * k); card(t, y0 - .010 - .008 * k - .006 * (t / w) ** 2, L * (.50 + .50 * np.cos(t / w * 1.35)) * (1 - .12 * k), chin[::-1 if k == 1 else 1], side=0., puff=.0035 + .0012 * (2 - k), rows=5, fwd=.004 if style == 'long' else .002, layer=k)
-        card(np.linspace(-.13, .13, 4), y0 - .0045, .010, (.14, .36), puff=.0012, rows=3)
+        for k in range(3): t = np.linspace(-w, w, 9) * (1 - .12 * k); card(t, y0 - .010 - .008 * k - .006 * (t / w) ** 2, L * (.50 + .50 * np.cos(t / w * 1.35)) * (1 - .12 * k), chin[::-1 if k == 1 else 1], side=0., lift=.0022, puff=.0035 + .0010 * k, rows=5, fwd=.004 if style == 'long' else .002, layer=k)
     if style in ('full', 'long'):
         for sx in (1, -1):
-            for k in range(5): t = np.linspace(.30, 1.34 - .05 * k, 8); card(sx * t, np.interp(t, [.30, .7, 1.05, 1.30], [y0 + .002, y0 + .014, mc[1] + .022, mc[1] + .052]) - .0095 * k, np.interp(t, [.30, .8, 1.30], [.024, .021, .017]), chin[::1 if (sx > 0) ^ (k % 2 == 1) else -1], puff=.0018 + .0003 * k, rows=3, layer=k)
+            for k in range(5): t = np.linspace(.30, 1.34 - .05 * k, 8); card(sx * t, np.interp(t, [.30, .7, 1.05, 1.30], [y0 + .002, y0 + .014, mc[1] + .022, mc[1] + .052]) - .0095 * k, np.interp(t, [.30, .8, 1.30], [.024, .021, .017]), chin[::1 if (sx > 0) ^ (k % 2 == 1) else -1], lift=.0016, puff=.0020 + .0003 * k, rows=3, layer=k)
     return out
 b.beards = beards
 
@@ -215,7 +214,7 @@ def assembler(name):
 
 def normals(P, I): _, k = np.unique(np.round(P, 6), axis=0, return_inverse=True); return b.vnorm(P, I, k.reshape(-1))
 def soldier(name):
-    f = File(name); j = f.j; asm = assembler(name); ref = asm(G.FACES[0][0], 'none'); var = [asm(x, 'none') for x, _, _ in FACES]; NY = ref['J'][2][1] + (b.NY - b.JR[2][1]); fade = lambda y: b.smooth(NY + G.NECK_LO, NY + G.NECK_HI, y)[:, None]
+    f = File(name); j = f.j; asm = assembler(name); ref = asm(G.FACES[0][0], 'none'); var = [asm(x, 'none') for x, _, _ in FACES]; NY = ref['J'][2][1] + (b.NY - b.JR[2][1]); EY = ref['V'][ref['tag'] == 'eye'][:, 1].mean(); fade = lambda y: (b.smooth(NY + G.NECK_LO, NY + G.NECK_HI, y) * (1 - b.smooth(EY + .030, EY + .056, y)))[:, None]   # under the cap or helmet every head is the same size
     skin = np.array([K.is_skin(t) and not t.startswith('hand') for t in ref['tag']]); isEye = ref['tag'] == 'eye'; ring = skin & ~isEye & (np.abs(ref['V'][:, 1] - NY + .01) < .015); off = [(v['V'] - ref['V'])[ring].mean(0) for v in var]   # an older body stands differently: put the neck back in place
     D = [v['V'] - ref['V'] - o for v, o in zip(var, off)]
     pr = next(x for x in j['meshes'] if x['name'] == 'Skin')['primitives'][0]; at = pr['attributes']; P, N0, U = f.get(at['POSITION']).astype(float), f.get(at['NORMAL']).astype(float), f.get(at['TEXCOORD_0']).astype(float); I = f.get(pr['indices']).reshape(-1, 3).astype(int)
