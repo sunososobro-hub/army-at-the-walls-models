@@ -25,8 +25,8 @@ def scratches(h, w, n, L, ang, spread):
     s = np.zeros((h, w), np.float32)
     for _ in range(n): x, y, a, l = rng.uniform(0, w), rng.uniform(0, h), rng.normal(ang, spread), rng.uniform(.2, 1) * L; cv2.line(s, (int(x), int(y)), (int(x + l * np.cos(a)), int(y + l * np.sin(a))), float(rng.uniform(.2, .9)), 1, cv2.LINE_AA)
     return s
-IRON, IRON2, SHINE, RUST, RUST2, SOOT = map(rgb, ('#596067', '#757c83', '#c4c8c8', '#7d4a2c', '#4a2c1e', '#1c1a1a'))
-CORD, CORD2, LEATHER, LEATHER2, GOLD, GOLD2 = map(rgb, ('#8f2f22', '#451411', '#5f4029', '#33231a', '#c79a4a', '#6e4d1e'))
+IRON, IRON2, SHINE, RUST, RUST2, SOOT = map(rgb, ('#3b4148', '#596067', '#c4c8c8', '#7d4a2c', '#4a2c1e', '#1c1a1a'))
+CORD, CORD2, LEATHER, LEATHER2, GOLD, GOLD2 = map(rgb, ('#8c2c20', '#35100d', '#5f4029', '#33231a', '#c79a4a', '#6e4d1e'))
 def iron(h, w, edge, near, tone, px):
     """forged iron: edge = mm from the rim, near = 0..1 dirt around holes and cords"""
     A = mix(np.broadcast_to(IRON, (h, w, 3)), IRON2, np.clip(.35 + .5 * tone + .16 * fbm(h, w, 9 / px) + .05 * noise(h, w, .8 / px), 0, 1))
@@ -51,7 +51,7 @@ def plates():
         near = np.clip(1.5 * gf(np.maximum(co > .05, holes).astype(float), 1.3 / px), 0, 1); A, ro, me, bump = iron(h, w, e, near * .75, np.full((h, w), rng.normal(0, .55)), px)
         Hh = 1.0 * step(-.2, 1.7, e) + .9 * np.sin(np.pi * np.clip(X / mw, 0, 1)) + bump - 1.0 * holes; Hh = np.where(co > .05, Hh * .25 + .75 * gf(Hh, 2 / px) + 1.35 * co + .16 * tw * co, Hh)
         c = np.clip(co * 4, 0, 1); A = A * (1 - .8 * holes)[..., None]; A = mix(A, mix(np.broadcast_to(CORD2, (h, w, 3)), CORD, np.clip(.25 + .75 * co * (.65 + .35 * tw) + .1 * noise(h, w, 1 / px), 0, 1)), c); ro = ro + (.9 - ro) * c; me = me * (1 - c) * (1 - holes)
-        ao = np.clip(1 - .55 * near * (1 - c) - .45 * np.exp(-np.maximum(Y - 11, 0) / 3.) - .22 * np.exp(-np.maximum(mw - X - LAP * mw * .8, 0) / 2.), .25, 1); A = A * (.45 + .55 * ao)[..., None]
+        ao = np.clip(1 - .55 * near * (1 - c) - .45 * np.exp(-np.maximum(Y - 11, 0) / 3.) - .22 * np.exp(-np.maximum(mw - X - LAP * mw * .8, 0) / 2.), .25, 1); A = A * (.25 + .75 * ao)[..., None]
         s = np.s_[k // nx * h:(k // nx + 1) * h, k % nx * w:(k % nx + 1) * w]; Bo[s], No[s], Oo[s] = A, nrm(Hh, px), np.dstack([ao, ro, me])
     return Bo, No, Oo
 def dome():
@@ -95,8 +95,8 @@ def cloth(h, w, mx, my, f, n, C0_, dark, pale, pitch=2.3, mud=None, holes=0):
     """plain weave of uneven hand-spun thread; mx, my = mm per pixel; mud = 0..1 map"""
     Y, X = np.mgrid[0:h, 0:w]; wob = gf(rng.standard_normal((h, w)), 14); wob = wob / wob.std() * .22; i, j = X * mx / pitch + wob, Y * my / pitch + wob.T[:h, :w] if h == w else Y * my / pitch + np.roll(wob, 31, 1); ii, jj = np.floor(i).astype(int), np.floor(j).astype(int); fi, fj = i - ii, j - jj; on = (ii + jj) % 2 == 0
     R1, R2 = rng.random(4096), rng.random(4096); slub = lambda s: noise(h, w, s); a, b = R1[ii % 4096] + .35 * slub((14, 1.5)), R2[jj % 4096] + .35 * slub((1.5, 14)); th = np.where(on, a, b); prof = np.where(on, np.sin(np.pi * fi) ** .8 * (.45 + .55 * np.sin(np.pi * fj)), np.sin(np.pi * fj) ** .8 * (.45 + .55 * np.sin(np.pi * fi)))
-    s = np.array([1 / my, 1 / mx]); n1, n2 = fbm(h, w, 38 * s), fbm(h, w, 11 * s); A = mix(np.broadcast_to(rgb(C0_), (h, w, 3)), rgb(dark), .60 * step(.50, .0, f)); A = mix(A, rgb(pale), .75 * step(.45, 1.05, f + .20 * n2)); A = mix(A, rgb(pale), .30 * step(.1, 1.3, n1)); A = mix(A, rgb(dark), .35 * step(.2, 1.4, -n1))
-    A = A * (.62 + .50 * prof + .20 * (th - .5))[..., None]; m = np.clip(.45 * step(.5, 1.5, .7 * n1 + .6 * n2) + (0 if mud is None else mud * (.65 + .4 * n2)), 0, 1); A = mix(A, rgb('#6f5b41') * (.7 + .4 * prof)[..., None], .6 * m); st = step(1.45, 1.75, fbm(h, w, 17 * s)); A = mix(A, rgb('#3a2c20'), .35 * st)
+    s = np.array([1 / my, 1 / mx]); n1, n2 = fbm(h, w, 38 * s), fbm(h, w, 11 * s); A = mix(np.broadcast_to(rgb(C0_), (h, w, 3)), rgb(dark), .60 * step(.50, .0, f)); A = mix(A, rgb(pale), .75 * step(.45, 1.05, f + .20 * n2)); A = mix(A, rgb(pale), .18 * step(.1, 1.3, n1)); A = mix(A, rgb(dark), .22 * step(.2, 1.4, -n1))
+    A = A * (.62 + .50 * prof + .20 * (th - .5))[..., None]; m = np.clip(.25 * step(.5, 1.5, .7 * n1 + .6 * n2) + (0 if mud is None else mud * (.65 + .4 * n2)), 0, 1); A = mix(A, rgb('#6f5b41') * (.7 + .4 * prof)[..., None], .6 * m); st = step(1.45, 1.75, fbm(h, w, 17 * s)); A = mix(A, rgb('#3a2c20'), .18 * st)
     H = .42 * prof + .12 * th; N = nrm(H, (mx + my) / 2); N = np.dstack([N[..., :2] * .8 + n, N[..., 2]]); N /= np.linalg.norm(N, axis=-1, keepdims=True); ao = np.clip(.45 + .55 * step(-.1, .55, f), 0, 1); return A * (.55 + .45 * ao)[..., None], N, np.dstack([ao, np.clip(.90 - .04 * prof + .04 * m, 0, 1), np.zeros((h, w))])
 INDIGO = ('#4c5f76', '#33425a', '#7f8d99')
 def hem(R, y, px, col='#8f8a78'):
@@ -119,7 +119,7 @@ def shoe():
     h, w = 512, 1024; px = .35; A, ro, H = leather(h, w, px, np.full((h, w), 9.)); A = mix(A * .55, rgb('#40352b'), .6); d = step(.2, 1.6, fbm(h, w, 30 / px)); A = mix(A, rgb('#85704f'), .5 * d); return A, nrm(H, px), np.dstack([np.ones((h, w)), np.clip(ro + .15 + .1 * d, 0, 1), np.zeros((h, w))])
 
 # spear and side sword; in strips the left end of the shaft is at the hand
-def wood(h, w, sx, sy, a='#59442f', b='#96795a'):
+def wood(h, w, sx, sy, a='#432f1d', b='#7c5d3f'):
     g = noise(h, w, (1.6, 90)) * .55 + noise(h, w, (4, 200)) * .55 + noise(h, w, (.7, 26)) * .3; return mix(np.broadcast_to(rgb(a), (h, w, 3)), rgb(b), np.clip(.45 + .26 * g, 0, 1)), g
 def shaft():
     """ash pole: long grain, dark pores, hand polish near the grip, knocks and dirt further out"""
@@ -212,7 +212,7 @@ def row(name, sel, c, ax, pitch=PITCH, flip=False, lift=1., gain=1.):
         a, e = i / n, (i + 1 + LAP) / n; e = e if sh else min(e, 1.); f = FU if not flip else 1 - FU; u = a + (e - a) * f if not flip else a - (0 if i == 0 and not sh else LAP / n) + ((i + 1) / n - a + (0 if i == 0 and not sh else LAP / n)) * f
         fv = FV * (1 + rng.normal(0, .010)); T, B = at(top, u), at(bot, u); V = T + (B - T) * fv[:, None]; t = at(bot, u + .004) - at(bot, u - .004); t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-12; w = B - T; w /= np.linalg.norm(w, axis=1, keepdims=True); nn = np.cross(t, w); o = V - ctr; o -= np.outer(o @ np.cross(*ax), np.cross(*ax)); nn *= np.sign((nn * o).sum(1, keepdims=True)); tt = t if not flip else -t
         V = V + nn * (lift * (LIFT * (1 - FU) + .0016 * (FU == .5) + rng.normal(0, .0004)) + .0012 - .0055 * (1 - FV))[:, None]; tilt = rng.normal(0, .045, 2); N = nn + tt * ((FU - .5) * .42 + tilt[0])[:, None] + w * (tilt[1] + .10 * (FV > .95))[:, None]; N /= np.linalg.norm(N, axis=1, keepdims=True)
-        k = int(rng.integers(0, 18)); cell = (k % 6 / 6 + .004, k // 6 / 3 + .003, 1 / 6 - .008, 1 / 3 - .006); wt, sh_ = carry(V); col = np.clip(sh_ / .74, 0, 1) ** .8 * gain * np.clip(rng.normal(1, .11), .72, 1.25)
+        k = int(rng.integers(0, 18)); cell = (k % 6 / 6 + .004, k // 6 / 3 + .003, 1 / 6 - .008, 1 / 3 - .006); wt, sh_ = carry(V); col = np.clip(sh_ / .74, 0, 1) ** .8 * gain * np.clip(rng.normal(.98, .15), .66, 1.3)
         U = uv('plate', FU, FV, cell); lipb = [5, 4]; lips = [0, 6]
         Vs = [V, V[lipb], V[lipb] - nn[lipb] * THICK, V[lips], V[lips] - nn[lips] * THICK]; Ns = [N, w[lipb] + nn[lipb] * .5, w[lipb], nn[lips] * .5 - tt[lips], -tt[lips]]; Us = [U, U[lipb], U[lipb], U[lips], U[lips]]
         put(np.concatenate(Vs), np.concatenate(Ns), np.concatenate(Us), np.concatenate([FF, [[7, 9, 10], [7, 10, 8]] + ([[11, 13, 14], [11, 14, 12]] if side else [])]), np.r_[col, col[lipb] * 1.15, col[lipb] * .5, col[lips] * 1.15, col[lips] * .5], np.concatenate([wt, wt[lipb], wt[lipb], wt[lips], wt[lips]])); NP[0] += 1
