@@ -9,11 +9,14 @@
 | `textures/ground/dry_grass_{1024,2048}_*` | dead grass lying on soil, for under the grass models; one tile = 2 m | same |
 | `textures/ground/gravel_{1024,2048}_*` | gravel in loess; one tile = 1.5 m | same |
 | `textures/ground/cliff_rock_1024_*` | layered rock wall, lay it from the side on steep ground; one tile = about 3 m | ambientCG Rock023, CC0 |
+| `textures/ground/loess_{scrub,yard,bank}_c.jpg` | dry loess, 1K, one tile = 3 m: with dead grass and stones; trodden street; dug bank with layers | owner's own AI-generated images (made for Army at the Walls); CC0 |
+| `textures/ground/loess_{stony,fine}_{c,n,r}.jpg` | loess with stones, and fine loess, 1K, one tile = 3 m; the `_n` and `_r` maps were worked out from the colour image | same |
+| `textures/surface/wood_planks_c.jpg`, `foliage_c.jpg` | dark old planks (one tile = 2 m); dense leaves for tree crowns, 1K | same |
 | `textures/surface/concrete_*` | concrete | ambientCG Concrete048, CC0 |
 | `textures/surface/fabric_*` | woven cloth, normal and ORM only | ambientCG Fabric083, CC0 |
 | `textures/surface/leather_*` | leather | ambientCG Leather038, CC0 |
 | `textures/skin/skin_{light,dark,old}.jpg` | skin colour for the MakeHuman base mesh UVs; areas under clothes are flat colour | MakeHuman community Skins 02 (MargaretToigo, Mindfront, onlytheghosts), CC0 |
 | `tools/pack_to_glb.py` | converts cloudball's packed bodies to `.glb` | this repo |
 
-File endings: `_c` colour (sRGB), `_n` normal map (OpenGL, +Y), `_orm` R = occlusion, G = roughness, B = metalness. `_h` height 0..1 (1024 only): when two grounds blend, let the higher one show first, so stones stand out of the mud instead of fading.
-Except the four sets above that say otherwise, copied from [cloudball](https://github.com/sunososobro-hub/cloudball) `assets/tex/` at d3ccf47; originals are listed in its `assets/SOURCES.md`.
+File endings: `_c` colour (sRGB), `_n` normal map (OpenGL, +Y), `_orm` R = occlusion, G = roughness, B = metalness. `_r` roughness alone, grey. `_h` height 0..1 (1024 only): when two grounds blend, let the higher one show first, so stones stand out of the mud instead of fading.
+Except the sets above that say otherwise, copied from [cloudball](https://github.com/sunososobro-hub/cloudball) `assets/tex/` at d3ccf47; originals are listed in its `assets/SOURCES.md`.
