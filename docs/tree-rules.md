@@ -55,7 +55,7 @@
 | 現在 | 要變成 |
 |---|---|
 | `styles/three-kingdoms-lowpoly/` | `styles/three-kingdoms/lowpoly/`；`parts/`→`characters/`、頭飾→`headwear/`、`rig.glb`→`anims/` |
-| `styles/three-kingdoms-realistic/` | `styles/three-kingdoms/realistic/characters/` |
+| `styles/three-kingdoms-realistic/` | `styles/three-kingdoms/realistic/characters/`；`nature/`→`realistic/nature/` |
 | `styles/taiwan-lowpoly/`、`taiwan-realistic/` | `styles/taiwan/lowpoly/`、`realistic/`，裡面的分類不變 |
 | `styles/modern-realistic/` | `styles/modern/realistic/characters/` |
 | `games/army-at-the-walls/` 的模型 | `styles/three-kingdoms/lowpoly/` 各分類 |

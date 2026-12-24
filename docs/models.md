@@ -29,6 +29,7 @@ Built on the MakeHuman base mesh (CC0 1.0), same 15-bone rig; sources in `SOURCE
 - `wei_spear.glb`: Wei spearman with Idle, Walk, Run, Fear. Face shapes are morph targets, beards are separate meshes (`beard_*`), skin uses material `MHSkin`; keep these names and `scene.extras.faces` / `.beards`
 - `wei_sword.glb`, `civ_*.glb`: sword-and-shield soldier and four civilians, sharing `tex/`
 - `army_armor.glb`, `army_cloth.glb`: soldiers shared by both armies. Robe (material `Cloth`) is neutral, tint it per army. Hand items are separate meshes `w_*` (show only what you need). Clips are prefixed: `xb_` crossbow, `bw_` bow, `st_` stone, `sp_` spear, `sw_` sword and shield, `em_` empty hands; all original, no Mixamo
+- [`nature/`](../styles/three-kingdoms-realistic/nature/README.md): 5 dry grass clumps and 3 rocks, each with `_mid` and `_far`; the ground textures that go with them (mud, dry grass, gravel, cliff rock) are in `base/textures/ground/`
 - `lod/soldier_t<team>_w<weapon>.glb`: low-poly versions (about 700-1100 triangles, vertex colors, `_ATAG` limb marks); `lod/far_*.glb`: about 100 triangles
 
 ## games/army-at-the-walls

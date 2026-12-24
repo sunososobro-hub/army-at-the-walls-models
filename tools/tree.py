@@ -26,7 +26,8 @@ def tree():
     people = [f'{zh(d)}：{"、".join(parts(f"{L}/parts/{d}"))}' for d in ZH if d != 'common' and os.path.isdir(P(L, 'parts', d))]
     n_people = sum(len(parts(f'{L}/parts/{d}')) for d in ZH if os.path.isdir(P(L, 'parts', d)))
     low3 = [('人物', people, n_people), ('頭飾', parts(L + '/parts/common')), ('動作', parts(L + '/anims')), ('兵器', parts(L + '/weapons')), ('骨架', parts(L))]
-    real3 = [('士兵', parts(R, lambda f: not f.startswith('civ_'))), ('百姓', parts(R, lambda f: f.startswith('civ_')))]
+    real3 = [('士兵', parts(R, lambda f: not f.startswith('civ_'))), ('百姓', parts(R, lambda f: f.startswith('civ_'))),
+             ('植物石頭', [i['zh'] for i in json.load(open(P(R, 'nature/index.json'), encoding='utf8'))['items'].values()])]
     tex = [(zh(d), parts('base/textures/' + d, ext=('.jpg', '.png', '.webp'))) for d in sorted(os.listdir(P('base/textures')))]
     return [('全部共用', '貼圖', [('', tex)]), ('三國', '個', [('低模', low3), ('寫實', real3)]),
             ('台灣', '個', [('低模', indexed('styles/taiwan-lowpoly')), ('寫實', indexed('styles/taiwan-realistic'))]),
