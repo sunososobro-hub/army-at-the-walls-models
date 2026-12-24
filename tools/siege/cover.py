@@ -1,7 +1,9 @@
 """Ditch bridge (deck, rail) and the two arrow covers (mantlet = big hand shield, screen = hide curtain on the bridge front).
 Origins, facing and outer sizes must stay: the deck top people walk on is y <= .175, the enemy side of both covers is -z.
-UVs point into the game's 2 x 2 atlas (ART.tex): wood = 10 upright planks with the grain along v, hide, iron. The game draws `mantlet`
-in ONE colour without a texture, so its detail is all geometry. Shapes of the covers are a reconstruction (推測).
+TEXCOORD_0 of deck, rail and screen points into the game's 2 x 2 atlas (ART.tex): wood = 10 upright planks with the grain along v, hide, iron; TEXCOORD_1
+points into mods/tex/bridge_kit.webp (same use: multiplied by the vertex colours). `mantlet`: TEXCOORD_0 points into mods/tex/mantlet.webp; until the
+game loads that picture it draws the shield in ONE colour, so stains and holes are also in the normals. cover_tex.py paints both pictures.
+Shapes of the covers are a reconstruction (推測).
   python3 tools/siege/cover.py [name ...]      rebuilds games/army-at-the-walls/mods/<name>.glb"""
 import json, math, os, random, struct, sys
 import numpy as np
@@ -10,6 +12,14 @@ from glbkit import Mesh
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
 DOWN = (0, -1, 0)                                           # normal that gets almost no light: gaps and cracks
 WOOD, WOOD_D, WORN, IRON, ROPE = (.170, .108, .062), (.085, .052, .030), (.235, .165, .100), (.060, .055, .052), (.300, .220, .120)
+LOESS = (.330, .245, .150)
+# rectangles in the pictures, pixels from the top left: x0, y0, x1, y1
+KIT = {**{'plank%d' % k: (0, 80 * k, 1024, 80 * k + 80) for k in range(7)}, 'rope': (0, 560, 1024, 592), 'iron': (0, 592, 512, 624), 'end': (512, 592, 768, 624), 'mud': (768, 592, 1024, 624), 'hide0': (0, 624, 512, 1024), 'hide1': (512, 624, 1024, 1024)}
+SHIELD = {'front': (0, 0, 512, 782), 'back': (512, 0, 1024, 782), **{'plank%d' % k: (0, 782 + 48 * k, 1024, 830 + 48 * k) for k in range(4)}, 'rope': (0, 974, 1024, 1000), 'iron': (0, 1000, 1024, 1024)}
+BOARDS = [-.62, -.44, -.215, -.02, .215, .40, .62]           # joints of the shield boards
+BOARD_HOLES = [(-.53, .013, .33, 0), (-.34, .012, .14, 1), (-.30, .015, .72, 0), (-.11, .013, .42, 0), (.09, .015, .20, 1), (.14, .012, -.30, 0), (.30, .014, .47, 0), (.52, .013, .16, 1), (-.52, .012, -.28, 1), (.33, .012, -.42, 0), (-.13, .012, -.45, 0), (.49, .015, .78, 0)]      # x, radius, y, broken shaft left in
+HIDE_HOLES = [[(.22, .42, .017), (.47, .30, .014), (.63, .62, .018), (.36, .70, .013)], [(.20, .55, .016), (.44, .36, .018), (.70, .28, .014), (.82, .60, .017), (.55, .72, .013)]]      # u, v from the top, radius in m
+def spot(box, u, v): return ((box[0] + 1.5 + (box[2] - box[0] - 3) * min(1, max(0, u))) / 1024, (box[1] + 1.5 + (box[3] - box[1] - 3) * min(1, max(0, v))) / 1024)
 mul = lambda c, k: tuple(v * k for v in c)
 mix = lambda a, b, t: tuple(x + (y - x) * t for x, y in zip(a, b))
 V = lambda *a: np.array(a, float)
@@ -22,10 +32,14 @@ hide = lambda u, v: tile(1, 1, u, .37 + .31 * v)            # between the two se
 
 class CMesh(Mesh):
     """Mesh with one colour per corner. self.c: a colour, or a function of the point"""
-    def __init__(self): super().__init__(); self.c = WOOD; self.cols = []
+    def __init__(self): super().__init__(); self.c = WOOD; self.cols = []; self.t2 = None; self.kind = 'iron'; self.uv2 = []; self.R = KIT
     def poly(self, pts, uvs=None, crease=40, nrm=None):
         n = len(self.tris); super().poly([tuple(map(float, p)) for p in pts], uvs, crease, nrm)
-        for t in self.tris[n:]: self.cols.append([self.c(p) if callable(self.c) else self.c for p in t[0]])
+        for t in self.tris[n:]: self.cols.append([self.c(p) if callable(self.c) else self.c for p in t[0]]); self.uv2.append([self.t2(p, uv) if self.t2 else self.cell(uv) for p, uv in zip(t[0], t[1])])
+    def cell(self, uv):
+        """place in the full picture for a place in the game's atlas"""
+        if uv[0] < .5 and uv[1] > .5: n = sum(k.startswith('plank') for k in self.R); s = min(9, int(uv[0] * 20)); return spot(self.R['plank%d' % (s % n)], (uv[1] - .51) / .48, (uv[0] * 20 - s - .1) / .8)
+        return spot(self.R[self.kind], (uv[0] * 6) % 1 if self.kind == 'rope' else uv[0] * 2 - 1, uv[1] * 2)
     def build(self):
         P = np.array([t[0] for t in self.tris]); fn = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); ln = np.linalg.norm(fn, axis=1); keep = [i for i in range(len(P)) if ln[i] > 1e-9]
         near, key = {}, lambda p: tuple(np.round(np.array(p) * 1e4).astype(int)); un = fn / np.maximum(ln, 1e-12)[:, None]
@@ -33,21 +47,21 @@ class CMesh(Mesh):
             for p in P[i]: near.setdefault(key(p), set()).add(i)
         out, idx, vs = {}, [], []
         for i in keep:
-            _, uv, crease, nrm = self.tris[i]; c = math.cos(math.radians(min(crease, 179)))
-            for p, t, col in zip(P[i], uv, self.cols[i]):
-                n = V(*nrm) if nrm is not None else sum(fn[j] for j in near[key(p)] if self.tris[j][3] is None and un[i] @ un[j] >= c - 1e-6)
-                n = n / np.linalg.norm(n); k = (key(p), tuple(np.round(n, 2)), tuple(np.round(t, 4)), tuple(np.round(col, 3)))
-                if k not in out: out[k] = len(vs); vs.append((*p, *n, *col, *t))
+            _, uv, crease, nrm = self.tris[i]; uv2 = self.uv2[i]; c = math.cos(math.radians(min(crease, 179)))
+            for p, t, col, t2 in zip(P[i], uv, self.cols[i], uv2):
+                n = V(*(nrm(p) if callable(nrm) else nrm)) if nrm is not None else sum(fn[j] for j in near[key(p)] if self.tris[j][3] is None and un[i] @ un[j] >= c - 1e-6)
+                n = n / np.linalg.norm(n); k = (key(p), tuple(np.round(n, 2)), tuple(np.round(t, 4)), tuple(np.round(col, 3)), tuple(np.round(t2, 4)))
+                if k not in out: out[k] = len(vs); vs.append((*p, *n, *col, *(t2 if self.R is SHIELD else t), *t2))
                 idx.append(out[k])
         return np.array(vs, np.float32), np.array(idx, np.uint16)
     def save(self, path, name):
-        v, I = self.build(); parts = [v[:, a:b].tobytes() for a, b in ((0, 3), (3, 6), (6, 9), (9, 11))] + [I.tobytes()]; views, off = [], 0
-        for i, b in enumerate(parts): views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == 4 else 34962}); parts[i] = b + b'\0' * (-len(b) % 4); off += len(parts[i])
+        v, I = self.build(); parts = [v[:, a:b].tobytes() for a, b in ((0, 3), (3, 6), (6, 9), (9, 11), (11, 13))[:4 if self.R is SHIELD else 5]] + [I.tobytes()]; views, off = [], 0; q = len(parts) - 1
+        for i, b in enumerate(parts): views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == q else 34962}); parts[i] = b + b'\0' * (-len(b) % 4); off += len(parts[i])
         A = lambda i, t, **k: {'bufferView': i, 'componentType': 5126, 'count': len(v), 'type': t, **k}; lo, hi = v[:, :3].min(0), v[:, :3].max(0)
         j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
              'materials': [{'name': 'Paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}],
-             'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2, 'TEXCOORD_0': 3}, 'indices': 4, 'material': 0}]}],
-             'accessors': [A(0, 'VEC3', min=lo.tolist(), max=hi.tolist()), A(1, 'VEC3'), A(2, 'VEC3'), A(3, 'VEC2'), {'bufferView': 4, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}],
+             'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2, 'TEXCOORD_0': 3, **({'TEXCOORD_1': 4} if q == 5 else {})}, 'indices': q, 'material': 0}]}],
+             'accessors': [A(0, 'VEC3', min=lo.tolist(), max=hi.tolist()), A(1, 'VEC3'), A(2, 'VEC3'), A(3, 'VEC2'), *([A(4, 'VEC2')] if q == 5 else []), {'bufferView': q, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}],
              'bufferViews': views, 'buffers': [{'byteLength': off}]}
         js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
         with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + off) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', off, b'BIN\0') + b''.join(parts))
@@ -80,14 +94,15 @@ class CMesh(Mesh):
         if caps: self.poly(R[-1][:n], [g(.3, .5)] * n, 20); self.poly(R[0][:n][::-1], [g(.3, .5)] * n, 20)
     def wrap(self, loop, axis, w, turns=2, lift=0, tilt=(0, 0, 0), skip=()):
         """rope turns lying round a closed outline (counter-clockwise seen from +axis); w: rope width; lift: a ridge that makes each turn round; tilt: leans the turns"""
-        loop = [V(*p) for p in loop]; ax = V(*axis); mid = sum(loop) / len(loop); n = len(loop)
+        loop = [V(*p) for p in loop]; self.kind = 'rope'; ax = V(*axis); mid = sum(loop) / len(loop); n = len(loop)
         for t in range(turns):
             o = (t - (turns - 1) / 2) * w; row = []
             for e, out in ((-w / 2, 0), (0, lift), (w / 2, 0)) if lift else ((-w * .46, 0), (w * .46, 0)): row.append([p + ax * (o + e + (p - mid) @ V(*tilt)) + (p - mid) / np.linalg.norm(p - mid) * out for i, p in enumerate(loop)])
             for r0, r1 in zip(row, row[1:]):
                 for i in range(n):
                     if i in skip: continue
-                    k = (i + 1) % n; self.poly([r0[i], r0[k], r1[k], r1[i]], [iron(.2 + .1 * i, .3), iron(.3 + .1 * i, .3), iron(.3 + .1 * i, .34), iron(.2 + .1 * i, .34)], 80)
+                    k = (i + 1) % n; self.poly([r0[i], r0[k], r1[k], r1[i]], [iron(.2 + .1 * i, .05), iron(.3 + .1 * i, .05), iron(.3 + .1 * i, .95), iron(.2 + .1 * i, .95)], 80)
+        self.kind = 'iron'
     def nail(self, p, n, r, h=0, turn=0):
         """iron nail head: a small square, or a low pyramid when h > 0"""
         p, n = V(*p), V(*n); u = np.cross(n, [0, 0, 1] if abs(n[2]) < .9 else [1, 0, 0]); u /= np.linalg.norm(u); w = np.cross(n, u); q = [p + r * (math.cos(turn + k * math.pi / 2) * u + math.sin(turn + k * math.pi / 2) * w) for k in range(4)]; c = self.c; self.c = IRON
