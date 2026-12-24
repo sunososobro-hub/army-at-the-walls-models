@@ -1,0 +1,7 @@
+{
+  "charge":       {"files": ["charge_loop.mp3"], "vol": 0.55, "loop": true},
+  "battle_start": {"files": ["battle_start.mp3"], "vol": 0.8},
+  "parley_a":     {"files": ["parley_a.mp3"], "vol": 0.7},
+  "parley_b":     {"files": ["parley_b.mp3"], "vol": 0.7},
+  "parley_c":     {"files": ["parley_c.mp3"], "vol": 0.7}
+}

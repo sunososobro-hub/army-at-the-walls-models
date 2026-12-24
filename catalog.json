@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
+   "ref": "a6c00cac8bb0e41f05be56c4a09a3dca406d77a2",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 23.0,
+   "size_mb": 27.2,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -29,28 +29,28 @@
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms-realistic",
-   "ref": "43bdbf3cc262d1c7b06f00c8e1b1bd66cdd8e66e",
+   "ref": "4900115dcd3bdf32a30b61b97976453c74a6f594",
    "license": "CC0 1.0",
    "credit": "",
-   "size_mb": 19.6,
+   "size_mb": 22.2,
    "models": 54
   },
   "taiwan-lowpoly": {
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan-lowpoly",
-   "ref": "692ed8d4a9d3c23e9f3e1b0e457def1269e09209",
+   "ref": "feeb8aebc956bab087268f725f79f9d0a9ad4eca",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 24.3,
-   "models": 236
+   "size_mb": 11.4,
+   "models": 176
   },
   "taiwan-realistic": {
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan-realistic",
-   "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
+   "ref": "feeb8aebc956bab087268f725f79f9d0a9ad4eca",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
