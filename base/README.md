@@ -16,6 +16,8 @@
 | `textures/surface/fabric_*` | woven cloth, normal and ORM only | ambientCG Fabric083, CC0 |
 | `textures/surface/leather_*` | leather | ambientCG Leather038, CC0 |
 | `textures/skin/skin_{light,dark,old}.jpg` | skin colour for the MakeHuman base mesh UVs; areas under clothes are flat colour | MakeHuman community Skins 02 (MargaretToigo, Mindfront, onlytheghosts), CC0 |
+| `sfx/charge_loop.mp3` | crowd shouting while charging, 7.7 s, loops without a gap | sound taken from the owner's own AI-generated (Gemini) video; CC0 |
+| `sfx/battle_start.mp3` | an army starting its attack, 8 s | same |
 | `tools/pack_to_glb.py` | converts cloudball's packed bodies to `.glb` | this repo |
 
 File endings: `_c` colour (sRGB), `_n` normal map (OpenGL, +Y), `_orm` R = occlusion, G = roughness, B = metalness. `_r` roughness alone, grey. `_h` height 0..1 (1024 only): when two grounds blend, let the higher one show first, so stones stand out of the mud instead of fading.

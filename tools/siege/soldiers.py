@@ -2,6 +2,7 @@
   python3 tools/siege/soldiers.py <out folder>        (numpy only; reads the earlier files from git commit SRC)
 Keeps the MakeHuman body, pose and weapons of the earlier files, and replaces what gives the silhouette: ribbed helmet with rim and neck guard,
 lapped rows of lamellar, shoulder guards, split tassets, pleated skirt; every vertex is recoloured and darkened where little sky reaches it.
+Shield and sword follow the near ones of tools/siege/arms (issue #33).
 _ATAG = (part, arm part, joint) moves the men in the game: kept on old vertices, copied from the upper arm for the shoulder guards.
 Look follows army_armor.glb / hero_xbow.glb of the same shelf. Details of the armour are conjecture (推測)."""
 import json, os, struct, subprocess, sys
@@ -167,17 +168,79 @@ def soldier(team, w):
     B['C'] *= np.where(cloth, 1, ao)[:, None]
     if civ: B['C'][cloth & (ao < .62) & (np.abs(B['C'] - CIV).max(1) < 1e-6)] = CIV_D
     # --- weapons
-    if len(rest) > 3: rest = rest[:-4] + shield(rest[-4:], team)
+    if len(rest) > 3: arms = rest[:-4]; rest = (ring_sword(*arms) if w == 4 else arms) + shield(rest[-4:], team)
     if w == 1: out += quiver()
     R = join([B] + marks + out + rest); use, F = np.unique(R['F'], return_inverse=True); R = {**{k: R[k][use] for k in 'VNCT'}, 'F': F.reshape(-1, 3)}
     return name, j, R, len(M['F'])
+# the near shield and sword (tools/siege/arms/shape.py `surf`, art.py `SIDE` and `SIDES`) in few triangles: same outline, bow, colours and painting, so nothing jumps when the near model takes over
+EDGE = np.array([(.188, -.300), (.213, -.268), (.222, .232), (.147, .277), (.136, .325), (.089, .397)])      # right half, bottom to top; (0, -.302) and (0, .422) close it
+LACQ = {0: dict(field='#1d3a5c', band='#241310', line='#d9b878', ring='#a8321f'), 1: dict(field='#8c2415', band='#241a12', line='#e0bd7c', ring='#17100d')}
+WOOD, HIDE, STEEL, GILT = hexc('#6d5034'), hexc('#5d3b24'), hexc('#a4a9ad'), hexc('#b48a45')
+GRIP0 = np.array([-.285, 1.05, .200])          # the near shield's own origin (its grip) in this body
+bow = lambda x, y: .052 + .020 * (1 - abs(x) / .222) - .058 * (abs(x) / .222) ** 1.8 - .010 * ((y - .06) / .36) ** 2
+def bow_n(x, y): return unit([(.020 / .222 + .058 * 1.8 / .222 * (abs(x) / .222) ** .8) * np.sign(x), .020 * (y - .06) / .36 ** 2, 1])
+def loop(d):
+    """the outline moved out by d, corner by corner: (x, y) from bottom middle up the right side to top middle"""
+    P = np.vstack([[0, -.302], EDGE, [0, .422]]); Q = np.vstack([[-EDGE[0, 0], EDGE[0, 1]], P, [-EDGE[-1, 0], EDGE[-1, 1]]]); e = unit(np.diff(Q, axis=0)); n = np.stack([e[:, 1], -e[:, 0]], 1); m = n[:-1] + n[1:]; m /= (m * n[1:]).sum(1)[:, None]; O = P + m * d; O[[0, -1], 0] = 0; return O
+def patch(V, N, C, F, tag):
+    """loose triangles, turned to agree with their normals"""
+    V, N, F = np.asarray(V, float), np.asarray(N, float), np.asarray(F, int); g = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); f = (g * N[F].sum(1)).sum(1) < 0; F[f] = F[f][:, ::-1]
+    return dict(V=V + GRIP0, N=unit(N), C=np.broadcast_to(np.asarray(C, float), V.shape).copy(), T=np.broadcast_to(np.array(tag, float), V.shape).copy(), F=F)
+def ringband(d0, d1, z0, z1, c, tag, side=0.):
+    """closed strip between two copies of the outline"""
+    V, N = [], []
+    for d, z in ((d0, z0), (d1, z1)):
+        h = loop(d); h = np.vstack([h, h[-2:0:-1] * [-1, 1]])
+        for x, y in h: o = np.array([x, (y - .06) * .6, 0]); V.append([x, y, bow(x, y) + z]); N.append(bow_n(x, y) + side * unit(o))
+    n = len(h); return patch(V, N, c, [t for i in range(n) for k in [(i + 1) % n] for t in ((i, k, n + k), (i, n + k, n + i))], tag)
+def panel(d, z, c, tag, back=False):
+    """the board inside the outline moved by d: rows of left, middle, right"""
+    h = loop(d); R = h[1:-1]; V = [(0, *h[0][1:])] + [(x * s, y) for x, y in R for s in (-1, 0, 1)] + [(0, h[-1][1])]; n = len(R); F = [(0, 1, 2), (0, 2, 3), (3 * n + 1, 3 * n - 2, 3 * n - 1), (3 * n + 1, 3 * n - 1, 3 * n)]
+    for i in range(n - 1):
+        a = 1 + 3 * i; F += [(a, a + 1, a + 4), (a, a + 4, a + 3), (a + 2, a + 1, a + 4), (a + 2, a + 4, a + 5)]
+    s = -1 if back else 1; y = np.array([v[1] for v in V]); x = np.abs([v[0] for v in V]); C = c * (np.where(x > 0, .80, 1.08) if back else 1.05 - .10 * np.clip((.1 - y) / .4, 0, 1))[:, None]
+    return patch([(a, b, bow(a, b) + z) for a, b in V], [bow_n(a, b) * s for a, b in V], C, F, tag)
+def on_field(x, y, d=-.044):
+    h = loop(d)[1:-1]; w = np.interp(y, h[:, 1], h[:, 0]); return bow(0, y) + (bow(w, y) - bow(0, y)) * min(abs(x) / w, 1)
+# brush strokes of the cloud scrolls, right half (points and widths; mirrored): the big ones only
+STROKES = [([(.008, .160), (.028, .206), (.070, .238), (.120, .228), (.143, .188), (.120, .158), (.099, .178)], .0125), ([(.003, .268), (.040, .318), (.086, .300)], .0125),
+           ([(.008, -.042), (.032, -.104), (.080, -.156), (.134, -.150), (.153, -.100), (.126, -.068), (.104, -.090)], .0130)]
+def scrolls(c, tag):
+    V, F = [], []
+    for P, w in STROKES:
+        P = np.array(P); t = unit(np.gradient(P, axis=0)); s = np.stack([-t[:, 1], t[:, 0]], 1) * w / 2 * np.array([1.] + [1.15] * (len(P) - 2) + [0])[:, None]
+        for m in (1, -1):
+            o = len(V); n = len(P); V += [(m * q[0], q[1], on_field(q[0], q[1]) + .0065) for q in np.vstack([P + s, P[:-1] - s[:-1]])]
+            for i in range(n - 1): F.append((o + i, o + i + 1, o + n + i)); F += [(o + i + 1, o + n + i + 1, o + n + i)] if i < n - 2 else []
+    return patch(V, [bow_n(x, y) for x, y, _ in V], c, F, tag)
+def disc(r, z, c, tag, n=8):
+    """flat ring under the boss, folded along the middle like the board"""
+    a = np.arange(n) * 2 * np.pi / n; V = [(r * np.sin(t), .06 + r * np.cos(t)) for t in a]; h = n // 2; F = [(0, i, i + 1) for i in range(1, h)] + [(h, i, (i + 1) % n) for i in range(h + 1, n)]
+    return patch([(x, y, on_field(x, y) + z) for x, y in V], [bow_n(x * .5, y) for x, y in V], c, F, tag)
+def boss(tag, n=6):
+    V, N, C = [], [], []
+    for r, z, k, t in ((.053, .060, .72, .9), (.030, .115, 1.25, .5)):
+        for a in np.arange(n) * 2 * np.pi / n: V.append((r * np.sin(a), .06 + r * np.cos(a), z)); N.append([np.sin(a) * t, np.cos(a) * t, 1 - t * .6]); C.append(hexc('#85868a') * k)
+    return patch(V, N, C, [t for k in (0,) for i in range(n) for j in [(i + 1) % n] for t in ((k + i, k + j, k + n + j), (k + i, k + n + j, k + n + i))] + [(n, n + i, n + i + 1) for i in range(1, n - 1)], tag)
 def shield(S, team):
-    """same board and size; lacquered face with two straps like the near one, plain wood and a grip bar behind"""
-    rim, face, back, boss = S; o = rest_mid(rim); dk = hexc('#33291f'); col = hexc(ROBE[team]) if team < 2 else hexc('#8a7450'); rim['C'][:] = dk; back['F'] = back['F'][:, ::-1]   # (its back used to be turned inwards: from behind the shield could not be seen)
-    y = (face['V'][:, 1] - o[1]) / .33; x = np.abs(face['V'][:, 0] - o[0]) / .21; face['C'] = col * (1.06 - .20 * np.clip(x, 0, 1) - .12 * np.clip(-y, 0, 1))[:, None] * jit((len(y),), .05); back['C'] = hexc('#54402c') * jit((len(back['V']),), .14); boss['C'] = IRON * np.linspace(.55, 1.15, 3).repeat(7)[:, None] if len(boss['C']) == 21 else boss['C']
-    tag = face['T'][0]; L = [rim, face, back, boss]; zc = lambda x_: face['V'][np.argmin(np.abs(face['V'][:, 0] - o[0] - x_) + np.abs(face['V'][:, 1] - o[1])), 2]
-    for dy in (.20, -.20): p = [[o[0] + a, o[1] + dy, zc(a) + .012] for a in (-.075, 0, .075)]; L.append(sheet([[[*q[:1], q[1] + s, q[2]] for q in p] for s in (.013, -.013)], [dk, dk], tag, inside=[o[0], o[1] + dy, -9]))
-    zb = back['V'][:, 2].min(); L.append(sheet([[[o[0] + a, o[1] + s, zb + b] for a, b in ((-.016, .03), (0, -.012), (.016, .03))] for s in (.26, -.26)], [dk * 1.5, dk * 1.5], tag, inside=[o[0], o[1], 9])); return L
+    """Han lacquer shield: hide edge, dark band, gold line, side colour, gold cloud scrolls, iron boss; planks, battens and a grip behind. Civilians (team 2) carry the same board unpainted."""
+    rng.uniform(size=50); tag = S[1]['T'][0]; K = LACQ.get(team)          # (keeps the plates of the later figures as they were)
+    L = [ringband(-.012, .007, .0055, -.013, HIDE * 1.1, tag, .8), panel(.005, -.013, WOOD, tag, True)]
+    if K: L += [ringband(-.0345, -.012, .0, .003, hexc(K['band']), tag), ringband(-.044, -.0345, .0, .0, hexc(K['line']) * .92, tag), panel(-.044, .0, hexc(K['field']), tag), scrolls(hexc(K['line']), tag), disc(.098, .007, hexc(K['line']) * .92, tag)]
+    else: L += [panel(-.012, .003, WOOD * 1.12, tag)]
+    L += [disc(.080, .012, IRON * 1.25, tag), boss(tag)]
+    for y, w in ((.172, .15), (-.052, .15)):          # battens and the grip between them
+        V = [(x, y + s, bow(x, y) - .034 + .010 * (x == 0)) for x in (-w, 0, w) for s in (-.017, .017)]; L.append(patch(V, [[0, .2, -1]] * 6, WOOD * .62, [(0, 1, 2), (1, 3, 2), (2, 3, 4), (3, 5, 4)], tag))
+    V = [(x, .06 + s, z) for s in (-.10, .10) for x, z in ((-.016, .012), (0, -.004), (.016, .012))]; L.append(patch(V, [[x * 40, 0, -1] for x, _, _ in V], DARK * .8, [(0, 1, 3), (1, 4, 3), (1, 2, 4), (2, 5, 4)], tag)); return L
+def ring_sword(hilt, blade):
+    """bright steel, dark cord grip and the gilt ring at its end; blade and grip stay where they were"""
+    blade['C'][:] = STEEL * np.where(blade['V'][:, 1] > blade['V'][:, 1].min() + .05, 1.05, .8)[:, None]; hilt['C'][:] = hexc('#33231c'); a = unit(blade['V'].mean(0) - hilt['V'].mean(0)); o = hilt['V'][np.argmin(hilt['V'] @ a)]; o = hilt['V'][hilt['V'] @ a < o @ a + .02].mean(0) - a * .024; f = unit(np.cross([1, 0, 0], a)); n = 6
+    V, N, F = [], [], []
+    for k, s in enumerate((1, -1)):
+        for r, x in ((.034, 0), (.021, .0045)):
+            for t in np.arange(n) * np.pi / 3: V.append(o + r * (np.cos(t) * a + np.sin(t) * f) + [s * x, 0, 0]); N.append([s, 0, 0] + .5 * (np.cos(t) * a + np.sin(t) * f) * (1 if x == 0 else -1))
+        b = 2 * n * k; F += [t for i in range(n) for j in [(i + 1) % n] for t in ((b + i, b + j, b + n + j), (b + i, b + n + j, b + n + i))]
+    q = patch(V, N, GILT * 1.1, F, hilt['T'][0]); q['V'] -= GRIP0; return [hilt, blade, q]
 rest_mid = lambda q: (q['V'].min(0) + q['V'].max(0)) / 2
 def quiver():
     c, a = np.array([.215, .86, -.095]), unit([.10, 1, -.09]); o = unit(np.cross(a, [0, 0, 1])); f = np.cross(a, o); t = np.linspace(0, 2 * np.pi, 6); ring = lambda s, r: c + a * s + r * (np.cos(t)[:, None] * o + np.sin(t)[:, None] * f); H = hexc('#cfc3a4')
@@ -203,4 +266,4 @@ def far(team):
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for name, j, R, was in [soldier(t, w) for t in (0, 1) for w in range(6)] + [soldier(2, w) for w in (2, 3, 5)] + [far(t) for t in (0, 1, None)]:
-        save(f'{out}/{name}.glb', j, R); n = len(R['F']); print(f'{name}: {was} -> {n} triangles ({(n / was - 1) * 100:+.0f}%), {len(R["V"])} vertices, box {R["V"].min(0).round(2)} {R["V"].max(0).round(2)}'); assert n <= was * (1.1 if name[0] == 's' else 1), 'too many triangles'
+        save(f'{out}/{name}.glb', j, R); n = len(R['F']); print(f'{name}: {was} -> {n} triangles ({(n / was - 1) * 100:+.0f}%), {len(R["V"])} vertices, box {R["V"].min(0).round(2)} {R["V"].max(0).round(2)}'); assert n <= {'soldier_t0_w2': 1258, 'soldier_t1_w2': 1258, 'soldier_t0_w4': 1255, 'soldier_t1_w4': 1255, 'soldier_t2_w2': 904}.get(name, was * (1.1 if name[0] == 's' else 1)), 'too many triangles'   # with a shield: 10% over the version before issue #33

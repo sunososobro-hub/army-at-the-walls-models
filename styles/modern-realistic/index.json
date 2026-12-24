@@ -1,0 +1,374 @@
+{
+ "units": "metres",
+ "front": "+z",
+ "categories": {
+  "furniture": {
+   "zh": "家具",
+   "items": {
+    "double_bed": {
+     "zh": "雙人床",
+     "file": "furniture/double_bed.glb",
+     "tris": 6954,
+     "size": [
+      1.61,
+      1.16,
+      2.14
+     ],
+     "parts": [],
+     "note": "床底淨高 0.34 m，躲得下人"
+    },
+    "wardrobe": {
+     "zh": "衣櫃",
+     "file": "furniture/wardrobe.glb",
+     "tris": 5244,
+     "size": [
+      1.6,
+      2.21,
+      0.8
+     ],
+     "parts": [
+      "door_L",
+      "door_R"
+     ],
+     "note": "兩片門是獨立零件 door_L、door_R，軸心在外側"
+    },
+    "shower_stall": {
+     "zh": "淋浴間",
+     "file": "furniture/shower_stall.glb",
+     "tris": 3760,
+     "size": [
+      1.31,
+      2.28,
+      1.31
+     ],
+     "parts": [
+      "curtain"
+     ],
+     "note": "浴簾是獨立零件 curtain"
+    },
+    "staff_locker": {
+     "zh": "員工置物櫃",
+     "file": "furniture/staff_locker.glb",
+     "tris": 5020,
+     "size": [
+      1.35,
+      2.05,
+      0.54
+     ],
+     "parts": [
+      "door_0",
+      "door_1",
+      "door_2"
+     ],
+     "note": "三片門是獨立零件 door_0 到 door_2"
+    },
+    "laundry_cart": {
+     "zh": "洗衣推車",
+     "file": "furniture/laundry_cart.glb",
+     "tris": 8888,
+     "size": [
+      1.22,
+      1.05,
+      0.81
+     ],
+     "parts": [
+      "sheets"
+     ],
+     "note": "床單是獨立零件 sheets"
+    },
+    "buffet_table": {
+     "zh": "自助餐台",
+     "file": "furniture/buffet_table.glb",
+     "tris": 8848,
+     "size": [
+      1.6,
+      1.42,
+      1.14
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右一直接下去；桌巾垂到地"
+    },
+    "round_table": {
+     "zh": "圓餐桌",
+     "file": "furniture/round_table.glb",
+     "tris": 7828,
+     "size": [
+      1.6,
+      1.22,
+      1.61
+     ],
+     "parts": [],
+     "note": "桌巾垂到地，桌底躲得下人"
+    },
+    "kitchen_counter": {
+     "zh": "料理台",
+     "file": "furniture/kitchen_counter.glb",
+     "tris": 3718,
+     "size": [
+      1.65,
+      1.22,
+      0.81
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右接"
+    },
+    "kitchen_cupboard": {
+     "zh": "高櫥櫃",
+     "file": "furniture/kitchen_cupboard.glb",
+     "tris": 4196,
+     "size": [
+      1.38,
+      2.2,
+      0.68
+     ],
+     "parts": [
+      "door_0",
+      "door_1"
+     ],
+     "note": "下櫃兩片拉門是獨立零件 door_0、door_1"
+    },
+    "roulette_table": {
+     "zh": "輪盤賭桌",
+     "file": "furniture/roulette_table.glb",
+     "tris": 5728,
+     "size": [
+      1.62,
+      0.99,
+      1.06
+     ],
+     "parts": [
+      "wheel"
+     ],
+     "note": "輪盤是獨立零件 wheel，繞 y 軸轉"
+    },
+    "slot_machine": {
+     "zh": "吃角子老虎機",
+     "file": "furniture/slot_machine.glb",
+     "tris": 5798,
+     "size": [
+      0.7,
+      1.93,
+      0.58
+     ],
+     "parts": [
+      "lever"
+     ],
+     "note": "拉桿是獨立零件 lever，轉軸在底部"
+    },
+    "folding_screen": {
+     "zh": "黃銅屏風",
+     "file": "furniture/folding_screen.glb",
+     "tris": 14712,
+     "size": [
+      1.61,
+      1.96,
+      0.2
+     ],
+     "parts": [],
+     "note": "四片摺屏，展開約 1.6 m"
+    },
+    "theatre_seat": {
+     "zh": "劇院座椅",
+     "file": "furniture/theatre_seat.glb",
+     "tris": 4390,
+     "size": [
+      0.66,
+      1.05,
+      0.64
+     ],
+     "parts": [
+      "seat"
+     ],
+     "note": "椅墊是獨立零件 seat，可以翻起來"
+    },
+    "stage_curtain": {
+     "zh": "舞台布幕",
+     "file": "furniture/stage_curtain.glb",
+     "tris": 8654,
+     "size": [
+      1.6,
+      2.99,
+      0.26
+     ],
+     "parts": [],
+     "note": "寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上"
+    },
+    "costume_rack": {
+     "zh": "戲服架",
+     "file": "furniture/costume_rack.glb",
+     "tris": 12352,
+     "size": [
+      1.81,
+      1.92,
+      0.61
+     ],
+     "parts": [
+      "costumes"
+     ],
+     "note": "衣服是獨立零件 costumes"
+    },
+    "prop_trunk": {
+     "zh": "道具箱",
+     "file": "furniture/prop_trunk.glb",
+     "tris": 5688,
+     "size": [
+      1.37,
+      0.83,
+      0.79
+     ],
+     "parts": [
+      "lid"
+     ],
+     "note": "蓋子是獨立零件 lid，軸心在後緣"
+    },
+    "stage_flat": {
+     "zh": "舞台佈景板",
+     "file": "furniture/stage_flat.glb",
+     "tris": 5018,
+     "size": [
+      1.52,
+      2.6,
+      0.85
+     ],
+     "parts": [],
+     "note": "畫布正面朝 +z，背面有斜撐和沙包"
+    }
+   }
+  },
+  "nature": {
+   "zh": "植物",
+   "items": {
+    "potted_palm": {
+     "zh": "大型盆栽",
+     "file": "nature/potted_palm.glb",
+     "tris": 5490,
+     "size": [
+      1.98,
+      1.79,
+      1.95
+     ],
+     "parts": []
+    }
+   }
+  },
+  "fittings": {
+   "zh": "門窗設備",
+   "items": {
+    "cabin_door": {
+     "zh": "客房艙門",
+     "file": "fittings/cabin_door.glb",
+     "tris": 2420,
+     "size": [
+      1.2,
+      2.43,
+      0.27
+     ],
+     "parts": [
+      "leaf"
+     ],
+     "note": "門片是獨立零件 leaf，軸心在 +x 側；門洞寬 0.92 m、高 2.28 m"
+    },
+    "balcony_door": {
+     "zh": "陽台玻璃門",
+     "file": "fittings/balcony_door.glb",
+     "tris": 2948,
+     "size": [
+      1.2,
+      2.43,
+      0.27
+     ],
+     "parts": [
+      "leaf"
+     ],
+     "note": "門片是獨立零件 leaf，軸心在 +x 側；門洞尺寸跟客房艙門一樣"
+    },
+    "emergency_phone": {
+     "zh": "求救電話",
+     "file": "fittings/emergency_phone.glb",
+     "tris": 3612,
+     "size": [
+      0.57,
+      0.63,
+      0.17
+     ],
+     "parts": [
+      "handset"
+     ],
+     "note": "掛牆用，背面在 z=0，原點在機身中心；聽筒是獨立零件 handset"
+    },
+    "porthole": {
+     "zh": "黃銅舷窗",
+     "file": "fittings/porthole.glb",
+     "tris": 3332,
+     "size": [
+      0.9,
+      0.9,
+      0.13
+     ],
+     "parts": [],
+     "note": "掛牆用，背面在 z=0，原點在圓心，外徑 0.9 m"
+    },
+    "balcony_railing": {
+     "zh": "陽台欄杆",
+     "file": "fittings/balcony_railing.glb",
+     "tris": 3528,
+     "size": [
+      1.6,
+      1.1,
+      0.16
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右一直接"
+    },
+    "balcony_divider": {
+     "zh": "陽台隔板",
+     "file": "fittings/balcony_divider.glb",
+     "tris": 2024,
+     "size": [
+      1.58,
+      1.86,
+      0.16
+     ],
+     "parts": [],
+     "note": "寬 1.5 m、高 1.85 m，擋住視線"
+    }
+   }
+  },
+  "lighting": {
+   "zh": "燈",
+   "items": {
+    "ceiling_lamp": {
+     "zh": "圓形吸頂燈",
+     "file": "lighting/ceiling_lamp.glb",
+     "tris": 2972,
+     "size": [
+      0.54,
+      0.17,
+      0.53
+     ],
+     "parts": [],
+     "note": "掛天花板用，頂面在 y=0，燈往下；燈罩材質叫 Lamp，會自發光"
+    }
+   }
+  },
+  "props": {
+   "zh": "手持物",
+   "items": {
+    "fire_extinguisher": {
+     "zh": "老式滅火器",
+     "file": "props/fire_extinguisher.glb",
+     "tris": 2834,
+     "size": [
+      0.21,
+      0.65,
+      0.2
+     ],
+     "parts": [
+      "lever"
+     ],
+     "note": "壓把是獨立零件 lever"
+    }
+   }
+  }
+ }
+}
