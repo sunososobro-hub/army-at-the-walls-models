@@ -9,10 +9,11 @@ def shape(cat, zh, note='', **kw):
     def d(f): S[f.__name__] = (cat, zh, note, f, kw); return f
     return d
 MATS.update({
+ 'CreamPanel': dict(c='cream_panel_c', r=.55, m=1.6),
  'Teak': dict(c='teak_c', r=.7, m=1.2), 'Marble': dict(c='white_marble_c', r=.3, m=1.6), 'GreenMarble': dict(c='green_marble_c', r=.25, m=1.2), 'Plate': dict(c='deckplate_c', n='deckplate_n', r=.55, metal=.4, m=1.2),
  'CrewWhite': dict(c='crew_white_c', r=.45, m=3.4), 'Navy': dict(col=(.028, .05, .095), r=.45), 'WTDoor': dict(col=(.06, .09, .12), r=.4), 'Skylight': dict(c='skylight_c', r=.4, em=(.95, .85, .65), et='skylight_c', two=1),
  'Hull': dict(col=(.018, .032, .07), r=.35), 'Boot': dict(col=(.23, .03, .03), r=.6), 'White': dict(col=(.72, .68, .58), r=.5), 'Facade': dict(c='balcony_wall_c', r=.7, em=(1, 1, 1), et='balcony_wall_e', two=1), 'Band': dict(c='window_band_c', r=.5, em=(1, 1, 1), et='window_band_e', two=1),
- 'Pool': dict(col=(.08, .5, .6), r=.08, em=(.05, .42, .5)), 'Orange': dict(col=(.85, .2, .03), r=.45), 'Tube': dict(col=(.85, .92, 1), r=.4, em=(.85, .93, 1)), 'Alarm': dict(col=(.8, .05, .03), r=.3, em=(.9, .06, .03)), 'Yellow': dict(col=(.8, .52, .03), r=.6), 'Slide': dict(col=(.03, .22, .25), r=.25, two=1)})
+ 'Pool': dict(col=(.02, .2, .26), r=.06, em=(.01, .16, .2)), 'Orange': dict(col=(.85, .2, .03), r=.45), 'Tube': dict(col=(.85, .92, 1), r=.4, em=(.85, .93, 1)), 'Alarm': dict(col=(.8, .05, .03), r=.3, em=(.9, .06, .03)), 'Yellow': dict(col=(.8, .52, .03), r=.6), 'Slide': dict(col=(.03, .22, .25), r=.25, two=1)})
 for i in range(4): MATS[f'Window{i}'] = dict(c=f'shop_window_{i}_c', r=.35, em=(.55, .55, .55), et=f'shop_window_{i}_c')
 W, HT = 1.6, 3.4
 def pic(m, mat, x0, y0, x1, y1, z): m.quads(mat, [[(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
@@ -27,9 +28,9 @@ def panelled(m, base, trim, field, rail):
     m.panel(trim, 0, 2.08, .03, 1.36, 1.84, .022, .035); m.panel(trim, 0, .57, .03, 1.36, .56, .022, .035)
     if rail: m.tube('Brass', [(-W / 2, .9, .11), (W / 2, .9, .11)], .02, 8); [m.tube('Brass', [(x, .87, .03), (x, .87, .1), (x, .9, .11)], .011, 6) for x in (-.4, .4)]
 @shape('interiors', '船艙牆板', '奶油色，客房和走廊用', floor=False)
-def wall_cream(m): panelled(m, 'Cream', 'Cream', None, False)
+def wall_cream(m): panelled(m, 'CreamPanel', 'CreamPanel', None, False)
 @shape('interiors', '走廊牆板', '奶油色，有黃銅扶手', floor=False)
-def wall_cream_rail(m): panelled(m, 'Cream', 'Cream', None, True)
+def wall_cream_rail(m): panelled(m, 'CreamPanel', 'CreamPanel', None, True)
 @shape('interiors', '桃花心木牆板', '中間是暗紅錦緞', floor=False)
 def wall_mahogany(m): panelled(m, 'Mahogany', 'Mahogany', 'Damask', False); m.panel('Brass', 0, 2.08, .036, 1.26, 1.74, .006, .008)
 @shape('interiors', '員工層鋼牆', '白漆鋼板，深藍踢腳，有扶手管', floor=False)
