@@ -10,7 +10,7 @@ from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter as gf, distance_transform_edt as edt
 b, K, G, m, tex, kit = F.b, F.K, F.G, F.m, F.tex, F.kit
 col, mix, sm, noise, fbm = F.col, F.mix, F.sm, F.noise, F.fbm
-SKIN_IMG, CLOTH_IMG = ('tex/civ_face_base.jpg', 'tex/civ_face_normal.jpg'), ('tex/civ_cloth_base.jpg', 'tex/civ_cloth_normal.jpg', 'tex/civ_cloth_orm.jpg')
+SKIN_IMG, CLOTH_IMG = ('tex/civ_face_base.jpg', 'tex/civ_face_normal.jpg'), ('tex/civ_cloth_base.jpg', 'tex/civ_cloth_normal.jpg', 'tex/civ_cloth_orm.jpg'); OLD_BEARD = 'tex/civ_beard_old.png'
 
 # ---------------------------------------------------------------- the four people
 def plain(L): return [({k: v for k, v in d.items() if '/./' not in k}, t) for d, t, *_ in L]   # head shapes without the extra ageing
@@ -113,6 +113,8 @@ def cloths():
         return p.folds(L, .15).crumple(.7, 30)
     skirt('long', 4, 19, 1.).patch(300, 470, 104, 122, 5, BROWN, 13).patch(392, 556, 84, 72, -9, GREY, 14).patch(905, 330, 86, 78, -4, PALE, 15).patch(1090, 640, 122, 100, 7, DARK, 16).darn(640, 520, 9, 13, 82).stain(.5, sc=44).hem(846, .85, 190).put(I)
     skirt('short', 14, 15, .9).patch(230, 245, 88, 96, 5, BROWN, 23).patch(690, 180, 76, 66, -7, GREY, 24).patch(850, 310, 92, 70, 6, DARK, 26).darn(480, 270, 8, 12, 80).stain(.5, sc=40).hem(427, .8, 90).put(I)
+    B = cv2.imread(f'{F.LIB}/{F.DIR}tex/army_beard.png', -1); B = cv2.resize(B, (384, 192), interpolation=cv2.INTER_AREA).astype(float); l = B[..., :3].mean(-1); l = np.clip(l / np.percentile(l[B[..., 3] > 128], 97), 0, 1)       # the old man's beard: the game multiplies it by 2.7, 3, 3.2
+    cv2.imwrite(OUT + '/' + OLD_BEARD, np.dstack([(.50 + .50 * l)[..., None] * [70, 76, 88], B[..., 3]]).round().astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     p = Panel('cloth', 5).weave(1.2); p.crumple(.9, (9, 26)).stain(.45).put(I)
     p = Panel('trouser', 6).weave(); p.crumple(1.6, 20).stain(.6).patch(230, 200, 90, 80, 5, GREY, 21).put(I)
     p = Panel('wrap', 7).weave(1.1); v = (p.Y + p.X * .10 + 2 * p.n(30)) / 25.; f_ = v - np.floor(v); p.H += 1.6 * f_ - 1.0 * np.exp(-(f_ / .06) ** 2); p.C *= (1 - .42 * np.exp(-(f_ / .10) ** 2) - .10 * (1 - f_))[..., None]; p.stain(.7).hem(227, .8, 120).put(I)
@@ -281,7 +283,7 @@ def person(name):
         
         if name == 'civ_elder':   # longer, and clear of the collar; the game bleaches this hair, so keep it warm
             for p in L: y0 = p['V'][:, 1].max() - .052; dn = np.clip(y0 - p['V'][:, 1], 0, 1); p['V'] = p['V'] + np.stack([-.25 * p['V'][:, 0] * np.clip(dn / .08, 0, 1), -.65 * dn, .42 * dn], 1)
-        p = L[0]; p['C'] = np.broadcast_to([1, .97, .89] if name == 'civ_elder' else [1., 1, 1], p['V'].shape).copy(); meshes.append(['beard_' + st, p, 2, [x['V'] - p['V'] for x in L[1:]]])
+        p = L[0]; p['C'] = np.ones_like(p['V']); meshes.append(['beard_' + st, p, 2, [x['V'] - p['V'] for x in L[1:]]])
     write(name, meshes, J, rig, shapes, beards)
 def write(name, meshes, J, rig, shapes, beards):
     rig.J = J; g = K.Glb(); gm, nodes, st = [], [], {}
@@ -290,7 +292,7 @@ def write(name, meshes, J, rig, shapes, beards):
         pr = {'attributes': {'POSITION': g.acc(M['V'].astype('<f4'), 5126, 'VEC3', 34962, mm=True), 'NORMAL': g.acc(M['N'].astype('<f4'), 5126, 'VEC3', 34962), 'TEXCOORD_0': g.acc((np.clip(M['U'], 0, 1) * 65535 + .5).astype('<u2'), 5123, 'VEC2', 34962, True), 'COLOR_0': g.acc((c * 65535 + .5).astype('<u2'), 5123, 'VEC4', 34962, True), 'JOINTS_0': g.acc(wi.astype('u1'), 5121, 'VEC4', 34962), 'WEIGHTS_0': g.acc(w.astype('u1'), 5121, 'VEC4', 34962, True)}, 'indices': g.acc(M['F'].reshape(-1).astype('<u2'), 5123, 'SCALAR', 34963), 'material': mat, 'mode': 4}
         if dl: pr['targets'] = [{'POSITION': g.sparse(d)} for d in dl]
         gm.append({'name': nm, 'primitives': [pr]}); nodes.append({'name': nm, 'mesh': len(gm) - 1, 'skin': 0}); st[nm] = len(M['F'])
-    n0 = len(nodes); bn, ibm = g.bones(J, n0); nodes += bn; ex = {'faces': [t for _, t in shapes], 'beards': beards, 'weapons': []}; ex.update(dict(beard='long', grey=True) if name == 'civ_elder' else {}); img = [*CLOTH_IMG, *SKIN_IMG, 'tex/army_beard.png']
+    n0 = len(nodes); bn, ibm = g.bones(J, n0); nodes += bn; ex = {'faces': [t for _, t in shapes], 'beards': beards, 'weapons': []}; ex.update(dict(beard='long', grey=True) if name == 'civ_elder' else {}); img = [*CLOTH_IMG, *SKIN_IMG, OLD_BEARD if name == 'civ_elder' else 'tex/army_beard.png']
     js = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege/civs.py', 'copyright': K.split.NOTE_MODEL}, 'scene': 0, 'scenes': [{'nodes': list(range(n0 + 1)), 'extras': ex}], 'nodes': nodes, 'meshes': gm, 'skins': [{'joints': list(range(n0, n0 + 15)), 'skeleton': n0, 'inverseBindMatrices': g.acc(ibm, 5126, 'MAT4')}],
         'animations': g.anims(rig, K.PUBLIC, n0), 'images': [{'uri': u} for u in img], 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 33071, 'wrapT': 33071}, {'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 33071}], 'textures': [{'source': i, 'sampler': 1 if i == 5 else 0, 'name': u} for i, u in enumerate(img)], 'materials': K.materials()}
     g.save(f'{OUT}/{name}.glb', js); print(name, 'tris', sum(v for k, v in st.items() if not k.startswith('beard')), st, 'bytes', os.path.getsize(f'{OUT}/{name}.glb'), 'was', len(F.blob(F.DIR + name + '.glb')), flush=True)
