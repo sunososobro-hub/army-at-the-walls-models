@@ -19,3 +19,4 @@ save('green_marble_c', mix(ramp(fbm(55, 3, 3, 6), '10261f', '1b3a30', '28503f'),
 save('white_marble_c', mix(ramp(fbm(57, 3, 3, 6), 'd2cbbd', 'e3ddd0', 'ebe6db'), H('9f9788'), ss(.018, 0, np.abs(fbm(58, 3, 3, 6) - .5)) * .5))
 # window band for the outside: 16 windows, some lit
 q = np.random.default_rng(9).random(16)[(X * 16).astype(int) % 16]; wi = (np.abs((X * 16) % 1 - .5) < .38) & (np.abs(Y - .5) < .4); L = np.where(q[..., None] > .72, H('ffc873'), H('1a2430')); save('window_band_c', mix(np.broadcast_to(H('d9d2c0'), L.shape), L, wi.astype(np.float32))); save('window_band_e', L * (wi & (q > .72))[..., None])
+save('cream_panel_c', ramp(fbm(60, 3, 3, 5), 'cbbd9b', 'ddd1b4', 'e6dbc1'))
