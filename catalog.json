@@ -7,11 +7,7 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-<<<<<<< HEAD
-   "ref": "4148f29079b5ac11525503e0c5ed39ce9c525feb",
-=======
    "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
->>>>>>> origin/main
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
@@ -22,7 +18,7 @@
    "name_zh": "三國低模",
    "look": "stylised low-poly, 3rd century China",
    "path": "styles/three-kingdoms-lowpoly",
-   "ref": "4148f29079b5ac11525503e0c5ed39ce9c525feb",
+   "ref": "2367559d3f4a5d488abc30ea7a7819713c6e09ff",
    "license": "CC0 1.0",
    "credit": "",
    "list": "manifest.json",
@@ -33,29 +29,17 @@
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms-realistic",
-<<<<<<< HEAD
    "ref": "4148f29079b5ac11525503e0c5ed39ce9c525feb",
    "license": "CC0 1.0",
    "credit": "",
    "size_mb": 17.7,
    "models": 54
-=======
-   "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
-   "license": "CC0 1.0",
-   "credit": "",
-   "size_mb": 17.5,
-   "models": 51
->>>>>>> origin/main
   },
   "taiwan-lowpoly": {
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan-lowpoly",
-<<<<<<< HEAD
-   "ref": "4148f29079b5ac11525503e0c5ed39ce9c525feb",
-=======
    "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
->>>>>>> origin/main
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -66,11 +50,7 @@
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan-realistic",
-<<<<<<< HEAD
-   "ref": "4148f29079b5ac11525503e0c5ed39ce9c525feb",
-=======
    "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
->>>>>>> origin/main
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -81,11 +61,7 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern-realistic",
-<<<<<<< HEAD
-   "ref": "4148f29079b5ac11525503e0c5ed39ce9c525feb",
-=======
    "ref": "ea87c361a08464b030bc1069c40dd398cb04d279",
->>>>>>> origin/main
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
