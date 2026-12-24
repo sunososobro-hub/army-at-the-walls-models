@@ -34,7 +34,7 @@
 ![現代・寫實的模型照片](docs/shots/modern-realistic.webp)
 
 </details>
-<details><summary><b>還沒歸位：攻城</b>　58 個</summary><br>
+<details><summary><b>還沒歸位：攻城</b>　60 個</summary><br>
 
 ![還沒歸位：攻城的模型照片](docs/shots/siege.webp)
 
