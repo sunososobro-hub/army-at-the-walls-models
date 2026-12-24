@@ -77,4 +77,4 @@ Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project
 
 ## License
 
-[CC0 1.0](LICENSE), the whole repository since 2026-12-24 (earlier commits said CC BY 4.0; the owner releases those files under CC0 too). Where the CC0 sources we built on came from: `base/README.md`, `styles/modern-realistic/README.md` and the `SOURCES*.json` files.
+[CC0 1.0](LICENSE), the whole repository since 2026-12-24 (earlier commits said CC BY 4.0). Where the CC0 sources we built on came from: `base/README.md`, `styles/modern-realistic/README.md` and the `SOURCES*.json` files.
