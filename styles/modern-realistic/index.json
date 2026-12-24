@@ -332,7 +332,7 @@
    }
   },
   "nature": {
-   "zh": "植物",
+   "zh": "植物石頭",
    "items": {
     "potted_palm": {
      "zh": "大型盆栽",
@@ -368,6 +368,171 @@
      ],
      "parts": [],
      "note": "中央大街用，直徑 1.5 m，外圈能坐"
+    },
+    "slate_boulder": {
+     "zh": "板岩大石",
+     "file": "nature/slate_boulder.glb",
+     "mid": "nature/slate_boulder_mid.glb",
+     "far": "nature/slate_boulder_far.glb",
+     "tris": 1100,
+     "tris_mid": 274,
+     "tris_far": 76,
+     "size": [
+      1.65,
+      0.9,
+      1.18
+     ],
+     "parts": []
+    },
+    "slate_slab": {
+     "zh": "板岩石板",
+     "file": "nature/slate_slab.glb",
+     "mid": "nature/slate_slab_mid.glb",
+     "far": "nature/slate_slab_far.glb",
+     "tris": 700,
+     "tris_mid": 174,
+     "tris_far": 48,
+     "size": [
+      1.32,
+      0.31,
+      0.83
+     ],
+     "parts": []
+    },
+    "slate_shard": {
+     "zh": "板岩碎石",
+     "file": "nature/slate_shard.glb",
+     "mid": "nature/slate_shard_mid.glb",
+     "far": "nature/slate_shard_far.glb",
+     "tris": 260,
+     "tris_mid": 64,
+     "tris_far": 18,
+     "size": [
+      0.43,
+      0.13,
+      0.34
+     ],
+     "parts": []
+    },
+    "slate_bank": {
+     "zh": "石灘",
+     "file": "nature/slate_bank.glb",
+     "mid": "nature/slate_bank_mid.glb",
+     "far": "nature/slate_bank_far.glb",
+     "tris": 30392,
+     "tris_mid": 7598,
+     "tris_far": 2127,
+     "size": [
+      6.0,
+      0.42,
+      4.0
+     ],
+     "parts": []
+    },
+    "slate_cliff": {
+     "zh": "板岩崖壁",
+     "file": "nature/slate_cliff.glb",
+     "mid": "nature/slate_cliff_mid.glb",
+     "far": "nature/slate_cliff_far.glb",
+     "tris": 25480,
+     "tris_mid": 6369,
+     "tris_far": 1783,
+     "size": [
+      14.0,
+      8.93,
+      9.44
+     ],
+     "parts": []
+    },
+    "driftwood": {
+     "zh": "漂流木",
+     "file": "nature/driftwood.glb",
+     "mid": "nature/driftwood_mid.glb",
+     "far": "nature/driftwood_far.glb",
+     "tris": 1740,
+     "tris_mid": 434,
+     "tris_far": 120,
+     "size": [
+      3.27,
+      0.86,
+      1.68
+     ],
+     "parts": []
+    },
+    "forest_slope": {
+     "zh": "遠看的林坡",
+     "file": "nature/forest_slope.glb",
+     "mid": "nature/forest_slope_mid.glb",
+     "far": "nature/forest_slope_far.glb",
+     "tris": 34662,
+     "tris_mid": 8665,
+     "tris_far": 2426,
+     "size": [
+      90.0,
+      62.68,
+      65.77
+     ],
+     "parts": []
+    },
+    "tree_broadleaf_tall": {
+     "zh": "闊葉樹（高）",
+     "file": "nature/tree_broadleaf_tall.glb",
+     "mid": "nature/tree_broadleaf_tall_mid.glb",
+     "far": "nature/tree_broadleaf_tall_far.glb",
+     "tris": 3866,
+     "tris_mid": 1580,
+     "tris_far": 564,
+     "size": [
+      5.92,
+      9.51,
+      5.66
+     ],
+     "parts": []
+    },
+    "tree_broadleaf_wide": {
+     "zh": "闊葉樹（矮寬）",
+     "file": "nature/tree_broadleaf_wide.glb",
+     "mid": "nature/tree_broadleaf_wide_mid.glb",
+     "far": "nature/tree_broadleaf_wide_far.glb",
+     "tris": 3866,
+     "tris_mid": 1524,
+     "tris_far": 496,
+     "size": [
+      8.1,
+      8.52,
+      7.93
+     ],
+     "parts": []
+    },
+    "shrub_broadleaf": {
+     "zh": "灌木",
+     "file": "nature/shrub_broadleaf.glb",
+     "mid": "nature/shrub_broadleaf_mid.glb",
+     "far": "nature/shrub_broadleaf_far.glb",
+     "tris": 824,
+     "tris_mid": 424,
+     "tris_far": 260,
+     "size": [
+      2.56,
+      1.63,
+      2.3
+     ],
+     "parts": []
+    },
+    "silvergrass": {
+     "zh": "芒草",
+     "file": "nature/silvergrass.glb",
+     "mid": "nature/silvergrass_mid.glb",
+     "far": "nature/silvergrass_far.glb",
+     "tris": 3114,
+     "tris_mid": 420,
+     "tris_far": 58,
+     "size": [
+      2.79,
+      2.35,
+      2.8
+     ],
+     "parts": []
     }
    }
   },
@@ -588,6 +753,76 @@
      ],
      "parts": [],
      "note": "兩個皮箱，一個翻倒"
+    },
+    "crate_tool": {
+     "zh": "工具箱",
+     "file": "props/crate_tool.glb",
+     "mid": "props/crate_tool_mid.glb",
+     "tris": 3492,
+     "tris_mid": 872,
+     "size": [
+      0.67,
+      0.31,
+      0.42
+     ],
+     "parts": [
+      "lid"
+     ],
+     "pivots": {
+      "lid": [
+       0,
+       0.262,
+       -0.198
+      ]
+     }
+    },
+    "duffel_bag": {
+     "zh": "行李袋",
+     "file": "props/duffel_bag.glb",
+     "mid": "props/duffel_bag_mid.glb",
+     "tris": 2736,
+     "tris_mid": 684,
+     "size": [
+      0.79,
+      0.37,
+      0.34
+     ],
+     "parts": []
+    },
+    "radio_mobile": {
+     "zh": "車用無線電",
+     "file": "props/radio_mobile.glb",
+     "mid": "props/radio_mobile_mid.glb",
+     "tris": 3124,
+     "tris_mid": 780,
+     "size": [
+      0.29,
+      0.06,
+      0.15
+     ],
+     "parts": [
+      "mic"
+     ],
+     "pivots": {
+      "mic": [
+       0.175,
+       0,
+       0
+      ]
+     }
+    },
+    "tow_rope": {
+     "zh": "拖車繩",
+     "file": "props/tow_rope.glb",
+     "mid": "props/tow_rope_mid.glb",
+     "tris": 14368,
+     "tris_mid": 3592,
+     "size": [
+      0.72,
+      0.09,
+      0.51
+     ],
+     "parts": []
     }
    }
   },
@@ -903,6 +1138,116 @@
      ],
      "parts": [],
      "note": "全長 330 m，船頭朝 +z；水線在 y=0，水下 9 m。遠景和選單用"
+    },
+    "offroad_body": {
+     "zh": "越野車車身",
+     "file": "vehicles/offroad_body.glb",
+     "mid": "vehicles/offroad_body_mid.glb",
+     "far": "vehicles/offroad_body_far.glb",
+     "tris": 34098,
+     "tris_mid": 7501,
+     "tris_far": 1697,
+     "size": [
+      1.96,
+      1.72,
+      4.11
+     ],
+     "parts": [
+      "door_l",
+      "door_r",
+      "tailgate",
+      "hood"
+     ],
+     "pivots": {
+      "door_l": [
+       0.75,
+       0.72,
+       0.5
+      ],
+      "door_r": [
+       -0.75,
+       0.72,
+       0.5
+      ],
+      "tailgate": [
+       0,
+       0.72,
+       -1.748
+      ],
+      "hood": [
+       0,
+       1.13,
+       0.64
+      ]
+     }
+    },
+    "offroad_wheel": {
+     "zh": "越野車輪子",
+     "file": "vehicles/offroad_wheel.glb",
+     "mid": "vehicles/offroad_wheel_mid.glb",
+     "far": "vehicles/offroad_wheel_far.glb",
+     "tris": 11720,
+     "tris_mid": 2572,
+     "tris_far": 585,
+     "size": [
+      0.35,
+      0.89,
+      0.89
+     ],
+     "parts": []
+    },
+    "offroad_roof_rack": {
+     "zh": "車頂架",
+     "file": "vehicles/offroad_roof_rack.glb",
+     "mid": "vehicles/offroad_roof_rack_mid.glb",
+     "far": "vehicles/offroad_roof_rack_far.glb",
+     "tris": 3296,
+     "tris_mid": 724,
+     "tris_far": 164,
+     "size": [
+      1.38,
+      0.16,
+      1.84
+     ],
+     "parts": []
+    },
+    "offroad_cockpit": {
+     "zh": "越野車駕駛艙",
+     "file": "vehicles/offroad_cockpit.glb",
+     "tris": 10004,
+     "size": [
+      1.51,
+      1.02,
+      1.19
+     ],
+     "parts": [
+      "wiper_l",
+      "wiper_r",
+      "steering_wheel",
+      "mirror"
+     ],
+     "pivots": {
+      "wiper_l": [
+       0.4306,
+       1.1888,
+       0.6237
+      ],
+      "wiper_r": [
+       -0.1945,
+       1.1888,
+       0.6237
+      ],
+      "steering_wheel": [
+       0.36,
+       1.115,
+       0.075
+      ],
+      "mirror": [
+       0,
+       1.665,
+       0.255
+      ]
+     }
     }
    }
   }
