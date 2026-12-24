@@ -163,7 +163,7 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
     # skirt: one cloth surface; the scale skirt is the same surface a little further out
     n = 24; th = np.arange(n) * 2 * np.pi / n; ys = np.linspace(.985, .50, 11); keys = ['skirt']; P0 = np.array([man.ring(keys, y, th) for y in np.r_[ys[:-1], .505]]); P0[:, :, 1] = ys[:, None]
     X = pose(P0.reshape(-1, 3), wts(P0.reshape(-1, 3))); X[:, 2] = np.maximum(X[:, 2], g + .004); q = pose.P; mid = (q['Thigh.L'] + q['Thigh.R']) / 2
-    up = (q['Chest'] - mid) * .5 + mid; caps = [(q['Thigh.' + s], q['Shin.' + s], .108, .088) for s in 'LR'] + [(q['Shin.' + s], q['Foot.' + s], .078, .060) for s in 'LR'] + [(q['Thigh.L'] * .9 + mid * .1, q['Thigh.R'] * .9 + mid * .1, .105, .105), (mid, up, .11, .11)]
+    up = (q['Chest'] - mid) * .5 + mid; caps = [(q['Thigh.' + s], q['Shin.' + s], .108, .088) for s in 'LR'] + [(q['Shin.' + s], q['Foot.' + s], .078, .060) for s in 'LR'] + [(q['Thigh.L'] * .9 + mid * .1, q['Thigh.R'] * .9 + mid * .1, .105, .105), (mid, up, .11, .11), (mid + [0, 0, .012], (q['Shin.L'] + q['Shin.R']) / 2 * .8 + mid * .2 + [0, 0, .008 if abs(q['Shin.L'][2] - q['Shin.R'][2]) < .08 else -.04], .118, .085)] # the last: cloth hangs across between the legs instead of sinking in
     X = drape(P0, X.reshape(P0.shape), caps, g, wind); ins = X.mean(1); full_ = tube(X, np.ones((len(X), 3)), ins); NX = full_['N'].reshape(X.shape)
     c = np.arange(0, n, 2); S = pts['skirt']; base = np.median(S['C'], 0) * robe
     fold = np.clip(1 + 7 * ((X - (np.roll(X, 1, 1) + np.roll(X, -1, 1)) / 2) * NX).sum(-1) / .05 * .5, .62, 1.22)          # valleys darker, ridges lighter
@@ -175,7 +175,8 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
         def band(A, B, u, v): m = np.array([A.mean(0), B.mean(0)]); parts.append(tube(lay(np.array([A, B])), [u, v], m)); return A, B
         L = band(put(1.355, .000, k), put(1.285, .014, k), I0 * .75, I0 * 1.25)
         for y in (1.205, 1.125, 1.040): L = band(tuck(*L), put(y, .012, k), I0 * .72, I0 * 1.25)
-        L = band(tuck(*L, .90) + unit3(L[1] - L[1].mean(0)) * .002, put(.985, .020, ['belt']), BELT, BELT * .9)
+        B = put(.985, .016, ['belt']); m = B.mean(0); B[0] = m + (B[0] - m) * .86                    # the knot would stand up like a spike
+        L = band(tuck(*L, .90) + unit3(L[1] - L[1].mean(0)) * .002, B, BELT, BELT * .9)
         for y, o in ((.905, .028), (.825, .038), (.745, .048)): L = band(tuck(*L), at(y, o)[c], I0 * .72, I0 * 1.2)
         P[0] = tuck(*L); C[0] *= .5                                                                # the robe comes out from under the scale skirt, in its shade
     parts.append(tube(lay(P), C, ins[rows])); Q = lay(X[10][c] * .8 + X[9][c] * .2); q = len(Q); Q = np.r_[Q, [Q.mean(0)]]; f = np.array([[i, (i + 1) % q, q] for i in range(q)])
