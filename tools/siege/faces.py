@@ -5,7 +5,7 @@ Heads: MakeHuman CC0 base mesh and targets (same commit as SOURCES.json). Skins,
 Written to each file's scene extras, for the game: faceCells[i] = [du, dv] to add to the head UVs (u < headUV[0] * 1, v < headUV[1]) for head shape i; vet[i] = true for the old soldier.
 Without that hook every head uses cell 0. Scars, tan and beard styles are guesses (推測)."""
 import os, sys, json, struct, subprocess
-ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(ME, '../..'); SRC = '963fa66'; DIR = 'styles/three-kingdoms-realistic/'
+ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(ME, '../..'); SRC = '6c17cd7d00d0'; DIR = 'styles/three-kingdoms-realistic/'
 GEAR, OUT = sys.argv[1:3]; TEXONLY = '--tex' in sys.argv; sys.path.insert(0, os.environ['AW_PEOPLE']); sys.argv = ['faces', GEAR, OUT]
 import numpy as np, cv2, build_army as A, rays
 from scipy.spatial import cKDTree
