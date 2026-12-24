@@ -57,6 +57,22 @@ manager.setURLModifier(u => {
 - 上傳失敗，GitHub 的 Actions 頁會是紅的，重跑一次就會補齊。版本檔還沒改的話，玩家不受影響。
 - 推完模型，**等 Actions 變綠再改版本檔**，不然那幾分鐘玩家看到的是內建模型。
 
+## 資料夾要改成的樣子（owner 2026-12-24 同意，還沒搬）
+
+這裡是零件工廠：先分題材，再分畫風，不照遊戲分。
+
+```
+base/                         全部共用（現在只有貼圖）
+styles/three-kingdoms/        lowpoly/  realistic/
+styles/taiwan/                lowpoly/  realistic/
+styles/modern/                lowpoly/  realistic/
+```
+
+- `games/` 要拿掉。攻城的 59 個 glb 搬到 `three-kingdoms/lowpoly/`，棒球的 22 個搬到 `modern/lowpoly/`；球員身體的專用檔回 cloudball 倉庫。
+- 版本檔和遊戲設定不是零件，跟著搬到 R2，不放在這棵樹裡。
+- **現在不要搬**：遊戲的程式寫死舊路徑，測試站又直接抓 `main`。先讓遊戲新舊位置都看得懂並上正式站，再搬。跟改走 R2 一起做，遊戲只改一次。
+- `modern-realistic` 的 glb 用 `../../base/` 抓貼圖，搬深一層後要改成 `../../../base/`。
+
 ## 順序（不能顛倒）
 
 1. 遊戲先看得懂 R2，並上正式站。
