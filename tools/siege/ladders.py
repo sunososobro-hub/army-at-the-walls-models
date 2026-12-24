@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
 WOOD, HIDE, PLAIN = (0, .5), (.5, .5), (.5, 0)
-OAK, OAK2, END, ROPE, IRON = (.72, .73, .74), (.60, .61, .63), (.88, .87, .84), (1.10, 1.14, 1.14), (.36, .43, .60)
+OAK, OAK2, END, ROPE, IRON = (.96, .97, .98), (.84, .85, .87), (1.06, 1.05, 1.0), (1.22, 1.28, 1.30), (.46, .54, .74)
 A = np.array
 
 class Painted(Mesh):
@@ -128,7 +128,7 @@ def ladder():
                 P = [(s * X + p[0], p[1] + d, p[2]) for p, d in ((a, -t), (b, -t), (b, t), (a, t))]; v = m.rnd.random() * .6; ua, ub = (pl - .02) / 10, (pl + 3.02) / 10; m.poly(P, [(ua, v), (ua, v + .3), (ub, v + .3), (ub, v)], crease)
             strap((-x, lo, z), (x, hi, z)); strap((x, hi, z), (x, hi, -z)); strap((x, hi, -z), (-x, lo, -z)); strap((-x, lo, -z), (-x, lo, z))
             strap((-x, hi, z + .003), (x, lo, z + .003), 10); strap((x, lo, -z - .003), (-x, hi, -z - .003), 10)
-    m.ao(.22, 32, .7); return m
+    m.ao(.22, 32, .5); return m
 
 def wheel(m, cx, cz, r=.365, w=.12, side=1):
     """spoked wheel, axis x: nave with two iron hoops, 12 spokes, thick felloes, linchpin"""
@@ -181,7 +181,7 @@ def ladder_cart():
         for a in (.5, 2.07): c, q = math.cos(a), math.sin(a); m.beam((s * .42, y - .30 * c, z - .30 * q), (s * .42, y + .30 * c, z + .30 * q), .036, .036, up=(1, 0, 0), bev=0, tone=END)
     m.tube([(.03, y + .112, z - .03), (.02, 1.30, -.05), (.01, 1.485, -.60), (0, 1.487, -.78), (0, 1.36, -.822), (0, 1.27, -.75)], .018, 6)      # line over the head beam
     m.tube([(-.05, 1.40, -.812), (.05, 1.40, -.812)], .022, 6, cap=True)
-    m.ao(.45, 48, .8); return m
+    m.ao(.45, 48, .55); return m
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['ladder', 'ladder_cart']: globals()[n]().save(os.path.join(OUT, n + '.glb'), n)
