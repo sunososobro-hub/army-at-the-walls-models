@@ -19,7 +19,7 @@
 | `ruins/` | 廢墟 | burnt shophouse, bombed warehouse, roof frame, broken wall, rubble, crater, torn-up paving |
 | `harbor/` | 港口 | quay crane, quay wall, jetty, bollard, crates, oil drum |
 | `wartime/` | 防空 | dugout, sandbags, searchlight, flak gun, siren, fire-water tank, falling bomb |
-| `effects/` | 火與煙 | fire, smoke, explosion, light beam, landing-spot ring; all move |
+| `effects/` | 火與煙 | fire, smoke, explosion, light beam, falling-bomb shadow; all move |
 | `people/` | 逃難百姓 | dock worker, mother with a baby, grandmother, air-raid warden; Idle, Walk, Run, Fear |
 
 ## 改模型前先看：雲蓮寺正在用這些檔案
@@ -60,9 +60,9 @@
 
 全部零件都在上面的資料夾裡，由 [`tools/harbor/`](../../tools/harbor/) 的程式產生；改完跑 `python3 tools/harbor/build.py <名字>`。人物、建築都是原創，沒有軍徽、國徽和文字。年代細節憑一般印象做，沒有逐件考證。
 
-- **會動的**（glTF 動作名）：火 `Burn`、煙 `Rise`、爆炸 `Burst`（播一次，1.8 秒，播完藏起來）、警示圈 `Pulse`、起重機 `Swing`、探照燈 `Sweep`、轟炸機 `Spin`、煤油燈 `Burn`、人物 `Idle` `Walk` `Run` `Fear`
-- **可以自己轉的節點**：`searchlight` 的 `yaw`、`head`（光柱 `effects/searchlight_beam` 掛在 `head` 底下）；`flak_gun` 的 `yaw`、`guns`；`quay_crane` 的 `turn`；`bomber_heavy` 的 `prop_1` 到 `prop_4`
+- **會動的**（glTF 動作名）：火 `Burn`、煙 `Rise`、爆炸 `Burst`（播一次，1.8 秒，播完藏起來）、落彈影子 `Fall`（2 秒，播完就是落地）、起重機 `Swing`、探照燈 `Sweep`、轟炸機 `Spin`、煤油燈 `Burn`、人物 `Idle` `Walk` `Run` `Fear`
+- **可以自己轉的節點**：`searchlight` 的 `yaw`、`head`（光柱 `effects/searchlight_beam` 掛在 `head` 底下）；`flak_gun` 的 `yaw`、`guns`；`quay_crane` 的 `turn`；`bomber_twin_hull` 的 `prop_1` 到 `prop_4`
 - **原點**：船在水線、轟炸機和炸彈在中心、`quay_wall` 和 `pier_wood` 在走道面（往下 3 公尺）、其他在底部中心
-- **拼接**：街屋左右每 4.9 公尺一間，`quay_wall` 每 6 公尺一段，`paving_broken` 每 2 公尺一塊；`warning_ring` 半徑 1 公尺，自己放大
+- **拼接**：街屋左右每 4.9 公尺一間，`quay_wall` 每 6 公尺一段，`paving_broken` 每 2 公尺一塊；`bomb_shadow` 半徑 1 公尺，自己放大
 - 火、煙、爆炸不吃光，要照亮四周得在旁邊放一盞燈
 - 人物用 `styles/three-kingdoms-lowpoly` 的 15 根骨架和動作，臉和手也是改自那裡

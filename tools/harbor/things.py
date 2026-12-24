@@ -89,29 +89,37 @@ def sampan(lod):
         (x0, y0), (x1, y1) = A[i], A[i + 1]; c = m.vary('#a38f5c', .1); m.poly([(x0, y0, -1.1), (x1, y1, -1.1), (x1, y1, .9), (x0, y0, .9)][::-1], c); m.poly([(x0 * .96, y0 * .97, -1.1), (x1 * .96, y1 * .97, -1.1), (x1 * .96, y1 * .97, .9), (x0 * .96, y0 * .97, .9)], c * .6)
         for z in (-1.08, -.1, .88): m.beam((x0 * 1.01, y0 + .01, z), (x1 * 1.01, y1 + .01, z), .05, .03, '#6d5a35')
     m.beam((.5, .5, -2.5), (.15, -.5, -4), .05, .05, WOOD); m.box((.1, -.6, -4.25), (.05, .5, .7), WOOD, (-35, 0, 0)); m.split(1); m.ao(.7, ground=False); return m
-def bomber_heavy(lod):
-    """four-engined bomber, no markings; nose +z, origin at the middle, wings along x; nodes prop_1 to prop_4 spin"""
-    m = Model(lod, 44); c, low = '#565b48', '#7b8082'
-    F = [(-9.6, .25, .35, .5), (-8.8, .5, .75, .35), (-5, .85, 1.15, .1), (-1, 1.12, 1.45, 0), (4, 1.15, 1.5, 0), (7, 1.08, 1.35, 0), (8.6, .85, 1.05, -.08), (9.4, .45, .6, -.15)]; n = 14 // (1 + min(lod, 1)); R = [[(rx * math.sin(a), ry * math.cos(a) + yo, z) for a in [6.2832 * j / n for j in range(n)]] for z, rx, ry, yo in F]
-    for i in range(len(F) - 1):
-        for j in range(n): k = (j + 1) % n; a = 6.2832 * (j + .5) / n; q = m.vary(c if math.cos(a) > -.35 else low, .05); m.poly([R[i][j], R[i + 1][j], R[i + 1][k], R[i][k]], q, 25)
-    m.poly(R[0], c); m.poly(R[-1][::-1], '#2b3338')
-    def wing(x0, x1, z0, c0, z1, c1, y0, y1, t0, t1, s):
-        S = lambda x, z, ch, y, t: [(s * x, y, z + ch * .5), (s * x, y + t * .55, z + ch * .28), (s * x, y + t * .45, z - ch * .1), (s * x, y, z - ch * .5), (s * x, y - t * .3, z - ch * .1), (s * x, y - t * .45, z + ch * .25)]; A, B = S(x0, z0, c0, y0, t0), S(x1, z1, c1, y1, t1)
+def bomber_twin_hull(lod):
+    """invented aircraft: glass-nosed pod between two hulls, wings bent like a gull's, one propeller at each end of both hulls; no markings.
+    Nose +z, origin at the middle, wings along x; nodes prop_1 to prop_4 spin"""
+    m = Model(lod, 44); c, low, dk, gl = '#4c5560', '#8a8d88', '#2a2d30', '#2b3338'; n = 14 if lod == 0 else 8
+    def hull(F, x0=0, y0=0):
+        R = [[(x0 + rx * math.sin(a), y0 + yo + ry * math.cos(a), z) for a in [6.2832 * j / n for j in range(n)]] for z, rx, ry, yo in F]
+        for i in range(len(F) - 1):
+            for j in range(n): k = (j + 1) % n; a = 6.2832 * (j + .5) / n; m.poly([R[i][j], R[i + 1][j], R[i + 1][k], R[i][k]], m.vary(c if math.cos(a) > -.3 else low, .05), 30)
+        m.poly(R[0], c); m.poly(R[-1][::-1], dk)
+    def slab(P0, P1):
+        """wing piece between two sections (x, y, z, chord, thickness)"""
+        s = 1 if P1[0] > P0[0] else -1; S = lambda x, y, z, ch, t: [(x, y, z + ch * .5), (x, y + t * .55, z + ch * .28), (x, y + t * .45, z - ch * .1), (x, y, z - ch * .5), (x, y - t * .3, z - ch * .1), (x, y - t * .45, z + ch * .25)]; A, B = S(*P0), S(*P1)
         for i in range(6): k = (i + 1) % 6; P = [A[i], A[k], B[k], B[i]]; m.poly(P[::-1] if s > 0 else P, m.vary(c if i < 3 else low, .06))
         m.poly(B[::-1] if s > 0 else B, c)
+    hull([(-4.2, .1, .12, .35), (-3.2, .6, .7, .15), (-1, 1.15, 1.25, 0), (2, 1.3, 1.35, 0), (4, 1.15, 1.15, -.05), (4.6, 1.0, 1.0, -.08)])
+    m.lathe([(1.0, 4.6), (.95, 5.1), (.72, 5.7), (.38, 6.05), (0, 6.15)], n, gl, (0, -.08, 0), 'z', crease=20)
+    for a in range(6 if lod == 0 else 0): t = a * 1.047; m.tube([(1.02 * math.cos(t), -.08 + 1.02 * math.sin(t), 4.6), (.97 * math.cos(t), -.08 + .97 * math.sin(t), 5.1), (.74 * math.cos(t), -.08 + .74 * math.sin(t), 5.7), (0, -.08, 6.18)], .035, 4, dk)
+    m.blob((0, 1.2, 2.2), .6, gl, 1, 0, (.9, .7, 1.5), 30); m.box((0, -1.32, .6), (.9, .14, 3.2), dk)
     p = 0
     for s in (-1, 1):
-        wing(.6, 8, 1.6, 4.3, 1.5, 3.2, .95, 1.25, .75, .5, s); wing(8, 16.6, 1.5, 3.2, 1.35, 1.5, 1.25, 1.6, .5, .16, s); wing(.2, 4.1, -8.2, 2, -8.2, 1.6, .75, .75, .22, .14, s)
-        with m.at((s * 4.1, 1.05, -8.4)): m.tube([(0, -1.5, .0), (0, -.9, 0), (0, .9, 0), (0, 1.6, -.1)], [.45, 1.15, 1.2, .5], 12, c, sq=.09)
-        for x, y in ((3.9, 1.05), (7.6, 1.2)):
-            p += 1; m.part('body'); m.lathe([(.12, -.9), (.42, .2), (.6, 1.4), (.62, 2.1), (.5, 2.3), (.44, 2.3), (.4, 2.05)], 14, c, (s * x, y, 1.9), 'z', crease=35); m.lathe([(.4, 2.04), (.4, 2.05)], 12, '#1b1b1b', (s * x, y, 1.9), 'z')
-            q = (s * x, y, 4.35); m.part(f'prop_{p}', q); m.lathe([(.16, -.12), (.14, .1), (0, .28)], 9, '#2b2b2b', q, 'z')
-            for a in range(3):
-                with m.at(q, (0, 0, a * 120 + p * 17)): m.box((0, .92, 0), (.2, 1.7, .05), '#232323', (0, 24, 0), top=.55)
-    m.part('body')
-    for z, y in ((5.4, 1.55), (-2, 1.4)): m.blob((0, y, z), .55, '#2b3338', 1, .0, (1, .8, 1), 30); m.beam((.12, y + .25, z), (.12, y + .5, z + 1.1), .05, .05, '#1b1b1b'); m.beam((-.12, y + .25, z), (-.12, y + .5, z + 1.1), .05, .05, '#1b1b1b')
-    m.box((0, 1.3, 6.9), (1.3, .55, 1.3), '#2b3338', bev=.12, top=.7); m.box((0, -1.42, 1.2), (.9, .12, 4.2), '#2a2c28'); m.blob((0, .55, -9.8), .42, '#2b3338', 1, 0, (1, 1, .8), 30)
+        X = 4.6 * s; hull([(-9.6, .22, .3, .55), (-6, .42, .5, .4), (-2.6, .62, .75, .1), (1.5, .74, .9, 0), (4.6, .72, .8, 0), (5.3, .5, .55, 0)], X, 1.35)
+        slab((.9 * s, .25, .6, 4.6, .7), (X, 1.5, .5, 4.3, .75)); slab((X, 1.5, .5, 4.3, .75), (10.5 * s, .55, -.1, 3.1, .5)); slab((10.5 * s, .55, -.1, 3.1, .5), (15.6 * s, .95, -1.3, 1.2, .16))
+        fin = [(X, 1.7, -9.7), (X, 1.75, -7.2), (X, 4.0, -8.9), (X, 4.15, -9.9)]; w = np.array([.1, 0, 0]); A, B = [np.array(q) + w for q in fin], [np.array(q) - w for q in fin]
+        m.poly(A[::-1], c); m.poly(B, c); [m.poly([A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i]], dk) for i in range(4)]
+        for z, d in ((5.42, 1), (-2.9, -1)):                                 # pulling in front, pushing behind the wing on a pylon
+            p += 1; y = 1.35 if d > 0 else 3.0
+            if d < 0: m.part('body'); m.box((X, 2.35, -1.6), (.22, 1.1, 1.5), c, top=.8); m.lathe([(.12, -2.75), (.4, -2.3), (.5, -1.2), (.42, -.4), (.15, -.1)], n, c, (X, y, 0), 'z', crease=35)
+            q = (X, y, z); m.part(f'prop_{p}', q); m.lathe([(.05, -.3), (.2, -.1), (.18, .12), (0, .32)] if d > 0 else [(0, -.32), (.18, -.12), (.2, .1), (.05, .3)], 9, dk, q, 'z')
+            for a in range(4):
+                with m.at(q, (0, 0, a * 90 + p * 23)): m.box((0, .95, 0), (.22, 1.7, .05), dk, (0, 24 * d, 0), top=.6)
+    m.part('body'); slab((-4.6, 4.0, -9.35, 1.7, .22), (4.6, 4.0, -9.35, 1.7, .22))
     m.ao(2, ground=False); m.clip('Spin', .5, {(f'prop_{i}', 'rotation'): [(t * .125, (0, 0, math.sin(-t * math.pi / 4), math.cos(t * math.pi / 4))) for t in range(5)] for i in range(1, 5)}); return m
 def wheel(m, c, r, w, col, n=16, spokes=10):
     m.tube([(c[0], c[1] + r * math.cos(a), c[2] + r * math.sin(a)) for a in np.linspace(0, 6.2832, n + 1)], w, 4, col, caps=False); m.lathe([(r * .16, -w * 1.6), (r * .16, w * 1.6)], 8, WOOD_D, c, 'x')
@@ -242,14 +250,12 @@ def searchlight_beam(lod):
     for r0, r1, al in ((.52, 5.5, .16), (.36, 3.2, .16)):
         for j in range(n): a, b = 6.2832 * j / n, 6.2832 * (j + 1) / n; m.poly([q(r0, .56, a), q(r0, .56, b), q(r1, 60, b), q(r1, 60, a)], [np.array([*co, al])] * 2 + [np.array([*co, 0])] * 2)
     return m
-def warning_ring(lod):
-    """where a bomb will land: radius 1 m, scale to need; clip Pulse"""
-    m = Model(lod, 65); n = 48; red, hot = lin('#ff2a1c'), lin('#ff8a70')
-    def disc(name, r0, r1, y, c0, a0, c1, a1, gap=False):
-        m.part(name, (0, y, 0), 'Haze')
-        for j in range(n):
-            if gap and j % 12 in (0, 1): continue
-            a, b = 6.2832 * j / n, 6.2832 * (j + 1) / n; q = lambda r, t: (r * math.cos(t), y, r * math.sin(t)); A, B = np.array([*c0, a0]), np.array([*c1, a1])
-            m.poly([q(r0, b), q(r1, b), q(r1, a), q(r0, a)], [A, B, B, A])
-    disc('area', 0, .955, .02, red, .16, red, .42); disc('edge', .955, 1, .025, hot, .95, red, .95); disc('ticks', 1.05, 1.075, .025, red, .8, red, .8, True); disc('core', 0, .34, .03, hot, .6, red, .35)
-    m.clip('Pulse', 1.6, {('core', 'scale'): [(i * .1, (s := .55 + 2.2 * (i / 16) ** 1.4 if i < 16 else .55, 1, s)) for i in range(17)], ('ticks', 'rotation'): [(i * .4, quat(0, 22.5 * i, 0)) for i in range(5)], ('edge', 'scale'): [(i * .2, (1 + .012 * math.sin(i * .7854), 1, 1 + .012 * math.sin(i * .7854))) for i in range(9)]}); return m
+def bomb_shadow(lod):
+    """shadow of something falling: soft dark blot with a finned bomb's outline, grows to 1 m radius over 2 s; put it on the ground, scale to need, start the hit when clip Fall ends"""
+    m = Model(lod, 65); K = lin('#07080a'); n = 40; m.part('blot', (0, .02, 0), 'Haze'); q = lambda r, a, y: (r * math.cos(a), y, r * math.sin(a))
+    for r0, r1, a0, a1 in ((0, .45, .5, .42), (.45, .8, .42, .16), (.8, 1.0, .16, 0)):
+        for j in range(n): a, b = 6.2832 * j / n, 6.2832 * (j + 1) / n; A, B = np.array([*K, a0]), np.array([*K, a1]); m.poly([q(r0, b, .02), q(r1, b, .02), q(r1, a, .02), q(r0, a, .02)] if r0 else [q(r1, b, .02), q(r1, a, .02), (0, .02, 0)], [A, B, B, A] if r0 else [B, B, A])
+    m.part('shape', (0, .03, 0), 'Haze'); d = np.array([*K, .55]); L = [(-.52, .06), (-.34, .15), (0, .19), (.24, .15), (.40, .07)]
+    for (x0, w0), (x1, w1) in zip(L, L[1:]): m.poly([(x0, .03, w0), (x1, .03, w1), (x1, .03, -w1), (x0, .03, -w0)], d)
+    m.poly([(.40, .03, .07), (.58, .03, .22), (.58, .03, -.22), (.40, .03, -.07)], d)
+    m.clip('Fall', 2, {(k, 'scale'): [(i * .1, (v := .18 + .82 * (i / 20) ** 1.8, 1, v)) for i in range(21)] for k in ('blot', 'shape')}); return m

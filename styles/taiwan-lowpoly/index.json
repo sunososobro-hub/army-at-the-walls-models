@@ -1000,20 +1000,6 @@
       7.6
      ]
     },
-    "bomber_heavy": {
-     "zh": "四引擎轟炸機",
-     "file": "vehicles/bomber_heavy.glb",
-     "tris": 2068,
-     "size": [
-      33.2,
-      4.26,
-      19.54
-     ],
-     "clips": [
-      "Spin"
-     ],
-     "mid": "vehicles/bomber_heavy_mid.glb"
-    },
     "truck_old": {
      "zh": "老卡車",
      "file": "vehicles/truck_old.glb",
@@ -1033,6 +1019,20 @@
       1.66,
       3.25
      ]
+    },
+    "bomber_twin_hull": {
+     "zh": "雙身轟炸機",
+     "file": "vehicles/bomber_twin_hull.glb",
+     "tris": 1694,
+     "size": [
+      31.2,
+      6.19,
+      16.41
+     ],
+     "clips": [
+      "Spin"
+     ],
+     "mid": "vehicles/bomber_twin_hull_mid.glb"
     }
    }
   },
@@ -1701,19 +1701,6 @@
       "Burst"
      ]
     },
-    "warning_ring": {
-     "zh": "落彈警示圈",
-     "file": "effects/warning_ring.glb",
-     "tris": 272,
-     "size": [
-      2.15,
-      0.01,
-      2.15
-     ],
-     "clips": [
-      "Pulse"
-     ]
-    },
     "searchlight_beam": {
      "zh": "探照燈光柱",
      "file": "effects/searchlight_beam.glb",
@@ -1722,6 +1709,19 @@
       11.0,
       11.0,
       59.44
+     ]
+    },
+    "bomb_shadow": {
+     "zh": "落彈影子",
+     "file": "effects/bomb_shadow.glb",
+     "tris": 210,
+     "size": [
+      2.0,
+      0.01,
+      2.0
+     ],
+     "clips": [
+      "Fall"
      ]
     }
    }
