@@ -28,7 +28,7 @@ base/      1  any game, any style       textures: ground, surface, skin
 3. Write `repo` and `ref` into your project. The map can change, a commit never does, so your game keeps looking the same. Do not read the map every time your game starts.
 4. Credit what `credit` says.
 
-Styles may move to their own repository when this one gets full ([plan](docs/split-plan.md), Chinese). This address stays; only the map changes.
+Our own games download from a Cloudflare R2 copy of this repository, with jsDelivr and GitHub as backups ([plan](docs/r2-plan.md), Chinese). Styles stay in this one repository.
 
 ## Where a new file goes
 
