@@ -12,7 +12,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army
 WOOD, HIDE, IRON = 0, 1, 3
 CELL = {WOOD: (0, .5), HIDE: (.5, .5), IRON: (.5, 0)}
 W1, W2, W3, FE, RP = '#6b6052', '#574d42', '#40382f', '#34383e', '#9c9078'
-CUT, RUST, BRIGHT, MUD, CRACK = '#86745c', '#6b3a20', '#a9adb2', '#77654a', '#15110d'       # sawn end, rust, struck steel, dried loess, drying crack
+CUT, RUST, BRIGHT, MUD, CRACK = '#75664f', '#6b3a20', '#a9adb2', '#77654a', '#15110d'       # sawn end, rust, struck steel, dried loess, drying crack
 HIDES = ['#8f8673', '#453930', '#7d7260', '#9b927e', '#5f4b3a', '#37332f', '#857a69']
 HAIR = ('#453930', '#5f4b3a', '#37332f')
 GRAIN, ROPE = ((.76, .73), (1, 1)), ((.76, 0), (1, .64))      # corners inside the iron cell
@@ -72,7 +72,7 @@ class Paint(Mesh):
             for i in range(seg):
                 va, vb = (v0, v0 + v1) if i % 2 == 0 else (v0 + v1, v0)
                 self.poly([R[i][k], R[i + 1][k], R[i + 1][(k + 1) % n], R[i][(k + 1) % n]][::-1], [(u0, va), (u0, vb), (u1, vb), (u1, va)][::-1], 20, c=cc)
-        for _ in range(crack):                                # drying cracks: long dark slivers just above the face
+        for _ in range(int(crack)):                                # drying cracks: long dark slivers just above the face
             x, y, o, q = r.choice([(w, h, s, u), (w, h, -s, u), (h, w, u, s)]); z = r.uniform(.12, .5); z1 = min(.93, z + r.uniform(.9, 2.2) / L); e = r.uniform(-.24, .24) * y; t = lambda k, j: a + d * L * (z + (z1 - z) * k) + o * (x / 2 * (1 + (taper - 1) * z) + .004) + q * (e + j)
             f = [t(0, 0), t(.4, -.009), t(1, .012), t(.55, .009)]; self.part(); self.poly(f if np.cross(d, q) @ o > 0 else f[::-1], None, 20, c=CRACK, cell=IRON)
         self.part()
@@ -206,7 +206,7 @@ def slope(s, z, v, up=0):
 
 def hide_uv(r):
     """one of the six painted hides, either way round; the rows stay clear of the seams in the game's own texture"""
-    v0, v1 = r.choice([(.01, .31), (.36, .68), (.74, .99)]); u0 = r.choice([0, .5]); f, g = r.random() < .5, r.random() < .5
+    v0, v1 = r.choice([(.01, .26), (.32, .64), (.70, .99)]); u0 = r.choice([0, .5]); f, g = r.random() < .5, r.random() < .5
     return lambda u, v: (u0 + .015 + .47 * (1 - u if f else u), v0 + (v1 - v0) * (1 - v if g else v))
 
 def arrows(m, start, r, hair, n=2):
@@ -215,8 +215,8 @@ def arrows(m, start, r, hair, n=2):
     for A, B, C in T:
         w = unit(np.cross(B - A, C - A)); o = (A + B + C) / 3; a = unit(B - A); b = np.cross(w, a)
         if k >= n or min(np.linalg.norm(B - A), np.linalg.norm(C - A), np.linalg.norm(C - B)) < .2: continue
-        for R, up, col in ((.05, .004, '#7a6d59' if hair else '#c0b59d'), (.028, .007, CRACK)):
-            m.part(); m.poly([o + w * up + (a * math.cos(q) * (1.5 if i % 2 else .8) + b * math.sin(q)) * R * r.uniform(.8, 1.2) for i, q in enumerate(np.arange(4) * math.pi / 2 + .5)], None, 20, c=col, cell=IRON)
+        for R, up, col in ((.044, .004, '#6e6250' if hair else '#a2967d'), (.03, .007, CRACK)):
+            m.part(); m.poly([o + w * up + (a * math.cos(q) * (1.35 if i % 2 else .8) + b * math.sin(q)) * R * r.uniform(.8, 1.2) for i, q in enumerate(np.arange(4) * math.pi / 2 + .5)], None, 20, c=col, cell=IRON)
         if r.random() < .22:
             d = unit(w + V(0, .5, r.uniform(-.3, .3))); e = o + d * r.uniform(.12, .24); m.part(); q = [a * math.cos(i * 2.094) + b * math.sin(i * 2.094) for i in range(3)]
             for i in range(3): j = (i + 1) % 3; m.poly([o + q[i] * .011, o + q[j] * .011, e + q[j] * .011, e + q[i] * .011], None, 100, c='#8a7859', cell=WOOD)
@@ -262,7 +262,7 @@ def ram_near():
                         rim = i in (0, nu) or j == 0; a.append(slope(s, z, v, off + (0 if rim else .012 * J[j][i]))); b.append(uv(g, h))
                         q = a[-1]; wet = step(.35, .9, run[i] * (1 - .55 * h) + .35 * (noise(q, 2.3, 4) - .5)); x = mix(c * (.86 + .34 * noise(q, 3.1, 9)), '#3f3427', .5 * wet); x = mix(x, '#b3a88f', (.0 if hair else .45) * step(.55, .8, noise(q, 1.4, 21)) * (1 - wet)); cc.append(x * (.68 if rim else 1))
                     P.append(a); C.append(cc); U.append(b)
-                m.part(); m.sheet(P, U, C, HIDE, flip=s < 0); arrows(m, at0, r, hair); n = unit((s * RISE, EAVE, 0)); edge = [P[0]]
+                m.part(); m.sheet(P, U, C, HIDE, flip=s < 0); arrows(m, at0, r, hair, 1 + r.randrange(2)); n = unit((s * RISE, EAVE, 0)); edge = [P[0]]
                 if hi: edge = [[q[0] for q in P[::-1]] + P[0][1:] + [q[-1] for q in P[1:]]]
                 for E in edge:                              # cut edge of the hide
                     D = [p - n * (off + .005) for p in E]; m.part(); m.sheet([D, E], [[(i / len(E), .1) for i in range(len(E))], [(i / len(E), .13) for i in range(len(E))]], [['#1f1a15'] * len(E), ['#6d6252' if hair else '#a99d84'] * len(E)], HIDE, flip=s < 0)
