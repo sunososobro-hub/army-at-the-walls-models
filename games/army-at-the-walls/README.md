@@ -27,6 +27,7 @@
   - `tex/bridge_kit.webp`（橋面、欄杆、木幔）、`tex/mantlet.webp`（櫓）：完整貼圖（1024，自製，木紋取自庫裡的 `wood_planks_c.jpg`，畫法在 `tools/siege/cover_tex.py`），遊戲接了才看得到，都是 `flipY=false`。`bridge_kit` 用第二組 UV（`TEXCOORD_1`）、照舊乘頂點色；`mantlet` 用 `TEXCOORD_0`、只用 `map`，材質顏色給白、不開頂點色。
 - `hero_xbow.glb`（在 `styles/three-kingdoms-realistic/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
 - 兵的臉（`mh/` 的 `army_armor`、`army_cloth`、`wei_spear`、`wei_sword`）：由 `tools/siege/faces.py` 產生。四檔共用 `tex/army_face_base.jpg`、`tex/army_face_normal.jpg`（一張圖四種皮膚：年輕、曬黑鬍渣、刀疤、老兵）和 `tex/army_beard.png`。六個頭型照舊由遊戲挑；第 i 個頭型該用哪一格寫在 `scene.extras.faceCells[i]`＝要加到臉部 UV 的 `[du, dv]`（只加 u < `headUV[0]` 且 v < `headUV[1]` 的頂點，手和眼睛不動），`vet[i]` 是老兵。遊戲沒接時全部用第 1 格。
+- 百姓四人（`mh/` 的 `civ_farmer`、`civ_elder`、`civ_woman`、`civ_grandmother`）：由 `tools/siege/civs.py` 產生。四檔共用 `tex/civ_face_*.jpg`（一張圖四張臉）和 `tex/civ_cloth_*.jpg`（粗布、補丁、髒污）；布是淺灰，衣色在頂點色，遊戲再乘每人的衣色。老翁的白鬍子用 `tex/civ_beard_old.png`，已照遊戲的提亮倍數調好。頭和身體改自 MakeHuman（CC0），衣服和貼圖自製；衣式、頭巾、補丁屬推測。
 
 ## 貼圖（A533）
 
