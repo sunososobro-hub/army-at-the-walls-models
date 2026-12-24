@@ -27,7 +27,7 @@ FACES = [
  (F({'cheek/*-cheek-bones-incr': .9, 'cheek/*-cheek-inner-decr': .5, 'chin/chin-width-incr': .5, 'nose/nose-hump-incr': .45, 'head/head-rectangular': .35, 'neck/neck-scale-horiz-incr': .3}), [.50, .55, .50, .60], 1),
  (F({'head/head-round': .9, 'cheek/*-cheek-volume-incr': .7, 'nose/nose-scale-horiz-incr': .8, 'nose/nose-width2-incr': .6, 'eyes/*-eye-scale-decr': .3, 'mouth/mouth-scale-horiz-incr': .5, 'mouth/mouth-lowerlip-volume-incr': .4, 'chin/chin-width-incr': .8, 'neck/neck-scale-horiz-incr': .7}, .12), [.85, .55, .25, .35], 2),
  (F({'head/head-invertedtriangular': .9, 'cheek/*-cheek-volume-decr': .9, 'cheek/*-cheek-bones-incr': .7, 'nose/nose-scale-vert-incr': .5, 'nose/nose-scale-horiz-decr': .4, 'chin/chin-height-incr': .4, 'eyes/*-eye-eyefold-down': .3}), [.15, .25, .45, .80], 0),
- (F({'head/head-square': 1., 'cheek/*-cheek-inner-decr': .9, 'nose/nose-hump-incr': .7, 'nose/nose-scale-vert-incr': .4, 'eyes/*-eye-eyefold-down': .8, 'eyes/*-eye-bag-incr': .8, 'mouth/mouth-angles-down': .5, 'chin/chin-jaw-drop-incr': .4}, .55), [.75, .85, .40, .60], 3),
+ (F({'head/head-square': 1., 'cheek/*-cheek-inner-decr': .9, 'nose/nose-hump-incr': .7, 'nose/nose-scale-vert-incr': .4, 'eyes/*-eye-eyefold-down': .8, 'eyes/*-eye-bag-incr': .8, 'mouth/mouth-angles-down': .15, 'chin/chin-jaw-drop-incr': .2}, .45), [.75, .85, .40, .60], 3),
  (F({'head/head-oval': 1., 'eyes/*-eye-scale-incr': .5, 'nose/nose-scale-vert-decr': .5, 'mouth/mouth-scale-horiz-decr': .3, 'cheek/*-cheek-volume-incr': .35, 'chin/chin-height-decr': .4, 'chin/chin-width-decr': .4}), [.30, .25, .85, .20], 0),
  (F({'head/head-rectangular': 1., 'nose/nose-scale-vert-incr': .8, 'nose/nose-hump-incr': .9, 'nose/nose-scale-depth-incr': .5, 'chin/chin-prominent-incr': .5, 'chin/chin-height-incr': .5, 'eyebrows/eyebrows-trans-down': .6, 'cheek/*-cheek-bones-incr': .5}, .2), [.55, .45, .35, .90], 1),
 ]
@@ -67,10 +67,10 @@ def paint(g, s):
     front = sm(-.01, .03, z); H = np.zeros((h, w))
     # skin: layered tones, no flat areas
     C = mix(np.broadcast_to(col(192, 150, 119), (h, w, 3)), col(170, 126, 97), np.clip(.5 + .30 * fb(70) + .14 * fb(18), 0, 1)); C = C * (1 + .018 * no(1.4, 1) + .020 * no(4, 2) + .016 * no(11, 3))[..., None]
-    C = mix(C, col(186, 112, 88), np.clip(.14 * sm(.3, 1.6, no(7, 4)), 0, 1) * front)                                                        # broken veins
-    red = .85 * D(nt, (.017, .014, .03)) + .62 * D2([.040, nt[1] + .006, nt[2] - .03], (.022, .017, .04)) + .55 * ear + .30 * D([0, mc[1] - .032, mc[2]], (.018, .012, .04)) + .25 * D([0, ey + .055, ez + .02], (.04, .014, .04))
-    C = mix(C, col(178, 98, 76), np.clip(red * s['red'] * (.46 + .16 * fb(9)), 0, .7))
-    sun = np.clip(.65 * sm(ey - .035, ey + .05, y) + .75 * D(nt, (.016, .03, .03)) + .6 * D2([.045, ey - .025, ez - .005], (.024, .014, .04)) + .35, 0, 1.2) * front * (1 - .55 * sm(mc[1] - .030, mc[1] - .060, y)); C = mix(C, C * col(196, 158, 128), np.clip(s['tan'] * sun, 0, .95))
+    C = mix(C, col(184, 118, 94), np.clip(.10 * sm(.3, 1.6, no(7, 4)), 0, 1) * front)                                                        # broken veins
+    red = .60 * D(nt, (.017, .014, .03)) + .62 * D2([.040, nt[1] + .006, nt[2] - .03], (.022, .017, .04)) + .55 * ear + .30 * D([0, mc[1] - .032, mc[2]], (.018, .012, .04)) + .25 * D([0, ey + .055, ez + .02], (.04, .014, .04))
+    C = mix(C, col(178, 98, 76), np.clip(red * s['red'] * (.34 + .12 * fb(9)), 0, .6))
+    sun = np.clip(.65 * sm(ey - .035, ey + .05, y) + .75 * D(nt, (.016, .03, .03)) + .6 * D2([.045, ey - .025, ez - .005], (.024, .014, .04)) + .35, 0, 1.2) * front * (1 - .55 * sm(mc[1] - .030, mc[1] - .060, y)); C = mix(C, C * col(196, 168, 146), np.clip(s['tan'] * sun, 0, .95))
     C = mix(C, col(120, 76, 54), .30 * (s['tan'] + .4 * age) * sm(1.1, 2.1, no(4.5, 5)) * front)                                                # freckles, sun spots
     # eye sockets, lids
     eyed = np.minimum(np.linalg.norm(P - g['eyes'][0], axis=-1), np.linalg.norm(P - g['eyes'][1], axis=-1)); er = b.ER; dx = ax - ex
@@ -88,13 +88,13 @@ def paint(g, s):
     dd = ax - ex - .021
     for k in (-1.3, -.3, .7): ln += (.10 + .80 * age) * np.exp(-(((y - ey + .001 - k * .0042 - k * .42 * dd) / .0009) ** 2)) * sm(-.001, .003, dd) * sm(.020, .007, dd)
     t = np.clip((nt[1] + .003 - y) / .040, 0, 1); fold = np.exp(-(((ax - .0175 - .0145 * t ** .8) / (.0020 + .0012 * age)) ** 2)) * sm(nt[1] + .005, nt[1] - .002, y) * sm(yl - .014, yl - .002, y) * (z > mc[2] - .04); ln += (.22 + .60 * age) * fold
-    ln += .55 * age * np.exp(-(((y - ey + .0135 + 14 * dx ** 2) / .0011) ** 2)) * sm(.018, .008, np.abs(dx)); ln = np.clip(ln, 0, 1); C = mix(C, C * col(158, 116, 98), .85 * ln); H -= .42 * ln
+    ln += .55 * age * np.exp(-(((y - ey + .0135 + 14 * dx ** 2) / .0011) ** 2)) * sm(.018, .008, np.abs(dx)); ln = np.clip(ln, 0, 1); C = mix(C, C * col(158, 116, 98), .85 * ln); H -= .30 * ln
     # hair line, sideburns, brows
     th = np.abs(np.arctan2(x, z - .045)); hl = ey + np.interp(th, [0, .55, .85, 1.02, 1.12, 1.22, 1.42, 1.75, 2.2, np.pi], [.070, .068, .060, .038, .010, -.016, -.018, -.022, -.050, -.058]); hk = sm(-.005, .006, y - hl + .0040 * no((9, 2), 12)) * (1 - np.maximum(sm(.55, .75, ear), sm(.0735, .0765, ax) * sm(.0, .012, z)))
     st = no((16, .9), 13); hc = mix(np.broadcast_to(col(24, 20, 19), (h, w, 3)), col(54, 44, 39), np.clip(.4 + .35 * st, 0, 1)); hc = mix(hc, np.array(col(132, 126, 119)), s['grey'] * sm(.2, 1., no((18, .9), 14)))
     near_ = np.zeros((h, w)); n_ = int(420 * s['brow']); br = np.zeros((h, w), np.float32); Xv = g['X'][b.used & (g['X'][:, 2] > .02)]; tr = cKDTree(Xv[:, :2]); zf = lambda p: Xv[tr.query(p)[1], 2]
     for sx in (1, -1):
-        t = r.random(n_) ** .92; bx = .0130 + .0385 * t + r.normal(0, .0007, n_); th_ = .0036 * s['brow'] * np.interp(t, [0, .15, .55, 1], [.75, 1., .80, .22]); o = r.uniform(-1, 1, n_); by = ey + .0165 + np.interp(t, [0, .62, 1], [0, .0048, .0010]) + (.0012 if sx > 0 else 0) + o * th_
+        t = r.random(n_) ** .92; bx = .0130 + .0385 * t + r.normal(0, .0007, n_); th_ = .0036 * s['brow'] * np.interp(t, [0, .15, .55, 1], [.75, 1., .80, .22]); o = r.uniform(-1, 1, n_); by = ey + .0155 + np.interp(t, [0, .62, 1], [0, .0056, .0024]) + (.0012 if sx > 0 else 0) + o * th_
         a = np.radians(np.interp(t, [0, .25, .7, 1], [70, 28, 2, -26]) - o * 16 + r.normal(0, 7, n_)); ln_ = r.uniform(.0042, .0075, n_); p0 = np.stack([sx * bx, by], 1); p1 = p0 + np.stack([sx * np.cos(a) * ln_, np.sin(a) * ln_], 1); br += strokes(g, (h, w), np.c_[p0, zf(p0)], np.c_[p1, zf(p1)], r.uniform(.35, .95, n_), r.integers(1, 3, n_))
     br = np.clip(br, 0, 1); C = mix(C, C * col(150, 112, 96), np.clip(gf(br, 5) * .9, 0, .6)); C = mix(C, mix(np.broadcast_to(col(32, 24, 21), (h, w, 3)), col(128, 118, 108), s['grey'] * sm(.4, 1.2, no(1.2, 15))), .90 * br); H += .10 * br
     # stubble: single hairs over a cool shadow
@@ -108,18 +108,18 @@ def paint(g, s):
     dirt = sm(.45, 2.0, fb(60) + .35 * fb(12)) + .7 * (1 - near) * sm(.3, 1.6, fb(20) + 1); C = mix(C, C * col(158, 130, 104), np.clip(.55 * s['dirt'] * dirt, 0, .7) * (1 - hk))
     C = C * (.58 + .42 * np.clip(big, 0, 1))[..., None] * (mix(np.broadcast_to(col(214, 172, 156), (h, w, 3)), np.ones(3), np.clip(near, 0, 1)))
     # pores and fine creases, mm
-    H += .030 * no(1.3, 20) * (1 - hk) + .022 * fb(3.5) - .05 * np.clip(-no(1.7, 21) - 1.1, 0, 1) * (1 + D(nt, (.03, .03, .05))) + (.03 + .05 * age) * no((2.2, 6), 22)
+    H += .024 * no(1.3, 20) * (1 - hk) + .014 * fb(3.5) - .05 * np.clip(-no(1.7, 21) - 1.1, 0, 1) * (1 + D(nt, (.03, .03, .05))) + (.012 + .020 * age) * no((3, 4), 22)
     f = lambda I: cv2.resize(I.astype(np.float32), (CW, CH), interpolation=cv2.INTER_AREA); N = tex.nrm(gf(H, .6), .20); N = f(N); return f(np.clip(C, 0, 1)), N / np.linalg.norm(N, axis=-1, keepdims=True)
 
 def hair():
     """beard cards, 512 x 256: root at the top, tips below, both ends of a card thin out. Left half chin and cheeks, right half moustache"""
     r = np.random.default_rng(27); W, H = 512, 256; k = 4; a = np.zeros((H * k, W * k), np.float32); c = np.zeros_like(a)
-    def tuft(x0, span, n, lo, hi, bend, edge):
+    def tuft(x0, span, n, lo, hi, bend, edge, ragged):
         for i in range(n):
-            q = r.random(); x = (x0 + q * span) * k; dens = min(1, min(q, 1 - q) / edge); L = r.uniform(lo, hi) * (.45 + .55 * dens) * H * k; s0 = r.uniform(0, .10 + .18 * (1 - dens)) * H * k; bx = r.normal(0, bend) * k + (q - .5) * -bend * k; v = float(r.uniform(.15, 1)); ph = r.uniform(0, 6)
+            q = r.random(); x = (x0 + q * span) * k; dens = min(1, min(q, 1 - q) / edge); L = r.uniform(lo, hi) * (.45 + .55 * dens) * H * k; s0 = r.uniform(0, ragged + .15 * (1 - dens)) * H * k; bx = r.normal(0, bend) * k + (q - .5) * -bend * k; v = float(r.uniform(.15, 1)); ph = r.uniform(0, 6)
             p = np.array([(x + bx * t ** 1.5 + 2.2 * k * np.sin(t * 4 + ph) * t, s0 + (L - s0) * t) for t in np.linspace(0, 1, 12)])
             for j in range(11): wd = max(1, int(round((2.1 - 1.7 * j / 10) * k * .62))); cv2.line(a, tuple(int(z * 8) for z in p[j]), tuple(int(z * 8) for z in p[j + 1]), 1., wd, cv2.LINE_AA, 3); cv2.line(c, tuple(int(z * 8) for z in p[j]), tuple(int(z * 8) for z in p[j + 1]), v, wd, cv2.LINE_AA, 3)
-    tuft(8, 240, 330, .45, 1., 12, .16); tuft(264, 240, 300, .5, 1., 10, .10); f = lambda I: cv2.resize(I, (W, H), interpolation=cv2.INTER_AREA); al, cc = f(a), f(c); sh = cc / np.maximum(al, .05); sh = np.where(al > .05, sh, gf(cc, 6) / np.maximum(gf(al, 6), .05)); rgb = mix(np.broadcast_to(col(26, 20, 18), (H, W, 3)), col(80, 62, 52), np.clip(sh, 0, 1) ** 1.3)
+    tuft(8, 240, 270, .45, 1., 12, .16, .22); tuft(264, 240, 125, .55, 1., 14, .22, .25); f = lambda I: cv2.resize(I, (W, H), interpolation=cv2.INTER_AREA); al, cc = f(a), f(c); sh = cc / np.maximum(al, .05); sh = np.where(al > .05, sh, gf(cc, 6) / np.maximum(gf(al, 6), .05)); rgb = mix(np.broadcast_to(col(26, 20, 18), (H, W, 3)), col(80, 62, 52), np.clip(sh, 0, 1) ** 1.3)
     return np.dstack([rgb[..., ::-1], np.clip(al * 1.25, 0, 1)])
 
 def textures():
@@ -159,7 +159,7 @@ def beards(X, style, _):
         card(np.linspace(-.13, .13, 4), y0 - .0045, .010, (.14, .36), puff=.0012, rows=3)
     if style in ('full', 'long'):
         for sx in (1, -1):
-            for k in range(3): t = np.linspace(.34, 1.30, 9); card(sx * t, np.interp(t, [.34, .8, 1.1, 1.30], [y0 - .004, y0 + .008, mc[1] + .022, mc[1] + .046]) - .0115 * k, np.interp(t, [.34, .8, 1.30], [.026, .023, .019]), chin[::1 if (sx > 0) ^ (k == 1) else -1], puff=.0024, rows=3, layer=k)
+            for k in range(5): t = np.linspace(.30, 1.34 - .05 * k, 8); card(sx * t, np.interp(t, [.30, .7, 1.05, 1.30], [y0 + .002, y0 + .014, mc[1] + .022, mc[1] + .052]) - .0095 * k, np.interp(t, [.30, .8, 1.30], [.024, .021, .017]), chin[::1 if (sx > 0) ^ (k % 2 == 1) else -1], puff=.0018 + .0003 * k, rows=3, layer=k)
     return out
 b.beards = beards
 
