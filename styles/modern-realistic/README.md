@@ -34,7 +34,7 @@ CC0 1.0, original work: designed with the owner's own AI-generated reference ima
 
 All original, CC0. Layout follows how large liners are arranged in general; no real ship, name or logo is copied.
 
-## Off-road truck and river valley (19)
+## Off-road trucks and river valley (20)
 
 An old off-road truck and a grey slate valley in the rain. `index.json` lists sizes, triangle counts, movable parts and their pivots. Most have `_mid` and `_far` copies. Pictures are inside the files, except the leaves and bark in `nature/tex/`.
 
@@ -44,6 +44,11 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - `offroad_roof_rack` goes at (0, 1.846, -0.68).
 - `offroad_cockpit` is the inside seen by the driver, same origin as the body. Hide the body's `cabin` and `windshield` when it is in. Eye about (0.36, 1.50, -0.12) looking to +z. Moves: `wiper_l`, `wiper_r` (about the glass normal), `steering_wheel`, `mirror`.
 
+**Pickup** (`vehicles/pickup_body`), double cab, also our own design; made to be flooded, with a full `cabin` behind the glass.
+- Uses `offroad_wheel` at x = +-0.85, y = 0.44, z = 1.62 (front) and -1.68 (rear). Recolour with `Paint` (default dark grey).
+- Moves: `door_fl`, `door_rl` (left, about y, open = -1.0 rad), `door_fr`, `door_rr` (right, +1.0), `tailgate` (about x, open = -1.4), `hood`. `bed_rack` (rack, boards, water cans) can be hidden.
+- 56,000 triangles: use `_mid` beyond about 15 m.
+
 **Props**: `crate_tool` (moves: `lid`), `duffel_bag`, `radio_mobile` (loose part `mic`), `tow_rope`.
 
 **Valley** (`nature/`)
@@ -51,4 +56,4 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms-realistic/nature`.
 - Water, spray, drops on the glass and mist belong to the game.
 
-CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`).
+CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`).

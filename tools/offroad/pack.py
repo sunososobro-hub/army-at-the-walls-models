@@ -2,7 +2,7 @@
   python3 tools/offroad/pack.py <out folder> <work folder with info_*.json> <shelf folder, e.g. styles/modern-realistic>"""
 import cv2, glob, json, numpy as np, os, re, struct, sys
 OUT, W, SHELF = sys.argv[1:4]
-ZH = dict(vehicles=('交通工具', dict(offroad_body='越野車車身', offroad_wheel='越野車輪子', offroad_roof_rack='車頂架', offroad_cockpit='越野車駕駛艙')),
+ZH = dict(vehicles=('交通工具', dict(offroad_body='越野車車身', offroad_wheel='越野車輪子', offroad_roof_rack='車頂架', offroad_cockpit='越野車駕駛艙', pickup_body='雙排座皮卡車身')),
           props=('手持物', dict(crate_tool='工具箱', duffel_bag='行李袋', radio_mobile='車用無線電', tow_rope='拖車繩')),
           nature=('植物石頭', dict(slate_boulder='板岩大石', slate_slab='板岩石板', slate_shard='板岩碎石', slate_bank='石灘', slate_cliff='板岩崖壁', driftwood='漂流木', forest_slope='遠看的林坡', tree_broadleaf_tall='闊葉樹（高）', tree_broadleaf_wide='闊葉樹（矮寬）', shrub_broadleaf='灌木', silvergrass='芒草')))
 def mend(f):
