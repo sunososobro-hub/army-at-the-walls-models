@@ -39,7 +39,7 @@ def tree():
     tex = [(zh(d), parts('base/textures/' + d, ext=('.jpg', '.png', '.webp'))) for d in sorted(os.listdir(P('base/textures')))]
     return [('全部共用', '貼圖', [('', tex)]), ('三國', '個', [('低模', low3), ('寫實', real3)]),
             ('台灣', '個', [('低模', indexed('styles/taiwan-lowpoly')), ('寫實', indexed('styles/taiwan-realistic'))]),
-            ('現代', '個', [('低模', []), ('寫實', [('運動員', parts('styles/modern-realistic'))])])]
+            ('現代', '個', [('低模', []), ('寫實', [('運動員', parts('styles/modern-realistic'))] + indexed('styles/modern-realistic'))])]
 
 size = lambda k: k[2] if len(k) > 2 else len(k[1])
 total = lambda kinds: sum(map(size, kinds))
@@ -84,7 +84,7 @@ def shelves():
            ('three-kingdoms-lowpoly', '三國・低模', [['組好的樣子', [[zh(n.lower()), f'{L}/lod/{n}_mid.glb'] for n in ('Recruit', 'Veteran', 'Farmer', 'Woman', 'Elder', 'Grandmother')]]]
             + [[zh(d), ls(f'{L}/parts/{d}')] for d in ZH if os.path.isdir(P(L, 'parts', d))] + [['頭飾', ls(L + '/parts/common')], ['兵器', ls(L + '/weapons')]]),
            ('three-kingdoms-realistic', '三國・寫實', [['士兵', ls(R, lambda f: not f.startswith('civ_'))], ['百姓', ls(R, lambda f: f.startswith('civ_'))]]),
-           ('modern-realistic', '現代・寫實', [['運動員', ls('styles/modern-realistic')]])]
+           ('modern-realistic', '現代・寫實', [['運動員', ls('styles/modern-realistic')]] + idx('styles/modern-realistic'))]
     if os.path.isdir(P(A, 'mods')): out.append(('siege', '還沒歸位：攻城', [['攻城', ls(A + '/mods') + ls(A + '/weapons')]]))
     if os.path.isdir(P(C, 'shapes')): out.append(('baseball', '還沒歸位：棒球', [['棒球', [[i['name_zh'], f"{C}/{i['file']}"] for i in json.load(open(P(C, 'index.json'), encoding='utf8'))['models']]]]))
     return [dict(id=a, title=b, kinds=c) for a, b, c in out]
