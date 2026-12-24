@@ -1,6 +1,6 @@
 """Keep catalog.json (the inventory of shelves) right.
   python3 tools/catalog.py            check: every ref and folder exists, sizes are current
-  python3 tools/catalog.py --update   point changed shelves at the last pushed commit (origin/main), refresh sizes"""
+  python3 tools/catalog.py --update   point changed shelves at the last pushed commit (origin/main), refresh sizes, redraw the tree on the front page"""
 import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FILE = os.path.join(ROOT, 'catalog.json')
@@ -27,7 +27,9 @@ for name, s in cat['shelves'].items():
     if new and new[0] != old[0]: warn.append(f'{name}: main has newer files than the inventory')
 total = sum(int(l.split(None, 4)[3]) for l in git('ls-tree', '-r', '-l', head).stdout.splitlines()) / MB
 if total > WARN_MB: warn.append(f'{HERE}: {total:.0f} MB in one repository (GitHub recommends under 1000)')
-if update: open(FILE, 'w', encoding='utf8').write(json.dumps(cat, ensure_ascii=False, indent=1) + '\n')
+if update:
+    open(FILE, 'w', encoding='utf8').write(json.dumps(cat, ensure_ascii=False, indent=1) + '\n')
+    import tree; tree.main()          # the picture and lists on the front page
 for w in warn: print('warning:', w)
 if bad: sys.exit('FAIL\n- ' + '\n- '.join(bad))
 print('ok:', len(cat['shelves']), 'shelves')

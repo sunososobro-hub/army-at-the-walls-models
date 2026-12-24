@@ -1,51 +1,69 @@
-# meshmoor
+# meshmoor 零件工廠
 
-**The model factory.** Shared 3D models and textures for our games are made, changed and kept here. Every push to `main` is copied automatically to Cloudflare R2, and games load from there.
+![零件樹：先分題材，再分低模或寫實，再分種類](docs/tree.svg)
 
-**模型工廠**：在這裡改模型、留舊版；推到 `main` 就自動送到 R2，玩家從 R2 下載。這裡不是路由，R2 也不用手動維護。
+**點開看有哪些零件**
 
-> Switch-over in progress: the copy to R2 is on, the games are being moved to it one by one (status: [`docs/r2-plan.md`](docs/r2-plan.md)). Until then live games still load from jsDelivr and GitHub, so this repository stays public.
+<!-- tree:start -->
+<details><summary><b>三國・低模</b>　41 個</summary>
 
-```
-you change a model ──push──> meshmoor (originals, history, inventory, docs)
-                                 │ automatic
-                                 v
-                             Cloudflare R2 (finished files) ──> games ──> players
-```
+- **人物**（27）：新兵：甲、頭、頭（不戴帽）、盔、隨身物、衣服、鞋；老兵：甲、頭、盔、隨身物、衣服、鞋；農夫：頭、隨身物、衣服、鞋；婦人：頭、衣服、鞋；老翁：頭、隨身物、衣服、鞋；老婦：頭、衣服、鞋
+- **頭飾**（6）：腦後低髻、披頭散髮、頭頂髮髻、紅布幘、鐵盔紅纓、皮盔
+- **動作**（5）：士兵基本動作、老翁、農夫、老婦、婦人
+- **兵器**（2）：盾、刀
+- **骨架**（1）：共用骨架
 
-| I want to | Go to |
+</details>
+<details><summary><b>三國・寫實</b>　9 個</summary>
+
+- **士兵**（5）：兩軍共用鐵甲兵、兩軍共用布衣兵、魏弩手（精細）、魏長矛兵、魏刀盾兵
+- **百姓**（4）：老翁、農夫、老婦、婦人
+
+</details>
+<details><summary><b>台灣・低模</b>　114 個</summary>
+
+- **植物石頭**（15）：竹子、榕樹、闊葉樹、杉樹、櫻花樹、庭院樹、蕨、大花盆、店面花盆、老街花盆、椰子樹、松樹、海岸岩石、消波塊、圓樹
+- **建築攤位**（18）：雪地木屋、老街屋、鐵皮屋、小屋、夜市攤、涼亭、筆墨鋪、花店、花店（兩層）、雜貨行、金紙香燭店、古早味麵店、古早味麵店（兩層）、茶字招牌、甜點餅鋪、珍珠茶坊、珍珠茶坊（兩層）、老攤子
+- **廟宇**（11）：紅柱、龍柱、元寶、三足香爐、金爐、燈塔、蓮花燈、供桌、屋頂寶塔、大石獅、小石獅
+- **燈籠路燈**（11）：六角宮燈、港口路燈、聖誕路燈、節慶燈籠、河畔燈籠、圓燈籠、店面燈籠、老街燈籠、廟燈籠、石燈籠、大石燈籠
+- **節慶**（9）：舞龍、舞獅、舞獅（紅頭）、布袋戲：長者、布袋戲：主角、布袋戲：對手、雪人、大聖誕樹、小聖誕樹
+- **神像人像**（12）：羅漢：芭蕉、羅漢：托腮、羅漢：開掌、羅漢：挖耳、羅漢：伏虎、羅漢：舉缽、羅漢：托塔、羅漢：渡筏、羅漢：持杖掃帚、開漳聖王、彌勒佛、摩艾
+- **交通工具**（9）：腳踏車、聖誕船、纜車車廂、小渡船、滑翔翼、直升機與停機坪、降落傘、機車、衝浪板
+- **動物**（3）：海豚、老鷹、虎爺
+- **戶外家具**（12）：籃球架、石腳長椅、椅子、禮物盒、野餐桌、石欄杆、紅板凳、衝浪板架、木桌、投幣望遠鏡、帳篷、大帳篷
+- **手持小物**（14）：碗、紙箱、掃把、毛筆、相機（掛脖）、安全帽、罈子、杯裝點心、糖葫蘆、冰棒、紙包點心、烤香腸、茶簍（背）、紙傘
+
+</details>
+<details><summary><b>台灣・寫實</b>　11 個</summary>
+
+- **廟宇**（11）：御路石、龍柱、龍柱・左旋、天公爐、金爐、蓮花座、屋脊雙龍、石燈、母石獅、公石獅、小石獅
+
+</details>
+<details><summary><b>現代・寫實</b>　4 個</summary>
+
+- **運動員**（4）：重量級、一般、壯、瘦
+
+</details>
+<!-- tree:end -->
+
+| 台灣 | 三國 |
 |---|---|
-| see what models exist | [`catalog.json`](catalog.json), the inventory |
-| change or add a model | "Where a new file goes" and "Release a model" below |
-| connect a game | [`docs/connect-a-game.md`](docs/connect-a-game.md) (Chinese) |
-| know how R2 works, and what is switched on so far | [`docs/r2-plan.md`](docs/r2-plan.md) (Chinese) |
+| ![台灣低模](docs/preview-taiwan.png) | ![三國低模人物](docs/preview.png) |
 
-## Shelves
+**怎麼運作**：在這裡改模型 → 自動送到 R2 → 玩家下載。
 
-A pyramid: the higher the layer, the more common it is. 越上層越共用。
+| 我想要 | 看這裡 |
+|---|---|
+| 放新零件 | [分類規則](docs/tree-rules.md) |
+| 讓遊戲用這些零件 | [接入說明](docs/connect-a-game.md) |
+| 知道 R2 怎麼運作、做到哪了 | [R2 計畫](docs/r2-plan.md) |
+| 查零件名、動作、限制 | [Model details](docs/models.md) |
 
-```
-1  base/     common: any game, any style   textures: ground, surface, skin
-2  styles/   one look, several games       three-kingdoms-realistic, three-kingdoms-lowpoly,
-                                           modern-realistic, taiwan-lowpoly, taiwan-realistic
-3  games/    NOT common: one game only     army-at-the-walls, cloudball, yunlian-temple
-```
+<details><summary>In English: what this is, how to release and reuse</summary>
 
-`games/` is going away: its models move into the tree by what they are ([plan](docs/r2-plan.md)). Until then it holds one game's own models and `version.json` (which commit the game uses). Never load a file from another game's folder.
+Shared 3D models and textures for our games. Every push to `main` is copied to Cloudflare R2, and the games are being moved to load from there. Folders still have their old names; the tree above is what they are being sorted into. Logos, team names, songs and Mixamo-derived animations never go in this repo; it is public.
 
-| Folder | Look | What is inside |
-|---|---|---|
-| [`base/`](base/README.md) | any | grass, dirt, concrete, cloth, leather and skin textures |
-| [`styles/modern-realistic/`](styles/modern-realistic/README.md) | realistic, present day | athlete in four builds |
-| `styles/three-kingdoms-realistic/` | realistic, textured, 3rd century China | soldiers, civilians, low-poly versions for distance |
-| `styles/three-kingdoms-lowpoly/` | stylised low-poly, same era | modular characters, headwear, sword, shield, animations |
-| [`styles/taiwan-lowpoly/`](styles/taiwan-lowpoly/README.md) | low-poly, Taiwanese old street and temple | 114 scenery models: buildings, trees, lanterns, vehicles, figures, props |
-| [`styles/taiwan-realistic/`](styles/taiwan-realistic/README.md) | textured stone and bronze, same setting | 11 temple pieces: stone lions, dragon column, furnace, incense burner |
-| `games/yunlian-temple/` | that game only | `version.json`: which commit of this library the live temple uses |
-| `games/army-at-the-walls/` | that game only | shapes the game replaces by name, first-person crossbow |
-| [`games/cloudball/`](games/cloudball/README.md) | that game only | bodies, gear and park shapes the game loads by name |
-
-## Release a model
+### Release a model
 
 1. Change the model and push to `main`. Note the full 40-character commit, and wait until the `r2` check on that commit is green.
 2. In a second commit, put that commit in `games/<game>/version.json`: `{"ref":"<commit>"}`. Players get it in about 5 minutes.
@@ -53,58 +71,13 @@ A pyramid: the higher the layer, the more common it is. 越上層越共用。
 
 Run `python3 tools/catalog.py --update` after adding or changing models, then push `catalog.json`. Never force-push: released games point at old commits.
 
-## Where a new file goes
+### Use the models in another project
 
-Follow [`docs/tree-rules.md`](docs/tree-rules.md) (Chinese): folders are nodes, parts are leaves, and a part is sorted by what it is, not by which game uses it. The folders below still have their old names; until they are moved, put new files in the old places.
+Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project and credit what `credit` says. Address: `https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/<path>/<file>`. A commit never changes, so your project keeps looking the same.
 
-Logos, team names, songs and Mixamo-derived animations never go in this repo; it is public.
+`version.json` in the root is read only by an older live build of Army at the Walls. Leave it until that build is replaced.
 
-## styles/three-kingdoms-lowpoly
-
-![preview: top row original characters, bottom row mixed parts](docs/preview.png)
-
-- `parts/<character>/<slot>.glb`: head, outfit, shoes, plus helmet / armor / items where present
-- `anims/basic.glb` (soldiers) and `anims/<civilian>.glb`: Idle, Walk, Run, Fear (all parts share one 15-bone rig)
-- `manifest.json`: list of parts per character, paths relative to this folder
-- `lod/<Name>_mid.glb`, `lod/<Name>_far.glb`: merged low-detail characters (about 3000 and 500 triangles) with the same clips
-- `weapons/sword.glb`, `weapons/shield.glb`: origin is the grip point, upright. Attach to the `Grip.R` / `Grip.L` bone
-
-Load every part you want and play the same clip on each one (one AnimationMixer per part).
-
-Known limits (v1): civilians' hats are part of `head`, so hair can poke through a soldier helmet. Armor is fitted to the recruit body.
-
-### Headwear (swappable)
-
-![helmets and hairstyles](docs/preview-heads.png)
-
-`manifest.headwear` lists 3 helmets and 3 hairstyles (`parts/common/`). Use one with `recruit/head_bare` in place of `head` + `helmet`. Styles are stylised, not historically verified.
-
-## styles/three-kingdoms-realistic
-
-Built on the MakeHuman base mesh (CC0 1.0), same 15-bone rig; sources in `SOURCES.json` and `SOURCES_kit.json`.
-
-- `wei_spear.glb`: Wei spearman with Idle, Walk, Run, Fear. Face shapes are morph targets, beards are separate meshes (`beard_*`), skin uses material `MHSkin`; keep these names and `scene.extras.faces` / `.beards`
-- `wei_sword.glb`, `civ_*.glb`: sword-and-shield soldier and four civilians, sharing `tex/`
-- `army_armor.glb`, `army_cloth.glb`: soldiers shared by both armies. Robe (material `Cloth`) is neutral, tint it per army. Hand items are separate meshes `w_*` (show only what you need). Clips are prefixed: `xb_` crossbow, `bw_` bow, `st_` stone, `sp_` spear, `sw_` sword and shield, `em_` empty hands; all original, no Mixamo
-- `lod/soldier_t<team>_w<weapon>.glb`: low-poly versions (about 700-1100 triangles, vertex colors, `_ATAG` limb marks); `lod/far_*.glb`: about 100 triangles
-
-## games/army-at-the-walls
-
-`weapons/crossbow.glb`: first-person crossbow. Keep the part names (bolt, bow, fittings, stock, string_L, string_R, trigger).
-
-### Shapes (`mods/`)
-
-One `.glb` per shape the game otherwise draws from code: soldier figures (`soldier_t<team>_w<weapon>`; team 0 Wei, 1 Shu, 2 civilians; weapon 0 crossbow, 1 bow, 2 spear, 3 stone, 4 sword and shield, 5 unarmed), corpses, first-person hand and forearm, horse, ladder, bridge parts, arrows, mantlet. `mods/index.json` lists the files the game loads.
-
-Edit in Blender, keep the file name, origin and axes, and export as glTF binary with vertex colors. `_ATAG` on soldiers marks limbs for animation; if it gets lost the game copies it from the nearest original vertex.
-
-## Use the models in another project
-
-Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project and credit what `credit` says. A commit never changes, so your project keeps looking the same. Address: `https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/<path>/<file>`.
-
-## Old files kept on purpose
-
-`version.json` in the root is read only by an older live build of Army at the Walls. Do not edit or delete it until that build is replaced.
+</details>
 
 ## License
 

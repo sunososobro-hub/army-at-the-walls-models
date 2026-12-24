@@ -16,7 +16,7 @@ R2 → 遊戲內建。只維護這一套（owner 2026-12-24：不要維持兩套
 
 已上線的舊版遊戲還在用 jsDelivr 和 GitHub，所以**各遊戲的新版都上正式站之前，這個倉庫要維持公開**。
 
-版本檔目前在：`https://raw.githubusercontent.com/sunososobro-hub/meshmoor/main/games/<遊戲>/version.json`，內容照舊是 `{"ref":"<40 碼 commit>"}`。退回舊版＝把 `ref` 換回去。之後會跟著搬到 R2，遊戲就完全不用連 GitHub。
+版本檔目前在：`https://raw.githubusercontent.com/sunososobro-hub/meshmoor/main/games/<遊戲>/version.json`，內容照舊是 `{"ref":"<40 碼 commit>"}`。退回舊版＝把 `ref` 換回去。推上 `main` 後約一分半，會自動複製到 `v/<遊戲>/version.json`，**遊戲讀 R2 那份**，不用連 GitHub。
 
 ## R2 裡面長怎樣
 
@@ -26,11 +26,14 @@ R2 → 遊戲內建。只維護這一套（owner 2026-12-24：不要維持兩套
 |---|---|
 | `r/<commit>.json` | 這個 commit 的清單：`{"ref":"…","files":{"styles/…/a.glb":"<git blob sha>.glb"}}` |
 | `o/<git blob sha>.<副檔名>` | 檔案本體 |
+| `v/<遊戲>/version.json`、`config.json` | 正式站現在用哪一版、遊戲設定。會被新的蓋掉，瀏覽器最多記 1 分鐘 |
+| `v/main.json` | 最新 commit 的清單，給測試站用 |
 
 - 每個 commit 各有一張清單。檔案用內容命名，所以沒變的檔只存一份。2026-12-24 全部 44 個 commit 合起來約 90 MB。
 - 沒變的檔網址也不變，換版本時玩家只重新下載有改的檔。
 - 清單只收 `base/`、`styles/`、`games/` 這類資料夾，不收 `docs/`、`tools/` 和根目錄的檔。
-- 只會新增，不會改也不會刪。已上線的版本不會消失。
+- `r/` 和 `o/` 只會新增，不會改也不會刪。已上線的版本不會消失。
+- **搬資料夾**：在 `tools/r2/upload.py` 的 `MOVED` 加一行「新位置 → 舊位置」，之後的清單就同時有新舊兩種名字，走 R2 的遊戲不用改、不用重新部署。
 
 ## 遊戲怎麼接
 
@@ -83,9 +86,9 @@ styles/modern/                lowpoly/  realistic/
 | 項目 | 狀態 |
 |---|---|
 | R2 開通 | 完成（2026-12-24），空間 `meshmoor` 已建 |
-| 下載網址 `models.jovenven.com` | 還沒接上，等 owner 點頭 |
+| 下載網址 `models.jovenven.com` | 接上了（2026-12-24） |
 | 自動上傳 | 完成，第一次執行成功 |
-| 版本檔也放到 R2 | 還沒做 |
+| 版本檔也放到 R2 | 完成，每次推 `main` 自動更新 |
 | army-at-the-walls | 走 R2 的程式寫好、假網路測過；還要拿掉 jsDelivr 和 GitHub，等網址接上後實測再合併（攻城 #263） |
 | cloudball | 還沒改，第二個 |
 | yunlian-temple | 還沒查 |
