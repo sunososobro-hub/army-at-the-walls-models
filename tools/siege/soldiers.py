@@ -14,7 +14,7 @@ disp = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) 
 unit = lambda v: np.asarray(v, float) / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-12)
 # colours as shown on screen
 ROBE = {0: '#445674', 1: '#7a342b', 2: '#a8987a'}; CIV, CIV_D = hexc('#a8987a'), hexc('#6e604a')   # the game dyes civilians only where a vertex has exactly one of these two
-IRON, LEATHER, SCARF = hexc('#585653'), hexc('#5f3f29'), hexc('#74382e')
+IRON, LEATHER, SCARF = hexc('#484745'), hexc('#5f3f29'), hexc('#74382e')
 WRAP, PANTS, SHOE, CAP, DARK = hexc('#887a60'), hexc('#66594a'), hexc('#3d3229'), hexc('#6a5a48'), hexc('#43372b')
 # vertices per part in the earlier files, in order
 BODY = ['armL', 'armR', 'face', 'handL', 'handR', 'helmet', 'legL', 'legR', 'skirt', 'torso'] + ['mark'] * 6; MK = [4, 4, 4, 4, 6, 4]; SH = [25, 25, 25, 21]
@@ -156,7 +156,7 @@ def soldier(team, w):
         out.append(strip(lap, .036, DARK * 1.2))
     else:
         cu, ta = [x['V'].reshape(-1, 11, 3) for x in rest[:2]]; rest = rest[3:]; body, hip = shell(cu), shell(ta); t = np.linspace(-np.pi, np.pi, 13)
-        L += helmet(P['helmet']['V']) + [skirt(P['skirt']['V'], .985, robe, civ, (np.abs(hip(.985, t, -.028)[:, 0]).max(), np.abs(hip(.985, t, -.028)[:, 2]).max()))]
+        L += helmet(P['helmet']['V']) + [skirt(P['skirt']['V'], .955, robe, civ, (np.abs(hip(.955, t, -.05)[:, 0]).max() * .93, np.abs(hip(.955, t, -.05)[:, 2]).max() * .93))]
         L += lapped(lambda y, t, off: body(y, t, off - .034), [(1.352 - .073 * k, 1.352 - .073 * (k + 1) - .012) for k in range(5)], t, .010)
         gap = np.radians(np.linspace(9, 351, 13)); L += lapped(hip, [(.985, .900), (.914, .812), (.826, .713)], gap, -.012, (0, 0, 10), False)
         L.append(sheet([body(1.018, t, .016), body(.962, t, .036)], [LEATHER * 1.15, LEATHER * .8], closed=True, inside=[[0, 1.02, 0], [0, .966, 0]]))
@@ -188,12 +188,14 @@ def quiver():
 def far(team):
     """under 102 triangles: hard edges between helmet, robe, armour and skirt read further than smooth ones"""
     name = f'far_t{team}' if team is not None else 'far_n'; j, M = read(name); n = team is None
-    R, I = (np.full(3, .86), np.array([.55, .52, .50])) if n else (hexc(ROBE[team]) * .85, IRON * .80); SK, PT, WR = hexc('#a9765a'), PANTS * .75, WRAP * .8; L = []; h = np.pi / 6
+    # far_n is multiplied by a (mostly blue) coat colour in the game: warm greys come out as iron, not as more blue
+    R, I = (np.full(3, .86), np.array([.72, .60, .46])) if n else (hexc(ROBE[team]) * .85, IRON)
+    SK, PT, WR, SO = (np.array([1., .84, .62]), PANTS, np.array([.80, .66, .47]), np.array([.40, .33, .26])) if n else (hexc('#a9765a'), PANTS * .75, WRAP * .8, SHOE); L = []; h = np.pi / 6
     L.append(tube([(.55, .235, .185, R * .72), (.80, .195, .150, R * .9)], 5, th0=np.pi / 5)); L.append(tube([(.745, .232, .182, I * 1.15), (1.02, .175, .125, I * .75)], 6, th0=h)); L.append(tube([(.98, .195, .140, I * .85), (1.36, .215, .135, I * 1.15)], 6, th0=h))
     L.append(tube([(1.335, .232, .150, R * .85), (1.50, .070, .065, R * 1.1)], 6, th0=h)); t5 = np.pi / 5; hd = tube([(1.47, .140, .135, I * .8), (1.635, .122, .125, I)], 5, th0=t5); k = hd['V'][:, 2] > .08; hd['C'][k] = SK * np.where(hd['V'][k, 1] > 1.55, 1., .72)[:, None]; hd['V'][k] *= [.72, 1, .86]; L.append(hd)
     L.append(tube([(1.625, .135, .142, I * .7), (1.735, .092, .095, I * 1.2)], 5, th0=t5)); L.append(tube([(1.735, .092, .095, I * 1.2), (1.80, 0, 0, I * 1.3)], 5, th0=t5))
     for s in (1, -1):
-        L.append(tube([(.0, .048, .080, SHOE if not n else PT * .7), (.62, .075, .08, WR if n else PANTS)], 3, s * .115, 0, 0)); L.append(tube([(1.10, .055, .06, R * .75, s * .085, -.02), (1.42, .085, .085, R * 1.05, 0, 0)], 3, s * .215))
+        L.append(tube([(.0, .048, .080, SO), (.62, .075, .08, WR)], 3, s * .115, 0, 0)); L.append(tube([(1.10, .055, .06, R * .75, s * .085, -.02), (1.42, .085, .085, R * 1.05, 0, 0)], 3, s * .215))
         e, g = np.array([s * .30, 1.12, -.02]), np.array([s * .22, 1.05, .23]); d = unit(g - e); u = unit(np.cross(d, [0, 1, 0])); v = np.cross(u, d); t = np.linspace(0, 2 * np.pi, 4); L.append(sheet([e + .058 * (np.cos(t)[:, None] * u + np.sin(t)[:, None] * v), np.repeat(g[None], 4, 0)], [R * .8, SK], closed=True, inside=[e, g - d * .05]))
     for x in L: x['T'] = None
     return name, j, join(L), len(M['F'])
