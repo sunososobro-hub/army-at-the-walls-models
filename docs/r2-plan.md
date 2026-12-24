@@ -89,6 +89,6 @@ styles/modern/                lowpoly/  realistic/
 | 下載網址 `models.jovenven.com` | 接上了（2026-12-24） |
 | 自動上傳 | 完成，第一次執行成功 |
 | 版本檔也放到 R2 | 完成，每次推 `main` 自動更新 |
-| army-at-the-walls | 已合進 dev，測試站用真網址和真顯卡驗過（104 個檔全部來自 R2）。等 owner 同意上正式站 |
-| cloudball | 還沒改，第二個 |
+| army-at-the-walls | 正式站已上（2026-12-24，army PR #288）。之前在測試站用真網址和真顯卡驗過，104 個檔全部來自 R2；owner 看過正式站沒問題 |
+| cloudball | 改好（cloudball PR #1860，合進 dev）。用真檔案的假 R2 驗過；現在庫裡的檔跟它內建的一樣，所以還沒有從真 R2 下載過。正式站還沒上，等 owner 同意 |
 | yunlian-temple | 還沒查 |
