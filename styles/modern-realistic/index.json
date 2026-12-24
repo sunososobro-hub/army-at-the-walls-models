@@ -662,6 +662,60 @@
        0.255
       ]
      }
+    },
+    "pickup_body": {
+     "zh": "雙排座皮卡車身",
+     "file": "vehicles/pickup_body.glb",
+     "mid": "vehicles/pickup_body_mid.glb",
+     "far": "vehicles/pickup_body_far.glb",
+     "tris": 56038,
+     "tris_mid": 12327,
+     "tris_far": 2787,
+     "size": [
+      2.37,
+      1.74,
+      5.71
+     ],
+     "parts": [
+      "door_fl",
+      "door_fr",
+      "door_rl",
+      "door_rr",
+      "tailgate",
+      "hood"
+     ],
+     "pivots": {
+      "door_fl": [
+       0.9,
+       0.64,
+       0.955
+      ],
+      "door_fr": [
+       -0.9,
+       0.64,
+       0.955
+      ],
+      "door_rl": [
+       0.9,
+       0.64,
+       -0.077
+      ],
+      "door_rr": [
+       -0.9,
+       0.64,
+       -0.077
+      ],
+      "tailgate": [
+       0,
+       0.765,
+       -2.64
+      ],
+      "hood": [
+       0,
+       1.2,
+       1.06
+      ]
+     }
     }
    }
   },
