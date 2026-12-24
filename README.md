@@ -67,6 +67,10 @@ One `.glb` per shape the game otherwise draws from code: soldier figures (`soldi
 
 Edit in Blender, keep the file name, origin and axes, and export as glTF binary with vertex colors. `_ATAG` on soldiers marks limbs for animation; if it gets lost the game copies it from the nearest original vertex.
 
+## Connecting a game
+
+Read [`docs/connect-a-game.md`](docs/connect-a-game.md) (Chinese): one deploy, then models go live by changing one line in `games/<game>/version.json`.
+
 ## Pin a version
 
 `main` changes whenever files are updated or moved. To keep your game looking the same, load from a commit hash:
