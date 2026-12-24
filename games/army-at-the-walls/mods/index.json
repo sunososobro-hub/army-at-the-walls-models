@@ -26,6 +26,12 @@
   "ladder",
   "ladder_cart",
   "mantlet",
+  "millstone",
+  "ram_beam",
+  "ram_far",
+  "ram_near",
+  "roof_gable",
+  "roof_hip",
   "screen",
   "soldier_t0_w0",
   "soldier_t0_w1",
@@ -48,6 +54,9 @@
   "soldier_t2_w5",
   "soldier_t2_w5_v1",
   "soldier_t2_w5_v2",
+  "tent",
+  "tree",
+  "war_drum",
   "wheel_55"
  ]
 }
