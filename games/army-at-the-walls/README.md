@@ -16,6 +16,7 @@
   - `ram_near`／`ram_far`：衝車近看／遠看；`ram_beam`：撞木，單獨會前後擺，原點在懸吊點，撞頭朝 -z。
   - `millstone`：軸是 y。`war_drum`：軸是 y，遊戲會轉成橫的；鼓架不在檔案裡。
   - `fp_hand`／`fp_forearm`：第一人稱的手和前臂，由 `tools/siege/arms.py` 產生。手改自 MakeHuman（CC0 1.0，來源同下面的 `SOURCES.json`），前臂自製；皮護臂是推測。
+  - `tex/fp_hand.webp`、`tex/fp_forearm.webp`：這兩個的完整貼圖（1024，自製，畫法在 `tools/siege/arms_paint.py`）。遊戲現在只吃頂點色，貼圖要等遊戲接上才看得到：只用 `map`、關掉頂點色、`flipY=false`，不要兩個相乘。
 - `hero_xbow.glb`（在 `styles/three-kingdoms-realistic/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
 
 根目錄的 `version.json` 是舊版遊戲讀的，等正式站換成新版後就沒人用，先不要刪。
