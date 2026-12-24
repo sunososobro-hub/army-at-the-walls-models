@@ -59,7 +59,7 @@ def tent():
     y = np.arange(560)[:, None]; img[0:560] *= (1 - .20 * step(500, 560, y))[..., None]
     A, H = panels(568, 640, '#b5a27a', 3, False); yy, xx = np.mgrid[0:72, 0:N]; tint(A, (np.abs(yy - 12) < 4) | (np.abs(yy - 60) < 5), '#5e2c20', .75); stains(A, 0, 26, False, False); light(A, H, .08); img[568:640] = A
     A, H = panels(648, 960, '#bbaa85', 3, False); patch(A, H, 455, 150, 26, 34, -.08, '#94825f'); patch(A, H, 890, 190, 36, 24, .1, '#ad9c7e'); stains(A, 0, 34, False, True); light(A, H, .10); y = np.arange(312)[:, None]; A *= (1 - .42 * (1 - step(0, 60, y)))[..., None]; img[648:960] = A
-    y, x = np.mgrid[0:56, 0:N]; S = np.ones((56, N, 3)); S[:, :340] = hexc('#8a7654') * (.72 + .5 * (((x[:, :340] + y[:, :340] * 1.0) % 14) / 14))[..., None]      # rope
+    y, x = np.mgrid[0:56, 0:N]; S = np.ones((56, N, 3)); S[:, :340] = hexc('#c9b88f') * (.72 + .5 * (((x[:, :340] + y[:, :340] * 1.0) % 14) / 14))[..., None]      # rope
     S[:, 340:680] = hexc('#5f4a34') * (.75 + .5 * fbm(rng, 56, 340, 22, 5, 3))[..., None]; S[:, 680:] = hexc('#1d1813'); img[968:1024] = S; save(img, 'tent')
 
 # ---- war drum: staves 0-430 (whole way round), hide turned over the edge 436-506, two skins (circles, centre 256/768,768 radius 246), iron and brass between them
