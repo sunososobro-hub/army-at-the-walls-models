@@ -156,10 +156,13 @@ def mantlet():
         def pt(x, y, z): return (x, y + (sl * (x - (a + b) / 2) / (b - a) if y > T - .04 else 0), z)
         mid = a + (b - a) * rnd.uniform(.35, .65); rows = []                               # facets left by the adze
         for y in ys: w = lambda: rnd.uniform(-.005, .004) if y not in (bot, T) else 0; rows.append([pt(a, y, f + ch), pt(a + ch + w() * .6, y, f + w()), pt(mid + 3 * w(), y, f + w() - .004), pt(b - ch - w() * .6, y, f + w()), pt(b, y, f + ch)])
-        uv = [[grain(st, (p[0] - a) / (b - a), .5 + p[1] * .4) for p in r] for r in rows]; m.grid(rows, uv, 4)                    # hewn front
+        uv = [[grain(st, (p[0] - a) / (b - a), .5 + p[1] * .4) for p in r] for r in rows]; n0 = len(m.tris); m.grid(rows, uv, 4); bias = (.55, .10, .80, .30, .0, .65)[i]                    # hewn front
+        for k in range(n0, len(m.tris)):                   # this side stands in the shade: only sky light tells the boards apart, so each leans its shading up by its own amount
+            q, t, c, _ = m.tris[k]; n = np.cross(V(*q[1]) - V(*q[0]), V(*q[2]) - V(*q[0])); n /= np.linalg.norm(n)
+            if n[2] < -.95: m.tris[k] = (q, t, c, (n[0], bias + n[1] * 5, n[2]))
         hi, lo = rows[-1], rows[0]; m.poly([hi[4], hi[3], hi[2], hi[1], hi[0], pt(a, T, B), pt(b, T, B)], [grain(st, .5, .5)] * 7, 20)
         for x, s in ((a, -1), (b, 1)): q = [pt(x, bot, f + ch), pt(x, T, f + ch), pt(x, T, B), pt(x, bot, B)]; m.poly(q if s > 0 else q[::-1], [grain(st, .5, .5)] * 4, 20)
-        m.poly([pt(a, bot, B), pt(b, bot, B), pt(b, T, B), pt(a, T, B)], [grain(st, x, y) for x, y in ((0, 0), (1, 0), (1, .9), (0, .9))], 20)
+        m.poly([pt(a, bot, B), pt(b, bot, B), pt(b, T, B), pt(a, T, B)], [grain(st, x, y) for x, y in ((0, 0), (1, 0), (1, .9), (0, .9))], 20, (0, bias * .7 - .2, 1))
         m.poly([lo[0], lo[1], lo[3], lo[4], pt(b, bot, B), pt(a, bot, B)], [grain(st, .5, .5)] * 6, 20)
         x = a + (b - a) * rnd.choice((.28, .72)); up = False; y0, y1 = (T, T - rnd.uniform(.2, .38)) if up else (bot, bot + rnd.uniform(.18, .34)); z = f - .007 if not up else f - .004; w = .007; tip = (x + .012, y1, z)   # drying crack from one end
         q = [(x - w, y0, z + (.012 if up else 0)), (x + w, y0, z + (.012 if up else 0)), tip]; m.poly(q if up else q[::-1], [grain(st, .5, .5)] * 3, 20, DOWN)
@@ -198,7 +201,7 @@ def screen():
     m.c = WOOD; pole = lambda x: .985 - .012 * math.cos(x * 1.1); PZ = -.052; m.log([(x, pole(x), PZ) for x in (-1.93, -.9, .9, 1.93)], [.047, .044, .042, .046], 8, 7)
     # two hides side by side, the right one lapping over the left
     hooks = []
-    for (x0, x1, z0, c0, sd, side) in ((-1.86, .12, -.066, (.170, .105, .066), 1, -1), (-.10, 1.86, -.066, (.215, .150, .100), 5, 1)):
+    for (x0, x1, z0, c0, sd, side) in ((-1.86, .12, -.066, (.34, .225, .145), 1, -1), (-.10, 1.86, -.066, (.44, .325, .225), 5, 1)):
         r = random.Random(sd); nx, ny = 14, 6; hk = [x0 + .07 + (x1 - x0 - .14) * k / 4 for k in range(5)]; ph = r.random() * 6; a, b, c = (r.uniform(0, 6) for _ in range(3))
         low = lambda u: -.70 + .05 * math.sin(u * 5 + a) + .03 * math.sin(u * 13 + b) - .13 * math.exp(-((u - .13) / .07) ** 2) - .11 * math.exp(-((u - .87) / .07) ** 2)      # leg flaps
         G = []
@@ -213,8 +216,8 @@ def screen():
         Pn = [[G[j * (nx + 1) + i][0] for i in range(nx + 1)] for j in range(ny + 1)]; shade = {tuple(np.round(q[0], 5)): q[1:] for q in G}; spots = [(r.uniform(x0, x1), r.uniform(-.5, .8), r.uniform(.15, .35)) for _ in range(5)]
         def col(p, c0=c0, shade=shade, spots=spots):
             f, v = shade.get(tuple(np.round(p, 5)), (0, 1)); c = c0
-            for sx, sy, sr in spots: c = mix(c, (.36, .29, .22), .55 * max(0, 1 - math.hypot(p[0] - sx, p[1] - sy) / sr))
-            return mul(mix(c, (.120, .095, .066), .7 * max(0, v - .6) / .4), .42 + .75 * f)
+            for sx, sy, sr in spots: c = mix(c, (.60, .50, .38), .55 * max(0, 1 - math.hypot(p[0] - sx, p[1] - sy) / sr))
+            return mul(mix(c, (.22, .175, .12), .7 * max(0, v - .6) / .4), .42 + .75 * f)
         m.c = col; m.grid(Pn, [[hide((p[0] - x0) / (x1 - x0), .5 + p[1] * .45) for p in row] for row in Pn], 120, True)
         bk = lambda p: (p[0], p[1] + .004, -.042); m.c = lambda p, c0=c0: mul(c0, .7 if p[2] < -.05 else .3); g = lambda e: [[hide(.5, .5)] * len(e)] * 2                                                # thickness of the rim
         e = Pn[-1]; m.grid([e, [bk(p) for p in e]], g(e), 60, True); i = 0; e = [row[0 if side > 0 else 0] for row in Pn]; m.grid([e, [bk(p) for p in e]], g(e), 60, True)
