@@ -59,11 +59,11 @@ def boulder(X, Y, Z, fine=True):
 def slab(X, Y, Z, fine=True):
     w = .012; x, y, z = X + w * noise(X, Y, Z, 4, 1), Y + w * noise(X, Y, Z, 4, 2), Z + .008 * noise(X, Y, Z, 3, 3)
     d = np.full(X.shape, 9., np.float32); h = z + .07 * x - .05 * y                                    # flagstone: one outline for every bed; each upper bed is broken off along a line of its own
-    r = np.random.default_rng(72); az = np.radians(np.arange(7) * 360 / 7 + r.uniform(-17, 17, 7) + 12); R = np.sqrt((.40 * np.cos(az)) ** 2 + (.30 * np.sin(az)) ** 2) * r.uniform(.86, 1.05, 7); lean = r.uniform(-.1, .45, 7)
+    r = np.random.default_rng(72); az = np.radians(np.arange(7) * 360 / 7 + r.uniform(-17, 17, 7) + 12); R = np.sqrt((.40 * np.cos(az)) ** 2 + (.30 * np.sin(az)) ** 2) * r.uniform(.86, 1.05, 7); lean = r.uniform(-.1, .45, 7); broken = -9.
     for i, (lo, hi, s, line) in enumerate([(-.12, .098, 1, None), (.070, .160, .985, (-.93, -.36, .20)), (.130, .206, .96, (-.60, .80, .085)), (.176, .245, .93, (-.95, .30, -.045))]):
         c = np.zeros(X.shape, np.float32) - 9
         for j in range(7): c = smax(c, x * math.cos(az[j]) + y * math.sin(az[j]) - s * R[j] + .007 * noise(x, y, z * .5, 11, 80 + 9 * i + j, 3) + lean[j] * z, .006)
-        if line: c = smax(c, x * line[0] + y * line[1] - line[2] + .022 * noise(x, y, z * .3, 7, 88 + i, 4, .6), .004)
+        if line: broken = np.maximum(broken + .006, x * line[0] + y * line[1] - line[2] + .022 * noise(x, y, z * .3, 7, 88 + i, 4, .6)); c = smax(c, broken, .004)      # never past the bed below: no overhang
         t = np.maximum(lo - h, h - hi + .003 * noise(x, y, z, 12, 90 + i, 3)); d = smin(d, smax(c, t, .004), .002)
     d = chips(d, X, Y, Z, [(.44, -.27, .16, .14), (-.42, -.24, .15, .13), (.02, -.43, .16, .14), (.42, .28, .20, .14)], 95)
     if not fine: return d
