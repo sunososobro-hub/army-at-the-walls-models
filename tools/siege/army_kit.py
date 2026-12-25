@@ -98,12 +98,12 @@ def cloth(h, w, mx, my, f, n, C0_, dark, pale, pitch=2.3, mud=None, holes=0):
     s = np.array([1 / my, 1 / mx]); n1, n2 = fbm(h, w, 38 * s), fbm(h, w, 11 * s); A = mix(np.broadcast_to(rgb(C0_), (h, w, 3)), rgb(dark), .60 * step(.50, .0, f)); A = mix(A, rgb(pale), .75 * step(.45, 1.05, f + .20 * n2)); A = mix(A, rgb(pale), .18 * step(.1, 1.3, n1)); A = mix(A, rgb(dark), .22 * step(.2, 1.4, -n1))
     A = A * (.62 + .50 * prof + .20 * (th - .5))[..., None]; m = np.clip(.25 * step(.5, 1.5, .7 * n1 + .6 * n2) + (0 if mud is None else mud * (.65 + .4 * n2)), 0, 1); A = mix(A, rgb(MUD if C0_ == UNDYED[0] else '#6f5b41') * (.7 + .4 * prof)[..., None], .6 * m); st = step(1.45, 1.75, fbm(h, w, 17 * s)); A = mix(A, rgb('#3a2c20'), .18 * st)
     H = .42 * prof + .12 * th; N = nrm(H, (mx + my) / 2); N = np.dstack([N[..., :2] * .8 + n, N[..., 2]]); N /= np.linalg.norm(N, axis=-1, keepdims=True); ao = np.clip(.45 + .55 * step(-.1, .55, f), 0, 1); return A * (.55 + .45 * ao)[..., None], N, np.dstack([ao, np.clip(.90 - .04 * prof + .04 * m, 0, 1), np.zeros((h, w))])
-UNDYED = ('#cfcbc2', '#87837c', '#f6f1e6'); MUD = '#a08760'
+UNDYED = ('#cfcbc2', '#87837c', '#f6f1e6'); MUD = '#c0a67c'
 def hem(R, y, px, col='#8f8a78'):
     """a turned hem: a ridge and a row of running stitch, y = rows from the top of the cell"""
     A, N, O = R; h, w = A.shape[:2]; Y, X = np.mgrid[0:h, 0:w]; d = (Y - y) * px; A *= (1 - .40 * np.exp(-(d / 1.3) ** 2))[..., None]; s = step(1., .6, np.abs(d + 3)) * step(.2, .3, np.abs((X * px / 9) % 1 - .5)); A = mix(A, rgb(col), .7 * s); return A, N, O
 def skirt():
-    f, n = old_folds(1024, 544, 512, 352, 2048, 640, 1.4); h, w = f.shape; Y = np.linspace(0, 1, h)[:, None] * np.ones(w); return hem(cloth(h, w, .33, .70, f, n * .9, *UNDYED, mud=step(.62, 1.02, Y + .05 * noise(h, w, 40)) * .9), h * .955, .7)
+    f, n = old_folds(1024, 544, 512, 352, 2048, 640, 1.4); h, w = f.shape; Y = np.linspace(0, 1, h)[:, None] * np.ones(w); return hem(cloth(h, w, .33, .70, .22 + .80 * f, n * .9, *UNDYED, mud=step(.66, 1.02, Y + .05 * noise(h, w, 40)) * 1.1), h * .955, .7)
 def robe():
     h, w = 512, 2048; F = fbm(h, w, (30, 70), 3); return cloth(h, w, .27, .60, np.clip(.62 + .22 * F, 0, 1), np.dstack([-np.gradient(F, axis=1), np.gradient(F, axis=0)]) * 5, *UNDYED)
 def sleeve():
@@ -240,6 +240,14 @@ def trimmings():
         for e, i in ((f, 0), (b, -1)): c = M[i] + O[i] * .001 + [0, .010, 0]; disc(c, O[i], .0105, lambda V: carry(V)[0])
     for nme in ('fr1', 'bk2'):
         E, _ = even(EDGE[nme][0], 11); o = E - [0, 0, -.005]; o[:, 1] = 0; o /= np.linalg.norm(o, axis=1, keepdims=True); V = np.stack([E + o * a + [0, y, 0] for a, y in ((-.003, -.010), (-.002, .0035), (.0048, .0035), (.0068, -.0125))]); L = np.linspace(0, 1, 11) * .98; grid(V, uv('tape', L[None] * np.ones((4, 1)), np.array([.0, .1, .25, 1])[:, None] * np.ones(11)), lambda V: (V - [0, 1.3, -.005]) * [1, .3, 1], .9, carry(V.reshape(-1, 3))[0])
+    # bound arm holes: silk edging where the end of a row is not under the row above it
+    ang = lambda E: np.arctan2(E[:, 0], E[:, 2] + .005)
+    for low, high in (('cui4', ('fr0', 'bk0')), ('fr0', ('fr1',)), ('bk0', ('bk1',)), ('bk1', ('bk2',))):
+        E, _ = even(EDGE[low][0], 161); a = ang(E); free = np.ones(161, bool)
+        for h in high: b = ang(EDGE[h][1]); m = 0 if h[0] == 'f' else np.pi; d = lambda x: (x - m + np.pi) % (2 * np.pi) - np.pi; free &= ~((d(a) > d(b).min() + .06) & (d(a) < d(b).max() - .06))
+        for g in np.split(np.arange(161), np.flatnonzero(np.diff(free)) + 1):
+            if not free[g[0]] or len(g) < 3: continue
+            Q, L = even(E[g], 7); o = Q - [0, 0, -.005]; o[:, 1] = 0; o /= np.linalg.norm(o, axis=1, keepdims=True); V = np.stack([Q + o * a_ + [0, y, 0] for a_, y in ((-.004, -.010), (-.003, .0035), (.0040, .0035), (.0062, -.0125))]); grid(V, uv('tape', np.linspace(0, min(L / .25, .98), 7)[None] * np.ones((4, 1)), np.array([.0, .1, .25, 1])[:, None] * np.ones(7)), lambda V: (V - [0, 1.2, -.005]) * [1, .3, 1], .85, carry(V.reshape(-1, 3))[0])
 
 # ---------------------------------------------------------------- body cloth: old shape, new place on the sheet
 from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
@@ -251,7 +259,7 @@ def keep(f, name, v=(0, 1), fold=False, swap=False, whole=None, gain=1.):
 def body():
     MAT[0] = 'Cloth'
     for f in pieces(CLOTH):
-        if len(f) > 1000: keep(f[P[f][..., 1].max(1) > 1.215], 'robe', fold=True)
+        if len(f) > 1000: keep(f[(P[f][..., 1].max(1) > 1.215) | (np.abs(P[f][..., 0]).max(1) > .13)], 'robe', fold=True)
     q = P[BODY]; sk = inr(1024, 544, 1024, 352); keep(BODY[sk & ~((q[..., 1].min(1) > .815) & (np.abs(q[..., 0]).min(1) > .075))], 'skirt', fold=True, whole=(1024, 544, 1024, 352))
     for f in pieces(inr(512, 1024, 512, 512)): keep(f, 'sleeve', whole=(512, 1024, 512, 512))
     MAT[0] = 'Soldier'
