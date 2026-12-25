@@ -1,10 +1,10 @@
 """The three hanging lanterns on a rod: festival, riverside and temple, second round (#302), low-poly: near, _mid, _far (level q = 0, 1, 2). python3 tools/temple/lanterns_hung.py [name ...]
 Same nodes, materials and outer box as the files on the shelf; the bright gold is body_2 / c_<hex>. The brush and the small patterns come from lanterns.py (#298)."""
-import os, sys
+import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lanterns import CHAR, Kit, V, bellows, blossom, box, cos, disc, edge, egg, fit, mix, on_body, pi, polar, poly, ring, save, sin, write
-from lighting import hook, tassel
+from lighting import DIR, hook, tassel
 
 CHAR.update({
     '國': [(-.86, .95, .18, -.85, 0, .15, -.86, -1.0, .15), (-.86, .86, .13, .86, .9, .15), (.87, .97, .2, .86, 0, .16, .87, -1.0, .17), (-.86, -.86, .13, .86, -.86, .14), (-.6, .5, .11, .64, .57, .14), *box(-.48, -.1, -.1, .22, .11), (-.62, -.6, .15, .02, -.42, .05),
@@ -109,7 +109,7 @@ def lantern_riverside(q):
         K(*C).lathe([(.085, .602), (.08, .625), (.015, .664)], n, crease=40); K(*C).lathe([(.04, .19), (.085, .23)], n, crease=40); K(*G).lathe([(.0875, .604), (.085, .618)], n, crease=70, caps=False)
     K.tube(B, [(0, .195, 0), (0, .14, 0)], (.006, .007, .009)[q], (5, 4, 3)[q], 80, False)
     if q < 2: K.blob(G, (0, .163, 0), (.0165, .013, .0165), (8, 6)[q], (4, 3)[q], (0, 1, 0))
-    tassel(K, B, (0, 0, 0), .15, 0, .047, (9, 5, 3)[q]); hook(K, C, .66, .902, .0072, .031, q); return fit(K, (.96, .955, .98)[q], (.96, .955, .94)[q])
+    tassel(K, B, (0, 0, 0), .15, 0, .047, (9, 5, 3)[q]); hook(K, C, .66, .902, .0072, .031, q); return fit(K, (.96, .955, .98)[q], (.96, .93, .92)[q])
 
 # ---------------------------------------------------------------- temple lantern: 國泰民安 on two sides, a lotus on the water on the other two, petalled brass lid
 def lantern_temple(q):
@@ -136,6 +136,13 @@ def lantern_temple(q):
     tassel(K, T, (0, 0, 0), (.225, .225, .3)[q], 0, .13, (12, 7, 4)[q], q < 2)
     return fit(K, (.995, .99, 1.01)[q], (.955, .96, .97)[q])
 
+def store(K, name):
+    """save() writes c_ colours anew; one that was already on the shelf keeps its exact material"""
+    path = f'{DIR}/{name}.glb'; load = lambda b: json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]]); old = {m['name']: m for m in load(open(path, 'rb').read())['materials']}; save(K, name)
+    b = open(path, 'rb').read(); j = load(b); j['materials'] = [old.get(m['name'], m) for m in j['materials']]; j['asset']['generator'] = 'meshmoor tools/temple/lanterns_hung.py'
+    rest = b[20 + struct.unpack('<I', b[12:16])[0]:]; js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
+    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 20 + len(js) + len(rest)) + struct.pack('<I4s', len(js), b'JSON') + js + rest)
+
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['lantern_festival', 'lantern_riverside', 'lantern_temple']:
-        for q, s in enumerate(('', '_mid', '_far')): save(globals()[n](q), n + s)
+        for q, s in enumerate(('', '_mid', '_far')): store(globals()[n](q), n + s)

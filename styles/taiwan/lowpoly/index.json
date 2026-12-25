@@ -603,9 +603,9 @@
     "lantern_festival": {
      "zh": "節慶燈籠",
      "file": "lighting/lantern_festival.glb",
-     "tris": 2350,
+     "tris": 3430,
      "size": [
-      0.4,
+      0.41,
       0.89,
       0.39
      ],
@@ -615,9 +615,9 @@
     "lantern_riverside": {
      "zh": "河畔燈籠",
      "file": "lighting/lantern_riverside.glb",
-     "tris": 1952,
+     "tris": 2536,
      "size": [
-      0.32,
+      0.31,
       0.9,
       0.31
      ],
@@ -663,11 +663,11 @@
     "lantern_temple": {
      "zh": "廟燈籠",
      "file": "lighting/lantern_temple.glb",
-     "tris": 1992,
+     "tris": 3016,
      "size": [
       0.58,
       1.34,
-      0.55
+      0.56
      ],
      "mid": "lighting/lantern_temple_mid.glb",
      "far": "lighting/lantern_temple_far.glb"
