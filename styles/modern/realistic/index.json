@@ -150,12 +150,12 @@
      "file": "nature/tree_broadleaf_tall.glb",
      "mid": "nature/tree_broadleaf_tall_mid.glb",
      "far": "nature/tree_broadleaf_tall_far.glb",
-     "tris": 3866,
-     "tris_mid": 1580,
-     "tris_far": 564,
+     "tris": 4540,
+     "tris_mid": 2226,
+     "tris_far": 724,
      "size": [
       5.92,
-      9.51,
+      9.47,
       5.66
      ],
      "parts": []
@@ -165,12 +165,12 @@
      "file": "nature/tree_broadleaf_wide.glb",
      "mid": "nature/tree_broadleaf_wide_mid.glb",
      "far": "nature/tree_broadleaf_wide_far.glb",
-     "tris": 3866,
-     "tris_mid": 1524,
-     "tris_far": 496,
+     "tris": 4556,
+     "tris_mid": 2242,
+     "tris_far": 744,
      "size": [
       8.1,
-      8.52,
+      8.46,
       7.93
      ],
      "parts": []
@@ -180,13 +180,13 @@
      "file": "nature/shrub_broadleaf.glb",
      "mid": "nature/shrub_broadleaf_mid.glb",
      "far": "nature/shrub_broadleaf_far.glb",
-     "tris": 824,
-     "tris_mid": 424,
-     "tris_far": 260,
+     "tris": 1008,
+     "tris_mid": 636,
+     "tris_far": 188,
      "size": [
-      2.56,
+      2.55,
       1.63,
-      2.3
+      2.28
      ],
      "parts": []
     },
@@ -195,9 +195,9 @@
      "file": "nature/silvergrass.glb",
      "mid": "nature/silvergrass_mid.glb",
      "far": "nature/silvergrass_far.glb",
-     "tris": 3114,
-     "tris_mid": 420,
-     "tris_far": 58,
+     "tris": 4318,
+     "tris_mid": 593,
+     "tris_far": 61,
      "size": [
       2.79,
       2.35,
