@@ -589,6 +589,32 @@ def sheeting(m, a, b, down, n, col='#f2f3f1', pitch=.24, h=.03, bits=3, clear=()
             for y in screws: c = a + e * (i + .76) * p + n * (h + .002) + down * y; m.quad('body', c - e * .017 - f * .017, c + e * .017 - f * .017, c + e * .017 + f * .017, c - e * .017 + f * .017, '#6d5648', n)
     m.shade = base
 
+def patch(m, c, u, v, n, ru, rv, seed, col, k=10, rim=None, lift=.003, jag=.3):
+    """a flat patch with a broken edge around c, k (even) points, u and v its two directions; rim: colour of the raised edge of the paint or plaster around it"""
+    c, u, v, n = (np.array(x, float) for x in (c, u, v, n)); R = [1 - jag * (.5 + .5 * math.sin(i * 2.4 + seed * 1.7)) * (.4 + .6 * (i * 5 + seed) % 3 / 2) for i in range(k)]
+    ring = lambda s, y: [c + n * y + u * ru * r * s * math.cos(2 * math.pi * i / k) + v * rv * r * s * math.sin(2 * math.pi * i / k) for i, r in enumerate(R)]
+    for s, y, q in ([(1 + .05 / min(ru, rv) * .5, 0, rim)] if rim else []) + [(1, lift if rim else 0, col)]:
+        P = ring(s, y); o = c + n * y; [m.quad('body', o, P[i], P[i + 1], P[(i + 2) % k], q, n) for i in range(0, k, 2)]
+def crack(m, P, n, w, col):             # a line of filler along points P on a surface facing n
+    P = [np.array(p, float) for p in P]; n = np.array(n, float); D = [np.cross(n, P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]) for i in range(len(P))]; D = [d / np.linalg.norm(d) * w * (.35 if i in (0, len(P) - 1) else 1) for i, d in enumerate(D)]
+    for a, b, d, e in zip(P, P[1:], D, D[1:]): m.quad('body', a - d, a + d, b + e, b - e, col, n)
+def crate(m, x, z, w, d, h, kind, seed):        # 保麗龍箱: vegetables in a white foam box, against the wall
+    t = .03; W1, S1 = '#dcdcd4', '#4b3a2c'; m.shade = lambda p, n: 1.04 - .22 * noise(p[0] * 6, p[1] * 7 + p[2] * 5, seed) - .35 * math.exp(-p[1] / .04)
+    x0, x1, z0, z1 = x - w / 2, x + w / 2, z - d / 2, z + d / 2; m.box('body', x0, 0, z0, x1, h, z1, W1, 'bt'); m.shade = None; s = h - .045
+    O = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]; I = [(x0 + t, z0 + t), (x1 - t, z0 + t), (x1 - t, z1 - t), (x0 + t, z1 - t)]
+    for i in range(4): j = (i + 1) % 4; m.quad('body', *[(p[0], h, p[1]) for p in (O[i], O[j], I[j], I[i])], '#ebebe4', (0, 1, 0)); mid = np.array([x, 0, z]) - [(I[i][0] + I[j][0]) / 2, 0, (I[i][1] + I[j][1]) / 2]; m.quad('body', (I[i][0], h, I[i][1]), (I[j][0], h, I[j][1]), (I[j][0], s, I[j][1]), (I[i][0], s, I[i][1]), '#b9b8ae', mid)
+    m.quad('body', *[(p[0], s, p[1]) for p in I], S1, (0, 1, 0))
+    def leaf(a, b, wd, col, tip=.15):   # one blade, both sides
+        a, b = np.array(a), np.array(b); e = b - a; q = np.cross(e, [0, 1, 0]); q = np.array([1., 0, 0]) if np.linalg.norm(q) < 1e-6 else q / np.linalg.norm(q); o = np.cross(q, e); o = o if o[1] > 0 else -o; k = a + e * .55 + np.array([0, .22 * np.linalg.norm(e[[0, 2]]), 0])
+        for sg, c in ((1, col), (-1, col)): m.shade = (lambda p, n: .78 + .5 * min(1, max(0, (p[1] - s) / .2))) if sg > 0 else (lambda p, n: .62); m.quad('body', a, k + q * wd / 2, b, k - q * wd / 2, c, o * sg)
+    if kind == 'lettuce':
+        for i in range(3):
+            cx, cz = x0 + w * (i + .5) / 3, z + .02 * (-1) ** i
+            for j in range(6): t0 = j * 2.4 + i + seed; r, y = (.12, .12) if j < 4 else (.05, .18); leaf((cx, s, cz), (cx + r * math.cos(t0), s + y, cz + r * math.sin(t0)), .13, ('#7fae4e', '#6b9c43', '#93bd5c')[(i + j) % 3])
+    else:                               # spring onions
+        for i in range(10): cx, cz = x0 + .08 + (w - .16) * (i % 5) / 4, z + (.055 if i < 5 else -.055); t0 = i * 2.1 + seed; leaf((cx, s, cz), (cx + .07 * math.cos(t0), s + .27 + .06 * math.sin(i * 3.3), cz + .06 * math.sin(t0)), .034, ('#4f8a45', '#639c50')[i % 2])
+    m.shade = None
+
 def roof_flat():                        # green waterproof floor inside a one metre wall; everything on the roof stands on y = 0
     m = Mesh(); h, t = 1.0, .15; i, k = W - t, -D + t; m.shade = grime([(-W, W, h)], foot=.1, top=h, s=11); m.wall('tint', 'z+', 0, -W, W, 0, h, WHITE, step=.35)
     m.shade = grime(foot=0, top=h, s=4, rough=.14); m.wall('body', 'z-', -D, -W, W, 0, h, '#bdb9ae', step=.4); [m.wall('body', n, x, -D, 0, 0, h, '#b3b0a7', step=.4, up=.5) for n, x in (('x+', W), ('x-', -W))]
@@ -609,17 +635,25 @@ def roof_flat():                        # green waterproof floor inside a one me
             if q < c - 1: m.quad('body', P(v, o0, h + .036), P(v + .014, o0, h + .036), P(v + .014, o1, h + .036), P(v, o1, h + .036), '#4d4b46', (0, 1, 0))
         for o, d in ((o0, 1), (o1, -1)): m.quad('body', P(a, o, h), P(b, o, h), P(b, o + d * (.05 if ax == 'x' else .02), h), P(a, o + d * (.05 if ax == 'x' else .02), h), '#77756d', (0, -1, 0))
     cope(-W, W, -t - g, .05, 'x'); cope(-W, W, -D - .04, k + g, 'x'); [cope(k + g, -t - g, *sorted((x * W, x * (i - g))), 'z') for x in (-1, 1)]
-    bare = lin('#a19d92') / lin('#5f8f77'); X, Z = np.linspace(-i, i, 10), np.linspace(k, -t, 24)
-    def floor(p, n):                    # paint worn through to cement where people walk and water stands
-        w = noise(p[0] * 1.7 + 2, p[2] * 1.3, 2) * .6 + noise(p[0] * 4, p[2] * 3.1, 7) * .4; r = min(1, max(0, (w - .66) / .16)) * .75; e = min(i - abs(p[0]), -t - p[2], p[2] - k)
-        return (1.06 - .22 * noise(p[0] * 2.2, p[2] * 1.9, 9) - .3 * math.exp(-e / .22) - .28 * math.exp(-((p[0] - 1.6) ** 2 + (p[2] + .9) ** 2) / .6)) * (1 - r + r * bare)
+    X, Z = np.array([-i, -i + .2, -1.3, -.65, 0, .65, 1.3, i - .2, i]), np.array([k, k + .2, *np.linspace(k + .8, -t - .8, 16), -t - .2, -t])
+    def floor(p, n):                    # sun-bleached in the middle, dirt along the walls, water stands by the drain
+        e = min(i - abs(p[0]), -t - p[2], p[2] - k); return 1.08 - .24 * noise(p[0] * 2.2, p[2] * 1.9, 9) - .4 * math.exp(-e / .12) - .34 * math.exp(-((p[0] - 1.6) ** 2 + (p[2] + .9) ** 2) / .5)
     m.shade = floor
     for a, b in zip(X, X[1:]):
         for c, d in zip(Z, Z[1:]): m.quad('body', (a, .004, c), (b, .004, c), (b, .004, d), (a, .004, d), '#5f8f77', (0, 1, 0))
-    m.shade = None; J = [-3., -6., -9.]
-    for z in J: m.quad('body', (-i, .008, z - .014), (i, .008, z - .014), (i, .008, z + .014), (-i, .008, z + .014), '#39584a', (0, 1, 0))
-    for z0, z1 in zip([-t, *J], [*J, k]): m.quad('body', (-.012, .008, z1 + .014 * (z1 != k)), (.012, .008, z1 + .014 * (z1 != k)), (.012, .008, z0 - .014 * (z0 != -t)), (-.012, .008, z0 - .014 * (z0 != -t)), '#39584a', (0, 1, 0))
-    x, z = i - .14, -t - .16; m.quad('body', (x - .11, .009, z - .11), (x + .11, .009, z - .11), (x + .11, .009, z + .11), (x - .11, .009, z + .11), '#2c3a34', (0, 1, 0)); m.lathe('body', (x, .009, z), [(.075, 0), (.075, .025), (.05, .055), (0, .065)], '#8b8f8c', 8)                           # drain with a dome grate
+    m.shade = lambda p, n: .96 - .2 * noise(p[0] * 9, p[2] * 1.5, 3)
+    for x0, z0, x1, z1 in ((.3, -2.9, 1.25, -2.05), (-1.9, -5.95, -.75, -5.35), (.12, -8.3, .9, -7.2)):          # later coats of paint: rolled on in lanes, so the ends are uneven
+        L = np.linspace(x0, x1, 4); [m.quad('body', (u, .007, z0 - .07 * (j % 2)), (v, .007, z0 - .07 * (j % 2)), (v, .007, z1 + .09 * (j == 1)), (u, .007, z1 + .09 * (j == 1)), '#4d826a', (0, 1, 0)) for j, (u, v) in enumerate(zip(L, L[1:]))]
+    for x, z, a, b, q in ((-.6, -1.75, .62, .3, 1), (.0, -2.25, .2, .12, 4), (-1.5, -3.1, .26, .5, 2), (.4, -3.9, .66, .3, 6), (1.68, -4.7, .24, .6, 3), (-.4, -5.0, .3, .2, 9), (-.7, -7.1, .6, .42, 7), (-.05, -6.6, .17, .12, 5), (1.72, -7.6, .22, .5, 8), (-1.8, -8.9, .2, .6, 4)):
+        m.shade = lambda p, n, x=x, z=z, a=a, b=b: 1.04 - .3 * math.hypot((p[0] - x) / a, (p[2] - z) / b) - .16 * noise(p[0] * 6, p[2] * 6, 4); patch(m, (x, .01, z), (1, 0, 0), (0, 0, 1), (0, 1, 0), a, b, q, '#aaa598', 12 if a * b > .06 else 8, '#86b39b', jag=.55)                    # paint flaked off down to the cement
+    m.shade = None; crack(m, [(-2.05, .012, -4.1), (-1.5, .012, -4.25), (-1.0, .012, -4.0), (-.5, .012, -4.4), (-.05, .012, -4.6)], (0, 1, 0), .02, '#a9b3a2'); J = [-3., -6., -9.]
+    for z in J: m.quad('body', (-i, .016, z - .014), (i, .016, z - .014), (i, .016, z + .014), (-i, .016, z + .014), '#39584a', (0, 1, 0))
+    for z0, z1 in zip([-t, *J], [*J, k]): m.quad('body', (-.012, .016, z1 + .014 * (z1 != k)), (.012, .016, z1 + .014 * (z1 != k)), (.012, .016, z0 - .014 * (z0 != -t)), (-.012, .016, z0 - .014 * (z0 != -t)), '#39584a', (0, 1, 0))
+    x, z = i - .14, -t - .16; m.quad('body', (x - .11, .017, z - .11), (x + .11, .017, z - .11), (x + .11, .017, z + .11), (x - .11, .017, z + .11), '#2c3a34', (0, 1, 0)); m.lathe('body', (x, .017, z), [(.075, 0), (.075, .025), (.05, .055), (0, .065)], '#8b8f8c', 8)                           # drain with a dome grate
+    F = '#bdb9ac'; crack(m, [(-i + .004, .27, -2.2), (-i + .004, .5, -2.32), (-i + .004, .72, -2.2), (-i + .004, h, -2.3)], (1, 0, 0), .022, F); crack(m, [(i - .004, .27, -5.3), (i - .004, .55, -5.2), (i - .004, .78, -5.4), (i - .004, h, -5.3)], (-1, 0, 0), .025, F); crack(m, [(.5, .27, -t - .004), (.58, .6, -t - .004), (.47, h, -t - .004)], (0, 0, -1), .022, F)              # filled cracks in the wall
+    x, y, V = -i + .03, .34, '#93a9b5'; m.rod('body', (x, y, -10.9), (x, y, -.75), .017, V, k=5, caps=False); m.rod('body', (x, y, -.75), (x, .62, -.75), .017, V, k=5, caps=False); [m.box('body', -i, y - .025, z - .015, x + .021, y + .025, z + .015, '#6f7a80', 'l') for z in (-1.3, -3.6, -6.6)]      # water pipe on the wall, up to a brass tap
+    m.bar('body', (x, .6, -.75), (x + .1, .6, -.75), .026, '#b08d43'); m.bar('body', (x + .09, .6, -.75), (x + .09, .54, -.75), .022, '#b08d43'); m.box('body', x + .03, .625, -.785, x + .05, .64, -.715, '#a23a30')
+    crate(m, -1.2, -t - .2, .6, .34, .27, 'lettuce', 1); crate(m, -.52, -t - .19, .56, .32, .25, 'onion', 2)
     m.sockets = {'stair_house': [[0, 0, -8.6]], 'water_tank': [[-1., 0, -10.6], [1., 0, -10.6]], 'roof_tin': [[0, 0, 0]], 'tin_room': [[0, 0, -4.2]]}; return m
 
 def stair_house():                      # 樓梯間: 2.8 wide, 3.2 deep, 2.4 high, flat top holds a water tank
@@ -630,7 +664,8 @@ def stair_house():                      # 樓梯間: 2.8 wide, 3.2 deep, 2.4 hig
     e = .18; X0, X1, Z0, Z1 = -w - e, w + e, -d - e, .45; q = .035; m.shade = grime(rough=.35, foot=0, s=16); E = '#a5a299'                       # roof slab: bent edge on top, drip edge below
     ring = lambda o, y: [(X0 + o, y, Z1 - o), (X1 - o, y, Z1 - o), (X1 - o, y, Z0 + o), (X0 + o, y, Z0 + o)]; A, B, T = ring(0, h), ring(0, h + .14 - q), ring(q, h + .14); U = ring(.07, h)
     for k, n in enumerate(((0, 0, 1), (1, 0, 0), (0, 0, -1), (-1, 0, 0))): j = (k + 1) % 4; m.quad('body', A[k], A[j], B[j], B[k], E, n); m.quad('body', B[k], B[j], T[j], T[k], '#b4b1a7', (n[0], 1, n[2])); m.quad('body', A[k], A[j], U[j], U[k], '#6f6d66', (0, -1, 0))
-    m.quad('body', *U, '#bab7ac', (0, -1, 0)); m.shade = lambda p, n: 1 - .35 * noise(p[0] * 2, p[2] * 2, 5); x, z = [X0 + q, 0, X1 - q], [Z0 + q, -2.2, -.9, Z1 - q]; [m.quad('body', (a, h + .14, c), (b, h + .14, c), (b, h + .14, g), (a, h + .14, g), '#9a978d', (0, 1, 0)) for a, b in zip(x, x[1:]) for c, g in zip(z, z[1:])]
+    m.quad('body', *U, '#bab7ac', (0, -1, 0)); m.shade = lambda p, n: 1.08 - .3 * noise(p[0] * 2, p[2] * 2, 5) - .3 * (max(abs(p[0]), abs(p[2] + 1.45)) > 1.5); x, z = [X0 + q, 0, X1 - q], [Z0 + q, -2.2, -.9, Z1 - q]; [m.quad('body', (a, h + .14, c), (b, h + .14, c), (b, h + .14, g), (a, h + .14, g), '#5f8f77', (0, 1, 0)) for a, b in zip(x, x[1:]) for c, g in zip(z, z[1:])]
+    m.shade = lambda p, n: 1 - .2 * noise(p[0] * 6, p[2] * 6, 4); [patch(m, (a, h + .146, c), (1, 0, 0), (0, 0, 1), (0, 1, 0), u, v, q, '#aaa598', 10, '#86b39b', jag=.5) for a, c, u, v, q in ((-.75, -.45, .5, .3, 1), (.85, -1.0, .32, .5, 6))]                                 # the same green paint as the roof, flaking
     m.shade = None; G = '#3f5a60'                                          # steel door in its frame: two pressed panels, louvres at the foot, lever, hinges
     for a, b in ((-.95, -.89), (-.11, -.05)): m.box('body', a, .05, -.12, b, 2.05, .012, G, 'kb')
     m.box('body', -.89, 1.99, -.12, -.11, 2.05, .012, G, 'klrt'); m.shade = grime(low=.05, foot=.3, rough=.16, s=17); m.quad('body', (-.89, .05, -.07), (-.11, .05, -.07), (-.11, 1.99, -.07), (-.89, 1.99, -.07), '#5b7f86', (0, 0, 1))
@@ -642,6 +677,14 @@ def stair_house():                      # 樓梯間: 2.8 wide, 3.2 deep, 2.4 hig
     m.rod('body', (w + .05, 0, -1.7), (w + .05, h, -1.7), .024, '#8fa7b8', k=5, caps=False); [m.box('body', w, y, -1.735, w + .08, y + .025, -1.665, '#7d8488', 'l') for y in (.6, 1.8)]                                                    # water pipe to the tank
     x = -w; m.box('body', x - .025, 1.75, -1.85, x, 2.05, -1.45, '#c9c7be', 'r'); m.quad('body', (x - .026, 1.78, -1.82), (x - .026, 1.78, -1.48), (x - .026, 2.02, -1.48), (x - .026, 2.02, -1.82), '#2a2d2c', (-1, 0, 0)); [m.quad('body', (x - .05, y, -1.82), (x - .05, y, -1.48), (x - .028, y + .045, -1.48), (x - .028, y + .045, -1.82), '#d6d4cb', (-1, .4, 0)) for y in (1.785, 1.845, 1.905, 1.965)]      # air vent
     m.rod('body', (-1.1, h, -d - .05), (-1.1, .08, -d - .05), .038, '#c3c0b2', k=6, caps=False); [m.box('body', -1.15, y, -d - .1, -1.05, y + .03, -d, '#8d8a80', 'f') for y in (.7, 1.9)]                   # rain pipe at the back
+    x, a, b, I = -w - .22, -.95, -.55, '#8a5a44'; [m.rod('body', (x, .3, z), (x, h + .24, z), .02, I, k=4, caps=False) for z in (a, b)]; [m.rod('body', (x, y, a), (x, y, b), .014, I, k=3, caps=False) for y in np.arange(.5, 2.62, .34)]; [m.rod('body', (x, y, z), (-w, y, z), .014, I, k=3, caps=False) for y in (.6, 2.1) for z in (a, b)]             # rusty ladder to the tank, clear of the slab
+    m.shade = lambda p, n: 1 - .25 * noise(p[1] * 8, p[2] * 8, 2); patch(m, (w + .003, .62, -2.62), (0, 0, 1), (0, 1, 0), (1, 0, 0), .42, .34, 2, '#8d857a', 12, '#cfcabd', jag=.2)                                                                                                     # plaster off, brick behind
+    [m.quad('body', (w + .009, y, z), (w + .009, y, z + l), (w + .009, y + .058, z + l), (w + .009, y + .058, z), c, (1, 0, 0)) for y, z, l, c in ((.47, -2.86, .2, '#a85a46'), (.47, -2.64, .2, '#8f4838'), (.54, -2.93, .17, '#a05443'), (.54, -2.74, .2, '#ad604b'), (.54, -2.52, .19, '#98503f'), (.61, -2.86, .2, '#93493a'), (.61, -2.64, .2, '#a65845'), (.61, -2.42, .1, '#9c5140'), (.68, -2.9, .15, '#a85a46'), (.68, -2.73, .2, '#984d3c'), (.68, -2.51, .15, '#a05443'), (.75, -2.82, .17, '#9c5140'), (.75, -2.63, .2, '#ad604b'), (.82, -2.71, .16, '#93493a'))]
+    m.shade = lambda p, n: 1.05 - .3 * noise(p[0] * 9, p[1] * 5, 2); q = .006                                                                                              # faded red paper round the door, a switch box, a broom
+    for a, b, c, d in ((-1.1, .95, -.99, 1.8), (-.01, .95, .1, 1.8), (-.78, 2.075, -.22, 2.15)): m.quad('body', (a, b, q), (c, b, q), (c, d, q), (a, d, q), '#b4483c', (0, 0, 1))
+    for a in (-1.045, .045): [m.quad('body', (a - .03, y, q + .004), (a, y - .045, q + .004), (a + .03, y, q + .004), (a, y + .045, q + .004), '#c9a24f', (0, 0, 1)) for y in (1.1, 1.37, 1.64)]
+    m.shade = None; m.box('body', .14, 1.36, 0, .27, 1.62, .06, '#c4c7c2', 'k'); m.box('body', .16, 1.42, .06, .25, 1.52, .066, '#3d4446', 'k'); m.rod('body', (.205, 1.62, .025), (.205, h, .025), .012, '#c9c5b6', k=3, caps=False)
+    m.rod('body', (1.18, 1.12, .03), (1.0, .26, .15), .012, '#b98f56', k=3, caps=False); m.bar('body', (1.0, .27, .15), (.957, .024, .18), .05, '#a5813f', .2)
     m.sockets = {'window_bath': [[.7, 1.2, 0]], 'water_tank': [[0, h + .14, -1.7]]}; return m
 
 def roof_tin():                         # 鐵皮屋頂: open steel frame over the whole roof, gable to the street; eaves 2.4, ridge 3.4
