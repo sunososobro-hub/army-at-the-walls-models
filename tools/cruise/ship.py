@@ -1,4 +1,4 @@
-"""The liner (whole ship, outside) and the parts its four decks are built from. python3 tools/cruise/ship.py [name ...]
+"""The parts the four decks of the liner are built from (the whole ship from outside: liner.py). python3 tools/cruise/ship.py [name ...]
 Wall pieces are 1.6 m wide, 3.4 m high, back at z = 0 and facing +z; floor pieces have their base at y = 0."""
 import os, sys, json, time, numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from kit import *; import kit
@@ -131,76 +131,7 @@ def water_slide(m):
 @shape('interiors', '停機坪標線', '直徑 9 m，平貼地面', floor=False)
 def helipad(m): m.lathe('Yellow', [(4.0, .012), (4.35, .012)][::-1], 40); m.lathe('White', [(2.7, .012), (2.9, .012)][::-1], 40); [m.box('White', x, .012, z, w, .012, d, .001) for x, z, w, d in ((-.8, 0, .4, 2.6), (.8, 0, .4, 2.6), (0, 0, 1.4, .4))]; [m.ball('Lamp', 4.5 * cs(a), .04, 4.5 * sn(a), .07, 6) for a in lin(0, 2 * pi, 17)[:-1]]
 
-# ---------- the whole ship
-@shape('vehicles', '超大型郵輪', '全長 330 m，船頭朝 +z；水線在 y=0，水下 9 m。遠景和選單用', floor=False, reach=9., rays=24)
-def ocean_liner(m):
-    B = 21.; tz = lin(0, 1, 61); Z = -160 + 330 * tz
-    def half(z, y):   # half breadth of the hull at height y
-        q = np.clip((z - 60 - y * .9) / (100 + y * .1), 0, 1); bow = (1 - q ** 1.9); st = np.clip((-120 - z) / 42, 0, 1); f = 1 if y > 1 else .86 + .14 * (y + 9) / 10; k = np.clip((-60 - z) / 100, 0, 1) * np.clip((2 - y) / 11, 0, 1); return max(B * bow * (1 - .22 * st ** 2) * f * (1 - .85 * k), .05)
-    top = lambda z: 15 + 3.2 * np.clip((z - 90) / 80, 0, 1) ** 2
-    lev = [(-9, .55), (-8.4, .8), (-7, .95), (-4, 1), (0, 1)]; hull = lambda y, k=1: [(half(z, y) * k, y, z + (y * .06 if z > 150 else 0)) for z in Z]
-    def both(mat, rows, **kw): m.grid(mat, rows, flip=True, **kw); m.grid(mat, [[(-x, y, z) for x, y, z in r] for r in rows], **kw)
-    both('Boot', [hull(y, k) for y, k in lev]); both('White', [hull(0, 1.002), hull(.5, 1.002)]); shear = lambda f: [(half(z, .5 + f * 14), .5 + f * (top(z) - .5), z + f * (.9 if z > 150 else 0)) for z in Z]
-    both('Hull', [shear(f) for f in (0, .3, .6, .82)]); both('Brass', [[(x * 1.003, y, z) for x, y, z in shear(f)] for f in (.8, .82)]); both('White', [shear(f) for f in (.82, 1)]); both('White', [[(x, y + d, z) for x, y, z in shear(1)] for d in (0, 1.1)])
-    m.box('Boot', 0, -5.6, 168, 5, 5, 11, 2.4); m.grid('Hull', [[(x * half(-160, y) , y, -160) for x in lin(1, -1, 5)] for y in (.5, 7, 12)]); m.grid('White', [[(x * half(-160, 12), y, -160) for x in lin(1, -1, 5)] for y in (12, 16)]); m.grid('Boot', [[(x * half(-160, y), y, -160) for x in lin(1, -1, 5)] for y in (-8, 0.5)])
-    for y in (5.2, 8.4):   # portholes
-        for z in np.arange(-130, 110, 5.2):
-            for s in (-1, 1): x = s * (half(z, y) + .05); q = [(x, y - .4, z - s * -.4), (x, y - .4, z - s * .4), (x, y + .4, z - s * .4), (x, y + .4, z - s * -.4)]; m.quads('Lamp' if (int(z * 7) % 5) < 3 else 'Black', [q, q[::-1]], [[(0, 0)] * 4] * 2)
-    def cap(mat, y, z0, z1, hw, hole=None, n=16):
-        zs = sorted(set(np.r_[lin(z0, z1, n), hole or []].tolist())); q = []
-        for a, b in zip(zs[:-1], zs[1:]):
-            c = (a + b) / 2; inn = hole and hole[0] < c < hole[1]
-            for l, r in (((-1, -7), (7, 1)) if inn else ((-1, 1),)): f = lambda e, z: e * hw(z) if abs(e) == 1 else e; q.append([(f(r, b), y, b), (f(r, a), y, a), (f(l, a), y, a), (f(l, b), y, b)])
-        m.quads(mat, q, [[(p[0] / 9, p[2] / 9) for p in a] for a in q])
-    cap('Teak', 15.02, 84, 169, lambda z: max(half(z, 15) - .3, .05), n=24); cap('Teak', 15.02, -159, -112, lambda z: half(z, 15) - .3)
-    FL = 3.0; N = 12; y0 = 15.; slot = (-6, 18)
-    def outline(i, off=0):
-        zf = 112 - i * 3.3 + off; zb = -148 + i * 3.4 - off; w = min(B - .4, 99) + off; R = 26; A = lin(0, pi / 2, 9); hw = lambda z: w if z < zf - R else w * np.sqrt(max(1 - ((z - zf + R) / R) ** 2, 0)) ** .8 if z < zf else .05
-        F = [(hw(z), z) for z in zf - R + R * sn(A)]; K = [(w * (.62 + .38 * cs(a)), zb + 8 - 8 * sn(a)) for a in A]; return F, K, w, zf, zb, hw
-    for i in range(N):
-        y = y0 + i * FL; F, K, w, zf, zb, hw = outline(i); side = [(w, zf - 26), (w, zb + 8)]
-        front = [(-x, z) for x, z in F] + F[::-1]; back = K + [(-x, z) for x, z in K[::-1]]   # seen from above: port to starboard round the bow
-        for L in (front, back):
-            d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(L), axis=0), axis=1))] / 30; m.grid('Band', [[(x, y + h, z) for x, z in L] for h in (.35, FL)], uv=np.dstack(np.meshgrid(d, [0, 1])), ang=60)
-        for L in (outline(i, 1.5)[0], ): e = [(-x, z) for x, z in L] + L[::-1]; m.grid('White', [[(x, y - .1, z) for x, z in e], [(x, y + 1.15, z) for x, z in e]], ang=60)
-        e = [(a[0], a[1]) for a in outline(i, 1.5)[1]]; e = e + [(-x, z) for x, z in e[::-1]]; m.grid('White', [[(x, y - .1, z) for x, z in e], [(x, y + 1.15, z) for x, z in e]], ang=60)
-        o = outline(i, 1.5); cap('Teak', y + .02, zf - 24, o[3], lambda z, o=o: o[5](z), n=10); cap('Teak', y + .02, o[4], zb + 9, lambda z, o=o: np.interp(z, [p[1] for p in o[1]][::-1], [p[0] for p in o[1]][::-1]), n=8)
-        for s in (-1, 1):
-            zz = [zf - 26, slot[1], slot[0], zb + 8]
-            for a, b in ((zz[0], zz[1]), (zz[2], zz[3])) if 2 <= i <= 8 else ((zz[0], zz[3]),):
-                p = [(s * w, y, a), (s * w, y, b), (s * w, y + FL, b), (s * w, y + FL, a)]; u = [(q[2] / 29, (q[1] - y0) / 15) for q in p]; p, u = (p, u) if s > 0 else (p[::-1], u[::-1])
-                if i == 0: m.quads('White', [p], [u])
-                else: m.quads('Facade', [p], [u])
-            for a, d in ((slot[1], 1), (slot[0], -1)):   # cheeks of the side opening
-                if 2 <= i <= 8: q = [(s * w, y, a), (s * 7, y, a), (s * 7, y + FL, a), (s * w, y + FL, a)]; q = q if s * d > 0 else q[::-1]; m.quads('Facade', [q], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
-            if i >= 2: # canyon walls between the two blocks, seen from above
-                for a, b in ((60, slot[1]), (slot[0], -34)): q = [(s * 7, y, a), (s * 7, y, b), (s * 7, y + FL, b), (s * 7, y + FL, a)]; q = q if s < 0 else q[::-1]; m.quads('Facade', [q], [[(p[2] / 29, (p[1] - y0) / 15) for p in q]])
-    yt = y0 + N * FL; F, K, w, zf, zb, hw = outline(N); cap('Teak', yt, zb, zf, lambda z: hw(z) if z > zf - 26 else np.interp(z, [zb, zb + 8], [w * .62, w]), (-34, 60), 40)
-    for s in (-1, 1): q = [(s * w * 1.0, yt - FL, slot[1]), (s * w, yt - FL, slot[0]), (s * w, yt, slot[0]), (s * w, yt, slot[1])]; m.quads('Band', [q if s > 0 else q[::-1]], [[(0, 0), (2, 0), (2, 1), (0, 1)]])
-    for z, d in ((60, -1), (-34, 1)): q = [(-7, y0 + 6, z), (7, y0 + 6, z), (7, yt, z), (-7, yt, z)]; m.quads('Facade', [q if d > 0 else q[::-1]], [[(0, 0), (.48, 0), (.48, 2), (0, 2)]])
-    m.quads('Greens', [[(w, y0 + 6.05, 60), (w, y0 + 6.05, -34), (-w, y0 + 6.05, -34), (-w, y0 + 6.05, 60)]], [[(0, 0)] * 4]); m.box('Marble', 0, y0 + 6.1, 13, 3, .15, 92, .02); r = np.random.default_rng(2)
-    for _ in range(46): z = r.uniform(-32, 58); x = r.uniform(3, 6.4) * r.choice([-1, 1]) if not slot[0] < z < slot[1] else r.uniform(3, 18) * r.choice([-1, 1]); q = r.uniform(1.3, 2.4); m.ball('Leaf', x, y0 + 7.5 + q, z, q, 8, .9)
-    for s in (-1, 1):
-        for z in (92 - 11 * k for k in range(5)): boat(m, s * (w + 1.6), y0 + .9, z - 12, s)
-        for z in (-42 - 11 * k for k in range(6)): boat(m, s * (w + 1.6), y0 + .9, z, s)
-        q = [(w * s, yt, z) for z in lin(zf - 26, zb + 8, 30)]; m.tube('White', [(x, yt + 1.1, z) for x, _, z in q], .09, 4); [m.box('White', x, yt + .55, z, .1, 1.1, .1, .02) for x, _, z in q]
-    # bridge with wings, houses, funnels, mast
-    m.box('White', 0, yt - 4.2, 78, 50, 3.2, 6, .5); m.box('Black', 0, yt - 3.9, 81.02, 49, 1.3, .1, .01); m.box('White', 0, yt + 1.6, 66, 24, 3.2, 14, 1); m.box('Band', 0, yt + 1.7, 73.02, 22, 2.4, .1, .01); m.box('White', 0, yt + 4.4, 66, 15, 2.6, 10, .8)
-    m.box('White', 0, yt + 1.7, -66, 30, 3.4, 56, 1.2); m.box('White', 0, yt + 4.6, -66, 20, 2.6, 46, 1)
-    for z in (-54, -78):
-        a = np.arange(24) / 24 * 2 * pi; ring = lambda k, h: [(4.2 * k * sn(t), yt + 5.5 + h, z - h * .2 + 6 * k * cs(t)) for t in a]; m.grid('White', [ring(1, 0), ring(.95, 6)], True); m.grid('Navy', [ring(.955, 6), ring(.945, 8.4)], True); m.grid('White', [ring(.94, 8.4), ring(.9, 14)], True); m.grid('Brass', [ring(.94, 14), ring(.94, 15), ring(.8, 15)], True); m.grid('Dark', [ring(.8, 15), ring(.75, 13), ring(.01, 13)], True); [m.grid('Brass', [ring(k, h), ring(k, h + .4)], True) for k, h in ((.965, 5.7), (.955, 8.3))]
-    m.tube('White', [(0, yt + 5, 66), (0, yt + 19, 63)], [.7, .25], 8); [m.box('White', 0, yt + h, 65.2, l, .25, .4, .05) for h, l in ((11, 7), (14, 4.6))]; [m.ball('White', x, yt + 7.2, z, 1.6, 12) for x, z in ((-5, 62), (5, 62), (0, -92))]; m.ball('Alarm', 0, yt + 19.2, 63, .5, 8)
-    for x, z, l, b in ((-12.5, 40, 9, 5), (12.5, 40, 9, 5), (-12.5, 8, 11, 5), (12.5, 8, 11, 5), (0, -100, 9, 7), (0, 58 + 26, 0, 0)):
-        if l: m.box('White', x, yt + .3, z, b + 1.6, .6, l + 1.6, .2); m.box('Pool', x, yt + .52, z, b, .25, l, .02)
-    for s in (-1, 1): t = lin(0, 1, 60); m.tube('Slide', np.stack([s * 13 + 3.2 * cs(t * 6 * pi), yt + 11 - 9.6 * t, 56 + 3.2 * sn(t * 6 * pi)], 1), .75, 8); m.cyl('White', s * 13, yt + 6, 56, .5, 12, 10)
-    m.lathe('Yellow', [(9, .1), (9.8, .1)][::-1], 32, 0, 15.1, 138); [m.box('White', x, 15.2, 138 + z, a, .08, d, .01) for x, z, a, d in ((-2, 0, .9, 6), (2, 0, .9, 6), (0, 0, 3.2, .9))]
-    for x in range(-15, 16, 3):
-        for z in (28, 20, -4, -10): 
-            if abs(x) > 8: m.box('Canvas', x, yt + .35, z, .8, .3, 2.1, .08)
-def boat(m, x, y, z, s):
-    n = 7; T = lin(-1, 1, n); b = np.maximum(1 - np.abs(T) ** 2.6, 0) ** .6 * 1.7 + .05; row = lambda k, h: [(x + b[i] * k, y + h, z + T[i] * 4.4) for i in range(n)]; mir = lambda q: [(2 * x - a, h, c) for a, h, c in q]
-    for mat, R in (('Orange', [row(0, 0), row(.9, .8), row(1, 1.6)]), ('White', [row(1, 1.6), row(.7, 2.6), row(0, 2.9)])): m.grid(mat, R, flip=True); m.grid(mat, [mir(q) for q in R])
-    for q in (-3, 3): m.box('White', x - s * .6, y + 3.4, z + q, 2.4, .3, .3, .05)
+# ocean_liner, the whole ship, is made by liner.py
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(S); idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8'))

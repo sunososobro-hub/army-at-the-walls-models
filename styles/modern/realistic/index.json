@@ -575,11 +575,11 @@
     "ocean_liner": {
      "zh": "超大型郵輪",
      "file": "vehicles/ocean_liner.glb",
-     "tris": 20800,
+     "tris": 31086,
      "size": [
-      50,
-      80.5,
-      333.5
+      50.0,
+      80.16,
+      333.54
      ],
      "parts": [],
      "note": "全長 330 m，船頭朝 +z；水線在 y=0，水下 9 m。遠景和選單用"
