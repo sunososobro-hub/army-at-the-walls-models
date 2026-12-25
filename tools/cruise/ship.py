@@ -18,25 +18,9 @@ for i in range(4): MATS[f'Window{i}'] = dict(c=f'shop_window_{i}_c', r=.35, em=(
 W, HT = 1.6, 3.4
 def pic(m, mat, x0, y0, x1, y1, z): m.quads(mat, [[(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
 def slab(m, mat, x0, y0, x1, y1, z): k = MATS[mat].get('m', 1); m.quads(mat, [[(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]], [[(x0 / k, y0 / k), (x1 / k, y0 / k), (x1 / k, y1 / k), (x0 / k, y1 / k)]])
-def crown(m, mat, y, d=.12):
-    P = [(0, -.16), (.02, -.16), (.03, -.11), (.07, -.07), (.09, -.02), (d, -.01), (d, 0.0)]; m.grid(mat, [[(-W / 2, y + b, a), (W / 2, y + b, a)] for a, b in P], ang=50)
 
 # ---------- walls
-def panelled(m, base, trim, field, rail):
-    slab(m, base, -W / 2, 0, W / 2, HT, .02); m.box('Mahogany', 0, .09, .035, W, .18, .05, .008); m.box(trim, 0, .98, .035, W, .06, .045, .012); crown(m, base, HT)
-    if field: slab(m, field, -.66, 1.18, .66, 2.98, .024)
-    m.panel(trim, 0, 2.08, .03, 1.36, 1.84, .022, .035); m.panel(trim, 0, .57, .03, 1.36, .56, .022, .035)
-    if rail: m.tube('Brass', [(-W / 2, .9, .11), (W / 2, .9, .11)], .02, 8); [m.tube('Brass', [(x, .87, .03), (x, .87, .1), (x, .9, .11)], .011, 6) for x in (-.4, .4)]
-@shape('interiors', '桃花心木牆板', '中間是暗紅錦緞', floor=False)
-def wall_mahogany(m): panelled(m, 'Mahogany', 'Mahogany', 'Damask', False); m.panel('Brass', 0, 2.08, .036, 1.26, 1.74, .006, .008)
-@shape('interiors', '員工層鋼牆', '白漆鋼板，深藍踢腳，有扶手管', floor=False)
-def wall_crew(m):
-    slab(m, 'CrewWhite', -W / 2, 0, W / 2, HT, .02); m.box('Navy', 0, .1, .03, W, .2, .03, .004); m.box('CrewWhite', -W / 2 + .06, HT / 2, .06, .12, HT, .1, .012); m.box('CrewWhite', 0, 1.62, .026, W, .02, .014, .003); m.tube('CrewWhite', [(-W / 2, .95, .13), (W / 2, .95, .13)], .024, 8); m.box('CrewWhite', .1, .95, .07, .03, .05, .12, .004); m.tube('Iron', [(.52, 1.7, .04), (.52, HT, .04)], .012, 6)
-@shape('interiors', '白磁磚牆', '廚房、洗衣房、浴室用', floor=False)
-def wall_tile(m): slab(m, 'Tile', -W / 2, 0, W / 2, 2.2, .025); slab(m, 'CrewWhite', -W / 2, 2.2, W / 2, HT, .02); m.box('Steel', 0, 2.2, .03, W, .03, .03, .004); m.box('GreenMarble', 0, .08, .035, W, .16, .04, .006)
-@shape('interiors', '船殼外牆', '頂樓甲板用，白漆鋼板有鉚釘', floor=False)
-def wall_deck(m): slab(m, 'White', -W / 2, 0, W / 2, HT, .02); m.box('White', 0, HT - .06, .05, W, .12, .1, .01); m.box('Brass', 0, .1, .03, W, .04, .03, .004); m.box('White', 0, 1.3, .03, W, .05, .03, .006); m.lathe('Lamp', [(0, 0), (.09, 0), (.08, .05), (0, .08)], 12, 0, 2.5, .03, rot('x', 90))
-# wall_cream, wall_cream_rail and the four shop windows: tools/cruise/shopfronts.py
+# wall_cream, wall_cream_rail and the four shop windows: tools/cruise/shopfronts.py; the other four walls: tools/cruise/bulkheads.py
 @shape('interiors', '迴廊邊', '黃銅欄杆加大理石樓板邊，地板面在 y=0，樓板厚 0.6 m 往下', floor=False)
 def gallery_edge(m):
     m.box('Marble', 0, -.3, .0, W, .6, .16, .01); m.box('Marble', 0, -.04, .06, W, .1, .2, .03); m.box('Marble', 0, -.57, .05, W, .08, .18, .03); m.box('Brass', 0, .05, 0, W, .03, .05, .006); m.box('Mahogany', 0, 1.06, 0, W, .055, .085, .02); m.box('Brass', 0, .93, 0, W, .025, .03, .005)

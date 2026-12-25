@@ -1275,7 +1275,7 @@
     "wall_mahogany": {
      "zh": "桃花心木牆板",
      "file": "interiors/walls/wall_mahogany.glb",
-     "tris": 632,
+     "tris": 520,
      "size": [
       1.6,
       3.4,
@@ -1287,7 +1287,7 @@
     "wall_crew": {
      "zh": "員工層鋼牆",
      "file": "interiors/walls/wall_crew.glb",
-     "tris": 234,
+     "tris": 390,
      "size": [
       1.6,
       3.4,
@@ -1299,7 +1299,7 @@
     "wall_tile": {
      "zh": "白磁磚牆",
      "file": "interiors/walls/wall_tile.glb",
-     "tris": 92,
+     "tris": 216,
      "size": [
       1.6,
       3.4,
@@ -1311,7 +1311,7 @@
     "wall_deck": {
      "zh": "船殼外牆",
      "file": "interiors/walls/wall_deck.glb",
-     "tris": 182,
+     "tris": 386,
      "size": [
       1.6,
       3.4,
