@@ -68,17 +68,11 @@ def column(m): m.box('GreenMarble', 0, .12, 0, .56, .24, .56, .02); m.lathe('Mar
 # watertight_door is made by alarms.py
 # fire_box is made by alarms.py
 # elevator_door is made by doors.py
-@shape('lighting', '日光燈管', '頂在 y=0', floor=False)
-def tube_lamp(m): m.box('Steel', 0, -.12, 0, 1.3, .07, .2, .01); m.box('Tube', 0, -.175, 0, 1.24, .05, .13, .015); [m.cyl('Iron', x, -.05, 0, .01, .1, 6) for x in (-.5, .5)]
-@shape('lighting', '枝形吊燈', '頂在 y=0，往下 1.1 m', floor=False)
-def chandelier(m):
-    m.lathe('Brass', [(0, -.04), (.12, -.04), (.1, 0), (0, 0)], 16); m.cyl('Brass', 0, -.35, 0, .012, .65, 8); m.lathe('Brass', [(0, -1.0), (.03, -.97), (.07, -.88), (.03, -.8), (.06, -.7), (.02, -.62), (0, -.6)], 14); m.torus('Brass', 0, -.78, 0, .38, .012, 28, 5, 'y')
-    for i in range(8): a = i * pi / 4; c, s = cs(a), sn(a); m.tube('Brass', [(.05 * c, -.85, .05 * s), (.2 * c, -.93, .2 * s), (.36 * c, -.86, .36 * s), (.4 * c, -.76, .4 * s)], .01, 5); m.lathe('Lamp', [(.03, 0), (.075, .09), (.085, .16), (0, .17)], 10, .4 * c, -.75, .4 * s)
+# tube_lamp is made by lamps.py
+# chandelier is made by lamps.py
 @shape('lighting', '壁燈', '背面在 z=0', floor=False)
 def wall_sconce(m): m.lathe('Brass', [(0, 0), (.06, 0), (.05, .02), (0, .03)], 14, 0, 2.05, 0, rot('x', 90)); m.tube('Brass', [(0, 2.05, .02), (0, 1.98, .1), (0, 2.02, .16), (0, 2.1, .16)], .01, 6); m.lathe('Lamp', [(.055, 0), (.1, 0.0), (.065, .17), (0, .17)], 14, 0, 2.1, .16)
-@shape('lighting', '串燈柱', '柱高 2.6 m，往 +x 拉 4.8 m 的燈串')
-def lamp_post(m):
-    m.box('Teak', 0, 1.3, 0, .11, 2.6, .11, .012); m.box('Brass', 0, .05, 0, .2, .1, .2, .01); P = [(4.8 * t, 2.52 - 1.6 * t * (1 - t), 0) for t in lin(0, 1, 25)]; m.tube('Black', P, .008, 4); [m.ball('Lamp', x, y - .05, z, .038, 8) for x, y, z in P[1:-1:2]]
+# lamp_post is made by lamps.py
 @shape('machines', '發電機組', '長 3.2 m')
 def engine_block(m):
     m.box('Iron', 0, .15, 0, 3.1, .3, 1.3, .02); m.box('WTDoor', -.2, .85, 0, 2.3, 1.1, .95, .05); m.cyl('Steel', 1.28, .85, 0, .48, .7, 20, 'x')
