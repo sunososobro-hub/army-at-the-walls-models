@@ -1133,11 +1133,11 @@
     "staff_locker": {
      "zh": "員工置物櫃",
      "file": "furniture/service/staff_locker.glb",
-     "tris": 5020,
+     "tris": 2722,
      "size": [
       1.35,
       2.05,
-      0.54
+      0.55
      ],
      "parts": [
       "door_0",
@@ -1149,11 +1149,11 @@
     "laundry_cart": {
      "zh": "洗衣推車",
      "file": "furniture/service/laundry_cart.glb",
-     "tris": 8888,
+     "tris": 11074,
      "size": [
       1.22,
       1.05,
-      0.81
+      0.82
      ],
      "parts": [
       "sheets"
@@ -1163,7 +1163,7 @@
     "roll_cage": {
      "zh": "不鏽鋼籠車",
      "file": "furniture/service/roll_cage.glb",
-     "tris": 3622,
+     "tris": 5396,
      "size": [
       1.21,
       1.8,
@@ -1190,10 +1190,10 @@
     "towel_cart": {
      "zh": "毛巾車",
      "file": "furniture/service/towel_cart.glb",
-     "tris": 1976,
+     "tris": 2963,
      "size": [
       1.54,
-      1.26,
+      1.28,
       0.8
      ],
      "parts": [],
