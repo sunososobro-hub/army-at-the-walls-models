@@ -1695,21 +1695,21 @@
     "ac_split": {
      "zh": "分離式冷氣室外機",
      "file": "house_parts/utilities/ac_split.glb",
-     "tris": 1180,
+     "tris": 1352,
      "size": [
       0.93,
-      0.92,
+      0.91,
       0.5
      ]
     },
     "ac_window": {
      "zh": "窗型冷氣",
      "file": "house_parts/utilities/ac_window.glb",
-     "tris": 468,
+     "tris": 701,
      "size": [
       0.82,
       1.01,
-      0.56
+      0.57
      ]
     },
     "roof_flat": {
@@ -1807,17 +1807,17 @@
     "water_tank": {
      "zh": "水塔（直立）",
      "file": "house_parts/utilities/water_tank.glb",
-     "tris": 1648,
+     "tris": 2227,
      "size": [
       1.14,
-      2.51,
-      1.17
+      2.5,
+      1.18
      ]
     },
     "water_tank_flat": {
      "zh": "水塔（橫躺）",
      "file": "house_parts/utilities/water_tank_flat.glb",
-     "tris": 1560,
+     "tris": 2327,
      "size": [
       2.1,
       1.55,
