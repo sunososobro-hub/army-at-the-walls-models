@@ -90,14 +90,7 @@ def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Ir
 # roll_cage is made by service.py
 # cargo_crates is made by service.py
 # sun_lounger is made by parlour.py
-@shape('furniture', '吧台', '寬 1.6 m，可以左右接；客人在 +z')
-def bar_counter(m):
-    m.box('Mahogany', 0, .54, 0, W, 1.0, .62, .006); m.box('GreenMarble', 0, 1.08, .04, W, .06, .84, .015); m.box('Brass', 0, 1.035, .45, W, .02, .02, .004); m.box('GreenMarble', 0, .06, .02, W, .12, .64, .008); m.tube('Brass', [(-W / 2, .2, .48), (W / 2, .2, .48)], .022, 8); m.tube('Brass', [(0, .2, .32), (0, .2, .48)], .014, 5)
-    for x in (-.4, .4): m.panel('Mahogany', x, .58, .318, .68, .72, .02, .05); m.panel('Brass', x, .58, .322, .54, .58, .006, .01)
-    for i, (x, h) in enumerate(((-.6, .3), (-.5, .26), (.55, .32))): m.lathe('Greens' if i % 2 else 'Food', [(0, 0), (.036, 0), (.036, h * .6), (.013, h * .75), (.013, h), (0, h)], 10, x, 1.11, -.15)
-    for x in (.1, .25): m.lathe('Glass', [(.03, 0), (.036, .1)], 10, x, 1.11, .1)
-@shape('furniture', '酒櫃', '高 2.4 m，靠牆，會發光')
-def bar_shelf(m): m.box('Mahogany', 0, .5, 0, W, 1.0, .5, .01); [m.panel('Mahogany', x, .5, .255, .7, .8, .02, .05) for x in (-.38, .38)]; pic(m, 'Window1', -.72, 1.05, .72, 2.4, -.05); [m.box('Mahogany', x, 1.72, .0, .08, 1.45, .36, .01) for x in (-.76, .76)]; m.box('Mahogany', 0, 2.48, .02, W + .04, .14, .44, .03); m.box('GreenMarble', 0, 1.02, .01, W, .04, .54, .01); m.box('Brass', 0, 2.4, .19, W - .1, .02, .02, .004)
+# bar_counter and bar_shelf are made by bar.py
 # display_case is made by leisure.py
 # bookcase is made by cabin.py
 # towel_cart is made by carts.py
