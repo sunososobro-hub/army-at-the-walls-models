@@ -1,7 +1,7 @@
 """Crossbowman, archer, stone thrower (issue #57): new lamellar armour, helmet, belt and cloth for the bodies `Soldier` and `Cloth` of army_armor.glb, with one painted sheet.
   python3 tools/siege/army_kit.py <folder that holds the OLD army_armor.glb and tex/> <output folder>
 Old files: git show e283327:styles/three-kingdoms-realistic/... (the armour must still be the strip version; faces and beards may differ).
-Same method and same iron as the near sword soldier (issue #31): the old armour rows give the shape, the shading and the bone weights; every row is rebuilt as separate overlapping plates.
+Same method as the near sword soldier (issue #31), iron a little darker and warmer because the sky turns it blue in the shade: the old armour rows give the shape, the shading and the bone weights; every row is rebuilt as separate overlapping plates.
 Body cloth keeps its shape and folds and gets a new weave. The robe, sleeves and skirt are painted pale grey: the game multiplies the team colour in (material `Cloth`). Faces that the armour hides are dropped.
 Hand items (w_*), skin, beards, bones and clips are copied as they are. Everything here is painted by this file (CC0). Plate size, cord colour, helmet band, hook place and shoulder straps are guesses (推測)."""
 import json, os, struct, sys, numpy as np, cv2
@@ -25,7 +25,7 @@ def scratches(h, w, n, L, ang, spread):
     s = np.zeros((h, w), np.float32)
     for _ in range(n): x, y, a, l = rng.uniform(0, w), rng.uniform(0, h), rng.normal(ang, spread), rng.uniform(.2, 1) * L; cv2.line(s, (int(x), int(y)), (int(x + l * np.cos(a)), int(y + l * np.sin(a))), float(rng.uniform(.2, .9)), 1, cv2.LINE_AA)
     return s
-IRON, IRON2, SHINE, RUST, RUST2, SOOT = map(rgb, ('#596067', '#757c83', '#c4c8c8', '#7d4a2c', '#4a2c1e', '#1c1a1a'))
+IRON, IRON2, SHINE, RUST, RUST2, SOOT = map(rgb, ('#4e4f4f', '#6c6c6a', '#c4c8c8', '#7d4a2c', '#4a2c1e', '#1c1a1a'))
 CORD, CORD2, LEATHER, LEATHER2, GOLD, GOLD2 = map(rgb, ('#9a3224', '#451411', '#6b3f24', '#38200f', '#c79a4a', '#6e4d1e'))
 def iron(h, w, edge, near, tone, px):
     """forged iron: edge = mm from the rim, near = 0..1 dirt around holes and cords"""
