@@ -846,7 +846,7 @@
     "boat_festive": {
      "zh": "聖誕船",
      "file": "vehicles/boat_festive.glb",
-     "tris": 352,
+     "tris": 524,
      "size": [
       1.96,
       2.87,
@@ -856,7 +856,7 @@
     "cablecar_cabin": {
      "zh": "纜車車廂",
      "file": "vehicles/cablecar_cabin.glb",
-     "tris": 216,
+     "tris": 324,
      "size": [
       2.14,
       3.5,
@@ -876,7 +876,7 @@
     "hang_glider": {
      "zh": "滑翔翼",
      "file": "vehicles/hang_glider.glb",
-     "tris": 82,
+     "tris": 236,
      "size": [
       10.4,
       2.06,
@@ -886,7 +886,7 @@
     "helicopter_on_pad": {
      "zh": "直升機與停機坪",
      "file": "vehicles/helicopter_on_pad.glb",
-     "tris": 540,
+     "tris": 792,
      "size": [
       11.0,
       3.15,
@@ -896,7 +896,7 @@
     "paraglider_canopy": {
      "zh": "降落傘",
      "file": "vehicles/paraglider_canopy.glb",
-     "tris": 32,
+     "tris": 224,
      "size": [
       6.83,
       3.7,

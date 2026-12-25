@@ -80,7 +80,7 @@
     "tower": {
      "zh": "燈塔",
      "file": "ballpark/simple/tower.glb",
-     "tris": 44,
+     "tris": 1080,
      "size": [
       9,
       46,
@@ -94,7 +94,7 @@
     "scoreboard": {
      "zh": "記分板外殼",
      "file": "ballpark/simple/scoreboard.glb",
-     "tris": 24,
+     "tris": 568,
      "size": [
       27,
       13,
@@ -148,7 +148,7 @@
     "batterseye": {
      "zh": "中外野黑幕",
      "file": "ballpark/simple/batterseye.glb",
-     "tris": 48,
+     "tris": 448,
      "size": [
       32.005,
       19.5,
