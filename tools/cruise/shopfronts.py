@@ -1,12 +1,13 @@
 """The four lit shop windows of the liner's street and the cream wall panels (#155). python3 tools/cruise/shopfronts.py [tex] [name ...]
 A window is a real cabinet: painted back, shelves, and every bottle, bust, bag and suit is a rounded shell wearing its own piece of the reference photo
-docs/refs/cruise/shop_windows.jpg. `tex` redraws shop_window_<k>_c.jpg first: photo left, painted back (shelves and goods gone) right, gilt sign below.
+docs/refs/cruise/shop_windows.jpg. `tex` redraws shop_front_<k>_c.jpg first (shop_window_<k>_c.jpg is the flat photo, the ad board still wears it): photo left, painted back (shelves and goods gone) right, gilt sign below.
 Item rows are read off the photo in its own pixels, 0..308 across and 0..716 down (see CROPS)."""
 import os, sys, json, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *; import kit
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../styles/modern/realistic'); sn, cs, pi, lin = np.sin, np.cos, np.pi, np.linspace
 MATS['CreamPanel'] = dict(c='cream_panel_c', r=.55, m=1.6); MATS['GreenMarble'] = dict(c='green_marble_c', r=.25, m=1.2)
-for i in range(4): MATS[f'Window{i}'] = dict(c=f'shop_window_{i}_c', r=.35, em=(.55, .55, .55), et=f'shop_window_{i}_c')
+# the game shares materials by name, and Window<k> belongs to the ad board and the bar shelf, so these need a name of their own
+for i in range(4): MATS[f'ShopFront{i}'] = dict(c=f'shop_front_{i}_c', r=.35, em=(.55, .55, .55), et=f'shop_front_{i}_c')
 W, HT = 1.6, 3.4
 CROPS = [(16, 324), (362, 648), (690, 1000), (1022, 1330)]; NAMES = ['jewels', 'bar', 'clothes', 'perfume']; SIGNS = ['JEWELLER', 'WINES & SPIRITS', 'GOWNS & TAILORING', 'PARFUMERIE']
 TW, TH, PW, BX, FH = 512, 1024, 320, 328, 896          # sheet; photo width, x of the painted back, height of both
@@ -32,15 +33,16 @@ def draw_textures():
             for c in (22, 288): B = np.where((np.abs(bx(308) - c) < 8)[..., None], g * .9, B)
             for c in (85, 227): B = np.where((np.abs(bx(308) - c) < 2.2)[..., None], C(104, 70, 44) * (.65 + .35 * (Y % 9 < 5))[..., None], B)
         elif k == 1:                                    # a dim mirror that gives back the bottles, amber light down both sides
-            B = cv2.GaussianBlur(cv2.remap(P[:, ::-1], bx(n - 1).astype(np.float32), Y, cv2.INTER_LINEAR), (0, 0), 5) * .5 + C(16, 11, 8); u = np.minimum(bx(1), 1 - bx(1)); g = ss(.13, .03, u); B = B * (1 - g[..., None]) + C(255, 214, 138) * g[..., None]; B += C(120, 78, 30) * (np.exp(-((Y % 119) - 8) ** 2 / 500) * .8)[..., None]
+            B = cv2.GaussianBlur(cv2.remap(P[:, ::-1], bx(n - 1).astype(np.float32), Y, cv2.INTER_LINEAR), (0, 0), 5) * .5 + C(16, 11, 8); u = np.minimum(bx(1), 1 - bx(1)); B *= .8; g = ss(.10, .02, u); B = B * (1 - g[..., None]) + C(255, 214, 138) * g[..., None]; B += C(110, 68, 24) * (np.exp(-((Y % 119) - 8) ** 2 / 260) * .7)[..., None]
         elif k == 2:
             m1, m2, m3 = (P[a:b].mean(0) for a, b in ((190, 204), (128, 162), (196, 214))); xx = np.arange(n)[:, None]; row = np.where((xx < 58) , m1, np.where(xx < 262, m2, m3)); row = row + .5 * (row - cv2.GaussianBlur(row[None], (0, 0), 3)[0]); B = cv2.remap(row[None].astype(np.float32), bx(n - 1).astype(np.float32), Y * 0, cv2.INTER_LINEAR) * (1 + .06 * noise(5, 12, 2))[..., None]; w2 = cv2.remap(P, (108 + (bx(310) - 88) * .68).astype(np.float32), (172 + np.abs((Y % 60) - 30)).astype(np.float32), cv2.INTER_LINEAR); B = np.where((np.abs(bx(310) - 150) < 62)[..., None], w2, B)
             for y0 in (330, 420, 470, 560, 590): B = np.where(((np.abs(bx(310) - 150) < 62) & (np.abs(Y - y0) < 2.5))[..., None], C(190, 120, 84), B); B = np.where(((np.abs(bx(310) - 150) < 62) & (np.abs(Y - y0 - 5) < 2.5))[..., None], B * .45, B)
-            B = B * (1.08 - .5 * Y / 716)[..., None]
+            B = B * (.86 - .42 * Y / 716)[..., None]
         else:
             B = cols(P, 78, 132); f = (Y < 78)[..., None]; top = cv2.remap(P, bx(n - 1).astype(np.float32), Y, cv2.INTER_LINEAR); B = np.where(f, top, B)
             for y0 in (203, 353, 516): B = B * (1 - .32 * np.exp(-np.maximum(Y - y0, 0) / 26) * (Y > y0))[..., None]
-        ch = [C(70, 30, 22), C(236, 184, 112), C(96, 42, 22), C(196, 158, 106)][k]; B = np.where(side[..., None], ch * (.8 + .35 * sn(np.clip(X / B0, 0, 1) * pi) + .05 * noise(9, 6, 2))[..., None], B)
+        if k == 3: B = B * C(.86, .80, .72)
+        ch = [C(70, 30, 22), C(236, 184, 112), C(66, 28, 15), C(168, 130, 82)][k]; B = np.where(side[..., None], ch * (.8 + .35 * sn(np.clip(X / B0, 0, 1) * pi) + .05 * noise(9, 6, 2))[..., None], B)
         S = np.zeros((TH, TW, 3), np.float32); up = cv2.resize(P, (PW, FH), interpolation=cv2.INTER_CUBIC); up = up + .55 * (up - cv2.GaussianBlur(up, (0, 0), 1.4)); S[:FH, :PW] = up; S[:FH, PW:BX] = up[:, -1:]
         b2 = cv2.resize(B, (TW - BX, FH), interpolation=cv2.INTER_CUBIC); S[:FH, BX:] = b2; S[:FH, BX - 4:BX] = b2[:, :1]
         # gilt letters on dark glass
@@ -54,7 +56,7 @@ def draw_textures():
         L = np.array(im.resize((TW, hh), Image.LANCZOS), np.float32) / 255; yy, xx = np.mgrid[0:hh, 0:TW].astype(np.float32); e = np.minimum(np.minimum(xx, TW - 1 - xx) , np.minimum(yy, hh - 1 - yy)); line = ss(1.2, .4, np.abs(e - 9)) + .7 * ss(.9, .2, np.abs(e - 14))
         gold = C(236, 186, 92) * (1.12 - .5 * np.abs(yy / hh - .42))[..., None] + C(60, 52, 40) * ss(.05, 0, np.abs(yy / hh - .40))[..., None]; bg = [C(52, 8, 14), C(16, 34, 27), C(18, 22, 40), C(44, 26, 16)][k] * (1 + .35 * (1 - yy / hh))[..., None]
         shd = np.roll(L, (2, 2), (0, 1)); g = bg * (1 - .75 * shd[..., None]); m = np.clip(L + line, 0, 1)[..., None]; S[FH + 8:] = g * (1 - m) + gold * m; S[FH:FH + 8] = S[FH + 8:FH + 9]
-        cv2.imwrite(os.path.join(ROOT, f'tex/shop_window_{k}_c.jpg'), np.clip(S, 0, 255).astype(np.uint8)[..., ::-1], [1, 86]); print('texture', k, os.path.getsize(os.path.join(ROOT, f'tex/shop_window_{k}_c.jpg')))
+        cv2.imwrite(os.path.join(ROOT, f'tex/shop_front_{k}_c.jpg'), np.clip(S, 0, 255).astype(np.uint8)[..., ::-1], [1, 86]); print('texture', k, os.path.getsize(os.path.join(ROOT, f'tex/shop_front_{k}_c.jpg')))
 
 # ---------- mouldings: only the faces one can see
 def mould(m, mat, x0, y0, x1, y1, prof, ang=40):
@@ -73,7 +75,7 @@ def run(m, mat, prof, x0=-W / 2, x1=W / 2, ang=40, ends=False):
 
 # ---------- goods
 class Case:
-    def __init__(s, m, k): s.m, s.k, s.mat, s.n = m, k, f'Window{k}', CROPS[k][1] - CROPS[k][0]
+    def __init__(s, m, k): s.m, s.k, s.mat, s.n = m, k, f'ShopFront{k}', CROPS[k][1] - CROPS[k][0]
     def ph(s, x, y): return np.stack([np.asarray(x, float) / s.n * PW / TW, 1 - np.asarray(y, float) / 716 * FH / TH], -1)       # photo pixel -> uv (v up, kit turns it over)
     def bk(s, x, y): return np.stack([(BX + np.asarray(x, float) / 240 * (TW - BX)) / TW, 1 - np.asarray(y, float) / 716 * FH / TH], -1)
     def quad(s, P, uv): s.m.quads(s.mat, [P], [uv])
@@ -204,6 +206,8 @@ def front(m, k):
     run(m, 'Brass', [(2.86, .165), (2.86, .224), (2.866, .232), (2.878, .232), (2.886, .205)]); face(m, 'Mahogany', -W / 2, 2.88, W / 2, 3.24, .2, along='x')
     x, y0, y1 = .64, 2.915, 3.215; q = c.mat; uv = lambda a, b: (a, 1 - b); t = (FH + 9) / TH; m.quads(q, [[(-x, y0, .206), (x, y0, .206), (x, y1, .206), (-x, y1, .206)]], [[uv(.002, .999), uv(.998, .999), uv(.998, t), uv(.002, t)]]); mould(m, 'Brass', -x - .02, y0 - .018, x + .02, y1 + .018, [(0, .2), (.002, .216), (.01, .222), (.018, .214), (.024, .204)])
     run(m, 'Mahogany', [(3.235, .2), (3.24, .212), (3.252, .216), (3.262, .23), (3.285, .234), (3.29, .262), (3.31, .272), (3.335, .278), (3.36, .295), (3.385, .3), (3.4, .296), (3.4, .0)], ang=35)
+    E = [(2.86, .2), (3.235, .2), (3.262, .23), (3.285, .234), (3.29, .262), (3.335, .278), (3.36, .295), (3.4, .296)]        # the ends, seen where a row of shops stops
+    for g in (-1, 1): q = [[(g * W / 2, y, 0), (g * W / 2, y, z)] for y, z in E]; m.grid('Mahogany', q if g < 0 else [a[::-1] for a in q], ang=30)
 def window(k):
     def f(m): front(m, k)
     return f
