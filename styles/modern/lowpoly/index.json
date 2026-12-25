@@ -108,11 +108,11 @@
     "dugout_home": {
      "zh": "主隊休息區",
      "file": "ballpark/simple/dugout_home.glb",
-     "tris": 809,
+     "tris": 893,
      "size": [
-      14.3,
-      2.462,
-      2.05
+      14.34,
+      2.45,
+      2.07
      ],
      "parts": [
       "shell"
@@ -121,11 +121,11 @@
     "dugout_road": {
      "zh": "客隊休息區",
      "file": "ballpark/simple/dugout_road.glb",
-     "tris": 809,
+     "tris": 893,
      "size": [
-      14.3,
-      2.462,
-      2.05
+      14.34,
+      2.45,
+      2.07
      ],
      "parts": [
       "shell"
