@@ -151,7 +151,7 @@ def cap(R, tip, up, C):
     n = len(R); V = np.r_[R, [tip]]; f = np.array([[i, (i + 1) % n, n] for i in range(n)]); fn = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]]).sum(0); f = f if fn @ up > 0 else f[:, ::-1]
     return dict(V=V, F=f, N=unit3(np.r_[unit3(R - R.mean(0)) + up, [up]]), C=np.tile(C, (n + 1, 1)))
 
-DYE = dict(shoe=(.33, .27, .21), helmet=(.36, .30, .23)); TROU = np.array([.52, .455, .35])          # the source comes nearly white, to be dyed: boots, the headcloth of the civilians, trousers
+DYE = dict(shoe=(.33, .27, .21)); TROU = np.array([.52, .455, .35])          # the source comes nearly white, to be dyed: boots, trousers
 def seen(V, F, most=700, rays=160):
     """keep the triangles that show from above the ground, more than a sliver of them; only fronts hide what is behind them, as in the game"""
     k = np.arange(rays) + .5; z = 1 - k / rays * .95; a = k * 2.399963; D = np.stack([np.sqrt(1 - z * z) * np.cos(a), np.sqrt(1 - z * z) * np.sin(a), z], 1)
@@ -164,7 +164,7 @@ def seen(V, F, most=700, rays=160):
         ok[i] += (~((t > 1e-4) & (u > -1e-6) & (v > -1e-6) & (u + v < 1 + 1e-6)).any(1).reshape(len(i), -1)).sum(1)
     return F[ok >= max(8, np.sort(ok)[::-1][min(most, len(F)) - 1] + (len(F) > most))]
 def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
-    robe, civ, parts, pts = hexc(ROBE[team]), man.civ, [], man.parts; Pj, Rj = pose.P, pose.R; bud = dict(helmet=80, face=80, shoe=24) if civ else dict(face=66, shoe=20)
+    robe, civ, parts, pts = hexc(ROBE[team]), man.civ, [], man.parts; Pj, Rj = pose.P, pose.R; bud = dict(face=80, shoe=24) if civ else dict(face=66, shoe=20)
     body = [q for q in pts if q not in ('armL', 'armR', 'handL', 'handR')]; bt = {k: np.concatenate([pts[q][k] for q in body]) for k in 'VW'}; btree = cKDTree(bt['V'])
     def wts(V): dd, j = btree.query(V, 6); w = 1 / (dd + .01); w /= w.sum(1, keepdims=True); return (bt['W'][j] * w[..., None]).sum(1)
     for k, n in bud.items():
@@ -201,8 +201,14 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
     b = robe * dye
     parts.append(rings([(['torso'], y, .004, z) for y, z in ((1.345, .0), (1.41, -.005), (1.45, .0))], 10, [b * .9, b * 1.08, b * .95]))
     k = parts[-1]; q = k['V'][-10:]; up = unit(q.mean(0) - k['V'][:10].mean(0)); parts.append(cap(q, q.mean(0) + up * .012, up, b * .6))     # no hole round the neck
-    if not civ:
-        h, hup = ['helmet'], Rj['Head'] @ [0, 1, 0]; sh = lambda P: settle(pose(P.reshape(-1, 3), wts(P.reshape(-1, 3))), g).reshape(P.shape); n = 10; a = np.arange(n) * 2 * np.pi / n + np.pi / n
+    h, hup = ['helmet', 'face'] if civ else ['helmet'], Rj['Head'] @ [0, 1, 0]; sh = lambda P: settle(pose(P.reshape(-1, 3), wts(P.reshape(-1, 3))), g).reshape(P.shape); n = 10
+    if civ:                                                                                       # headcloth tied round the brow, knot of hair under it at the back, hair down to the nape
+        a = np.arange(n) * 2 * np.pi / n + np.pi / n; HC, HAIR = np.array([.40, .33, .25]), np.array([.17, .13, .10]); R = sh(np.array([man.ring(h, 1.635, a, .008, .035), man.ring(h, 1.665, a, .008, .035), man.ring(h, 1.712, a, .004, .035)])); M = R.mean(1); tip = sh(np.array([[0, 1.750, .035]]))[0]
+        parts.append(tube(R[:2], np.array([HC * .62, HC * .72]), M[:2])); parts.append(tube(R[1:], np.array([HC * .95, HC * 1.12]), M[1:])); parts.append(cap(R[2], tip, hup, HC * 1.15))
+        a = np.radians(np.linspace(80, 280, 7)); q = sh(np.array([man.ring(h, 1.642, a, .002, .02), man.ring(h, 1.545, a, .001, .01)])); t = tube(q, np.array([HAIR, HAIR * 1.2]), sh(np.array([[0, 1.64, .02], [0, 1.545, .01]]))); parts.append(dict(t, F=t['F'][np.ptp(t['F'] % 7, axis=1) <= 1]))
+        a = np.arange(6) * np.pi / 3; k = np.stack([.030 * np.cos(a), 1.700 + .030 * np.sin(a), 0 * a - .050], 1); kn = np.array([k, k * [.9, 1, 1] + [0, .012, -.045]]); q = sh(kn); parts.append(tube(q, np.array([HC * .7, HC]), q.mean(1))); parts.append(cap(q[1], q[1].mean(0) + Rj['Head'] @ [0, .004, -.014], Rj['Head'] @ [0, 0, -1], HC * 1.1))
+    else:
+        a = np.arange(n) * 2 * np.pi / n + np.pi / n
         R = sh(np.array([man.ring(h, 1.632, a, .014, .04), man.ring(h, 1.652, a, .009, .04), man.ring(h, 1.705, a, .003, .04)])); M = R.mean(1); tip = sh(np.array([[0, 1.752, .042]]))[0]
         parts.append(tube(R[:2], np.array([I0 * .95, I0 * 1.35]), M[:2])); parts.append(plates(np.array([R[2], R[1]]), M[[2, 1]], I0, 7, (1.12, .82), .20)); k = cap(R[2], tip, hup, I0 * 1.25); parts.append(k)
         a = np.radians(np.linspace(78, 282, 7)); lo = man.ring(h, 1.575, a, .004, .01); lw = man.ring(h, 1.505, a, .012, 0)
