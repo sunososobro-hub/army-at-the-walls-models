@@ -126,10 +126,7 @@ def towel_cart(m):
     m.box('Teak', 0, .5, 0, 1.3, .8, .7, .02); m.box('Teak', 0, .92, 0, 1.4, .05, .8, .012); [m.cyl('Black', x, .08, z, .08, .05, 12, 'x') for x in (-.5, .5) for z in (-.25, .25)]
     for x in (-.45, 0, .45): [m.box('Linen', x + (j % 2) * .02, 1.0 + j * .075, 0, .38, .07, .5, .03) for j in range(4)]
     m.tube('Brass', [(-.68, .8, .3), (-.82, .95, .3), (-.82, .95, -.3), (-.68, .8, -.3)], .018, 7)
-@shape('props', '散落的行李', '兩個皮箱，一個翻倒')
-def dropped_luggage(m):
-    for x, z, a, t, w, h, d in ((-.25, 0, 20, 0, .62, .42, .2), (.38, .12, -35, 90, .55, .38, .19)):
-        with m.at(x, (h if t == 0 else d) / 2, z, rot('y', a) @ rot('x', t)): m.box('Trunk', 0, 0, 0, w, h, d, .025); [m.box('Dark', q * w * .3, 0, 0, .035, h + .008, d + .008, .004) for q in (-1, 1)]; m.tube('Dark', [(-.08, h / 2, 0), (-.06, h / 2 + .04, 0), (.06, h / 2 + .04, 0), (.08, h / 2, 0)], .012, 6); [m.box('Brass', q * w * .3, h / 2 - .06, d / 2 + .004, .03, .04, .012, .003) for q in (-1, 1)]
+# dropped_luggage is made by luggage.py
 # planter_tree and round_planter are made by planters.py
 # ---------- top deck
 @shape('interiors', '泳池', '11.2 x 11.2 m，池邊高 0.5 m，水會發光', reach=1.)
