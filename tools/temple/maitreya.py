@@ -64,7 +64,7 @@ def piece(f, sdf, lo, hi, step, target, col, weight=None, half=False, crease=50,
 
 def budai():
     f = Fig()
-    piece(f, trunk, (-.5, .5, -.4), (.5, 1.6, .55), .016, 196, FLESH, lambda V: np.where((V[:, 2] > .02) & (V[:, 1] > .65), 1 + (V[:, 1] > 1.38), .02), True, 80)
+    piece(f, trunk, (-.5, .5, -.4), (.5, 1.6, .55), .016, 210, FLESH, lambda V: np.where((V[:, 2] > .02) & (V[:, 1] > .65), 1 + (V[:, 1] > 1.38), .02), True, 80)
     g = lambda V: .15 + 2 * np.exp(-(((mirror(V) - Hc - A(.05, -.02, .2)) / A(.12, .14, .1)) ** 2).sum(1))
     T = piece(f, skull, Hc - .36, Hc + .36, .011, 520, FLESH, g, True, 80); piece(f, ears, Hc - A(.36, .3, .2), Hc + A(.36, .2, .2), .008, 170, FLESH, None, True, 60)
     face = lambda x, y, up=.003: np.array([x, Hc[1] + y, 1 - cast(A(x, Hc[1] + y, 1)[None], A(0, 0, -1)[None], T)[0] + up])
@@ -72,7 +72,7 @@ def budai():
         x = np.array([.040, .060, .088, .116, .134]); y = np.array([.020, .037, .044, .036, .016]); w = np.array([.003, .0075, .009, .0075, .003]); f.strip([face(k * a, b - c, .003) for a, b, c in zip(x, y, w)][::k], [face(k * a, b + c, .003) for a, b, c in zip(x, y, w)][::k], BLK)
         x = np.array([.036, .062, .096, .138]); y = np.array([.098, .118, .121, .094]); w = np.array([.007, .009, .008, .002]); f.strip([face(k * a, b - c, .003) for a, b, c in zip(x, y, w)][::k], [face(k * a, b + c, .003) for a, b, c in zip(x, y, w)][::k], BLK)
     x = np.linspace(-1, 1, 9); up = [face(a * .10, -.112 + .036 * a * a, .004) for a in x]; dn = [face(a * .10, -.112 + .036 * a * a - .034 * (1 - a * a) ** .7 - .001, .004) for a in x]; f.strip(dn, up, BLK); f.strip([face(a * .052, -.112 + .036 * a * a * .27 - .036, .007) for a in x[::2]], [face(a * .06, -.112 + .036 * a * a * .36 - .022 - .004 * (1 - a * a), .007) for a in x[::2]], RED)   # open mouth and tongue
-    piece(f, robe2, (-.78, .45, -.5), (.78, 1.6, .55), .012, 570, GLD, lambda V: np.where(np.abs(opening(V)) < .05, 1.2, .6), False, 48)
+    piece(f, robe2, (-.78, .45, -.5), (.78, 1.6, .55), .012, 568, GLD, lambda V: np.where(np.abs(opening(V)) < .05, 1.2, .6), False, 48)
     band(f, border()); hems(f)
     piece(f, pants, (-.75, .48, -.5), (.75, 1.2, .6), .016, 270, GLD, lambda V: np.where(V[:, 1] < .535, .02, 1), False, 60)
     piece(f, bag, (.25, .48, -.3), (1., 1.2, .5), .014, 260, RED, lambda V: np.where(V[:, 1] < .535, .02, 1), False, 45)
