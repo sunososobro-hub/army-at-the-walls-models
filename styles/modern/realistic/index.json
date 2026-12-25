@@ -1251,7 +1251,7 @@
     "wall_cream": {
      "zh": "船艙牆板",
      "file": "interiors/walls/wall_cream.glb",
-     "tris": 454,
+     "tris": 656,
      "size": [
       1.6,
       3.4,
@@ -1263,7 +1263,7 @@
     "wall_cream_rail": {
      "zh": "走廊牆板",
      "file": "interiors/walls/wall_cream_rail.glb",
-     "tris": 558,
+     "tris": 808,
      "size": [
       1.6,
       3.4,
@@ -1323,11 +1323,11 @@
     "shop_window_jewels": {
      "zh": "珠寶店面櫥窗",
      "file": "interiors/walls/shop_window_jewels.glb",
-     "tris": 1718,
+     "tris": 1786,
      "size": [
       1.63,
       3.4,
-      0.32
+      0.31
      ],
      "parts": [],
      "note": "櫥窗會發光"
@@ -1335,11 +1335,11 @@
     "shop_window_bar": {
      "zh": "酒吧店面櫥窗",
      "file": "interiors/walls/shop_window_bar.glb",
-     "tris": 1718,
+     "tris": 2362,
      "size": [
       1.63,
       3.4,
-      0.32
+      0.31
      ],
      "parts": [],
      "note": "櫥窗會發光"
@@ -1347,11 +1347,11 @@
     "shop_window_clothes": {
      "zh": "服飾店面櫥窗",
      "file": "interiors/walls/shop_window_clothes.glb",
-     "tris": 1718,
+     "tris": 2135,
      "size": [
       1.63,
       3.4,
-      0.32
+      0.31
      ],
      "parts": [],
      "note": "櫥窗會發光"
@@ -1359,11 +1359,11 @@
     "shop_window_perfume": {
      "zh": "香水店面櫥窗",
      "file": "interiors/walls/shop_window_perfume.glb",
-     "tris": 1718,
+     "tris": 2206,
      "size": [
       1.63,
       3.4,
-      0.32
+      0.31
      ],
      "parts": [],
      "note": "櫥窗會發光"
