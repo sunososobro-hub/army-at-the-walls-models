@@ -538,10 +538,10 @@
     "stone_lion_large": {
      "zh": "大石獅",
      "file": "temple/stone_lion_large.glb",
-     "tris": 2352,
+     "tris": 3353,
      "size": [
       1.12,
-      2.3,
+      2.27,
       1.47
      ],
      "mid": "temple/stone_lion_large_mid.glb",
@@ -550,11 +550,11 @@
     "stone_lion_small": {
      "zh": "小石獅",
      "file": "temple/stone_lion_small.glb",
-     "tris": 2264,
+     "tris": 3353,
      "size": [
       0.66,
-      1.37,
-      0.81
+      1.35,
+      0.79
      ],
      "mid": "temple/stone_lion_small_mid.glb",
      "far": "temple/stone_lion_small_far.glb"
