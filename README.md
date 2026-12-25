@@ -9,7 +9,17 @@
 ## 模型長這樣（點開看照片）
 
 <!-- tree:start -->
-<details open><summary><b>台灣・低模</b>　114 個</summary><br>
+<details open><summary><b>三國・低模</b>　96 個</summary><br>
+
+![三國・低模的模型照片](docs/shots/three-kingdoms-lowpoly.webp)
+
+</details>
+<details><summary><b>三國・寫實</b>　35 個</summary><br>
+
+![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
+
+</details>
+<details><summary><b>台灣・低模</b>　114 個</summary><br>
 
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
@@ -19,21 +29,26 @@
 ![台灣・寫實的模型照片](docs/shots/taiwan-realistic.webp)
 
 </details>
-<details><summary><b>三國・低模</b>　35 個</summary><br>
+<details><summary><b>現代・低模</b>　22 個</summary><br>
 
-![三國・低模的模型照片](docs/shots/three-kingdoms-lowpoly.webp)
+![現代・低模的模型照片](docs/shots/modern-lowpoly.webp)
 
 </details>
+<<<<<<< HEAD
 <details><summary><b>三國・寫實</b>　12 個</summary><br>
 
 ![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
 
 </details>
 <details><summary><b>現代・寫實</b>　93 個</summary><br>
+=======
+<details><summary><b>現代・寫實</b>　112 個</summary><br>
+>>>>>>> origin/main
 
 ![現代・寫實的模型照片](docs/shots/modern-realistic.webp)
 
 </details>
+<<<<<<< HEAD
 <details><summary><b>還沒歸位：攻城</b>　60 個</summary><br>
 
 ![還沒歸位：攻城的模型照片](docs/shots/siege.webp)
@@ -44,6 +59,8 @@
 ![還沒歸位：棒球的模型照片](docs/shots/baseball.webp)
 
 </details>
+=======
+>>>>>>> origin/main
 <!-- tree:end -->
 
 **怎麼運作**：在這裡改模型 → 自動送到 R2 → 玩家下載。
@@ -57,7 +74,7 @@
 
 <details><summary>In English: what this is, how to release and reuse</summary>
 
-Shared 3D models and textures for our games. Every push to `main` is copied to Cloudflare R2, and the games are being moved to load from there. Folders still have their old names; the tree above is what they are being sorted into. Logos, team names, songs and Mixamo-derived animations never go in this repo; it is public.
+Shared 3D models and textures for our games. Every push to `main` is copied to Cloudflare R2, and the games are being moved to load from there. Folders follow the tree above since 2026-12-25; the old names still work for the games (`tools/r2/moved.json`). Logos, team names, songs and Mixamo-derived animations never go in this repo; it is public.
 
 ### Release a model
 
@@ -77,4 +94,4 @@ Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project
 
 ## License
 
-[CC0 1.0](LICENSE), the whole repository since 2026-12-24 (earlier commits said CC BY 4.0). Where the CC0 sources we built on came from: `base/README.md`, `styles/modern-realistic/README.md` and the `SOURCES*.json` files.
+[CC0 1.0](LICENSE), the whole repository since 2026-12-24 (earlier commits said CC BY 4.0). Where the CC0 sources we built on came from: `base/README.md`, `styles/modern/realistic/README.md` and the `SOURCES*.json` files.

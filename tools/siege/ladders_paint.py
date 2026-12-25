@@ -1,7 +1,14 @@
 """Trim sheet for the scaling ladder and its cart (ladders.py lays TEXCOORD_1 on it).  python3 tools/siege/ladders_paint.py
+<<<<<<< HEAD
 Writes mods/tex/ladder.webp (colour) and ladder_n.webp (normals), 1024 x 1024, all made here. Colours are drawn to be multiplied by the vertex colours and the game's brown tint,
 so everything is pale with an average close to the game's own picture. Rows run along u and repeat in u (wrapS = repeat); flipY off. ROWS is the layout, in pixels from the top."""
 import os
+=======
+Writes lowpoly/tex/ladder.webp (colour) and ladder_n.webp (normals), 1024 x 1024, all made here. Colours are drawn to be multiplied by the vertex colours and the game's brown tint,
+so everything is pale with an average close to the game's own picture. Rows run along u and repeat in u (wrapS = repeat); flipY off. ROWS is the layout, in pixels from the top."""
+import os
+import where
+>>>>>>> origin/main
 import numpy as np
 from scipy.ndimage import gaussian_filter, map_coordinates
 N, G = 1024, 3                                             # G: guard pixels above and below every row
@@ -10,7 +17,11 @@ for n, h in [*((f'wood{i}', 77) for i in range(6)), ('rung0', 92), ('rung1', 92)
 assert _y <= N, _y
 WARM = np.array([1.11, .985, .83])                         # the game's wood picture is this orange; ours matches, so one set of vertex colours suits both
 ENDS = 8                                                   # end-grain squares side by side in the last row
+<<<<<<< HEAD
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods/tex')
+=======
+OUT = where.TEX
+>>>>>>> origin/main
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
 def noise(rng, h, su, sv, w=N):

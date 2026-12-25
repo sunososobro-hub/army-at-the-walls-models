@@ -1,0 +1,1567 @@
+{
+ "units": "metres",
+ "front": "+z",
+ "categories": {
+  "nature": {
+   "zh": "植物石頭",
+   "items": {
+    "potted_palm": {
+     "zh": "大型盆栽",
+     "file": "nature/potted_palm.glb",
+     "tris": 5490,
+     "size": [
+      1.98,
+      1.79,
+      1.95
+     ],
+     "parts": []
+    },
+    "planter_tree": {
+     "zh": "木箱盆樹",
+     "file": "nature/planter_tree.glb",
+     "tris": 950,
+     "size": [
+      1.39,
+      2.04,
+      1.08
+     ],
+     "parts": [],
+     "note": "柚木花箱加修剪過的小樹，高約 2 m"
+    },
+    "round_planter": {
+     "zh": "圓形花台",
+     "file": "nature/round_planter.glb",
+     "tris": 798,
+     "size": [
+      1.76,
+      1.95,
+      1.72
+     ],
+     "parts": [],
+     "note": "中央大街用，直徑 1.5 m，外圈能坐"
+    },
+    "slate_boulder": {
+     "zh": "板岩大石",
+     "file": "nature/slate_boulder.glb",
+     "mid": "nature/slate_boulder_mid.glb",
+     "far": "nature/slate_boulder_far.glb",
+     "tris": 1100,
+     "tris_mid": 274,
+     "tris_far": 76,
+     "size": [
+      1.65,
+      0.9,
+      1.18
+     ],
+     "parts": []
+    },
+    "slate_slab": {
+     "zh": "板岩石板",
+     "file": "nature/slate_slab.glb",
+     "mid": "nature/slate_slab_mid.glb",
+     "far": "nature/slate_slab_far.glb",
+     "tris": 700,
+     "tris_mid": 174,
+     "tris_far": 48,
+     "size": [
+      1.32,
+      0.31,
+      0.83
+     ],
+     "parts": []
+    },
+    "slate_shard": {
+     "zh": "板岩碎石",
+     "file": "nature/slate_shard.glb",
+     "mid": "nature/slate_shard_mid.glb",
+     "far": "nature/slate_shard_far.glb",
+     "tris": 260,
+     "tris_mid": 64,
+     "tris_far": 18,
+     "size": [
+      0.43,
+      0.13,
+      0.34
+     ],
+     "parts": []
+    },
+    "slate_bank": {
+     "zh": "石灘",
+     "file": "nature/slate_bank.glb",
+     "mid": "nature/slate_bank_mid.glb",
+     "far": "nature/slate_bank_far.glb",
+     "tris": 30392,
+     "tris_mid": 7598,
+     "tris_far": 2127,
+     "size": [
+      6.0,
+      0.42,
+      4.0
+     ],
+     "parts": []
+    },
+    "slate_cliff": {
+     "zh": "板岩崖壁",
+     "file": "nature/slate_cliff.glb",
+     "mid": "nature/slate_cliff_mid.glb",
+     "far": "nature/slate_cliff_far.glb",
+     "tris": 25480,
+     "tris_mid": 6369,
+     "tris_far": 1783,
+     "size": [
+      14.0,
+      8.93,
+      9.44
+     ],
+     "parts": []
+    },
+    "driftwood": {
+     "zh": "漂流木",
+     "file": "nature/driftwood.glb",
+     "mid": "nature/driftwood_mid.glb",
+     "far": "nature/driftwood_far.glb",
+     "tris": 1740,
+     "tris_mid": 434,
+     "tris_far": 120,
+     "size": [
+      3.27,
+      0.86,
+      1.68
+     ],
+     "parts": []
+    },
+    "forest_slope": {
+     "zh": "遠看的林坡",
+     "file": "nature/forest_slope.glb",
+     "mid": "nature/forest_slope_mid.glb",
+     "far": "nature/forest_slope_far.glb",
+     "tris": 34662,
+     "tris_mid": 8665,
+     "tris_far": 2426,
+     "size": [
+      90.0,
+      62.68,
+      65.77
+     ],
+     "parts": []
+    },
+    "tree_broadleaf_tall": {
+     "zh": "闊葉樹（高）",
+     "file": "nature/tree_broadleaf_tall.glb",
+     "mid": "nature/tree_broadleaf_tall_mid.glb",
+     "far": "nature/tree_broadleaf_tall_far.glb",
+     "tris": 3866,
+     "tris_mid": 1580,
+     "tris_far": 564,
+     "size": [
+      5.92,
+      9.51,
+      5.66
+     ],
+     "parts": []
+    },
+    "tree_broadleaf_wide": {
+     "zh": "闊葉樹（矮寬）",
+     "file": "nature/tree_broadleaf_wide.glb",
+     "mid": "nature/tree_broadleaf_wide_mid.glb",
+     "far": "nature/tree_broadleaf_wide_far.glb",
+     "tris": 3866,
+     "tris_mid": 1524,
+     "tris_far": 496,
+     "size": [
+      8.1,
+      8.52,
+      7.93
+     ],
+     "parts": []
+    },
+    "shrub_broadleaf": {
+     "zh": "灌木",
+     "file": "nature/shrub_broadleaf.glb",
+     "mid": "nature/shrub_broadleaf_mid.glb",
+     "far": "nature/shrub_broadleaf_far.glb",
+     "tris": 824,
+     "tris_mid": 424,
+     "tris_far": 260,
+     "size": [
+      2.56,
+      1.63,
+      2.3
+     ],
+     "parts": []
+    },
+    "silvergrass": {
+     "zh": "芒草",
+     "file": "nature/silvergrass.glb",
+     "mid": "nature/silvergrass_mid.glb",
+     "far": "nature/silvergrass_far.glb",
+     "tris": 3114,
+     "tris_mid": 420,
+     "tris_far": 58,
+     "size": [
+      2.79,
+      2.35,
+      2.8
+     ],
+     "parts": []
+    }
+   }
+  },
+  "fittings": {
+   "zh": "門窗設備",
+   "items": {
+    "cabin_door": {
+     "zh": "客房艙門",
+     "file": "fittings/cabin_door.glb",
+     "tris": 2420,
+     "size": [
+      1.2,
+      2.43,
+      0.27
+     ],
+     "parts": [
+      "leaf"
+     ],
+     "note": "門片是獨立零件 leaf，軸心在 +x 側；門洞寬 0.92 m、高 2.28 m"
+    },
+    "balcony_door": {
+     "zh": "陽台玻璃門",
+     "file": "fittings/balcony_door.glb",
+     "tris": 2948,
+     "size": [
+      1.2,
+      2.43,
+      0.27
+     ],
+     "parts": [
+      "leaf"
+     ],
+     "note": "門片是獨立零件 leaf，軸心在 +x 側；門洞尺寸跟客房艙門一樣"
+    },
+    "emergency_phone": {
+     "zh": "求救電話",
+     "file": "fittings/emergency_phone.glb",
+     "tris": 3612,
+     "size": [
+      0.57,
+      0.63,
+      0.17
+     ],
+     "parts": [
+      "handset"
+     ],
+     "note": "掛牆用，背面在 z=0，原點在機身中心；聽筒是獨立零件 handset"
+    },
+    "porthole": {
+     "zh": "黃銅舷窗",
+     "file": "fittings/porthole.glb",
+     "tris": 3332,
+     "size": [
+      0.9,
+      0.9,
+      0.13
+     ],
+     "parts": [],
+     "note": "掛牆用，背面在 z=0，原點在圓心，外徑 0.9 m"
+    },
+    "balcony_railing": {
+     "zh": "陽台欄杆",
+     "file": "fittings/balcony_railing.glb",
+     "tris": 3528,
+     "size": [
+      1.6,
+      1.1,
+      0.16
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右一直接"
+    },
+    "balcony_divider": {
+     "zh": "陽台隔板",
+     "file": "fittings/balcony_divider.glb",
+     "tris": 2024,
+     "size": [
+      1.58,
+      1.86,
+      0.16
+     ],
+     "parts": [],
+     "note": "寬 1.5 m、高 1.85 m，擋住視線"
+    },
+    "watertight_door": {
+     "zh": "水密門",
+     "file": "fittings/watertight_door.glb",
+     "tris": 1672,
+     "size": [
+      1.6,
+      3.4,
+      0.28
+     ],
+     "parts": [
+      "leaf"
+     ],
+     "note": "門片是獨立零件 leaf，軸心在左邊"
+    },
+    "fire_box": {
+     "zh": "消防箱",
+     "file": "fittings/fire_box.glb",
+     "tris": 1024,
+     "size": [
+      0.63,
+      3.4,
+      0.22
+     ],
+     "parts": [],
+     "note": "掛牆，背面在 z=0"
+    },
+    "elevator_door": {
+     "zh": "電梯門",
+     "file": "fittings/elevator_door.glb",
+     "tris": 1520,
+     "size": [
+      1.6,
+      3.4,
+      0.15
+     ],
+     "parts": [
+      "leaf_L",
+      "leaf_R"
+     ],
+     "note": "門片是獨立零件 leaf_L、leaf_R"
+    }
+   }
+  },
+  "lighting": {
+   "zh": "燈",
+   "items": {
+    "ceiling_lamp": {
+     "zh": "圓形吸頂燈",
+     "file": "lighting/ceiling_lamp.glb",
+     "tris": 2972,
+     "size": [
+      0.54,
+      0.17,
+      0.53
+     ],
+     "parts": [],
+     "note": "掛天花板用，頂面在 y=0，燈往下；燈罩材質叫 Lamp，會自發光"
+    },
+    "tube_lamp": {
+     "zh": "日光燈管",
+     "file": "lighting/tube_lamp.glb",
+     "tris": 184,
+     "size": [
+      1.3,
+      0.2,
+      0.2
+     ],
+     "parts": [],
+     "note": "頂在 y=0"
+    },
+    "chandelier": {
+     "zh": "枝形吊燈",
+     "file": "lighting/chandelier.glb",
+     "tris": 1268,
+     "size": [
+      0.96,
+      1.0,
+      0.97
+     ],
+     "parts": [],
+     "note": "頂在 y=0，往下 1.1 m"
+    },
+    "wall_sconce": {
+     "zh": "壁燈",
+     "file": "lighting/wall_sconce.glb",
+     "tris": 174,
+     "size": [
+      0.19,
+      0.3,
+      0.26
+     ],
+     "parts": [],
+     "note": "背面在 z=0"
+    },
+    "lamp_post": {
+     "zh": "串燈柱",
+     "file": "lighting/lamp_post.glb",
+     "tris": 864,
+     "size": [
+      4.9,
+      2.6,
+      0.2
+     ],
+     "parts": [],
+     "note": "柱高 2.6 m，往 +x 拉 4.8 m 的燈串"
+    }
+   }
+  },
+  "props": {
+   "zh": "手持物",
+   "items": {
+    "fire_extinguisher": {
+     "zh": "老式滅火器",
+     "file": "props/fire_extinguisher.glb",
+     "tris": 2834,
+     "size": [
+      0.21,
+      0.65,
+      0.2
+     ],
+     "parts": [
+      "lever"
+     ],
+     "note": "壓把是獨立零件 lever"
+    },
+    "dropped_luggage": {
+     "zh": "散落的行李",
+     "file": "props/dropped_luggage.glb",
+     "tris": 536,
+     "size": [
+      1.27,
+      0.48,
+      0.61
+     ],
+     "parts": [],
+     "note": "兩個皮箱，一個翻倒"
+    },
+    "crate_tool": {
+     "zh": "工具箱",
+     "file": "props/crate_tool.glb",
+     "mid": "props/crate_tool_mid.glb",
+     "tris": 3492,
+     "tris_mid": 872,
+     "size": [
+      0.67,
+      0.31,
+      0.42
+     ],
+     "parts": [
+      "lid"
+     ],
+     "pivots": {
+      "lid": [
+       0,
+       0.262,
+       -0.198
+      ]
+     }
+    },
+    "duffel_bag": {
+     "zh": "行李袋",
+     "file": "props/duffel_bag.glb",
+     "mid": "props/duffel_bag_mid.glb",
+     "tris": 2736,
+     "tris_mid": 684,
+     "size": [
+      0.79,
+      0.37,
+      0.34
+     ],
+     "parts": []
+    },
+    "radio_mobile": {
+     "zh": "車用無線電",
+     "file": "props/radio_mobile.glb",
+     "mid": "props/radio_mobile_mid.glb",
+     "tris": 3124,
+     "tris_mid": 780,
+     "size": [
+      0.29,
+      0.06,
+      0.15
+     ],
+     "parts": [
+      "mic"
+     ],
+     "pivots": {
+      "mic": [
+       0.175,
+       0,
+       0
+      ]
+     }
+    },
+    "tow_rope": {
+     "zh": "拖車繩",
+     "file": "props/tow_rope.glb",
+     "mid": "props/tow_rope_mid.glb",
+     "tris": 14368,
+     "tris_mid": 3592,
+     "size": [
+      0.72,
+      0.09,
+      0.51
+     ],
+     "parts": []
+    }
+   }
+  },
+  "machines": {
+   "zh": "機器",
+   "items": {
+    "engine_block": {
+     "zh": "發電機組",
+     "file": "machines/engine_block.glb",
+     "tris": 1828,
+     "size": [
+      3.18,
+      3.2,
+      1.3
+     ],
+     "parts": [],
+     "note": "長 3.2 m"
+    },
+    "washing_machine": {
+     "zh": "洗衣機",
+     "file": "machines/washing_machine.glb",
+     "tris": 984,
+     "size": [
+      1.3,
+      1.95,
+      1.08
+     ],
+     "parts": [],
+     "note": "工業用"
+    }
+   }
+  },
+  "vehicles": {
+   "zh": "交通工具",
+   "items": {
+    "lifeboat": {
+     "zh": "救生艇",
+     "file": "vehicles/lifeboat.glb",
+     "tris": 1196,
+     "size": [
+      1.64,
+      3.07,
+      4.64
+     ],
+     "parts": [],
+     "note": "長 1.6 x 8 m 掛在吊架上，艇在離地 1.2 m；人躲在帆布下"
+    },
+    "ocean_liner": {
+     "zh": "超大型郵輪",
+     "file": "vehicles/ocean_liner.glb",
+     "tris": 20800,
+     "size": [
+      50.0,
+      80.5,
+      333.5
+     ],
+     "parts": [],
+     "note": "全長 330 m，船頭朝 +z；水線在 y=0，水下 9 m。遠景和選單用"
+    },
+    "offroad_body": {
+     "zh": "越野車車身",
+     "file": "vehicles/offroad_body.glb",
+     "mid": "vehicles/offroad_body_mid.glb",
+     "far": "vehicles/offroad_body_far.glb",
+     "tris": 34098,
+     "tris_mid": 7501,
+     "tris_far": 1697,
+     "size": [
+      1.96,
+      1.72,
+      4.11
+     ],
+     "parts": [
+      "door_l",
+      "door_r",
+      "tailgate",
+      "hood"
+     ],
+     "pivots": {
+      "door_l": [
+       0.75,
+       0.72,
+       0.5
+      ],
+      "door_r": [
+       -0.75,
+       0.72,
+       0.5
+      ],
+      "tailgate": [
+       0,
+       0.72,
+       -1.748
+      ],
+      "hood": [
+       0,
+       1.13,
+       0.64
+      ]
+     }
+    },
+    "offroad_wheel": {
+     "zh": "越野車輪子",
+     "file": "vehicles/offroad_wheel.glb",
+     "mid": "vehicles/offroad_wheel_mid.glb",
+     "far": "vehicles/offroad_wheel_far.glb",
+     "tris": 11720,
+     "tris_mid": 2572,
+     "tris_far": 585,
+     "size": [
+      0.35,
+      0.89,
+      0.89
+     ],
+     "parts": []
+    },
+    "offroad_roof_rack": {
+     "zh": "車頂架",
+     "file": "vehicles/offroad_roof_rack.glb",
+     "mid": "vehicles/offroad_roof_rack_mid.glb",
+     "far": "vehicles/offroad_roof_rack_far.glb",
+     "tris": 3296,
+     "tris_mid": 724,
+     "tris_far": 164,
+     "size": [
+      1.38,
+      0.16,
+      1.84
+     ],
+     "parts": []
+    },
+    "offroad_cockpit": {
+     "zh": "越野車駕駛艙",
+     "file": "vehicles/offroad_cockpit.glb",
+     "tris": 10004,
+     "size": [
+      1.51,
+      1.02,
+      1.19
+     ],
+     "parts": [
+      "wiper_l",
+      "wiper_r",
+      "steering_wheel",
+      "mirror"
+     ],
+     "pivots": {
+      "wiper_l": [
+       0.4306,
+       1.1888,
+       0.6237
+      ],
+      "wiper_r": [
+       -0.1945,
+       1.1888,
+       0.6237
+      ],
+      "steering_wheel": [
+       0.36,
+       1.115,
+       0.075
+      ],
+      "mirror": [
+       0,
+       1.665,
+       0.255
+      ]
+     }
+    },
+    "pickup_body": {
+     "zh": "雙排座皮卡車身",
+     "file": "vehicles/pickup_body.glb",
+     "mid": "vehicles/pickup_body_mid.glb",
+     "far": "vehicles/pickup_body_far.glb",
+     "tris": 56038,
+     "tris_mid": 12327,
+     "tris_far": 2787,
+     "size": [
+      2.37,
+      1.74,
+      5.71
+     ],
+     "parts": [
+      "door_fl",
+      "door_fr",
+      "door_rl",
+      "door_rr",
+      "tailgate",
+      "hood"
+     ],
+     "pivots": {
+      "door_fl": [
+       0.9,
+       0.64,
+       0.955
+      ],
+      "door_fr": [
+       -0.9,
+       0.64,
+       0.955
+      ],
+      "door_rl": [
+       0.9,
+       0.64,
+       -0.077
+      ],
+      "door_rr": [
+       -0.9,
+       0.64,
+       -0.077
+      ],
+      "tailgate": [
+       0,
+       0.765,
+       -2.64
+      ],
+      "hood": [
+       0,
+       1.2,
+       1.06
+      ]
+     }
+    }
+   }
+  },
+  "furniture/cabin": {
+   "zh": "家具・客房",
+   "items": {
+    "double_bed": {
+     "zh": "雙人床",
+     "file": "furniture/cabin/double_bed.glb",
+     "tris": 6954,
+     "size": [
+      1.61,
+      1.16,
+      2.14
+     ],
+     "parts": [],
+     "note": "床底淨高 0.34 m，躲得下人"
+    },
+    "wardrobe": {
+     "zh": "衣櫃",
+     "file": "furniture/cabin/wardrobe.glb",
+     "tris": 5244,
+     "size": [
+      1.6,
+      2.21,
+      0.8
+     ],
+     "parts": [
+      "door_L",
+      "door_R"
+     ],
+     "note": "兩片門是獨立零件 door_L、door_R，軸心在外側"
+    },
+    "shower_stall": {
+     "zh": "淋浴間",
+     "file": "furniture/cabin/shower_stall.glb",
+     "tris": 3760,
+     "size": [
+      1.31,
+      2.28,
+      1.31
+     ],
+     "parts": [
+      "curtain"
+     ],
+     "note": "浴簾是獨立零件 curtain"
+    },
+    "bookcase": {
+     "zh": "書櫃",
+     "file": "furniture/cabin/bookcase.glb",
+     "tris": 4664,
+     "size": [
+      1.64,
+      2.55,
+      0.54
+     ],
+     "parts": [],
+     "note": "高 2.5 m"
+    }
+   }
+  },
+  "furniture/dining": {
+   "zh": "家具・餐廳吧台",
+   "items": {
+    "buffet_table": {
+     "zh": "自助餐台",
+     "file": "furniture/dining/buffet_table.glb",
+     "tris": 8848,
+     "size": [
+      1.6,
+      1.42,
+      1.14
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右一直接下去；桌巾垂到地"
+    },
+    "round_table": {
+     "zh": "圓餐桌",
+     "file": "furniture/dining/round_table.glb",
+     "tris": 7828,
+     "size": [
+      1.6,
+      1.22,
+      1.61
+     ],
+     "parts": [],
+     "note": "桌巾垂到地，桌底躲得下人"
+    },
+    "kitchen_counter": {
+     "zh": "料理台",
+     "file": "furniture/dining/kitchen_counter.glb",
+     "tris": 3718,
+     "size": [
+      1.65,
+      1.22,
+      0.81
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右接"
+    },
+    "kitchen_cupboard": {
+     "zh": "高櫥櫃",
+     "file": "furniture/dining/kitchen_cupboard.glb",
+     "tris": 4196,
+     "size": [
+      1.38,
+      2.2,
+      0.68
+     ],
+     "parts": [
+      "door_0",
+      "door_1"
+     ],
+     "note": "下櫃兩片拉門是獨立零件 door_0、door_1"
+    },
+    "bar_counter": {
+     "zh": "吧台",
+     "file": "furniture/dining/bar_counter.glb",
+     "tris": 1212,
+     "size": [
+      1.6,
+      1.43,
+      0.88
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，可以左右接；客人在 +z"
+    },
+    "bar_shelf": {
+     "zh": "酒櫃",
+     "file": "furniture/dining/bar_shelf.glb",
+     "tris": 618,
+     "size": [
+      1.64,
+      2.55,
+      0.54
+     ],
+     "parts": [],
+     "note": "高 2.4 m，靠牆，會發光"
+    }
+   }
+  },
+  "furniture/leisure": {
+   "zh": "家具・娛樂",
+   "items": {
+    "folding_screen": {
+     "zh": "黃銅屏風",
+     "file": "furniture/leisure/folding_screen.glb",
+     "tris": 14712,
+     "size": [
+      1.61,
+      1.96,
+      0.2
+     ],
+     "parts": [],
+     "note": "四片摺屏，展開約 1.6 m"
+    },
+    "roulette_table": {
+     "zh": "輪盤賭桌",
+     "file": "furniture/leisure/roulette_table.glb",
+     "tris": 5728,
+     "size": [
+      1.62,
+      0.99,
+      1.06
+     ],
+     "parts": [
+      "wheel"
+     ],
+     "note": "輪盤是獨立零件 wheel，繞 y 軸轉"
+    },
+    "slot_machine": {
+     "zh": "吃角子老虎機",
+     "file": "furniture/leisure/slot_machine.glb",
+     "tris": 5798,
+     "size": [
+      0.7,
+      1.93,
+      0.58
+     ],
+     "parts": [
+      "lever"
+     ],
+     "note": "拉桿是獨立零件 lever，轉軸在底部"
+    },
+    "theatre_seat": {
+     "zh": "劇院座椅",
+     "file": "furniture/leisure/theatre_seat.glb",
+     "tris": 4390,
+     "size": [
+      0.66,
+      1.05,
+      0.64
+     ],
+     "parts": [
+      "seat"
+     ],
+     "note": "椅墊是獨立零件 seat，可以翻起來"
+    },
+    "stage_curtain": {
+     "zh": "舞台布幕",
+     "file": "furniture/leisure/stage_curtain.glb",
+     "tris": 8654,
+     "size": [
+      1.6,
+      2.99,
+      0.26
+     ],
+     "parts": [],
+     "note": "寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上"
+    },
+    "stage_flat": {
+     "zh": "舞台佈景板",
+     "file": "furniture/leisure/stage_flat.glb",
+     "tris": 5018,
+     "size": [
+      1.52,
+      2.6,
+      0.85
+     ],
+     "parts": [],
+     "note": "畫布正面朝 +z，背面有斜撐和沙包"
+    },
+    "costume_rack": {
+     "zh": "戲服架",
+     "file": "furniture/leisure/costume_rack.glb",
+     "tris": 12352,
+     "size": [
+      1.81,
+      1.92,
+      0.61
+     ],
+     "parts": [
+      "costumes"
+     ],
+     "note": "衣服是獨立零件 costumes"
+    },
+    "prop_trunk": {
+     "zh": "道具箱",
+     "file": "furniture/leisure/prop_trunk.glb",
+     "tris": 5688,
+     "size": [
+      1.37,
+      0.83,
+      0.79
+     ],
+     "parts": [
+      "lid"
+     ],
+     "note": "蓋子是獨立零件 lid，軸心在後緣"
+    },
+    "display_case": {
+     "zh": "玻璃展示櫃",
+     "file": "furniture/leisure/display_case.glb",
+     "tris": 1436,
+     "size": [
+      1.3,
+      1.04,
+      0.68
+     ],
+     "parts": [],
+     "note": "寬 1.3 m"
+    },
+    "sun_lounger": {
+     "zh": "日光浴椅",
+     "file": "furniture/leisure/sun_lounger.glb",
+     "tris": 1616,
+     "size": [
+      0.84,
+      0.95,
+      2.09
+     ],
+     "parts": [],
+     "note": "椅面高 0.38 m，底下躲得下人；頭朝 -z"
+    }
+   }
+  },
+  "furniture/service": {
+   "zh": "家具・員工",
+   "items": {
+    "staff_locker": {
+     "zh": "員工置物櫃",
+     "file": "furniture/service/staff_locker.glb",
+     "tris": 5020,
+     "size": [
+      1.35,
+      2.05,
+      0.54
+     ],
+     "parts": [
+      "door_0",
+      "door_1",
+      "door_2"
+     ],
+     "note": "三片門是獨立零件 door_0 到 door_2"
+    },
+    "laundry_cart": {
+     "zh": "洗衣推車",
+     "file": "furniture/service/laundry_cart.glb",
+     "tris": 8888,
+     "size": [
+      1.22,
+      1.05,
+      0.81
+     ],
+     "parts": [
+      "sheets"
+     ],
+     "note": "床單是獨立零件 sheets"
+    },
+    "roll_cage": {
+     "zh": "不鏽鋼籠車",
+     "file": "furniture/service/roll_cage.glb",
+     "tris": 2816,
+     "size": [
+      1.2,
+      1.79,
+      0.8
+     ],
+     "parts": [],
+     "note": "裡面堆紙箱和床單，躲得下人"
+    },
+    "cargo_crates": {
+     "zh": "貨箱堆",
+     "file": "furniture/service/cargo_crates.glb",
+     "tris": 2288,
+     "size": [
+      1.48,
+      1.96,
+      1.24
+     ],
+     "parts": [],
+     "note": "高 2 m"
+    },
+    "towel_cart": {
+     "zh": "毛巾車",
+     "file": "furniture/service/towel_cart.glb",
+     "tris": 1056,
+     "size": [
+      1.54,
+      1.26,
+      0.8
+     ],
+     "parts": [],
+     "note": "堆滿毛巾，後面躲得下人"
+    }
+   }
+  },
+  "interiors/walls": {
+   "zh": "船艙・牆",
+   "items": {
+    "wall_cream": {
+     "zh": "船艙牆板",
+     "file": "interiors/walls/wall_cream.glb",
+     "tris": 454,
+     "size": [
+      1.6,
+      3.4,
+      0.12
+     ],
+     "parts": [],
+     "note": "奶油色，客房和走廊用"
+    },
+    "wall_cream_rail": {
+     "zh": "走廊牆板",
+     "file": "interiors/walls/wall_cream_rail.glb",
+     "tris": 558,
+     "size": [
+      1.6,
+      3.4,
+      0.13
+     ],
+     "parts": [],
+     "note": "奶油色，有黃銅扶手"
+    },
+    "wall_mahogany": {
+     "zh": "桃花心木牆板",
+     "file": "interiors/walls/wall_mahogany.glb",
+     "tris": 632,
+     "size": [
+      1.6,
+      3.4,
+      0.12
+     ],
+     "parts": [],
+     "note": "中間是暗紅錦緞"
+    },
+    "wall_crew": {
+     "zh": "員工層鋼牆",
+     "file": "interiors/walls/wall_crew.glb",
+     "tris": 234,
+     "size": [
+      1.6,
+      3.4,
+      0.14
+     ],
+     "parts": [],
+     "note": "白漆鋼板，深藍踢腳，有扶手管"
+    },
+    "wall_tile": {
+     "zh": "白磁磚牆",
+     "file": "interiors/walls/wall_tile.glb",
+     "tris": 92,
+     "size": [
+      1.6,
+      3.4,
+      0.04
+     ],
+     "parts": [],
+     "note": "廚房、洗衣房、浴室用"
+    },
+    "wall_deck": {
+     "zh": "船殼外牆",
+     "file": "interiors/walls/wall_deck.glb",
+     "tris": 182,
+     "size": [
+      1.6,
+      3.4,
+      0.11
+     ],
+     "parts": [],
+     "note": "頂樓甲板用，白漆鋼板有鉚釘"
+    },
+    "shop_window_jewels": {
+     "zh": "珠寶店面櫥窗",
+     "file": "interiors/walls/shop_window_jewels.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_bar": {
+     "zh": "酒吧店面櫥窗",
+     "file": "interiors/walls/shop_window_bar.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_clothes": {
+     "zh": "服飾店面櫥窗",
+     "file": "interiors/walls/shop_window_clothes.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    },
+    "shop_window_perfume": {
+     "zh": "香水店面櫥窗",
+     "file": "interiors/walls/shop_window_perfume.glb",
+     "tris": 1718,
+     "size": [
+      1.63,
+      3.4,
+      0.32
+     ],
+     "parts": [],
+     "note": "櫥窗會發光"
+    }
+   }
+  },
+  "interiors/structure": {
+   "zh": "船艙・結構",
+   "items": {
+    "gallery_edge": {
+     "zh": "迴廊邊",
+     "file": "interiors/structure/gallery_edge.glb",
+     "tris": 948,
+     "size": [
+      1.6,
+      1.7,
+      0.24
+     ],
+     "parts": [],
+     "note": "黃銅欄杆加大理石樓板邊，地板面在 y=0，樓板厚 0.6 m 往下"
+    },
+    "skylight": {
+     "zh": "彩繪玻璃天窗",
+     "file": "interiors/structure/skylight.glb",
+     "tris": 512,
+     "size": [
+      8.3,
+      1.37,
+      4.9
+     ],
+     "parts": [],
+     "note": "長 4.8 m、寬 8 m 一段，拱形，會發光；邊緣在 y=0"
+    },
+    "pipe_rack": {
+     "zh": "天花板管線",
+     "file": "interiors/structure/pipe_rack.glb",
+     "tris": 1126,
+     "size": [
+      1.6,
+      0.23,
+      2.7
+     ],
+     "parts": [],
+     "note": "員工層，1.6 m 一段沿 x 接；頂在 y=0"
+    },
+    "grand_stair": {
+     "zh": "大樓梯",
+     "file": "interiors/structure/grand_stair.glb",
+     "tris": 5748,
+     "size": [
+      5.28,
+      5.04,
+      6.56
+     ],
+     "parts": [],
+     "note": "寬 4.8 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
+    },
+    "service_stair": {
+     "zh": "員工樓梯",
+     "file": "interiors/structure/service_stair.glb",
+     "tris": 2312,
+     "size": [
+      1.56,
+      4.97,
+      6.43
+     ],
+     "parts": [],
+     "note": "寬 1.6 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
+    },
+    "column": {
+     "zh": "大理石圓柱",
+     "file": "interiors/structure/column.glb",
+     "tris": 408,
+     "size": [
+      0.58,
+      3.4,
+      0.58
+     ],
+     "parts": [],
+     "note": "高 3.4 m"
+    }
+   }
+  },
+  "interiors/deck": {
+   "zh": "船艙・頂樓設備",
+   "items": {
+    "swimming_pool": {
+     "zh": "泳池",
+     "file": "interiors/deck/swimming_pool.glb",
+     "tris": 456,
+     "size": [
+      11.12,
+      1.37,
+      11.12
+     ],
+     "parts": [],
+     "note": "11.2 x 11.2 m，池邊高 0.5 m，水會發光"
+    },
+    "hot_tub": {
+     "zh": "按摩池",
+     "file": "interiors/deck/hot_tub.glb",
+     "tris": 504,
+     "size": [
+      3.04,
+      0.7,
+      3.42
+     ],
+     "parts": [],
+     "note": "直徑 3 m，池邊高 0.7 m"
+    },
+    "funnel": {
+     "zh": "煙囪",
+     "file": "interiors/deck/funnel.glb",
+     "tris": 1712,
+     "size": [
+      6.0,
+      13.8,
+      10.14
+     ],
+     "parts": [],
+     "note": "奶油色加黃銅環，橢圓，高 13 m"
+    },
+    "water_slide": {
+     "zh": "螺旋滑水道",
+     "file": "interiors/deck/water_slide.glb",
+     "tris": 4292,
+     "size": [
+      6.23,
+      10.13,
+      6.23
+     ],
+     "parts": [],
+     "note": "高 9 m，佔地直徑約 6 m"
+    },
+    "helipad": {
+     "zh": "停機坪標線",
+     "file": "interiors/deck/helipad.glb",
+     "tris": 676,
+     "size": [
+      9.1,
+      0.14,
+      9.12
+     ],
+     "parts": [],
+     "note": "直徑 9 m，平貼地面"
+    }
+   }
+  },
+  "characters": {
+   "zh": "人物",
+   "items": {
+    "guest_1": {
+     "zh": "乘客：酒紅絨布外套的老先生",
+     "file": "characters/guest_1.glb",
+     "tris": 7448,
+     "size": [
+      0.71,
+      1.75,
+      0.36
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_1_zombie": {
+     "zh": "乘客：酒紅絨布外套的老先生（殭屍）",
+     "file": "characters/guest_1_zombie.glb",
+     "tris": 7448,
+     "size": [
+      0.71,
+      1.75,
+      0.36
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_2": {
+     "zh": "乘客：綠緞晚禮服的小姐",
+     "file": "characters/guest_2.glb",
+     "tris": 7907,
+     "size": [
+      0.59,
+      1.72,
+      0.43
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_2_zombie": {
+     "zh": "乘客：綠緞晚禮服的小姐（殭屍）",
+     "file": "characters/guest_2_zombie.glb",
+     "tris": 7907,
+     "size": [
+      0.59,
+      1.72,
+      0.43
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_3": {
+     "zh": "乘客：黑燕尾服、小鬍子的紳士",
+     "file": "characters/guest_3.glb",
+     "tris": 7448,
+     "size": [
+      0.71,
+      1.83,
+      0.36
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_3_zombie": {
+     "zh": "乘客：黑燕尾服、小鬍子的紳士（殭屍）",
+     "file": "characters/guest_3_zombie.glb",
+     "tris": 7448,
+     "size": [
+      0.71,
+      1.83,
+      0.36
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_4": {
+     "zh": "乘客：深藍蕾絲長裙的老太太",
+     "file": "characters/guest_4.glb",
+     "tris": 7908,
+     "size": [
+      0.56,
+      1.66,
+      0.45
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_4_zombie": {
+     "zh": "乘客：深藍蕾絲長裙的老太太（殭屍）",
+     "file": "characters/guest_4_zombie.glb",
+     "tris": 7908,
+     "size": [
+      0.56,
+      1.66,
+      0.45
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_5": {
+     "zh": "乘客：白外套的年輕人",
+     "file": "characters/guest_5.glb",
+     "tris": 7447,
+     "size": [
+      0.69,
+      1.79,
+      0.34
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_5_zombie": {
+     "zh": "乘客：白外套的年輕人（殭屍）",
+     "file": "characters/guest_5_zombie.glb",
+     "tris": 7447,
+     "size": [
+      0.69,
+      1.79,
+      0.34
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_6": {
+     "zh": "乘客：紫色長裙的紅髮女士",
+     "file": "characters/guest_6.glb",
+     "tris": 7908,
+     "size": [
+      0.6,
+      1.7,
+      0.42
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_6_zombie": {
+     "zh": "乘客：紫色長裙的紅髮女士（殭屍）",
+     "file": "characters/guest_6_zombie.glb",
+     "tris": 7908,
+     "size": [
+      0.6,
+      1.7,
+      0.42
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "crew_man": {
+     "zh": "男船員",
+     "file": "characters/crew_man.glb",
+     "tris": 8032,
+     "size": [
+      0.66,
+      1.79,
+      0.34
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "crew_man_zombie": {
+     "zh": "男船員（殭屍）",
+     "file": "characters/crew_man_zombie.glb",
+     "tris": 8032,
+     "size": [
+      0.66,
+      1.79,
+      0.34
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "crew_woman": {
+     "zh": "女船員",
+     "file": "characters/crew_woman.glb",
+     "tris": 8811,
+     "size": [
+      0.59,
+      1.71,
+      0.32
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "crew_woman_zombie": {
+     "zh": "女船員（殭屍）",
+     "file": "characters/crew_woman_zombie.glb",
+     "tris": 8811,
+     "size": [
+      0.59,
+      1.71,
+      0.32
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "hands_human": {
+     "zh": "第一人稱的手（活人，右手）",
+     "file": "characters/hands_human.glb",
+     "tris": 3856,
+     "size": [
+      0.16,
+      0.13,
+      0.55
+     ],
+     "parts": [],
+     "note": "原點在手腕，手指朝 -z；左手左右翻轉就好"
+    },
+    "hands_zombie": {
+     "zh": "第一人稱的手（殭屍，右手）",
+     "file": "characters/hands_zombie.glb",
+     "tris": 3856,
+     "size": [
+      0.16,
+      0.13,
+      0.53
+     ],
+     "parts": [],
+     "note": "同 hands_human"
+    },
+    "people_clips": {
+     "zh": "人物動作",
+     "file": "characters/people_clips.glb",
+     "tris": 0,
+     "size": [
+      0,
+      0,
+      0
+     ],
+     "parts": [],
+     "note": "只有動作：Idle、Walk、Run、Fear、ZIdle、ZWalk、ZBite、Turn（倒地變殭屍再爬起來，2.6 秒）"
+    }
+   }
+  }
+ }
+}

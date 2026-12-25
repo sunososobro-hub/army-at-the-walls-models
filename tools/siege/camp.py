@@ -1,4 +1,5 @@
 """Camp and roof shapes: tent, war drum, millstone, gable roof, hip roof. Sizes and origins must stay as games/army-at-the-walls/README.md says.
+<<<<<<< HEAD
 The game gives tent, drum and millstone ONE colour until it loads mods/tex/<name>.webp (painted by camp_tex.py); so relief is also in shape and normals.
 TEXCOORD_0: tent, war_drum, millstone point into their own picture (v = 0 top row, flipY = false); the roofs lay a tile sheet that repeats 3 x 3
 (the game's own, or mods/tex/roof_tile.webp). COLOR_0 (roofs only): age, moss and dirt, multiplied with the tile sheet; linear, as in all files here.
@@ -8,6 +9,18 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
+=======
+The game gives tent, drum and millstone ONE colour until it loads lowpoly/tex/<name>.webp (painted by camp_tex.py); so relief is also in shape and normals.
+TEXCOORD_0: tent, war_drum, millstone point into their own picture (v = 0 top row, flipY = false); the roofs lay a tile sheet that repeats 3 x 3
+(the game's own, or lowpoly/tex/roof_tile.webp). COLOR_0 (roofs only): age, moss and dirt, multiplied with the tile sheet; linear, as in all files here.
+  python3 tools/siege/camp.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
+import json, math, os, random, struct, sys
+import where
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from glbkit import Mesh
+OUT = None
+>>>>>>> origin/main
 DARK = (0, -1, 0)      # a normal that faces the ground gets almost no light: openings and gaps
 lerp = lambda a, b, t: tuple(x + (y - x) * t for x, y in zip(a, b))
 px = lambda x, y: (x / 1024, y / 1024)
@@ -184,4 +197,8 @@ def roof_hip():
     return m
 
 if __name__ == '__main__':
+<<<<<<< HEAD
     for n in sys.argv[1:] or ['tent', 'war_drum', 'millstone', 'roof_gable', 'roof_hip']: globals()[n]().save(os.path.join(OUT, n + '.glb'), n)
+=======
+    for n in sys.argv[1:] or ['tent', 'war_drum', 'millstone', 'roof_gable', 'roof_hip']: globals()[n]().save(where.put(n, OUT), n)
+>>>>>>> origin/main

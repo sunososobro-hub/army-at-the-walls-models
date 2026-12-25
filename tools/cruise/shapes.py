@@ -1,7 +1,14 @@
+<<<<<<< HEAD
 """The 26 cruise-ship furniture and fitting models. python3 tools/cruise/shapes.py [name ...]   (reference sheets: docs in the README of styles/modern-realistic)"""
 import os, sys, json, time, numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from kit import *
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'styles', 'modern-realistic'); S = {}
+=======
+"""The 26 cruise-ship furniture and fitting models. python3 tools/cruise/shapes.py [name ...]   (reference sheets: docs in the README of styles/modern/realistic)"""
+import os, sys, json, time, numpy as np
+sys.path.insert(0, os.path.dirname(__file__)); from kit import *
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'styles', 'modern', 'realistic'); S = {}
+>>>>>>> origin/main
 def shape(cat, zh, note='', **kw):
     def d(f): S[f.__name__] = (cat, zh, note, f, kw); return f
     return d

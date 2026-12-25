@@ -1,12 +1,13 @@
 """The fallen (corpse_<pose>_t<team>, 15 files): the realistic soldier laid down limp, skirt draped by a small cloth solver, cut to at most 700 triangles.
-Source: styles/three-kingdoms-realistic/army_armor.glb and army_cloth.glb (MakeHuman CC0 body, own gear). Needs numpy, scipy, opencv, bpy.
+Source: styles/three-kingdoms/realistic/characters/army_armor.glb and army_cloth.glb (MakeHuman CC0 body, own gear). Needs numpy, scipy, opencv, bpy.
 python3 tools/siege/corpses.py [out folder] [pose ...]     Frame: body along y (feet at 0), ground is the lowest z, as the game expects (A373C)."""
 import json, os, struct, sys
+import where
 import numpy as np, cv2
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); SRC = os.path.join(ROOT, 'styles/three-kingdoms-realistic/')
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); SRC = os.path.join(ROOT, 'styles/three-kingdoms/realistic/characters/')
 ROBE = ['#4d678c', '#8a3a2c', '#cdbf9c']                       # Wei, Shu (same as the living, build_army.py); civilians: undyed hemp
 GAME_BOX = {0: ((-.322, 0, -.143), (.332, 1.778, .233)), 1: ((-.165, .02, -.311), (.426, 1.778, .354)), 2: ((-.503, .01, -.188), (.456, 1.778, .144)),
             3: ((-.444, 0, -.199), (.356, 2.013, .38)), 4: ((-.356, 0, -.199), (.444, 2.013, .38))} # outer boxes of the shapes the game draws itself
@@ -231,8 +232,8 @@ def poses(m):
     for k in (1, -1): yield dict(g=-.15, wind=(0, 0, 0), pose=crawl(k))
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'games/army-at-the-walls/mods'); want = [int(a) for a in sys.argv[2:]] or range(5); os.makedirs(out, exist_ok=True); men = [Man(False), Man(True)]
+    out = sys.argv[1] if len(sys.argv) > 1 else None; want = [int(a) for a in sys.argv[2:]] or range(5); men = [Man(False), Man(True)]
     for t in range(3):
         for i, k in enumerate(poses(men[t == 2])):
             if i not in want: continue
-            M = fallen(men[t == 2], t, **k); s = fit(M, GAME_BOX[i]); n = save(f'{out}/corpse_{i}_t{t}.glb', f'corpse_{i}_t{t}', M); print(f'corpse_{i}_t{t}: {n} triangles, stretched {s.round(3)}', flush=True)
+            M = fallen(men[t == 2], t, **k); s = fit(M, GAME_BOX[i]); n = save(where.put(f'corpse_{i}_t{t}', out), f'corpse_{i}_t{t}', M); print(f'corpse_{i}_t{t}: {n} triangles, stretched {s.round(3)}', flush=True)

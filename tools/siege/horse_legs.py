@@ -3,6 +3,10 @@ Same rules as horse_leg.glb (horse.py): origin = the pivot the game swings (y .8
 Front: straight column, flat square knee, bone behind it. Back: gaskin runs backwards, hock with its point and the big tendon, upright cannon under the buttock.
 Needs what horse.py needs."""
 import os
+<<<<<<< HEAD
+=======
+import where
+>>>>>>> origin/main
 import numpy as np
 from horse import *
 
@@ -54,7 +58,11 @@ def colour(f, v, n, knee, inner):
 
 def make(name, f, lo, hi, knee, tris=985):
     v, t, n = carve(f, lo, hi, .003, tris); M = Parts(); M.add(v, n, colour(f, v, n, knee, 0), t); V = v
+<<<<<<< HEAD
     M.save(os.path.join(OUT, name + '.glb'), name, (V.min(0), V.max(0)), lambda V: np.stack([.56 + (V[:, 2] + .21) * 1.05, .68 + (V[:, 1] + .8) / .9 * .118], -1))
+=======
+    M.save(where.put(name, OUT), name, (V.min(0), V.max(0)), lambda V: np.stack([.56 + (V[:, 2] + .21) * 1.05, .68 + (V[:, 1] + .8) / .9 * .118], -1))
+>>>>>>> origin/main
 
 if __name__ == '__main__':
     make('horse_leg_front', front, (-.075, -.81, -.09), (.075, .11, .12), -.36)

@@ -1,5 +1,9 @@
 """Last step: mend normals and shrink pictures, then add our items to index.json of the shelf (others' items stay).
+<<<<<<< HEAD
   python3 tools/offroad/pack.py <out folder> <work folder with info_*.json> <shelf folder, e.g. styles/modern-realistic>"""
+=======
+  python3 tools/offroad/pack.py <out folder> <work folder with info_*.json> <shelf folder, e.g. styles/modern/realistic>"""
+>>>>>>> origin/main
 import cv2, glob, json, numpy as np, os, re, struct, sys
 OUT, W, SHELF = sys.argv[1:4]
 ZH = dict(vehicles=('交通工具', dict(offroad_body='越野車車身', offroad_wheel='越野車輪子', offroad_roof_rack='車頂架', offroad_cockpit='越野車駕駛艙', pickup_body='雙排座皮卡車身')),

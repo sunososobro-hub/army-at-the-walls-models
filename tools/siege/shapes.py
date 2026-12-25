@@ -1,11 +1,20 @@
 """The siege game's tree. (tent, war drum, millstone and the two roofs moved to camp.py.) The game stretches it, so sizes and origin must stay as
 games/army-at-the-walls/README.md says.
+<<<<<<< HEAD
   python3 tools/siege/shapes.py      rebuilds games/army-at-the-walls/mods/tree.glb"""
+=======
+  python3 tools/siege/shapes.py      rebuilds styles/three-kingdoms/lowpoly/nature/tree.glb"""
+>>>>>>> origin/main
 import math, os, random, sys
+import where
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
+<<<<<<< HEAD
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
+=======
+OUT = None
+>>>>>>> origin/main
 
 def tree():
     """broadleaf: a trunk and one lumpy crown, fuller low down, ragged outline. Radius 1, height 1. 1400 of these stand on the plain, so it stays small."""
@@ -35,4 +44,8 @@ def _ico():
     n = math.sqrt(1 + t * t); return [tuple(c / n for c in v) for v in V], F
 
 if __name__ == '__main__':
+<<<<<<< HEAD
     for n in sys.argv[1:] or ['tree']: globals()[n]().save(os.path.join(OUT, n + '.glb'), n)
+=======
+    for n in sys.argv[1:] or ['tree']: globals()[n]().save(where.put(n, OUT), n)
+>>>>>>> origin/main

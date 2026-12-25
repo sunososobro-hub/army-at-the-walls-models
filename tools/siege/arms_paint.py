@@ -1,5 +1,9 @@
 """Paint for the first-person arms (used by arms.py): skin, worn cloth and leather, worked out per texel from the shape itself. All of it is made here, no outside pictures.
+<<<<<<< HEAD
 The game only shows vertex colours today, so arms.py also samples these pictures down to COLOR_0; `mods/tex/<name>.webp` is the full picture for when the game takes a map
+=======
+The game only shows vertex colours today, so arms.py also samples these pictures down to COLOR_0; `lowpoly/tex/<name>.webp` is the full picture for when the game takes a map
+>>>>>>> origin/main
 (then: map alone, no vertex colours, flipY off)."""
 import os
 import numpy as np

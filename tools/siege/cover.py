@@ -1,15 +1,23 @@
 """Ditch bridge (deck, rail) and the two arrow covers (mantlet = big hand shield, screen = hide curtain on the bridge front).
 Origins, facing and outer sizes must stay: the deck top people walk on is y <= .175, the enemy side of both covers is -z.
 TEXCOORD_0 of deck, rail and screen points into the game's 2 x 2 atlas (ART.tex): wood = 10 upright planks with the grain along v, hide, iron; TEXCOORD_1
+<<<<<<< HEAD
 points into mods/tex/bridge_kit.webp (same use: multiplied by the vertex colours). `mantlet`: TEXCOORD_0 points into mods/tex/mantlet.webp; until the
 game loads that picture it draws the shield in ONE colour, so stains and holes are also in the normals. cover_tex.py paints both pictures.
 Shapes of the covers are a reconstruction (推測).
   python3 tools/siege/cover.py [name ...]      rebuilds games/army-at-the-walls/mods/<name>.glb"""
+=======
+points into lowpoly/tex/bridge_kit.webp (same use: multiplied by the vertex colours). `mantlet`: TEXCOORD_0 points into lowpoly/tex/mantlet.webp; until the
+game loads that picture it draws the shield in ONE colour, so stains and holes are also in the normals. cover_tex.py paints both pictures.
+Shapes of the covers are a reconstruction (推測).
+  python3 tools/siege/cover.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
+>>>>>>> origin/main
 import json, math, os, random, struct, sys
+import where
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
+OUT = None
 DOWN = (0, -1, 0)                                           # normal that gets almost no light: gaps and cracks
 WOOD, WOOD_D, WORN, IRON, ROPE = (.170, .108, .062), (.085, .052, .030), (.235, .165, .100), (.060, .055, .052), (.300, .220, .120)
 LOESS = (.330, .245, .150)
@@ -285,4 +293,4 @@ def screen():
     return m
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ['bridge_deck_23', 'bridge_rail_23', 'mantlet', 'screen']: globals()[n]().save(os.path.join(OUT, n + '.glb'), n)
+    for n in sys.argv[1:] or ['bridge_deck_23', 'bridge_rail_23', 'mantlet', 'screen']: globals()[n]().save(where.put(n, OUT), n)
