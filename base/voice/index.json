@@ -52,5 +52,77 @@
    "what_do_you_want": "你想幹嘛",
    "let_me_go": "求你放過我"
   }
+ },
+ "archer_young": {
+  "name": "年輕弩手",
+  "lines": {
+   "loose": "放箭",
+   "shoot_ladder_men": "射扛梯子的",
+   "light_it_burn_ladder": "點火，燒梯子",
+   "fire_arrows_at_ladder": "火箭，射梯子"
+  }
+ },
+ "archer_old": {
+  "name": "老弩手，沙啞",
+  "lines": {
+   "loose": "放箭",
+   "shoot_ladder_men": "射扛梯子的",
+   "light_it_burn_ladder": "點火，燒梯子",
+   "fire_arrows_at_ladder": "火箭，射梯子"
+  }
+ },
+ "wallman_strong": {
+  "name": "壯漢，出力",
+  "lines": {
+   "hook_ladder": "鉤住梯子",
+   "push_it_over": "推，推倒它",
+   "drop_stones": "石頭，砸下去",
+   "pour_water": "水，澆下去"
+  }
+ },
+ "wallman_young": {
+  "name": "年輕士兵",
+  "lines": {
+   "hook_ladder": "鉤住梯子",
+   "push_it_over": "推，推倒它",
+   "drop_stones": "石頭，砸下去",
+   "pour_water": "水，澆下去"
+  }
+ },
+ "lookout_young": {
+  "name": "年輕士兵，驚急",
+  "lines": {
+   "ladder_coming": "梯子過來了",
+   "ladder_up": "梯上來了",
+   "someone_climbing": "有人爬上來了",
+   "enemy_on_wall": "賊上城了，頂住"
+  }
+ },
+ "lookout_old": {
+  "name": "老兵，低沉",
+  "lines": {
+   "ladder_coming": "梯子過來了",
+   "ladder_up": "梯上來了",
+   "someone_climbing": "有人爬上來了",
+   "enemy_on_wall": "賊上城了，頂住"
+  }
+ },
+ "soldier_cheer": {
+  "name": "士兵，興奮",
+  "lines": {
+   "its_burning": "燒起來了",
+   "ladder_down": "梯子倒了",
+   "bridge_broken": "橋斷了",
+   "got_him": "射中了"
+  }
+ },
+ "squad_leader": {
+  "name": "伍長，有威嚴",
+  "lines": {
+   "heads_down": "低頭，別探頭",
+   "bring_arrows": "箭，拿箭來",
+   "fill_that_gap": "補上那個垛口",
+   "stand_firm": "站穩了"
+  }
  }
 }
