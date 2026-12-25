@@ -1,5 +1,5 @@
 {
-  "set": {"r": 45, "vol": 0.9, "max": 8, "calm": 0.12, "war": 0.2, "arrows": 2.2, "climb": 4.5, "manCd": 4, "fileCd": 1.6, "steadyK": 0.3, "foeK": 0.5, "leadK": 0.35, "duck": 0.35, "duckS": 1.8, "pitchLo": 0.93, "pitchHi": 1.08},
+  "set": {"r": 45, "vol": 0.9, "max": 8, "calm": 0.12, "war": 0.06, "arrows": 2.2, "climb": 4.5, "manCd": 4, "fileCd": 8, "steadyK": 0.3, "foeK": 0.5, "leadK": 0.35, "duck": 0.35, "duckS": 1.8, "pitchLo": 0.93, "pitchHi": 1.08},
   "lead": {
     "man_captain": ["base/voice/man_captain/hold_on.mp3", "base/voice/man_captain/watch_out.mp3"]
   },
@@ -7,9 +7,6 @@
     "man_young": ["base/voice/man_young/help.mp3", "base/voice/man_young/dont_want_to_die.mp3"],
     "man_old": ["base/voice/man_old/hide.mp3"],
     "man_threatened": ["base/voice/man_threatened/let_me_go.mp3"]
-  },
-  "steady": {
-    "man_old": ["base/voice/man_old/they_are_here.mp3"]
   },
   "fight": {
     "man_young": ["base/voice/man_young/stay_back.mp3", "base/voice/man_young/help.mp3"],
