@@ -1,4 +1,4 @@
-"""Air duct, cargo crates, luggage pile and roll cage (+ light copy) of the crew deck (#184).
+"""Air duct, cargo crates and luggage pile of the crew deck, and the bare roll cage (#184).
 python3 tools/cruise/service.py [name ...]
 Same origin, outer size, node names, pivots and material names as the first set in hides.py / ship.py.
 A material may be written `Name|r,g,b`: the same material, painted with vertex colour (planks of different age, stencils, stickers), so it costs no extra draw call."""
@@ -251,8 +251,7 @@ def carton(m, x, y, z, w, h, d, a=0, ink=True, tape=True):
             I = 'Cardboard|.22,.16,.14'; f = d / 2 + .002
             for q in (0, 1): X = w / 2 - .06 - q * .05; flat(m, I, [(X - .006, .05), (X + .006, .05), (X + .006, .085), (X - .006, .085)], f); flat(m, I, [(X - .018, .085), (X + .018, .085), (X, .112)], f)
             for yy, l in ((.10, .17), (.075, .12), (.05, .15)): flat(m, I, [(-w / 2 + .05, yy), (-w / 2 + .05 + l, yy), (-w / 2 + .05 + l, yy + .012), (-w / 2 + .05, yy + .012)], f)
-@shape(mid=True)
-def roll_cage(m, lite):
+def roll_cage_frame(m, lite):
     G = 'Steel|.88,.90,.92'; X, Z = .58, .38; seg = 5 if lite else 8; ws = 3 if lite else 4; wire = lambda a, b, r, up=(1, 0, 0): rod(m, G, [a, b], r, ws, (0, 0), up=up, turn=pi / 4)
     # base: channel frame, chequered floor, four castors, two with a brake
     hoop(m, G, 0, 0, 1.16, .76, [(-.03, .182), (.02, .182), (.02, .19), (.014, .194), (.014, .212), (.02, .216), (.02, .224), (-.02, .224)]); bx(m, 'Steel|.62,.64,.66', 0, .205, 0, 1.13, .03, .73, 'xXzZ')
@@ -277,9 +276,8 @@ def roll_cage(m, lite):
     rod(m, G, [(-X, 1.74, -Z), (X, 1.74, -Z)], .011, seg - 2, (0, 0), up=(0, 1, 0)); rod(m, G, [(-X, .34, -Z), (X, .34, -Z)], .009, seg - 2, (0, 0), up=(0, 1, 0))
     for y in lin(.34, 1.74, 6)[1:-1]: wire((-X, y, -Z), (X, y, -Z), .0055, (0, 1, 0))
     for x in lin(-X, X, 10 if lite else 13)[1:-1]: wire((x, .34, -Z + .008), (x, 1.74, -Z + .008), .0042)
-    # what it carries, on a wooden floor board
+    # wooden floor board; what it carries, the strap and the sheets are in backstage.py (#282)
     bx(m, 'Trunk', 0, .226, 0, 1.10, .012, .70, 'y')
-    carton(m, -.27, .232, -.05, .50, .328, .55, 0); carton(m, -.255, .56, -.05, .53, .33, .50, 2, tape=not lite); carton(m, .30, .232, 0, .48, .278, .60, 0)
     with m.part('gate', (-X, 0, Z)):
         z = Z; a, b = -X + .022, X - .024; y0, y1 = .352, 1.735
         for p, q, u in (((a, y0, z), (b, y0, z), (0, 1, 0)), ((a, y1, z), (b, y1, z), (0, 1, 0)), ((a, y0, z), (a, y1, z), (1, 0, 0)), ((b, y0, z), (b, y1, z), (1, 0, 0))): rod(m, G, [p, q], .0085, seg - 2, (0, 0), up=u)
@@ -289,15 +287,6 @@ def roll_cage(m, lite):
         bx(m, 'Steel|.6,.62,.64', X - .012, 1.06, z + .012, .075, .05, .010); rod(m, 'Steel|.6,.62,.64', [(X - .035, 1.06, z + .017), (X - .035, 1.06, z + .036), (X - .035, .985, z + .040)], .0065, 4 if lite else 6, (1, 1))
         frame(m, 'Steel|.95,.97,1', -.02, 1.32, z + .004, .22, .13, [(0, 0), (0, .005), (.004, .006)], 'Steel|.80,.83,.80')
         for yy, l, hh in ((1.345, .16, .018), (1.315, .11, .010), (1.29, .14, .010)): flat(m, 'Steel|.10,.14,.20', [(-.10, yy), (-.10 + l, yy), (-.10 + l, yy + hh), (-.10, yy + hh)], z + .0125)
-    with m.part('sheets', (0, 0, 0)):                                                                                                 # linen thrown over the boxes: high on the left, sliding down to the right, hem hanging over the edges
-        e = .022 * lite; nx, nz = (17, 13) if lite else (23, 17); u, v = np.meshgrid(lin(-1, 1, nx), lin(-1, 1, nz)); x = u * .53; z = v * .345 - .012; r = np.random.default_rng(8)
-        far = lambda x0, x1, z0, z1: np.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(z0 - z, z - z1), 0)); wave = sn(x * 23 + z * 27)
-        heap = lambda cx, cz, a, sx, sz: a * np.exp(-(((x - cx) / sx) ** 2 + ((z - cz) / sz) ** 2) ** 1.4)
-        left = .915 + heap(-.27, -.04, .20, .23, .24) - 2.7 * far(-.60, .045 + e, -.31 - e, .235 + e) * (1 + .22 * wave); right = .545 + heap(.30, 0, .25, .22, .27) - 2.7 * far(-1, .50, -.29 - e, .29 + e) * (1 + .2 * wave)
-        y = np.maximum(left, right); dip = np.zeros_like(y)
-        for i in range(8): ph = r.random() * 6; f = 6 + 8 * r.random(); w = r.random() * pi; dip += .011 * (1 - np.abs(sn((x * cs(w) + z * sn(w)) * f + ph))) ** 2
-        y = np.maximum(y + dip, .40); edge = np.maximum(np.abs(v) - .82, 0) / .18; z = z + .014 * wave * edge * np.sign(v)
-        m.grid('Linen', np.dstack([x, y, z])[::-1], ang=80)
 
 if __name__ == '__main__':
     idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8'))
