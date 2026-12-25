@@ -8,7 +8,7 @@
     "carved_dragon_slab": {
      "zh": "御路石",
      "file": "temple/carved_dragon_slab.glb",
-     "tris": 12,
+     "tris": 1222,
      "size": [
       1.6,
       1.05,
@@ -41,7 +41,7 @@
     "incense_burner": {
      "zh": "天公爐",
      "file": "temple/incense_burner.glb",
-     "tris": 3500,
+     "tris": 4466,
      "size": [
       3.6,
       2.23,
@@ -52,7 +52,7 @@
     "jinlu_furnace": {
      "zh": "金爐",
      "file": "temple/jinlu_furnace.glb",
-     "tris": 4016,
+     "tris": 5718,
      "size": [
       4.53,
       7.82,
