@@ -139,12 +139,12 @@ def limb(path, rows, cols, z=(0, 0, 1)):
         if k + 1 < len(d) and f > .75: w = d[k] * (2.5 - 2 * f) + d[k + 1] * (2 * f - 1.5)
         w = unit(w); u = np.array(z, float); u = unit(u - (u @ w) * w + 1e-6); v = np.cross(w, u); O.append(o); P.append(o + r * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v))
     return np.array(P), np.array(O)
-def plates(P, out, C, seed, edge=(.82, 1.14), side=.08, vary=.07):
+def plates(P, out, C, seed, edge=(.75, 1.18), side=.11, vary=.09):
     """a row of plates out of two rings: every quad has its own four corners, dark where it goes under the row above, light at the free edge, so plates read as plates (kept soft: the game shows vertex colours with more contrast than a viewer does) with no extra triangle"""
     n = P.shape[1]; q = np.random.default_rng(seed).uniform(1 - vary, 1 + vary, n); V, F, K = [], [], []; i = np.arange(n); j = (i + 1) % n
     V = np.stack([P[0][i], P[0][j], P[1][i], P[1][j]], 1).reshape(-1, 3); f = np.stack([i * 4, i * 4 + 2, i * 4 + 3, i * 4, i * 4 + 3, i * 4 + 1], 1).reshape(-1, 3)
     c = np.outer(q, [edge[0] * (1 - side), edge[0] * (1 + side), edge[1] * (1 - side), edge[1] * (1 + side)]).reshape(-1)[:, None] * C
-    t = tube(P, np.ones((2, 3)), out); N = t['N'].reshape(2, n, 3); N = np.stack([N[0][i], N[0][j], N[1][i], N[1][j]], 1); m = unit3(N.mean(1))[:, None]; N = unit3(N * .35 + m * .65).reshape(-1, 3)
+    t = tube(P, np.ones((2, 3)), out); N = t['N'].reshape(2, n, 3); w = unit(out[1] - out[0]); N = unit3(N - (N @ w)[..., None] * w * .75); N = np.stack([N[0][i], N[0][j], N[1][i], N[1][j]], 1); m = unit3(N.mean(1))[:, None]; N = unit3(N * .5 + m * .5).reshape(-1, 3)
     fn = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]]); f = f if (fn * N[f[:, 0]]).sum() > 0 else f[:, ::-1]; return dict(V=V, F=f, N=N, C=c)
 def cap(R, tip, up, C):
     """close a ring with a fan"""
