@@ -11,7 +11,8 @@
 | `textures/ground/cliff_rock_1024_*` | layered rock wall, lay it from the side on steep ground; one tile = about 3 m | ambientCG Rock023, CC0 |
 | `textures/ground/loess_{scrub,yard,bank}_c.jpg` | dry loess, 1K, one tile = 3 m: with dead grass and stones; trodden street; dug bank with layers | owner's own AI-generated images (made for Army at the Walls); CC0 |
 | `textures/ground/loess_{stony,fine}_{c,n,r}.jpg` | loess with stones, and fine loess, 1K, one tile = 3 m; the `_n` and `_r` maps were worked out from the colour image | same |
-| `textures/ground/{red_soil,hill_grass,river_mud}_1024_{c,n}.webp` | Taiwan hill country, 1K: red laterite, coarse hill grass, wet river mud; one tile = about 3 m | owner's own AI-generated images (made for Bagua Hill 1895); the `_n` maps were worked out from the colour image; CC0 |
+| `textures/ground/{red_soil,hill_grass,river_mud}_1024_{c,n}.webp` | Taiwan hill country, 1K: red laterite, coarse hill grass, wet river mud; one tile = about 3 m | owner's own AI-generated images (made for Bagua Hill 1895); large light and dark patches are evened out so the tiling does not show from far away; the `_n` maps were worked out from the colour image; CC0 |
+| `textures/surface/gunstock_wood_512_c.webp` | dark oiled gunstock wood, colour only | same |
 | `textures/surface/{rammed_earth,bamboo_poles,indigo_cloth}_1024_{c,n}.webp` | rammed earth wall, one tile = about 3 m; bamboo poles side by side; indigo-dyed homespun | same |
 | `textures/surface/wood_planks_c.jpg`, `foliage_c.jpg` | dark old planks (one tile = 2 m); dense leaves for tree crowns, 1K | same |
 | `textures/surface/concrete_*` | concrete | ambientCG Concrete048, CC0 |

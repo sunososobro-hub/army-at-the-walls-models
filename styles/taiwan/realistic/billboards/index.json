@@ -1,5 +1,5 @@
 {
- "about": "Cut-out plant pictures with transparent background, up to 512 px, colour only. thorny_bamboo_spray = one leafy branch, put many on a stem; hill_plant = whole plants standing on the ground. height = rough size in metres.",
+ "about": "Cut-out plant pictures with transparent background, up to 512 px, colour only. thorny_bamboo_spray = one leafy branch, put many on a stem; hill_plant = whole plants standing on the ground. height = rough size in metres. The two *_sheet pictures hold all six of a kind in 3 columns x 2 rows, for drawing thousands with one texture.",
  "items": {
   "thorny_bamboo_spray_1": {
    "zh": "刺竹枝葉 1",
@@ -59,6 +59,16 @@
   "hill_plant_6": {
    "zh": "山坡植物 6",
    "color": "hill_plant_6_c.webp",
+   "height": 0.8
+  },
+  "thorny_bamboo_sheet": {
+   "zh": "刺竹枝葉 六合一",
+   "color": "thorny_bamboo_sheet_c.webp",
+   "height": 1.8
+  },
+  "hill_plant_sheet": {
+   "zh": "山坡植物 六合一",
+   "color": "hill_plant_sheet_c.webp",
    "height": 0.8
   }
  }
