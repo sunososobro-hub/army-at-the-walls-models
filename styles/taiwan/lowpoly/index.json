@@ -603,9 +603,9 @@
     "lantern_festival": {
      "zh": "節慶燈籠",
      "file": "lighting/lantern_festival.glb",
-     "tris": 2350,
+     "tris": 3430,
      "size": [
-      0.4,
+      0.41,
       0.89,
       0.39
      ],
@@ -615,9 +615,9 @@
     "lantern_riverside": {
      "zh": "河畔燈籠",
      "file": "lighting/lantern_riverside.glb",
-     "tris": 1952,
+     "tris": 2536,
      "size": [
-      0.32,
+      0.31,
       0.9,
       0.31
      ],
@@ -627,7 +627,7 @@
     "lantern_round": {
      "zh": "圓燈籠",
      "file": "lighting/lantern_round.glb",
-     "tris": 1728,
+     "tris": 3280,
      "size": [
       0.41,
       0.58,
@@ -639,7 +639,7 @@
     "lantern_shop": {
      "zh": "店面燈籠",
      "file": "lighting/lantern_shop.glb",
-     "tris": 1312,
+     "tris": 2070,
      "size": [
       0.33,
       0.49,
@@ -651,7 +651,7 @@
     "lantern_street": {
      "zh": "老街燈籠",
      "file": "lighting/lantern_street.glb",
-     "tris": 1312,
+     "tris": 2012,
      "size": [
       0.33,
       0.49,
@@ -663,11 +663,11 @@
     "lantern_temple": {
      "zh": "廟燈籠",
      "file": "lighting/lantern_temple.glb",
-     "tris": 1992,
+     "tris": 3016,
      "size": [
       0.58,
       1.34,
-      0.55
+      0.56
      ],
      "mid": "lighting/lantern_temple_mid.glb",
      "far": "lighting/lantern_temple_far.glb"
@@ -901,7 +901,7 @@
     "maitreya": {
      "zh": "彌勒佛",
      "file": "figures/maitreya.glb",
-     "tris": 2456,
+     "tris": 3675,
      "size": [
       1.53,
       2.05,
@@ -911,7 +911,7 @@
     "moai": {
      "zh": "摩艾",
      "file": "figures/moai.glb",
-     "tris": 1434,
+     "tris": 1815,
      "size": [
       1.33,
       2.64,
@@ -1362,7 +1362,7 @@
     "hydrant": {
      "zh": "消防栓",
      "file": "street/hydrant.glb",
-     "tris": 304,
+     "tris": 449,
      "size": [
       0.4,
       0.96,
@@ -1372,27 +1372,27 @@
     "bus_stop": {
      "zh": "公車亭",
      "file": "street/bus_stop.glb",
-     "tris": 344,
+     "tris": 501,
      "size": [
-      3.97,
-      3.02,
-      1.5
+      3.96,
+      3.01,
+      1.51
      ]
     },
     "ad_pillar": {
      "zh": "廣告柱",
      "file": "street/ad_pillar.glb",
-     "tris": 368,
+     "tris": 531,
      "size": [
-      1.56,
+      1.53,
       4.16,
-      1.56
+      1.53
      ]
     },
     "bench_park": {
      "zh": "公園長椅",
      "file": "street/bench_park.glb",
-     "tris": 180,
+     "tris": 244,
      "size": [
       1.6,
       0.93,
@@ -1412,11 +1412,11 @@
     "ring_sculpture": {
      "zh": "鋼環雕塑",
      "file": "street/ring_sculpture.glb",
-     "tris": 1020,
+     "tris": 1530,
      "size": [
-      4.68,
-      5.46,
-      3.25
+      4.69,
+      5.48,
+      3.23
      ]
     },
     "shrub_cluster": {

@@ -1,5 +1,5 @@
 """Carved low-poly statues: a signed distance shape -> fine mesh -> few triangles, most of them where `weight` is high. Used by maitreya.py and moai.py.
-pip install numba scikit-image pymeshlab"""
+pip install numba scikit-image pymeshlab   (plus apt install libopengl0, without it pymeshlab has no simplify filter)"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arhats import *
