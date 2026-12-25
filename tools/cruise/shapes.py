@@ -111,7 +111,7 @@ def garment(m, x, y, z, mat, kind, seed, L):
         if not kind: m.torus('Gold', x + .015, y - .06 - sl, z + s * .22, .038, .006, 12, 5, 'y')
     if kind: g = G[-1]; m.grid('Linen', [np.stack([x + (p[:, 0] - x) * 1.1, p[:, 1] + d, z + (p[:, 2] - z) * 1.05], 1) for p, d in ((g, -.035), (g, .03))], True, ang=75)
     m.tube('Steel', [(x, y - .035, z - .17), (x, y + .03, z), (x, y - .035, z + .17)], .005, 6); m.tube('Steel', [(x, y + .03, z)] + [(x, y + .07 + .022 * sn(t), z + .022 * cs(t)) for t in lin(-1.2, 3.2, 9)], .003, 5)
-# costume_rack is made by leisure.py
+# costume_rack is made by showcase.py
 # wardrobe_clothes is made by closet.py
 # prop_trunk is made by hiding.py
 # stage_flat is made by parlour.py
