@@ -829,17 +829,17 @@
     "maitreya": {
      "zh": "彌勒佛",
      "file": "figures/maitreya.glb",
-     "tris": 1720,
+     "tris": 2456,
      "size": [
-      1.59,
-      2.07,
+      1.53,
+      2.05,
       1.03
      ]
     },
     "moai": {
      "zh": "摩艾",
      "file": "figures/moai.glb",
-     "tris": 1222,
+     "tris": 1434,
      "size": [
       1.33,
       2.64,
