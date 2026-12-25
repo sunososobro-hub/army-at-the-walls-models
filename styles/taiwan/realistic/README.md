@@ -20,3 +20,5 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 - `weapons/mountain_gun`: small wheeled gun for the distance, one piece
 - 外形是照參考圖做的推測，不是某一型的考據復原；要拿來當史料用，先自己查證
 - `billboards/`: see its `index.json`. Pictures are the owner's own AI-generated images, cut out; CC0
+- `crowd/`: riflemen for drawing two hundred at once. `rifle_soldiers.json` lists the clips (idle, walk, run, aim, fire, reload, duck, fall…) and where each array starts; `rifle_soldiers_mesh.json` is the mesh plus baked bone matrices as base64. Built from `army_cloth.glb` and `army_clips.glb` with our own rifle motions. `rifle_hand_mesh.json` is the first-person left hand
+- 八卦山之役正在用這裡的 `weapons/`、`crowd/`、兩張 `*_sheet`：檔名、零件名（`root` `turn` `slide` `tube` `bolt` `lever`）、原點、方向不要改

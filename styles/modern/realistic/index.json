@@ -479,8 +479,8 @@
      "zh": "車用無線電",
      "file": "props/radio_mobile.glb",
      "mid": "props/radio_mobile_mid.glb",
-     "tris": 3124,
-     "tris_mid": 780,
+     "tris": 3424,
+     "tris_mid": 1138,
      "size": [
       0.29,
       0.06,
@@ -659,9 +659,9 @@
     "offroad_cockpit": {
      "zh": "越野車駕駛艙",
      "file": "vehicles/offroad_cockpit.glb",
-     "tris": 10004,
+     "tris": 14902,
      "size": [
-      1.51,
+      1.49,
       1.02,
       1.19
      ],
