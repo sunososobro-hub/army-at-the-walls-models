@@ -165,10 +165,7 @@ def bar_counter(m):
     for x in (.1, .25): m.lathe('Glass', [(.03, 0), (.036, .1)], 10, x, 1.11, .1)
 @shape('furniture', '酒櫃', '高 2.4 m，靠牆，會發光')
 def bar_shelf(m): m.box('Mahogany', 0, .5, 0, W, 1.0, .5, .01); [m.panel('Mahogany', x, .5, .255, .7, .8, .02, .05) for x in (-.38, .38)]; pic(m, 'Window1', -.72, 1.05, .72, 2.4, -.05); [m.box('Mahogany', x, 1.72, .0, .08, 1.45, .36, .01) for x in (-.76, .76)]; m.box('Mahogany', 0, 2.48, .02, W + .04, .14, .44, .03); m.box('GreenMarble', 0, 1.02, .01, W, .04, .54, .01); m.box('Brass', 0, 2.4, .19, W - .1, .02, .02, .004)
-@shape('furniture', '玻璃展示櫃', '寬 1.3 m')
-def display_case(m):
-    m.box('Mahogany', 0, .38, 0, 1.3, .7, .66, .01); [m.panel('Mahogany', x, .4, .335, .56, .5, .02, .04) for x in (-.31, .31)]; m.box('Velvet', 0, .745, 0, 1.22, .03, .58, .01); [m.box('Brass', x, .9, z, .02, .32, .02, .003) for x in (-.62, .62) for z in (-.3, .3)]; [m.box('Brass', 0, 1.06, z, 1.26, .02, .02, .003) for z in (-.3, .3)]; m.box('Glass', 0, .905, 0, 1.23, .3, .59, .002)
-    for i, x in enumerate((-.42, -.14, .14, .42)): m.lathe('Velvet', [(0, 0), (.06, 0), (.045, .1), (.02, .13), (0, .13)], 10, x, .76, 0); m.torus('Brass', x, .84, .03, .045, .005, 14, 4)
+# display_case is made by leisure.py
 @shape('furniture', '書櫃', '高 2.5 m')
 def bookcase(m):
     m.box('Mahogany', 0, 1.25, -.22, W - .06, 2.4, .03); [m.box('Mahogany', x, 1.25, 0, .05, 2.5, .48, .008) for x in (-.77, .77)]; m.box('Mahogany', 0, 2.5, .02, W + .04, .1, .54, .03); m.box('Mahogany', 0, .08, 0, W, .16, .5, .01); r = np.random.default_rng(4)

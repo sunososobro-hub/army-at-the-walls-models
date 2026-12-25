@@ -10,7 +10,7 @@ ZH = {'recruit': '新兵', 'veteran': '老兵', 'farmer': '農夫', 'woman': '�
       'hair_bun': '腦後低髻', 'hair_loose': '披頭散髮', 'hair_topknot': '頭頂髮髻', 'helmet_cloth': '紅布幘', 'helmet_iron': '鐵盔紅纓', 'helmet_leather': '皮盔',
       'sword': '刀', 'shield': '盾', 'rig': '共用骨架', 'wei_spear': '魏長矛兵', 'wei_sword': '魏刀盾兵', 'hero_xbow': '魏弩手（精細）', 'army_armor': '兩軍共用鐵甲兵', 'army_cloth': '兩軍共用布衣兵',
       'civ_farmer': '農夫', 'civ_woman': '婦人', 'civ_elder': '老翁', 'civ_grandmother': '老婦',
-      'athlete_slim': '瘦', 'athlete_normal': '一般', 'athlete_power': '壯', 'athlete_heavy': '重量級', 'ground': '地面', 'surface': '表面', 'skin': '皮膚'}
+      'athlete_slim': '瘦', 'athlete_normal': '一般', 'athlete_power': '壯', 'athlete_heavy': '重量級', 'ground': '地面', 'surface': '表面', 'paving': '鋪面', 'skin': '皮膚'}
 ZH.update({'arrow': '箭', 'arrow_near': '箭（近看）', 'bridge_deck_23': '橋板', 'bridge_rail_23': '橋欄', 'fp_forearm': '前臂', 'fp_hand': '手', 'horse_body': '馬身', 'horse_leg': '馬腿', 'ladder': '梯子',
            'ladder_cart': '雲梯車', 'mantlet': '櫓（大盾）', 'millstone': '石磨', 'ram_beam': '撞木', 'ram_near': '衝車', 'roof_gable': '兩坡屋頂', 'roof_hip': '四坡屋頂', 'screen': '木幔', 'tent': '帳篷', 'tree': '樹', 'war_drum': '戰鼓', 'wheel_55': '車輪', 'crossbow': '弩'})
 TEAM, HOLD = ['魏', '蜀', '百姓'], ['弩', '弓', '矛', '石', '刀盾', '空手']
