@@ -4,10 +4,19 @@ every cloth here is one surface cut into two nodes along shared points, so no co
 import json, os, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *; import ship
 from shapes import ROOT
-from leisure import Lite, bx, face, mitre
+from leisure import bx, face, mitre
 sn, cs, pi, lin = np.sin, np.cos, np.pi, np.linspace; X = (1, 0, 0)
 
 # ---------- helpers
+class Lite(Model):
+    """the light copy (_mid): same parts and materials, about half the sides on every round thing and fewer rows of cloth"""
+    lite = True; few = staticmethod(lambda n: max(4, n // 2))
+    def lathe(s, mat, prof, seg=24, *a, **k): super().lathe(mat, prof, s.few(seg), *a, **k)
+    def tube(s, mat, pts, r, seg=8, closed=False): super().tube(mat, pts, r, s.few(seg), closed)
+    def box(s, mat, x, y, z, w, h, d, ch=0, grain=None): bx(s, mat, x - w / 2, y - h / 2, z - d / 2, x + w / 2, y + h / 2, z + d / 2)
+    def cyl(s, mat, x, y, z, r, h, seg=16, axis='y', ch=0): s.lathe(mat, [(0, -h / 2), (r, -h / 2), (r, h / 2), (0, h / 2)], seg, x, y, z, {'y': None, 'x': rot('z', -90), 'z': rot('x', 90)}[axis])
+    def ball(s, mat, x, y, z, r, seg=14, sy=1): s.lathe(mat, [(0, -r), (r * .8, -r * .6), (r * .8, r * .6), (0, r)], seg, x, y, z, ang=80)
+Model.lite = False
 def path(P, n):
     """n + 1 points at equal steps along a polyline, with the outward normal (the line runs counter-clockwise seen from above) and the arc length"""
     P = np.asarray(P, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; s = lin(0, d[-1], n + 1) if np.isscalar(n) else np.asarray(n, float); Q = np.stack([np.interp(s, d, P[:, i]) for i in (0, 1)], 1)
