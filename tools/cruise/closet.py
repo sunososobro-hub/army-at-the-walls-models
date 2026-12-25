@@ -16,7 +16,7 @@ class Closet(Svc):
                 if b == 'Linen': c = np.where(pale, .40 * c / np.maximum(hi, 1e-6) + .60 * c, c)
                 if b == 'Tile': c = np.where(pale, .25 + .75 * c, A([.24, .035, .04]))                                    # a wall has corners only: one dark corner must not stain all of it
                 L.append(c)
-        s.rgb = L; return out
+        s.rgb = finish(out, L); return out
 
 # ---------- shower stall
 def fall(m, path, y0, y1, n, k, rows, amp, seed, tie=None, lite=0):
@@ -32,7 +32,7 @@ def fall(m, path, y0, y1, n, k, rows, amp, seed, tie=None, lite=0):
     b0, b1, b2, b3 = y0 + .075, y0 + .165, y0 + .19, y0 + .205
     g(f'Linen|.95,.91,.82', [y0, b0]); g(f'Linen|{WINE}', [b0, b1]); 
     if not lite: g('Linen|.95,.91,.82', [b1, b2]); g(f'Linen|{WINE}', [b2, b3])
-    g('Linen|.95,.91,.82', list(lin(b1 if lite else b3, y1 - .05, rows))); g('Canvas', [y1 - .05, y1])
+    g('Linen|.95,.91,.82', (sorted([b1, .55, .80, tie - .10, tie, tie + .10, 1.40, y1 - .05]) if lite and tie else list(lin(b1 if lite else b3, y1 - .05, rows)))); g('Canvas', [y1 - .05, y1])
 def bottle(m, x, y, z, r, h, col, seg=8):
     m.lathe(f'Cream|{col}', [(r * .9, 0), (r, .006), (r, h * .62), (r * .45, h * .78), (r * .42, h * .84)], seg, x, y, z, ang=45); m.lathe('Brass', [(r * .55, h * .80), (r * .5, h), (0, h)], seg, x, y, z, ang=40)
     a = lin(-.2, 1.5, 4 if seg > 5 else 3); m.grid('Linen|1,.95,.80', [[(x + (r + .0012) * sn(t), y + q, z + (r + .0012) * cs(t)) for t in a] for q in (h * .18, h * .5)], ang=80)
@@ -101,7 +101,7 @@ def shower_stall(m, lite=0):
     m.grid('Linen|.97,.95,.92', [[(p[0], p[1], p[2] - .012) for p in tw(y - L, 1)], tw(y - L, 1)], ang=30)
     # curtains
     with m.part('curtain', (0, 2.08, h - .05)):
-        k = 4 if lite else 6; y1 = 2.052; fall(m, [(-h + .085, h - .05), (.125, h - .05)], .172, y1, 9, k, 3 if lite else 5, .030, 1, lite=lite)
+        k = 6 if lite else 8; y1 = 2.052; fall(m, [(-h + .085, h - .05), (.125, h - .05)], .172, y1, 9, k, 3 if lite else 5, .030, 1, lite=lite)
         fall(m, [(h - .052, .33), (h - .052, -.12)], .172, y1, 5, k, 4 if lite else 8, .026, 4, tie=1.06, lite=lite)
         a = np.arange(10 if lite else 16) / (10 if lite else 16) * 2 * pi; zc = .105; loft(m, f'Linen|{WINE}', [[(h - .052 + rx * cs(b), y_, zc + rz * sn(b)) for b in a] for rx, rz, y_ in ((.034, .100, 1.035), (.040, .108, 1.050), (.040, .108, 1.075), (.034, .100, 1.090))], (0, 0), ang=60)
         for i in range(10): ring(m, -h + .105 + i * .0665, 2.068, h - .05, 'x', lite)
@@ -145,10 +145,10 @@ def hanger(m, y=0):
     rod(m, 'Steel', [(0, -.035, 0), (0, .016, 0)] + [(.021 * cs(t) - .0, .043 + .024 * sn(t), 0) for t in lin(-1.45, 3.3, 7)], .0032, 3, (0, 1), up=(0, 0, 1))
 def suit(m, c, L, seed, full, long=False, gold=False):
     """jacket over a shirt with its trousers below, or (long) a belted double-breasted overcoat"""
-    n = 20 if full else 14; M_ = f'Costume{c}'; D_ = f'{M_}|.72,.72,.72'; jl = L if long else .72; k = .05
+    n = 24 if full else 20; M_ = f'Costume{c}'; D_ = f'{M_}|.72,.72,.72'; jl = L if long else .72; k = .05
     rows = [(-.048, .195, .010, .048, 0), (-.062, .205, .032, .050, 0), (-.13, .205, .046, .040, 0), (-.28, .195, .047, .012, .03), (-.44, .172 if not long else .160, .042, 0, .05), (-.52, .180 if not long else .172, .044, 0, .06)] + ([(-.70, .205, .048, 0, .10), (-.92, .222, .050, 0, .16), (-jl, .236, .052, 0, .20)] if long else [(-.62, .195, .046, 0, .08), (-jl, .202, .047, 0, .10)])
     R = body(m, M_, rows, n, 5, seed); hanger(m)
-    for s in (-1, 1): sleeve(m, M_, s, -.105, .60, .050, .038, 9 if full else 7, 8 if full else 7, seed + s, (D_ if not gold else f'{M_}|.7,.7,.7', 'Linen'), btn='Brass')
+    for s in (-1, 1): sleeve(m, M_, s, -.105, .60, .050, .038, 11 if full else 9, 9 if full else 8, seed + s, (D_ if not gold else f'{M_}|.7,.7,.7', 'Linen'), btn='Brass')
     # shirt, tie, lapels, collar
     v = -.40 if not long else -.30; patch(m, 'Linen', R, [[(-.006, v), (.006, v)], [(-.030, -.28), (.030, -.28)], [(-.052, -.13), (0, -.13), (.052, -.13)][::2], [(-.056, -.075), (.056, -.075)], [(-.048, -.055), (.048, -.055)]], .009)
     if not long: patch(m, 'Costume0|.8,.6,.6' if c != 0 else 'Costume2', R, [[(-.004, v + .02), (.004, v + .02)], [(-.020, v * .7), (.020, v * .7)], [(-.013, -.13), (.013, -.13)], [(-.010, -.105), (.010, -.105)]], .014); patch(m, 'Costume0|.8,.6,.6' if c != 0 else 'Costume2', R, [[(-.012, -.112), (.012, -.112)], [(-.018, -.084), (.018, -.084)]], .019)
@@ -168,7 +168,7 @@ def suit(m, c, L, seed, full, long=False, gold=False):
         for s in (-1, 1):                                                                         # trousers
             W_ = [(-jl + .06, .085, .036), (-(jl + L) / 2, .082, .034), (-L + .01, .080, .033), (-L, .078, .031)]; a = np.arange(10) / 10 * 2 * pi; m.grid(D_, [np.stack([s * .090 + w * np.sign(cs(a)) * abs(cs(a)) ** .9, np.full(10, y), -.004 + d * sn(a) * (1 + .3 * (abs(sn(a)) > .9))], 1)[::-1] for y, w, d in W_[::-1]], True, ang=55)
 def gown(m, c, L, seed, full):
-    n = 36 if full else 24; f = 9 if full else 7; M_ = f'Costume{c}'; hi = f'{M_}|1,1,1'; w = -.40
+    n = 45 if full else 35; f = 9 if full else 7; M_ = f'Costume{c}'; hi = f'{M_}|1,1,1'; w = -.40
     top = [(-.050, .165, .010, .040, 0), (-.064, .180, .030, .042, 0), (-.13, .178, .046, .030, 0), (-.22, .172, .052, .008, .02), (-.33, .138, .044, 0, .04), (w, .120, .038, 0, .05)]; ys = lin(w, -L, 7 if full else 5)[1:]; V_ = (ys - w) / (-L - w)
     R = body(m, hi, top + [(y, .125 + .150 * v ** .75, .040 + .022 * v, 0, .10 + .22 * v) for y, v in zip(ys, V_)], n, f, seed); hanger(m)
     G = lambda i, k, dy=0: (R[i] * [k, 1, k] + [0, dy, 0])[::-1]
@@ -184,7 +184,7 @@ def gown(m, c, L, seed, full):
         loft(m, s_, [[(s * a, w + b * k, zf + d * k2) for b, d in ((-1, 0), (0, .5), (1, 0), (0, -.3))] for a, k, k2 in ((.004, .010, .012), (.034, .024, .022), (.058, .020, .012))], (0, 1), ang=70); m.grid(s_, [[(s * .012 + s * .05 * v - .013, w - .20 * v, surf(R, s * .03, w - .20 * v, .012)), (s * .012 + s * .05 * v + .013, w - .20 * v, surf(R, s * .03, w - .20 * v, .014))] for v in (1, .5, 0)], ang=70)
     # puffed sleeves with a lace edge
     for s in (-1, 1):
-        a = np.arange(12) / 12 * 2 * pi; Q = [(.158, -.058, .005), (.172, -.062, .030), (.196, -.080, .052), (.215, -.115, .062), (.228, -.165, .062), (.225, -.205, .046), (.225, -.215, .040)]
+        a = np.arange(16) / 16 * 2 * pi; Q = [(.158, -.058, .005), (.172, -.062, .030), (.196, -.080, .052), (.215, -.115, .062), (.228, -.165, .062), (.225, -.205, .046), (.225, -.215, .040)]
         P = [np.stack([s * (x + rr * cs(a) * .62), y + rr * -cs(a) * .35 * (i < 4), rr * sn(a) * (1 + .07 * sn(a * 6 + i))], 1)[::s] for i, (x, y, rr) in enumerate(Q)]; m.grid(hi, P[::-1] if s < 0 else P[::-1], True, ang=80, flip=True); e = P[-1]; c0 = e.mean(0); m.grid('Linen|1,.97,.90', [c0 + (e - c0) * 1.35 + [0, -.045, 0], c0 + (e - c0) * 1.02], True, ang=80, flip=True)
 def case(m, x, y, z, s=1, col='1,.92,.85'):
     """leather suitcase lying flat: the handle side faces the door"""
