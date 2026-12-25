@@ -21,7 +21,7 @@ An ageing luxury liner: mahogany, brass, red velvet, cream paint. `index.json` l
 - Textures are shared in `tex/`, not embedded: keep the folder layout. Soft shadows are baked into vertex colours (`COLOR_0`).
 - All geometry and textures are made by code: `tools/cruise/textures.py` and `tools/cruise/shapes.py` (`pip install bpy opencv-python-headless`). Change a shape there and run `python3 tools/cruise/shapes.py <name>`.
 - Reference sheets: `docs/refs/cruise/`.
-- People in `characters/`: 8 passengers and crew, each with a `_zombie` on the same body, first person hands, and `people_clips.glb` with every motion. Made by `tools/cruise/people.py` (needs the MakeHuman data, see its top); 15-bone rig shared with the `civ_*` villagers.
+- People in `characters/`: 8 passengers and crew, each with a `_zombie` on the same body, first person hands, and `people_clips.glb` with every motion. Made by `tools/cruise/people.py` (needs the MakeHuman data, see its top); 15-bone rig shared with the `civ_*` villagers. The two crew members then get their uniform from `tools/cruise/crew.py`: running `people.py` for them brings the old torn shirt back.
 
 CC0 1.0, original work: designed with the owner's own AI-generated reference images.
 
@@ -31,7 +31,7 @@ CC0 1.0, original work: designed with the owner's own AI-generated reference ima
 
 - Wall pieces (`interiors/walls/`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
 - `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/cruise/lod.mjs`.
-- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`.
+- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`. The two planters (`planter_tree`, `round_planter`): `python3 tools/cruise/planters.py`.
 
 All original, CC0. Layout follows how large liners are arranged in general; no real ship, name or logo is copied.
 
@@ -64,6 +64,6 @@ CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pick
 - `apparitions/drowned_1` to `drowned_9`: nine different people, men and women, standing still, faces turned into a spiral. Turn the picture of material `SpiralFace` (centre 0.5, 0.5) to make the face move; share it with the emissive map. Meant for murky water, 3.5 m or more away. Feet at y = 0.
 - `characters/driver_man`: a man seated with his hands out to a wheel, same 24 bones as `athletes/`. Turn bone `head`. In `vehicles/pickup_body` he sits at (0.40, 0.02, 0.13).
 - `props/rescue_rope`: hangs down, origin at the top of its `loop`.
-- All made by `tools/drowned/build.mjs`: change a line in `PEOPLE` and run it again.
+- All made by `tools/drowned/build.mjs`: change a line in `PEOPLE` and run it again. The driver's clothes, boots, cap and hair come from `tools/drowned/driver.py`: run it after, on the file `build.mjs` made.
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.

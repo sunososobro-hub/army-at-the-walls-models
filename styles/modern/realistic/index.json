@@ -19,11 +19,11 @@
     "planter_tree": {
      "zh": "木箱盆樹",
      "file": "nature/planter_tree.glb",
-     "tris": 950,
+     "tris": 1344,
      "size": [
-      1.39,
-      2.04,
-      1.08
+      1.37,
+      2.1,
+      1.07
      ],
      "parts": [],
      "note": "柚木花箱加修剪過的小樹，高約 2 m"
@@ -31,11 +31,11 @@
     "round_planter": {
      "zh": "圓形花台",
      "file": "nature/round_planter.glb",
-     "tris": 798,
+     "tris": 1172,
      "size": [
-      1.76,
-      1.95,
-      1.72
+      1.78,
+      1.97,
+      1.67
      ],
      "parts": [],
      "note": "中央大街用，直徑 1.5 m，外圈能坐"
@@ -1662,7 +1662,7 @@
     "crew_man": {
      "zh": "男船員",
      "file": "characters/crew_man.glb",
-     "tris": 8032,
+     "tris": 8088,
      "size": [
       0.66,
       1.79,
@@ -1674,7 +1674,7 @@
     "crew_man_zombie": {
      "zh": "男船員（殭屍）",
      "file": "characters/crew_man_zombie.glb",
-     "tris": 8032,
+     "tris": 8088,
      "size": [
       0.66,
       1.79,
@@ -1686,7 +1686,7 @@
     "crew_woman": {
      "zh": "女船員",
      "file": "characters/crew_woman.glb",
-     "tris": 8811,
+     "tris": 8493,
      "size": [
       0.59,
       1.71,
@@ -1698,7 +1698,7 @@
     "crew_woman_zombie": {
      "zh": "女船員（殭屍）",
      "file": "characters/crew_woman_zombie.glb",
-     "tris": 8811,
+     "tris": 8493,
      "size": [
       0.59,
       1.71,
@@ -1746,11 +1746,11 @@
     "driver_man": {
      "zh": "坐著開車的男人",
      "file": "characters/driver_man.glb",
-     "tris": 29800,
+     "tris": 44375,
      "size": [
       0.87,
-      1.11,
-      0.94
+      1.16,
+      0.98
      ],
      "parts": [
       "head"

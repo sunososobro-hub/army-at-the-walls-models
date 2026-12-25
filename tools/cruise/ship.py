@@ -184,14 +184,7 @@ def towel_cart(m):
 def dropped_luggage(m):
     for x, z, a, t, w, h, d in ((-.25, 0, 20, 0, .62, .42, .2), (.38, .12, -35, 90, .55, .38, .19)):
         with m.at(x, (h if t == 0 else d) / 2, z, rot('y', a) @ rot('x', t)): m.box('Trunk', 0, 0, 0, w, h, d, .025); [m.box('Dark', q * w * .3, 0, 0, .035, h + .008, d + .008, .004) for q in (-1, 1)]; m.tube('Dark', [(-.08, h / 2, 0), (-.06, h / 2 + .04, 0), (.06, h / 2 + .04, 0), (.08, h / 2, 0)], .012, 6); [m.box('Brass', q * w * .3, h / 2 - .06, d / 2 + .004, .03, .04, .012, .003) for q in (-1, 1)]
-@shape('nature', '木箱盆樹', '柚木花箱加修剪過的小樹，高約 2 m')
-def planter_tree(m):
-    m.box('Teak', 0, .32, 0, 1.3, .62, 1.0, .015); m.box('Teak', 0, .64, 0, 1.38, .05, 1.08, .012); m.box('Dark', 0, .645, 0, 1.2, .06, .9); m.tube('Wood', [(0, .6, 0), (.03, .95, .02), (0, 1.3, 0)], .035, 7); r = np.random.default_rng(7)
-    def bush(c, R, n, s):
-        for _ in range(n): v = r.normal(size=3); v /= np.linalg.norm(v); p = np.array(c) + v * R * (.65 + .4 * r.random()); u = np.cross(v, r.normal(size=3)); u /= np.linalg.norm(u); w = np.cross(v, u); m.quads('Leaf', [[p - u * s - w * s, p + u * s - w * s, p + u * s + w * s + v * s, p - u * s + w * s + v * s]], [[(0, 0), (.4, 0), (.4, .4), (0, .4)]], 80)
-    bush((0, 1.6, 0), .42, 190, .075); bush((-.4, .74, .2), .2, 45, .07); bush((.42, .72, -.15), .2, 45, .07); m.ball('Leaf', 0, 1.6, 0, .34, 12); m.ball('Leaf', -.4, .72, .2, .16, 8); m.ball('Leaf', .42, .72, -.15, .16, 8)
-@shape('nature', '圓形花台', '中央大街用，直徑 1.5 m，外圈能坐')
-def round_planter(m): m.lathe('GreenMarble', [(0, 0), (.7, 0), (.7, .12), (.62, .16), (.62, .4), (0, .4)], 24); m.lathe('Mahogany', [(.45, .4), (.74, .4), (.76, .43), (.74, .47), (.45, .47)], 24); m.lathe('Brass', [(.45, .4), (.45, .75), (.48, .78), (.42, .78), (.42, .6), (0, .6)], 24); r = np.random.default_rng(3); [m.grid('Leaf', [[(R * cs(a) - w * sn(a), .6 + 1.7 * t * (1 - .45 * t * k), R * sn(a) + w * cs(a)) for w in (-.09 * sn(pi * min(1, t + .12)), .09 * sn(pi * min(1, t + .12)))] for t in lin(0, 1, 6) for R in [k * .75 * t ** 1.4 + .06]], ang=80) for i in range(22) for a, k in [(i * 2.4, .45 + r.random() * .8)]]
+# planter_tree and round_planter are made by planters.py
 # ---------- top deck
 @shape('interiors', '泳池', '11.2 x 11.2 m，池邊高 0.5 m，水會發光', reach=1.)
 def swimming_pool(m):
