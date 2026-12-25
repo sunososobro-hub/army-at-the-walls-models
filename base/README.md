@@ -23,6 +23,7 @@
 | `sfx/charge_loop.mp3` | crowd shouting while charging, 7.7 s, loops without a gap | sound taken from the owner's own AI-generated (Gemini) video; CC0 |
 | `sfx/battle_start.mp3` | an army starting its attack, 8 s | same |
 | `sfx/`: `war_drum`, `gong`, `crossbow_volley`, `fire_arrows_hit_wood`, `ram_hits_gate`, `millstone_drop`, `sword_on_shield`, `army_run_steps` | single battle sounds, 1.1 to 1.5 s each, one event per file | same |
+| `voice/<speaker>/<line>.mp3` | 24 short shouts and lines in Mandarin, 6 speakers, mono, 0.4 to 1.4 s, one line per file, no music or background; no era in the words, so any game can use them. Who says what: `voice/index.json` | sound taken from the owner's own AI-generated (Google Flow) videos; CC0 |
 | `tools/pack_to_glb.py` | converts cloudball's packed bodies to `.glb` | this repo |
 
 File endings: `_c` colour (sRGB), `_n` normal map (OpenGL, +Y), `_orm` R = occlusion, G = roughness, B = metalness. `_r` roughness alone, grey. `_h` height 0..1 (1024 only): when two grounds blend, let the higher one show first, so stones stand out of the mud instead of fading.

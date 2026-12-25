@@ -37,7 +37,7 @@
   - `tex/ladder.webp`、`tex/ladder_n.webp`：這兩個共用的顏色圖和法線圖（1024，自製，畫法在 `tools/siege/ladders_paint.py`）：舊木、踩亮的橫檔、麻繩、鏽鐵、斷面。要等遊戲接上才看得到：UV 換成第二套、`map` 換成這張、頂點色和染色照舊相乘、`flipY=false`、`wrapS` 重複、`normalScale=(1,-1)`。
   - `bridge_deck_23`、`bridge_rail_23`、`mantlet`、`screen`：壕橋的橋面、欄杆，櫓，橋頭木幔，由 `tools/siege/cover.py` 產生；敵側是 -z，橋面最高 0.175。櫓和木幔的形制屬推測。
   - `tex/bridge_kit.webp`（橋面、欄杆、木幔）、`tex/mantlet.webp`（櫓）：完整貼圖（1024，自製，木紋取自庫裡的 `wood_planks_c.jpg`，畫法在 `tools/siege/cover_tex.py`），遊戲接了才看得到，都是 `flipY=false`。`bridge_kit` 用第二組 UV（`TEXCOORD_1`）、照舊乘頂點色；`mantlet` 用 `TEXCOORD_0`、只用 `map`，材質顏色給白、不開頂點色。
-- `hero_xbow.glb`（在 `styles/three-kingdoms/realistic/characters/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
+- `hero_xbow.glb`（在 `styles/three-kingdoms/realistic/characters/`）：近看用的魏弩手，甲、頭盔、腰帶、衣服由 `tools/siege/crossbowman.py` 產生，貼圖跟 `army_armor` 共用 `tex/army_kit_*.jpg`；臉和手用 `tex/hero_skin_*.jpg`，`tex/hero_{base,normal,orm}.jpg` 只剩弩那一塊。身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
 - 兵的臉（`mh/` 的 `army_armor`、`army_cloth`、`wei_spear`、`wei_sword`）：由 `tools/siege/faces.py` 產生。四檔共用 `tex/army_face_base.jpg`、`tex/army_face_normal.jpg`（一張圖四種皮膚：年輕、曬黑鬍渣、刀疤、老兵）和 `tex/army_beard.png`。六個頭型照舊由遊戲挑；第 i 個頭型該用哪一格寫在 `scene.extras.faceCells[i]`＝要加到臉部 UV 的 `[du, dv]`（只加 u < `headUV[0]` 且 v < `headUV[1]` 的頂點，手和眼睛不動），`vet[i]` 是老兵。遊戲沒接時全部用第 1 格。
 - 百姓四人（`mh/` 的 `civ_farmer`、`civ_elder`、`civ_woman`、`civ_grandmother`）：由 `tools/siege/civs.py` 產生。四檔共用 `tex/civ_face_*.jpg`（一張圖四張臉）和 `tex/civ_cloth_*.jpg`（粗布、補丁、髒污）；布是淺灰，衣色在頂點色，遊戲再乘每人的衣色。老翁的白鬍子用 `tex/civ_beard_old.png`，已照遊戲的提亮倍數調好。頭和身體改自 MakeHuman（CC0），衣服和貼圖自製；衣式、頭巾、補丁屬推測。
 
@@ -69,15 +69,30 @@
 | `battle_start` | 擂鼓開戰那一刻 | 有 |
 | `parley_a`、`parley_b`、`parley_c` | 勸降三段喊話：靳詳、郝昭、郝昭「箭不識」 | 有 |
 | `hit_cry` | 附近有人中箭或中刀倒下 | 還沒有 |
-| `wall_climb` | 蜀兵登上城頭 | 還沒有 |
-| `gate_break` | 南門被撞破 | 還沒有 |
-| `retreat` | 蜀軍鳴金退兵 | 還沒有 |
+| `wall_climb` | 蜀兵登上城頭 | 有（刀盾） |
+| `gate_break` | 南門被撞破 | 有（撞門） |
+| `retreat` | 蜀軍鳴金退兵 | 有（鳴金） |
 | `ladder_fall` | 雲梯倒下 | 還沒有 |
+| `war_drum` | 連擂四下以上的戰鼓 | 有 |
+| `ram_hit` | 衝車每撞一下城門 | 有（撞門） |
+| `stone_drop` | 石磨從城頭砸下 | 有 |
+| `volley` | 附近幾張弩同時放 | 有 |
+| `fire_hit` | 火箭落在附近 | 有 |
+
+`war_drum` 以下五個要遊戲程式更新到 PMSND（#473）之後才會響，更早的版本會略過。
 
 - 勸降三段的長度要跟原本一樣（5.07、10.06、10.06 秒，差 0.1 秒內），不然不會用新檔：兩人連線靠這個長度對時間。
 - 上面沒有的用途名也可以加，給台詞用。
 - 前五個載不到會用遊戲自帶的；其他的就安靜。
 - 來源：現有 5 個都是 owner 用 Gemini 生影片抽出的聲音，CC0。
+
+## 背景喊聲（`chatter.json`，A570）
+
+附近的兵照自己的狀況隨機喊，會疊在一起，沒有字幕。遊戲更新到 A570 之後才讀得懂。
+
+- 狀況：`lead` 伍長、`scared` 發抖或同伍動搖、`steady` 平常、`fight` 肉搏、`run` 潰逃、`foe` 蜀兵。每種底下照嗓子分組：`"嗓子名": ["base/voice/…/x.mp3", …]`，要寫完整路徑。同一個兵固定同一副嗓子，所以同一個人的聲音在各種狀況要用同一個嗓子名。
+- `set`：`calm`、`war`、`arrows`、`climb` 是每秒平均幾句（平常、開打、再加箭雨、再加有人登城）；`max` 同時最多幾個；`vol` 音量；`r` 聽得到的距離（公尺）；`manCd`、`fileCd` 同一人、同一句至少隔幾秒；`steadyK`、`foeK`、`leadK` 這種人開口的比重；`duck` 重要的話出聲時壓到幾成。
+- 最多 64 個檔。
 
 ## 台詞（`lines.json`，A535）
 
