@@ -14,7 +14,7 @@ def save(K, name):
     def put(a, t, tgt, **k):
         nonlocal blob; d = a.tobytes(); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), 'target': tgt}); blob += d + b'\0' * (-len(d) % 4)
         acc.append({'bufferView': len(views) - 1, 'componentType': 5123 if a.dtype == np.uint16 else 5126, 'count': a.size if t == 'SCALAR' else len(a), 'type': t, **k}); return len(acc) - 1
-    known = {n['name']: old['meshes'][n['mesh']]['primitives'][0] for n in old['nodes'] if 'mesh' in n and not (n['name'], 'new') in K.m}; root = next((n['name'] for n in old['nodes'] if 'children' in n), None)
+    known = {n['name']: old['meshes'][n['mesh']]['primitives'][0] for n in old['nodes'] if 'mesh' in n}; root = next((n['name'] for n in old['nodes'] if 'children' in n), None)
     known = {k: p for k, p in known.items() if k not in NEW.get(name, ())}; assert set(known) <= {k[0] for k in K.m}, known
     for part in dict.fromkeys([*known, *(k[0] for k in K.m)]):
         n, vs, ix, cs = 0, [], [], []; painted = part in known and 'COLOR_0' in known[part]['attributes']
