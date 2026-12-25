@@ -1,0 +1,15 @@
+{
+  "charge":       {"files": ["charge_loop.mp3"], "vol": 0.55, "loop": true},
+  "battle_start": {"files": ["battle_start.mp3"], "vol": 0.8},
+  "parley_a":     {"files": ["parley_a.mp3"], "vol": 0.7},
+  "parley_b":     {"files": ["parley_b.mp3"], "vol": 0.7},
+  "parley_c":     {"files": ["parley_c.mp3"], "vol": 0.7},
+  "retreat":      {"files": ["gong.mp3"], "vol": 0.8},
+  "gate_break":   {"files": ["ram_hits_gate.mp3"], "vol": 1.2},
+  "wall_climb":   {"files": ["sword_on_shield.mp3"], "vol": 0.7},
+  "war_drum":     {"files": ["war_drum.mp3"], "vol": 0.8},
+  "ram_hit":      {"files": ["ram_hits_gate.mp3"], "vol": 0.8},
+  "stone_drop":   {"files": ["millstone_drop.mp3"], "vol": 0.8},
+  "volley":       {"files": ["crossbow_volley.mp3"], "vol": 0.5},
+  "fire_hit":     {"files": ["fire_arrows_hit_wood.mp3"], "vol": 0.45}
+}
