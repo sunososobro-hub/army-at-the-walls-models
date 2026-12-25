@@ -99,12 +99,7 @@ def bar_counter(m):
 @shape('furniture', '酒櫃', '高 2.4 m，靠牆，會發光')
 def bar_shelf(m): m.box('Mahogany', 0, .5, 0, W, 1.0, .5, .01); [m.panel('Mahogany', x, .5, .255, .7, .8, .02, .05) for x in (-.38, .38)]; pic(m, 'Window1', -.72, 1.05, .72, 2.4, -.05); [m.box('Mahogany', x, 1.72, .0, .08, 1.45, .36, .01) for x in (-.76, .76)]; m.box('Mahogany', 0, 2.48, .02, W + .04, .14, .44, .03); m.box('GreenMarble', 0, 1.02, .01, W, .04, .54, .01); m.box('Brass', 0, 2.4, .19, W - .1, .02, .02, .004)
 # display_case is made by leisure.py
-@shape('furniture', '書櫃', '高 2.5 m')
-def bookcase(m):
-    m.box('Mahogany', 0, 1.25, -.22, W - .06, 2.4, .03); [m.box('Mahogany', x, 1.25, 0, .05, 2.5, .48, .008) for x in (-.77, .77)]; m.box('Mahogany', 0, 2.5, .02, W + .04, .1, .54, .03); m.box('Mahogany', 0, .08, 0, W, .16, .5, .01); r = np.random.default_rng(4)
-    for j in range(6):
-        y = .18 + j * .385; m.box('Mahogany', 0, y, 0, 1.5, .03, .44, .004); x = -.73
-        while x < .68: w = .05 + r.random() * .07; h = .22 + r.random() * .1; m.box(['Trunk', 'Costume0', 'Costume6', 'Costume2', 'Gold', 'Costume4'][r.integers(6)], x + w / 2, y + .015 + h / 2, .05, w - .006, h, .26, .006); x += w + (.12 if r.random() < .06 else 0)
+# bookcase is made by cabin.py
 # towel_cart is made by carts.py
 # dropped_luggage is made by luggage.py
 # planter_tree and round_planter are made by planters.py
