@@ -45,7 +45,7 @@ def slate_cliff():
     v1, l1, f1, d1, j1 = beds(b, a, 1.25, 3.6, 11, jig); v2, l2, f2, d2, j2 = beds(b, a, .40, 1.5, 12, jig); v3, l3, f3, d3, j3 = beds(b + .02 * noise(R(5, x, y, o), 7), a, .115, .75, 13, jig * 2)
     F = 1.25 * v1 + .50 * v2 * (.4 + v1) + .13 * v3 + .38 * (f1 - .5) + .12 * (f2 - .5) + .03 * (f3 - .5); F -= .30 * step(d1, .07, 0) * step(noise(R(.8, x, y, o), 8), -.5, .2) + .16 * step(j1, .05, 0) + .07 * step(d2, .03, 0)
     F = relax(F, 2.4 * 14 / nx); big = 1.15 * noise(R(.24, x, y, o + 2), 9) + .5 * noise(R(.6, x, y, o + 5), 10); fine = .045 * fbm(R(2.6, x, y, o), 5, .55, 40)
-    u = np.abs(X); back = 9.0 * np.maximum(0, u - .74) ** 1.6 / .1158 * .42 + 3.4 * np.maximum(0, V - .82) ** 1.4 / .0907 + 2.2 * V + .5 * np.maximum(0, .1 - V)
+    u = np.abs(X); back = 9.0 * np.maximum(0, u - .80) ** 1.6 / .0761 * .42 + 3.6 * np.maximum(0, V - .88) ** 1.4 / .0514 + .9 * V + .5 * np.maximum(0, .1 - V)
     z = F + big - back; P = np.stack([x, y, z + fine], -1); lo = np.stack([x, y, blur(z, 1.1)], -1); n = normals(np.stack([x, y, blur(z + fine, 1.5)], -1)); up = n[..., 1]
     s = np.stack([x, y, z], -1); g = .30 * l1 + .22 * v1 + .26 * v2 + .22 * l3 + .16 * fbm(s * 2.2, 5, .6, 50) + .10 * fbm(np.stack([b * 26, a * 1.6, o], -1), 3, .6, 60); C = mix((.070, .078, .086), (.330, .338, .332), step(g, .08, .92))
     C = mix(C, (.44, .44, .42), .55 * step(v3 + .5 * noise(s * 1.4, 61), .93, 1.2)); C = mix(C, (.150, .112, .072), .60 * step(fbm(s * .75, 4, .6, 62) + .25 * (l2 - .5), .30, .62)); wet = step(fbm(np.stack([x * 1.5, y * .16, o], -1), 4, .6, 63), .10, .50); C = C * (1 - .34 * wet[..., None])
@@ -60,7 +60,7 @@ def slate_cliff():
 
 def slate_bank():
     nx, nz = 1140, 760; x, z = np.meshgrid(np.linspace(-3, 3, nx), np.linspace(-2, 2, nz)); G = np.random.default_rng(9); q = np.stack([x, z, x * 0], -1); dx = 6 / (nx - 1)
-    rim = .13 * noise(q * .9, 1) + .07 * noise(q * 2.3, 2); e = np.clip(1 - np.maximum(np.abs(x) / 3, np.abs(z) / 2) ** 2.2 * 1.0 + rim * 1.2, 0, 1); dome = -.147 + .27 * step(e, 0, .72) * step(np.minimum((3 - np.abs(x)) / .5, (2 - np.abs(z)) / .5), 0, 1); dome = dome + .035 * noise(q * .8, 3) * step(e, 0, .3)
+    rim = .13 * noise(q * .9, 1) + .07 * noise(q * 2.3, 2); e = np.clip(1 - np.maximum(np.abs(x) / 3, np.abs(z) / 2) ** 2.2 * 1.0 + rim * 1.2, 0, 1); dome = -.147 + .325 * step(e, 0, .72) * step(np.minimum((3 - np.abs(x)) / .5, (2 - np.abs(z)) / .5), 0, 1); dome = dome + .03 * noise(q * .8, 3) * step(e, 0, .3)
     sand = .0035 * fbm(q * 22, 3, .6, 5); H = dome + sand; Lo = dome.copy(); base = blur(fbm(q * 16, 4, .7, 6), 0); C = mix((.040, .043, .046), (.105, .107, .104), step(base, -.6, .7)); C = mix(C, (.115, .100, .078), .5 * step(fbm(q * 1.3, 3, .6, 7), .15, .6)); r = np.full(x.shape, .78, np.float32); sid = np.zeros(x.shape)
     def stone(cx, cz, R, thick, sink, low, shade, warm):
         nonlocal H, Lo
@@ -101,7 +101,7 @@ def forest_slope(out):
     name = 'forest_slope'; n = 190; g = np.linspace(-1.06, 1.06, n); u, v = np.meshgrid(g, g); PP, CC, protos = [], [], []
     for i in range(24):
         kind, sd = SHAPES[i % 8]; far = crown(kind, sd * 10 + i // 8); d = aim(u, v); t = blur(far(d), .8); p = d * t[..., None]; leaf = fbm(p * 4.2 + i, 3, .7, 20); fine = fbm(p * 13 + i, 2, .7, 24); q = p + d * (.095 * leaf + .045 * fine)[..., None]; nn = normals(np.stack([*np.moveaxis(d * blur(t, 2)[..., None], -1, 0)], -1))
-        cave = np.clip((blur(t, 11) - t) * 4.5, 0, 1); lit = .50 + .42 * np.clip(nn[..., 1], -.6, 1) + .20 * np.clip(p[..., 1], -1, 1); tint = np.array(TINTS[i % 8][i // 8]); C = tint * (lit * (1 + .46 * np.clip(leaf, -1, 1) + .40 * np.clip(fine, -1, 1)) * (1 - .60 * cave))[..., None]; C = mix(C, C * (1.25, 1.08, .75), step(noise(p * 1.7 + i, 30), .1, .6) * .5); C = np.maximum(C, (.010, .018, .008)); C = mix(C, np.array((.012, .021, .009)), step(np.hypot(u, v), .72, 1.0) * step(p[..., 1], .25, -.45) * .8)
+        cave = np.clip((blur(t, 11) - t) * 4.5, 0, 1); lit = .50 + .42 * np.clip(nn[..., 1], -.6, 1) + .20 * np.clip(p[..., 1], -1, 1); tint = np.array(TINTS[i % 8][i // 8]) * (1.38, 1.14, 1.05); C = tint * (lit * (1 + .46 * np.clip(leaf, -1, 1) + .40 * np.clip(fine, -1, 1)) * (1 - .60 * cave))[..., None]; C = mix(C, C * (1.25, 1.08, .75), step(noise(p * 1.7 + i, 30), .1, .6) * .5); C = np.maximum(C, (.010, .018, .008)); C = mix(C, np.array((.012, .021, .009)), step(np.hypot(u, v), .72, 1.0) * step(p[..., 1], .25, -.45) * .8)
         c0 = np.array((i * 4., 0, 0)); PP.append(q + c0); CC.append(C); protos.append(far)
     w = np.stack([u * 1.0 + 24 * 4., v * 0, -v], -1); PP.append(w); CC.append(np.array((.009, .016, .007)) * (1 + .6 * np.clip(fbm(np.stack([u * 9, v * 9, u * 0], -1), 4, .7, 40), -1, 1))[..., None])
     tile = lambda i, a, b: np.stack([(i % 5 + .5 + a * .47) / 5, (i // 5 + .5 + b * .47) / 5], -1)     # up = up, as in Blender
@@ -121,14 +121,14 @@ def forest_slope(out):
         A = np.array(A); d = aim(A[:, 0], A[:, 1]); s = np.array([(aim(A[:, 0] + e, A[:, 1] + h)) for e, h in ((0, 0), (.1, 0), (-.1, 0), (0, .1), (0, -.1))]); t = protos[i](s).mean(0) * 1.03; return d * t[:, None], tile(i, A[:, 0], A[:, 1]), np.array(F)
     # where the trees stand
     G = np.random.default_rng(12); cot = 1 / math.tan(math.radians(50))
-    def rel(a, b): q = np.stack([a, b, a * 0], -1); return 7.5 * noise(q * .040, 1) + 3.0 * noise(q * .095, 2) - 6.5 * np.exp(-((a - 10 + .22 * b) / 6) ** 2) * step(b, 4, 26) - 5 * np.exp(-((a + 25 - .20 * b) / 5) ** 2) * step(b, 4, 22)
-    crest = lambda a: 41 + 12 * np.exp(-((a + 12) / 12) ** 2) + 7.5 * np.exp(-((a - 26) / 8) ** 2) + 4 * noise(np.stack([a * .11, a * 0, a * 0 + 7], -1), 3) - 17 * step(np.abs(a), 30, 47); ground = lambda a, b: -b * cot + rel(a, b) - 20 * step(np.abs(a), 33, 46) ** 1.5; T = []
+    def rel(a, b): q = np.stack([a, b, a * 0], -1); return step(b, 0, 40) * (5 * np.exp(-((a + 13) / 9) ** 2) + 5 * np.exp(-((a - 24) / 7) ** 2)) + 7.5 * noise(q * .040, 1) + 3.0 * noise(q * .095, 2) - 6.5 * np.exp(-((a - 10 + .22 * b) / 6) ** 2) * step(b, 4, 26) - 5 * np.exp(-((a + 25 - .20 * b) / 5) ** 2) * step(b, 4, 22)
+    crest = lambda a: 35 + 22 * np.exp(-((a + 13) / 9) ** 2) + 17 * np.exp(-((a - 24) / 7) ** 2) + 9 * np.exp(-((a + 34) / 5) ** 2) + 4 * noise(np.stack([a * .11, a * 0, a * 0 + 7], -1), 3) - 9 * step(np.abs(a), 34, 47); ground = lambda a, b: -b * cot + rel(a, b) - 20 * step(np.abs(a), 33, 46) ** 1.5; T = []
     for _ in range(60000):
         if len(T) == 520: break
         a, b = G.uniform(-44, 44), G.uniform(-1.5, 60); R = 2.1 + 2.3 * G.random() ** 1.6
         if b > crest(np.array(a)): continue
         z = float(ground(np.array(a), np.array(b)))
-        if all((q[0] - a) ** 2 + (q[1] - b) ** 2 + (q[2] - z) ** 2 * .8 > (.565 * (q[3] + R)) ** 2 for q in T): T.append((a, b, z, R, int(rnd(len(T), 5) * 8) + 8 * int(G.choice(3, p=[.45, .38, .17])), G.uniform(-.65, .65)))
+        if all((q[0] - a) ** 2 + (q[1] - b) ** 2 + (q[2] - z) ** 2 * .8 > (.535 * (q[3] + R)) ** 2 for q in T): T.append((a, b, z, R, int(rnd(len(T), 5) * 8) + 8 * int(G.choice(3, p=[.45, .38, .17])), G.uniform(-.65, .65)))
     print(len(T), 'trees'); info = {}
     for lod, (tag, rings, gx, gy) in enumerate((('', (8, 13, 15), 44, 30), ('_mid', (6, 9), 24, 15), ('_far', (4, 5), 12, 8))):
         bpy.ops.wm.read_factory_settings(use_empty=True); k = np.arange(n * n).reshape(n, n); q4 = np.stack([k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[1:, :-1]], -1).reshape(-1, 4); hi = solid('hi', np.concatenate([p.reshape(-1, 3) for p in PP]), np.concatenate([q4 + i * n * n for i in range(25)])); paint(hi, np.concatenate([c.reshape(-1, 3) for c in CC]), np.full((25 * n * n, 3), .86))
@@ -137,7 +137,7 @@ def forest_slope(out):
         lo = solid('lo', np.concatenate(V), np.concatenate(F)); me = lo.data; me.uv_layers.new(name='UVMap'); vi = np.concatenate(F).ravel(); me.uv_layers[0].data.foreach_set('uv', np.concatenate(U)[vi].astype(np.float32).ravel()); coat(lo); size = 2048 >> lod; z = bake(hi, lo, size, .5, .35)
         fn = np.zeros((o, 3)); VV = np.concatenate(V); FF = np.concatenate(F); w = np.cross(VV[FF[:, 1]] - VV[FF[:, 0]], VV[FF[:, 2]] - VV[FF[:, 0]]); [np.add.at(fn, FF[:, j], w) for j in range(3)]; fn /= np.linalg.norm(fn, axis=1)[:, None]; at = np.cumsum([0] + [len(x) for x in V])
         TT = T
-        if lod == 2: keep = np.random.default_rng(1).permutation(len(T))[:int(len(T) * .62)]; TT = [(a, b, c, R * 1.24, i, y) for a, b, c, R, i, y in (T[j] for j in sorted(keep))]
+        if lod == 2: keep = np.random.default_rng(1).permutation(len(T))[:int(len(T) * .54)]; TT = [(a, b, c, R * 1.24, i, y) for a, b, c, R, i, y in (T[j] for j in sorted(keep))]
         OV, ON, OU, OF = [], [], [], []; m = 0; a, b = np.meshgrid(np.linspace(-45, 45, gx + 1), np.linspace(0, 1, gy + 1)); b = b * (crest(a) + 1.5) - 2.5 * (1 - b); P = np.stack([a, b, ground(a, b) - .4], -1); N = normals(P); k = np.arange(a.size).reshape(a.shape); f = np.stack([k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[:-1, :-1], k[1:, 1:], k[1:, :-1]], -1).reshape(-1, 3); OV.append(P.reshape(-1, 3)); ON.append(N.reshape(-1, 3)); OU.append(tile(24, a.ravel() / 45, np.linspace(-1, 1, gy + 1).repeat(gx + 1))); OF.append(f); m = a.size
         for a, b, c, R, i, y in TT: ro = np.array([[math.cos(y), 0, math.sin(y)], [0, 1, 0], [-math.sin(y), 0, math.cos(y)]]); OV.append(D[i][0] @ ro.T * R + (a, b + .62 * R, c + .25 * R)); ON.append(fn[at[i]:at[i + 1]] @ ro.T); OU.append(D[i][1]); OF.append(D[i][2] + m); m += len(D[i][0])
         V, N, U, F = map(np.concatenate, (OV, ON, OU, OF)); U = U * (1, -1) + (0, 1); B = np.array(((-45, -2.5633, -61.826), (45, 60.1127, 3.9438))); a, b = V.min(0), V.max(0); k = (B[1] - B[0]) / (b - a); print('box fitted by', k.round(3)); V = (V - a) * k + B[0]; info['tris' + tag] = len(F)
