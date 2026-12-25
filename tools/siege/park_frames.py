@@ -56,7 +56,7 @@ def tower():
     for x in (-4.07, -3.09, -2.11, -1.13, 1.13, 2.11, 3.09, 4.07):                       # 32 floodlights with sky between them
         for y in (-1.57, -.523, .523, 1.57):
             A = ring((x, y), r, .3); L.face(A, (0, 0, 1))
-            for i in range(n): j = (i + 1) % n; L.face([A[i], A[j], V(x, y, -.2)], A[i] + A[j] - 2 * V(x, y, .4))
+            for i in range(n): j = (i + 1) % n; o = [unit(q - V(x, y, .5)) for q in (A[i], A[j])]; L.face([A[i], A[j], V(x, y, -.2)], o[0] + o[1], None, [*o, V(0, 0, -1)])
     for y in (-1.57, -.523, .523, 1.57): L.bar((-4.5, y, -.2), (4.5, y, -.2), .09, .08)
     for x in (-3.58, -1.62, 1.62, 3.58): L.bar((x, -2, -.26), (x, 2, -.26), .09, .08)
     return {'mast': M.part(), 'lamp': L.part()}
@@ -74,13 +74,13 @@ def scoreboard():
     for a, b in ((-13.2, -10.4), (-7.1, -4.2), (4.2, 7.1), (10.4, 13.2)):
         H.bar((a, -1.8, -.2), (b, 1.8, -.2), .12, .08, ends=False); H.bar((a, 1.8, -.2), (b, -1.8, -.2), .12, .08, ends=False)
     for x in (-8.75, -5.65, 5.65, 8.75):                                                 # cooling louvres
-        for k in range(5): y = 2.35 + k * .55; H.face([V(x - 1.1, y, -.13), V(x + 1.1, y, -.13), V(x + 1.1, y + .42, -.28), V(x - 1.1, y + .42, -.28)], (0, -.3, -1)); H.face([V(x - 1.1, y + .42, -.28), V(x + 1.1, y + .42, -.28), V(x + 1.1, y + .42, -.13), V(x - 1.1, y + .42, -.13)], (0, 1, 0))
+        for k in range(5): y = 2.35 + k * .55; H.face([V(x - 1.1, y, -.13), V(x + 1.1, y, -.13), V(x + 1.1, y + .42, -.28), V(x - 1.1, y + .42, -.28)], (0, -.3, -1))
     H.slab((-.5, -5.2, -.22), (.5, -2.6, -.12), 'Z')                                     # service door
     for s in (-1, 1):                                                                    # leg: two columns laced together
         for t in (-1, 1): G.bar((s * .84, -6.3, t * .36), (s * .84, 6.4, t * .36), .22, ends=False)
     lv = np.linspace(-6.2, 6.1, 6)
     for a, b in zip(lv, lv[1:]):
-        for z in (-.36, .36): G.bar((-.84, a, z), (.84, b, z), .12, .08, ends=False); G.bar((.84, a, z), (-.84, b, z), .12, .08, ends=False); G.bar((-.84, b, z), (.84, b, z), .14, .1, ends=False)
+        for z in (-.36, .36): G.bar((-.84 * np.sign(z), a, z), (.84 * np.sign(z), b, z), .12, .08, ends=False); G.bar((-.84, b, z), (.84, b, z), .14, .1, ends=False)
         for x in (-.84, .84): G.bar((x, a, -.36), (x, b, .36), .1, .08, side=(1, 0, 0), ends=False)
     G.slab((-1, -6.5, -.5), (1, -6.25, .5), 'y'); G.slab((-1, 6.3, -.5), (1, 6.5, .5))
     return {'housing': H.part(), 'leg': G.part()}
