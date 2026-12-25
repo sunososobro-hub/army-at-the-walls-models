@@ -364,7 +364,7 @@
     "tube_lamp": {
      "zh": "日光燈管",
      "file": "lighting/tube_lamp.glb",
-     "tris": 184,
+     "tris": 210,
      "size": [
       1.3,
       0.2,
@@ -376,11 +376,11 @@
     "chandelier": {
      "zh": "枝形吊燈",
      "file": "lighting/chandelier.glb",
-     "tris": 1268,
+     "tris": 1884,
      "size": [
-      0.96,
-      1,
-      0.97
+      0.97,
+      1.0,
+      0.96
      ],
      "parts": [],
      "note": "頂在 y=0，往下 1.1 m"
@@ -400,7 +400,7 @@
     "lamp_post": {
      "zh": "串燈柱",
      "file": "lighting/lamp_post.glb",
-     "tris": 864,
+     "tris": 1286,
      "size": [
       4.9,
       2.6,
