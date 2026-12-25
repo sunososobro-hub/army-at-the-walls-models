@@ -63,7 +63,7 @@
     "lotus_throne": {
      "zh": "蓮花座",
      "file": "temple/lotus_throne.glb",
-     "tris": 4640,
+     "tris": 5708,
      "size": [
       3.46,
       1.55,
@@ -74,11 +74,11 @@
     "ridge_dragons": {
      "zh": "屋脊雙龍",
      "file": "temple/ridge_dragons.glb",
-     "tris": 4740,
+     "tris": 7004,
      "size": [
-      15.44,
-      2.08,
-      0.9
+      15.2,
+      2.02,
+      0.89
      ],
      "mid": "temple/ridge_dragons_mid.glb"
     },
