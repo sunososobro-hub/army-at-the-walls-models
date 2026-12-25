@@ -1,0 +1,120 @@
+{
+ "units": "metres",
+ "up": "+y",
+ "base": "y = 0",
+ "zh": "植物石頭",
+ "items": {
+  "dry_grass_tall": {
+   "zh": "高的帶穗枯草",
+   "file": "dry_grass_tall.glb",
+   "mid": "dry_grass_tall_mid.glb",
+   "far": "dry_grass_tall_far.glb",
+   "tris": 358,
+   "tris_mid": 72,
+   "tris_far": 6,
+   "size": [
+    1.27,
+    0.85,
+    1.11
+   ]
+  },
+  "dry_grass_tuft": {
+   "zh": "一般枯草叢",
+   "file": "dry_grass_tuft.glb",
+   "mid": "dry_grass_tuft_mid.glb",
+   "far": "dry_grass_tuft_far.glb",
+   "tris": 376,
+   "tris_mid": 72,
+   "tris_far": 6,
+   "size": [
+    1.0,
+    0.39,
+    0.86
+   ]
+  },
+  "dry_grass_short": {
+   "zh": "矮草",
+   "file": "dry_grass_short.glb",
+   "mid": "dry_grass_short_mid.glb",
+   "far": "dry_grass_short_far.glb",
+   "tris": 260,
+   "tris_mid": 72,
+   "tris_far": 6,
+   "size": [
+    0.73,
+    0.22,
+    0.7
+   ]
+  },
+  "dry_grass_bent": {
+   "zh": "倒伏、折斷的枯草",
+   "file": "dry_grass_bent.glb",
+   "mid": "dry_grass_bent_mid.glb",
+   "far": "dry_grass_bent_far.glb",
+   "tris": 352,
+   "tris_mid": 72,
+   "tris_far": 6,
+   "size": [
+    1.12,
+    0.43,
+    1.31
+   ]
+  },
+  "dry_grass_stalks": {
+   "zh": "稀疏的枯莖",
+   "file": "dry_grass_stalks.glb",
+   "mid": "dry_grass_stalks_mid.glb",
+   "far": "dry_grass_stalks_far.glb",
+   "tris": 218,
+   "tris_mid": 72,
+   "tris_far": 6,
+   "size": [
+    0.85,
+    0.98,
+    0.58
+   ]
+  },
+  "rock_boulder": {
+   "zh": "大石塊",
+   "file": "rock_boulder.glb",
+   "mid": "rock_boulder_mid.glb",
+   "far": "rock_boulder_far.glb",
+   "tris": 900,
+   "tris_mid": 198,
+   "tris_far": 48,
+   "size": [
+    1.21,
+    0.7,
+    0.99
+   ]
+  },
+  "rock_slab": {
+   "zh": "扁石",
+   "file": "rock_slab.glb",
+   "mid": "rock_slab_mid.glb",
+   "far": "rock_slab_far.glb",
+   "tris": 500,
+   "tris_mid": 110,
+   "tris_far": 26,
+   "size": [
+    0.81,
+    0.26,
+    0.6
+   ]
+  },
+  "rock_chunk": {
+   "zh": "碎石塊",
+   "file": "rock_chunk.glb",
+   "mid": "rock_chunk_mid.glb",
+   "far": "rock_chunk_far.glb",
+   "tris": 260,
+   "tris_mid": 56,
+   "tris_far": 28,
+   "size": [
+    0.31,
+    0.21,
+    0.29
+   ]
+  }
+ }
+}
