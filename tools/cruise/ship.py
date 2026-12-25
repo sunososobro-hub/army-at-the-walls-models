@@ -105,11 +105,7 @@ def bookcase(m):
     for j in range(6):
         y = .18 + j * .385; m.box('Mahogany', 0, y, 0, 1.5, .03, .44, .004); x = -.73
         while x < .68: w = .05 + r.random() * .07; h = .22 + r.random() * .1; m.box(['Trunk', 'Costume0', 'Costume6', 'Costume2', 'Gold', 'Costume4'][r.integers(6)], x + w / 2, y + .015 + h / 2, .05, w - .006, h, .26, .006); x += w + (.12 if r.random() < .06 else 0)
-@shape('furniture', '毛巾車', '堆滿毛巾，後面躲得下人')
-def towel_cart(m):
-    m.box('Teak', 0, .5, 0, 1.3, .8, .7, .02); m.box('Teak', 0, .92, 0, 1.4, .05, .8, .012); [m.cyl('Black', x, .08, z, .08, .05, 12, 'x') for x in (-.5, .5) for z in (-.25, .25)]
-    for x in (-.45, 0, .45): [m.box('Linen', x + (j % 2) * .02, 1.0 + j * .075, 0, .38, .07, .5, .03) for j in range(4)]
-    m.tube('Brass', [(-.68, .8, .3), (-.82, .95, .3), (-.82, .95, -.3), (-.68, .8, -.3)], .018, 7)
+# towel_cart is made by carts.py
 # dropped_luggage is made by luggage.py
 # planter_tree and round_planter are made by planters.py
 # ---------- top deck

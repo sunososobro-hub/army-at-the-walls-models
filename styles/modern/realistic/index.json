@@ -1190,7 +1190,7 @@
     "towel_cart": {
      "zh": "毛巾車",
      "file": "furniture/service/towel_cart.glb",
-     "tris": 1944,
+     "tris": 1976,
      "size": [
       1.54,
       1.26,
@@ -1221,7 +1221,7 @@
      "size": [
       1.25,
       1.11,
-      1.0
+      1.02
      ],
      "parts": [
       "lid",

@@ -27,7 +27,7 @@ def castor(m, x, z, r, top, side=1, brake=False, n=12, low=False, w=.034, metal=
     with m.at(x, r, z - side * lag):
         m.lathe('Black', [(r * .48, -h), (r, -h * .72), (r, h * .72), (r * .48, h)], n, r=rot('z', -90), ang=35)
         for q in (-1, 1):
-            m.lathe(dk(.62), [(r * .46, q * h * .8), (0, q * h * 1.05)][::q], 6, r=rot('z', -90))
+            m.lathe(dk(.62), [(r * .52, q * h * .8), (0, q * h * 1.05)][::q], 6, r=rot('z', -90))
             F = [(-.011, -.013), (.013, -.013), (.030 + lag, top - r - .022), (-.012, top - r - .022)]; loft(m, dk(.8), [[(q * u, y, side * a) for a, y in F] for u in (h + .004, h + .008)], (0, 1), ang=20, out=(q, 0, 0))
         if brake:
             with m.at(0, r * .62, side * -(r + .004), rot('x', side * -32)): bx(m, dk(.45), 0, 0, 0, .044, .008, .05)
@@ -40,7 +40,7 @@ def towel(m, x, y, z, w, t, d, a, tint, stripe, r):
     for xx, g in zip(X, sag): R.append([(x + xx * c + q * n, y + v * t * (1 - g) + g * .02, z - xx * n + q * c) for q, v in P])
     for i in range(3):
         k = f'Linen|{stripe if i == 1 else tint}'; Q = [[R[i][j], R[i + 1][j], R[i + 1][(j + 1) % 7], R[i][(j + 1) % 7]] for j in range(1, 7)]
-        put(m, k, Q, 'x', ang=62)
+        put(m, k, Q, 'x', ang=95)
     dk = 'Linen|' + ','.join(f'{float(v) * .80:.2f}' for v in tint.split(','))
     for e, sg in ((R[0], -1), (R[3], 1)): q = [[e[0], e[1], e[2], e[3]], [e[0], e[3], e[3], e[6]], [e[6], e[3], e[4], e[5]]]; put(m, dk, q if sg < 0 else [p[::-1] for p in q], 'x', ang=10)
 @shape()
@@ -51,15 +51,15 @@ def towel_cart(m, lite=0):
         L, dz = (W, D / 2) if a % 180 == 0 else (D - 2 * b, W / 2)
         with turn(m, 0, 0, 0, a):
             z = dz - b
-            for s in (-1, 1): board(m, s * (L / 2 - .035), yc, z, .07, h, b, ends=False, tone=.86)
+            for s in (-1, 1): board(m, s * (L / 2 - .035), yc, z, .07, h, b, ends=False, tone=1.08)
             iw = L - .14
-            for y, hh in ((y0 + .045, .09), (y1 - .035, .07)): board(m, 0, y, z, iw, hh, b - .002, ends=False, tone=.86)
+            for y, hh in ((y0 + .045, .09), (y1 - .035, .07)): board(m, 0, y, z, iw, hh, b - .002, ends=False, tone=1.08)
             by0, by1 = y0 + .09, y1 - .07; bh = by1 - by0; bc = (by0 + by1) / 2
             if a == 0:
-                board(m, 0, bc, z, .05, bh, b - .002, ends=False, tone=.86); dw = (iw - .05) / 2 - .008
+                board(m, 0, bc, z, .05, bh, b - .002, ends=False, tone=1.08); dw = (iw - .05) / 2 - .008
                 for s in (-1, 1):                                                                  # doors: a frame of their own, a field of two boards, brass pull and hinges
                     x = s * (.025 + dw / 2 + .004)
-                    for q in (-1, 1): board(m, x + q * (dw / 2 - .025), bc, z - .004, .05, bh - .008, b + .002, ends=False, tone=1.0); board(m, x, bc + q * (bh / 2 - .031), z - .004, dw - .10, .054, b + .001, ends=False, tone=1.0)
+                    for q in (-1, 1): board(m, x + q * (dw / 2 - .025), bc, z - .004, .05, bh - .008, b + .002, tone=1.0); board(m, x, bc + q * (bh / 2 - .031), z - .004, dw - .10, .054, b + .001, ends=False, tone=1.0)
                     for q in (-1, 1): board(m, x + q * (dw - .10) / 4, bc, z - .008, (dw - .10) / 2 - .003, bh - .11, .010, ends=False, tone=.92)
                     hx = s * .058; rod(m, 'Brass', [(hx, bc + .02, dz - .004), (hx, bc + .035, dz + .020), (hx, bc + .145, dz + .020), (hx, bc + .16, dz - .004)], .0065, 5, (0, 0))
                     for q in (-1, 1): bx(m, 'Brass', s * (iw / 2 - .002), bc + q * .20, dz + .001, .022, .062, .006, 'zyY')
@@ -112,10 +112,10 @@ def trash_cart(m, lite=0):
     for x in (-1, 1):
         for z in (-1, 1): castor(m, x * .45, z * .28, .070, .152, z, brake=z > 0, n=14, w=.042)
     # tub: narrower at the foot, pressed ribs, rolled lip
-    T = lambda y: (.566 + .042 * (y - .18) / .76, .372 + .040 * (y - .18) / .76); R = lambda y, k, i=0: tub_ring(T(y)[0] - i, T(y)[1] - i, y, k)
+    T = lambda y: (.566 + .042 * (y - .18) / .76, .410 + .024 * (y - .18) / .76); R = lambda y, k, i=0: tub_ring(T(y)[0] - i, T(y)[1] - i, y, k)
     loft(m, 'Bin', [R(.182, 0, .03), R(.212, 0), R(.255, .013), R(.80, .013), R(.845, 0), R(.93, 0)], (1, 0), ang=28)
     rl = lambda w, d, y: [(a, y, b) for a, b in rloop(w, d, .05, 4)]; w, d = T(.93)
-    loft(m, 'Bin', [rl(w + .001, d + .001, .925), rl(w + .013, d + .011, .932), rl(w + .015, d + .013, .995), rl(w + .008, d + .006, 1.008), rl(w - .016, d - .016, 1.008), rl(w - .022, d - .022, .995)], (0, 0), ang=40, out=None)
+    loft(m, 'Bin', [rl(w + .001, d + .001, .925), rl(w + .013, d + .005, .932), rl(w + .015, d + .006, .995), rl(w + .008, d, 1.008), rl(w - .016, d - .016, 1.008), rl(w - .022, d - .022, .995)], (0, 0), ang=40, out=None)
     i0, i1 = rl(w - .022, d - .022, .995), rl(.535, .342, .215); Q = [[i0[k], i0[(k + 1) % 16], i1[(k + 1) % 16], i1[k]] for k in range(16)]; c = A(Q).mean(1); nn = np.cross(A(Q)[:, 2] - A(Q)[:, 0], A(Q)[:, 3] - A(Q)[:, 1]); Q = A(Q); f = (nn[:, 0] * c[:, 0] + nn[:, 2] * c[:, 2]) > 0; Q[f] = Q[f][:, ::-1]; put(m, 'Bin|.55,.55,.55', Q, ang=50); flat_y(m, 'Bin|.45,.45,.42', i1)
     # push bar behind, lifting pins on the ends, grab handles in front of nothing: all bolted to plates
     zb = -T(.86)[1]; rod(m, G, [(-.40, .845, zb - .006), (-.40, .875, zb - .045), (-.385, .94, zb - .108), (-.36, .952, zb - .120), (.36, .952, zb - .120), (.385, .94, zb - .108), (.40, .875, zb - .045), (.40, .845, zb - .006)], .015, 7, (0, 0), up=(.01, .5, .9)); m.cyl('Black', 0, .952, zb - .120, .0165, .46, 8, 'x')
@@ -123,7 +123,7 @@ def trash_cart(m, lite=0):
         bx(m, G, s * .40, .86, zb - .008, .06, .085, .008, 'Z'); xx = T(.88)[0]
         with m.at(s * xx, .885, 0, rot('y', 90 * s)): frame(m, G, 0, -.002, 0, .17, .075, [(0, 0), (.003, .006)], G); [bolt(m, G, q * .065, -.002, .006, .010, .006) for q in (-1, 1)]; m.lathe('Steel|.7,.72,.74', [(.017, 0), (.017, .016), (0, .017)], 8, 0, 0, .004, rot('x', 90))
     # sign: a figure putting litter in a bin
-    z = T(.72)[1]; k = 'Porcelain'; I = 'Porcelain|.06,.16,.10'; tilt = np.degrees(np.arctan2(.040, .76))
+    z = T(.72)[1]; k = 'Porcelain'; I = 'Porcelain|.06,.16,.10'; tilt = np.degrees(np.arctan2(.024, .76))
     with m.at(0, .72, z + .004, rot('x', tilt)):
         frame(m, k, 0, 0, 0, .30, .20, [(0, -.004), (0, .004), (.002, .006)], k); q = .0072
         frame(m, I, 0, 0, q - .0004, .285, .185, [(0, 0), (.006, 0)])

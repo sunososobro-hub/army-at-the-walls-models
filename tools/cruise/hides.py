@@ -14,13 +14,7 @@ def around(m, mat, hem, w, d, y, z=0, sides=1, n=12, amp=.018, fl=.02, x=0):
 # lounger_towel is made by hiding.py
 # grand_piano is made by hiding.py
 # luggage_pile is made by service.py
-@shape('furniture', '大垃圾車', '蓋子是獨立零件 lid，軸心在後緣；黑垃圾袋是 bags')
-def trash_cart(m):
-    W, D, H = 1.2, .82, 1.0; m.box('Bin', 0, .2, 0, W - .1, .04, D - .1, .006)
-    for s in (-1, 1): m.box('Bin', s * W / 2, .6, 0, .04, .82, D, .01); m.box('Bin', 0, .6, s * D / 2, W, .82, .04, .01); m.box('Steel', 0, H, s * D / 2, W + .06, .05, .06, .01); m.box('Steel', s * W / 2, H, 0, .06, .05, D, .01); [m.cyl('Black', s * .45, .09, z, .09, .05, 14, 'x') for z in (-.28, .28)]; [m.box('Bin', s * x, .6, D / 2 + .025, .05, .76, .02, .005) for x in (.2, .45)]
-    m.box('Porcelain', 0, .72, D / 2 + .024, .3, .2, .006, .002); m.tube('Steel', [(-.4, .86, -D / 2 - .02), (-.38, .96, -D / 2 - .12), (.38, .96, -D / 2 - .12), (.4, .86, -D / 2 - .02)], .016, 8)
-    with m.part('lid', (0, H + .03, -D / 2)): m.box('Bin', 0, H + .05, 0, W + .05, .04, D + .05, .015); m.box('Bin', 0, H + .08, 0, W - .2, .03, D - .2, .012); m.tube('Steel', [(-.12, H + .07, D / 2), (-.1, H + .1, D / 2 + .04), (.1, H + .1, D / 2 + .04), (.12, H + .07, D / 2)], .01, 6)
-    with m.part('bags', (0, 0, 0)): [m.ball('Black', x, .82, z, r, 14, .75) or m.lathe('Black', [(.02, 0), (.05, .07), (.0, .06)], 8, x, .82 + r * .72, z) for x, z, r in ((-.4, .16, .2), (.38, .2, .19), (.42, -.18, .2), (-.38, -.2, .19))]
+# trash_cart is made by carts.py
 # hedge_box is made by hedge.py
 # beach_cabin is made by leisure.py
 # air_duct is made by service.py
