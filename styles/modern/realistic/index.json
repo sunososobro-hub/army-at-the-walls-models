@@ -532,7 +532,7 @@
     "engine_block": {
      "zh": "發電機組",
      "file": "machines/engine_block.glb",
-     "tris": 1828,
+     "tris": 2735,
      "size": [
       3.18,
       3.2,
@@ -544,9 +544,9 @@
     "washing_machine": {
      "zh": "洗衣機",
      "file": "machines/washing_machine.glb",
-     "tris": 984,
+     "tris": 1175,
      "size": [
-      1.3,
+      1.33,
       1.95,
       1.08
      ],
