@@ -247,8 +247,8 @@ def garment(m, x, y, z, mat, kind, seed, L):
 def wardrobe_clothes(m):
     for i, (x, l) in enumerate(((-.58, 1.16), (-.50, .95), (-.42, 1.24), (-.33, 1.02), (.36, 1.2), (.45, .9), (.54, 1.1))): garment(m, x, 1.86, 0, f'Costume{(i * 3 + 1) % 7}', i % 3 == 0, i + 20, l)
     for x, z in ((-.47, .02), (.47, .04)): m.box('Trunk', x, .25, z, .3, .16, .4, .02); m.box('Brass', x, .25, z + .2, .05, .05, .01, .003)
-# roulette_table is made by hiding.py
-# slot_machine is made by parlour.py
+# prop_trunk is made by hiding.py
+# stage_flat is made by parlour.py
 
 # ---------- ship fittings
 def door_frame(m, w, H=2.4):
