@@ -363,34 +363,109 @@ def front_balcony():                    # recessed balcony: pierced cement block
     for i in range(7): t, y0, l = i * 2.4, 1.0 + (i % 4) * .12, .3 - (i % 3) * .04; c, s = math.cos(t), math.sin(t); A = [(1.6, y0, -.42), (1.6 + l * .55 * c - .07 * s, y0 + .16, -.42 + l * .55 * s + .07 * c), (1.6 + l * c, y0 + .06, -.42 + l * s), (1.6 + l * .55 * c + .07 * s, y0 + .16, -.42 + l * .55 * s - .07 * c)]; m.quad('body', *A, ('#4f7d3c', '#67904c', '#41692f')[i % 3], (0, 1, 0)); m.quad('body', *[(a, b - .005, q) for a, b, q in A], '#3b5f2c', (0, -1, 0))
     m.rod('body', (0, 2.95, -.55), (0, 2.88, -.55), .14, '#f4f1e4', .11, 6); m.sockets = {'door_balcony': [[0, .12, d]], 'ac': [[-1.4, .1, -1.05, 90]], 'up': [[0, F, 0]]}; return m
 
-# ---- windows: origin is the bottom middle of the opening, on the wall face
-def pane(w, h, n, mull=.045, z=-.13, col=ALU, tint=None, rail=None):
-    m = Mesh(); a = -w / 2; f = .05; r = np.random.default_rng(int(w * 100 + h * 10)); C = tint or ('#33454b', '#2c3d43', '#3a4c50', '#30424a')
-    m.box('metal', a, 0, z - .06, -a, f, z + .05, col, 'kb'); m.box('metal', a, h - f, z - .06, -a, h, z + .05, col, 'kt'); m.box('metal', a, 0, z - .06, a + f, h, z + .05, col, 'kl'); m.box('metal', -a - f, 0, z - .06, -a, h, z + .05, col, 'kr'); s = (w - 2 * f) / n
-    for i in range(n):
-        x, zz = a + f + i * s, z - .02 - .025 * (i % 2); k = C[i % len(C)]; m.shade = lambda p, q: 1.1 - .35 * (p[1] / h) - .1 * noise(p[0] * 3, p[1] * 2)
-        m.quad('glass', (x, f, zz), (x + s, f, zz), (x + s, h - f, zz), (x, h - f, zz), k, (0, 0, 1)); m.shade = None
-        for u in (x, x + s - mull): m.box('metal', u, f, zz, u + mull, h - f, zz + .025, col, 'kbt')
-        for v in (f, h - f - mull): m.box('metal', x, v, zz, x + s, v + mull, zz + .024, col, 'klr')
-        if rail: m.box('metal', x, rail, zz, x + s, rail + mull, zz + .024, col, 'klr')
+# ---- windows: origin is the bottom middle of the opening, on the wall face. Painted once, no textures: what is behind the glass (curtain, dark room) is vertex colour on the glass itself
+CLOTH, LACE, ROOM, GUM = '#8d8672', '#7e8f8c', '#25343a', '#23282a'
+def ring(m, mat, r, t, zf, zb, col, lip=False):
+    """square frame r = (x0, y0, x1, y1), t wide, mitred: the front, the inner edge back to zb, and with lip the outer edge too (t = 0: only that)"""
+    a, b, c, d = r; O = [(a, b), (c, b), (c, d), (a, d)]; I = [(a + t, b + t), (c - t, b + t), (c - t, d - t), (a + t, d - t)]; N = [(0, -1), (1, 0), (0, 1), (-1, 0)]
+    for i in range(4):
+        j = (i + 1) % 4; o, p, q, k = O[i], O[j], I[j], I[i]
+        if t: m.quad(mat, (*o, zf), (*p, zf), (*q, zf), (*k, zf), col, (0, 0, 1)); m.quad(mat, (*k, zf), (*q, zf), (*q, zb), (*k, zb), col, (-N[i][0], -N[i][1], 0))
+        if lip: m.quad(mat, (*o, zf), (*p, zf), (*p, zb), (*o, zb), col, (*N[i], 0))
+def room_glass(m, r, z, h, lean=.16):
+    """dark room behind clear glass, lighter towards the top where the sky mirrors, with one slanted band of sky"""
+    a, b, c, d = r; w = c - a; X = [(a, a), (a + w * .30 - lean / 2, a + w * .30 + lean / 2), (a + w * .62 - lean / 2, a + w * .62 + lean / 2), (c, c)]; m.shade = lambda p, n: .75 + .75 * (p[1] / h) ** 2
+    for (p, q), (u, v), k in zip(X, X[1:], (ROOM, '#3d525a', ROOM)): m.quad('glass', (p, b, z), (u, b, z), (v, d, z), (q, d, z), k, (0, 0, 1))
+def curtain(m, r, z, h, col=CLOTH, fold=.115, seed=0.):
+    """hanging cloth: one strip per half fold, light on the ridge and dark in the valley; the ledge above keeps the top in shade"""
+    a, b, c, d = r; n = max(2, round((c - a) / fold * 2)); X = [a + (c - a) * (i + (.22 * math.sin(i * 2.3 + seed) if 0 < i < n else 0)) / n for i in range(n + 1)]
+    for i, (u, v) in enumerate(zip(X, X[1:])): m.shade = lambda p, q, u=u, v=v, i=i: (1.12 if (abs(p[0] - u) < abs(p[0] - v)) == (i % 2 == 0) else .62) * (1.02 - .34 * (p[1] / h) ** 2); m.quad('glass', (u, b, z), (v, b, z), (v, d, z), (u, d, z), col, (0, 0, 1))
+def sash(m, r, z, t, fill, col, h, rail=None, cloth=CLOTH, foot='#7f918c'):
+    """one sliding leaf: aluminium frame, black rubber, glass; fill: 'c' curtain, 'l' or 'r' curtain drawn to that side, 'd' dark room, 's' fly screen"""
+    m.shade = None; ring(m, 'metal', r, t, z + .025, z + .006, col, True); a, b, c, d = r[0] + t, r[1] + t, r[2] - t, r[3] - t; ring(m, 'metal', (a, b, c, d), .012, z + .006, z, GUM); a, b, c, d = a + .012, b + .012, c - .012, d - .012
+    if rail:                            # below the rail: frosted glass
+        m.box('metal', a - .012, rail, z, c + .012, rail + t, z + .024, col, 'klr'); m.shade = lambda p, q: .8 + .4 * p[1] / rail; m.quad('glass', (a, b, z), (c, b, z), (c, rail, z), (a, rail, z), foot, (0, 0, 1)); b = rail + t
+    w = c - a
+    if fill == 'c': curtain(m, (a, b, c, d), z, h, cloth, seed=r[0])
+    elif fill == 'l': curtain(m, (a, b, a + w * .42, d), z, h, cloth, seed=r[0]); room_glass(m, (a + w * .42, b, c, d), z, h, .08)
+    elif fill == 'r': curtain(m, (c - w * .42, b, c, d), z, h, cloth, seed=r[0]); room_glass(m, (a, b, c - w * .42, d), z, h, .08)
+    elif fill == 's': m.shade = lambda p, n: .95 + .2 * p[1] / h; m.quad('glass', (a, b, z), (c, b, z), (c, d, z), (a, d, z), '#59645f', (0, 0, 1))
+    else: room_glass(m, (a, b, c, d), z, h)
+    m.shade = None
+def pane(w, h, fills, back, t=.045, z=-.13, col=ALU, rail=None, pull=.5, cloth=CLOTH):
+    """sliding window: fills has one letter per leaf (see sash); back: which leaves run on the inner track"""
+    m = Mesh(); a, n, f = w / 2, len(fills), .05; s = (w - 2 * f + (n - 1) * t) / n; zf = z + .05
+    ring(m, 'metal', (-a, 0, a, h), .02, zf, zf - .012, col); ring(m, 'metal', (-a, 0, a, h), 0, zf, z - .06, col, True); ring(m, 'metal', (-a + .02, .02, a - .02, h - .02), f - .02, zf - .012, z - .045, col)
+    m.box('metal', -a + f, f, z + .008, a - f, f + .014, z + .014, col, 'klrb')                                                  # the lip between the two tracks
+    for i, k in enumerate(fills):
+        x = -a + f + i * (s - t); q = z - .02 - .025 * (str(i) in back); sash(m, (x, f, x + s, h - f), q, t, k, col, h, rail, cloth)
+        side = 1 if i + 1 < n and (i % 2 == 0) else -1; u = x + s - t / 2 if side > 0 else x + t / 2; y = h * pull                  # finger pull, dark, sunk in the stile
+        m.quad('metal', (u - .011, y - .07, q + .0265), (u + .011, y - .07, q + .0265), (u + .011, y + .07, q + .0265), (u - .011, y + .07, q + .0265), GUM, (0, 0, 1))
     return m
-def window_wide(): return pane(2.4, 1.4, 4)
-def window_half(): return pane(1.2, 1.4, 2)
-def window_bath(): return pane(.7, .6, 2, .03, col='#d9dbd8', tint=('#8fa3a0', '#859a98'))
-def door_balcony(): return pane(2.4, 2.2, 3, .06, z=-.08, rail=.85)
+def latch(m, x, y, z): m.box('metal', x - .016, y - .035, z, x + .016, y + .035, z + .012, '#d9dddd', 'k'); m.box('metal', x - .012, y + .005, z + .012, x + .045, y + .025, z + .022, DARK, 'k')
+def window_wide(): m = pane(2.4, 1.4, 'cldc', '03'); latch(m, 0, .74, -.125); return m
+def window_half(): m = pane(1.2, 1.4, 'cr', '0', cloth=LACE); latch(m, -.022, .74, -.125); return m
+def door_balcony(): return pane(2.4, 2.2, 'cdr', '02', .06, -.08, rail=.85, pull=.47, cloth='#86837c')
+def window_bath():                      # 浴室氣窗: glass louvres on one side, an exhaust fan on the other
+    m = Mesh(); w, h, c, z = .35, .6, '#d9dbd8', -.13; ring(m, 'metal', (-w, 0, w, h), .05, z + .05, z - .03, c); ring(m, 'metal', (-w, 0, w, h), 0, z + .05, z - .06, c, True); m.box('metal', -.02, .05, z - .03, .02, h - .05, z + .035, c, 'kbt')
+    m.quad('glass', (-.30, .05, z - .028), (-.02, .05, z - .028), (-.02, .55, z - .028), (-.30, .55, z - .028), '#2f3c3d', (0, 0, 1)); n = 6; s = .5 / n
+    for i in range(n):                  # louvres: every blade leans out at the bottom and hides the top of the one below
+        y = .05 + i * s; m.shade = lambda p, q, y=y: .82 + .42 * (p[1] - y) / s; m.quad('glass', (-.30, y + .004, z + .024), (-.02, y + .004, z + .024), (-.02, y + s + .008, z - .018), (-.30, y + s + .008, z - .018), '#6d857f', (0, .3, 1), [(0, -.05, 1)] * 4); m.shade = None; m.quad('glass', (-.30, y - .002, z + .018), (-.02, y - .002, z + .018), (-.02, y + .004, z + .024), (-.30, y + .004, z + .024), '#a9c0b8', (0, -.3, 1))
+    x0, x1, y0, y1 = .02, .30, .27, .55; cx, cy, R, k = .16, .41, .118, 16; zz = z + .012; T = [2 * math.pi * i / k for i in range(k + 1)]; P = [(cx + R * math.cos(t), cy + R * math.sin(t)) for t in T]
+    sq = lambda t: (cx + .14 * max(-1, min(1, math.cos(t) * 1.4142)), cy + .14 * max(-1, min(1, math.sin(t) * 1.4142)))
+    for i in range(k):
+        p, q, t, u = P[i], P[i + 1], T[i], T[i + 1]; m.quad('metal', (*p, zz), (*q, zz), (*sq(u), zz), (*sq(t), zz), '#c9ccc6', (0, 0, 1)); m.quad('metal', (*p, zz), (*q, zz), (*q, z - .03), (*p, z - .03), '#8b8f8b', (cx - p[0], cy - p[1], 0))
+        if i % 2 == 0: r = P[(i + 2) % k]; m.quad('glass', (cx, cy, z - .029), (*p, z - .029), (*q, z - .029), (*r, z - .029), '#1d2526', (0, 0, 1))
+    for i in range(5):                  # fan blades, twisted
+        t = i * 2 * math.pi / 5 + .3; e = lambda r, a, d: (cx + r * math.cos(t + a), cy + r * math.sin(t + a), z + d); m.quad('metal', e(.02, 0, -.016), e(.105, -.12, -.022), e(.108, .62, -.004), e(.03, .9, -.008), '#7e8a8c', (0, 0, 1))
+    m.box('metal', cx - .022, cy - .022, z - .02, cx + .022, cy + .022, z + .004, '#aeb4b2', 'k'); [m.box('metal', cx - .118, cy + v - .003, z + .006, cx + .118, cy + v + .003, z + .013, '#b9bdb8', 'klr') for v in (-.05, .05)]
+    m.box('metal', .02, .245, z - .02, .30, .27, z + .02, c, 'klr'); m.shade = lambda p, q: .8 + .8 * p[1]; m.quad('glass', (.02, .05, z - .01), (.30, .05, z - .01), (.30, .245, z - .01), (.02, .245, z - .01), '#8fa3a0', (0, 0, 1)); m.shade = None; return m
 
+def bar4(m, a, b, w, col, d=None):      # square bar without ends: they are welded into the next bar
+    a, b = np.array(a, float), np.array(b, float); x, y = m.frame(a, b); d = d or w; c = [x * i * w / 2 + y * j * d / 2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for i in range(4): j = (i + 1) % 4; m.quad('tint', a + c[i], a + c[j], b + c[j], b + c[i], col, c[i] + c[j])
+def bent(m, P, z, w, col, closed=False):
+    """flat iron bent along the points P (x, y), two faces with a ridge to the street, no back"""
+    P = [np.array(p, float) for p in P]; n = len(P); R = []
+    for i in range(n):
+        d = (P[(i + 1) % n] - P[i - 1]) if closed else P[min(i + 1, n - 1)] - P[max(i - 1, 0)]; d /= np.linalg.norm(d); s = np.array([-d[1], d[0]]) * w / 2; R.append(((*(P[i] + s), z - w * .45), (*P[i], z + w * .55), (*(P[i] - s), z - w * .45), s))
+    for i in range(n if closed else n - 1):
+        a, b = R[i], R[(i + 1) % n]; o = np.array([*a[3], 0.]) / (w / 2); m.quad('tint', a[0], b[0], b[1], a[1], col, o + (0, 0, .5)); m.quad('tint', a[1], b[1], b[2], a[2], col, (0, 0, .5) - o)
+def flower_panel(m, cx, cy, hw, hh, z, c):  # 鐵窗花: a plum blossom in a ring, four scrolls in the corners
+    R = .2; T = lambda n: [2 * math.pi * i / n for i in range(n)]; bent(m, [(cx + R * math.cos(t), cy + R * math.sin(t)) for t in T(16)], z, .022, c, True)
+    bent(m, [(cx + r * math.sin(t), cy + r * math.cos(t)) for i, t in enumerate(T(20)) for r in [(.078, .138, .152, .138)[i % 4]]], z, .02, c, True)
+    q = R / math.sqrt(2)
+    for sx in (-1, 1):
+        for sy in (-1, 1):              # from the ring out to the corner, then curling back in
+            X, Y, r = hw - .128, hh - .13, .115; S = [(q, q)] + [(X + r * k * math.cos(t), Y + r * k * math.sin(t)) for k, t in ((1.02, -.95), (1., -.25), (1., .4), (1., 1.05), (.98, 1.7), (.94, 2.4), (.84, 3.2), (.68, 4.1), (.48, 5.2))]
+            bent(m, [(cx + sx * x, cy + sy * y) for x, y in S], z, .02, c)
+    for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)): bent(m, [(cx + u * R, cy + v * R), (cx + u * hw, cy + v * hh)], z, .02, c)
 def grille(w):                          # 鐵窗: a steel cage outside the window with a small tin roof
-    m = Mesh(); a, h, d = w / 2 + .1, 1.6, .55; b0 = -.12; m.shade = lambda p, n: 1 - .25 * noise(p[0] * 6, p[1] * 5); c = '#dfe1de'; t = .022
-    for y in (b0, b0 + .5, h - .35, h): m.bar('tint', (-a, y, d), (a, y, d), .032, c); [m.bar('tint', (x * a, y, .0), (x * a, y, d), .032, c) for x in (-1, 1)]
-    n = round(2 * a / .125); [m.bar('tint', (x, b0, d), (x, h, d), t if abs(x) < a - .01 else .034, c) for x in np.linspace(-a, a, n + 1)]
-    for x in (-a, a): [m.bar('tint', (x, b0, z), (x, h, z), t, c) for z in np.linspace(.02, d, 5)[:-1]]
-    for z in np.linspace(.06, d - .06, 4): m.bar('tint', (-a, b0, z), (a, b0, z), t, c)
-    for i in range(round(w / 1.2)):     # hoop pattern in the middle row, one per window sash
-        cx = -w / 2 + .6 + i * 1.2; T = np.linspace(0, 2 * math.pi, 13); [m.bar('tint', (cx + .2 * math.cos(p), .82 + .2 * math.sin(p), d + .02), (cx + .2 * math.cos(q), .82 + .2 * math.sin(q), d + .02), .02, c) for p, q in zip(T, T[1:])]
-    m.shade = lambda p, n: 1 - .2 * noise(p[0] * 3, p[2] * 4); m.tin((-a - .08, h + .3, .0), (a + .08, h + .3, .0), (0, -.24, d + .2), (0, 1, .32), '#a8b8b0', 'body', .16, .018, bits=1); m.shade = None
-    m.rod('body', (-w * .3, b0 + .02, .3), (-w * .3, b0 + .2, .3), .08, '#9a5a40', .11, 8); r = np.random.default_rng(3)
-    for i in range(7): t0 = i * .9; m.quad('body', (-w * .3, b0 + .18, .3), (-w * .3 + .05 * math.cos(t0 + 1), b0 + .38, .3 + .05 * math.sin(t0 + 1)), (-w * .3 + .2 * math.cos(t0), b0 + .48, .3 + .15 * math.sin(t0)), (-w * .3 + .05 * math.cos(t0 - 1), b0 + .36, .3 + .05 * math.sin(t0 - 1)), ('#4f7d3c', '#6a9450')[i % 2], (0, 1, .4)); m.quad('body', (-w * .3, b0 + .175, .3), (-w * .3 + .05 * math.cos(t0 + 1), b0 + .375, .3 + .05 * math.sin(t0 + 1)), (-w * .3 + .2 * math.cos(t0), b0 + .475, .3 + .15 * math.sin(t0)), (-w * .3 + .05 * math.cos(t0 - 1), b0 + .355, .3 + .05 * math.sin(t0 - 1)), '#44692f', (0, -1, -.4))
-    return m
+    m = Mesh(); a, h, d = w / 2 + .1, 1.6, .55; b0 = -.12; c = '#dfe1de'; t = .022; y1, y2 = b0 + .5, h - .35; Y = (b0, y1, y2, h)
+    def rust(p, n):                     # brown at the welds and at the foot, runs down a little
+        g = min(p[1] - v if p[1] >= v else (v - p[1]) * .5 for v in Y); k = max(0, min(1, (noise(p[0] * 7, p[1] * 5 + p[2] * 9, 2) - .3) * 1.5)) * math.exp(-g / .05) * .32 + .16 * math.exp(-(p[1] - b0) / .1); return (1 - .2 * noise(p[0] * 6, p[1] * 5)) * (1 - min(.85, k) * np.array([.42, .68, .82]))
+    m.shade = rust
+    for y in Y: m.bar('tint', (-a, y, d), (a, y, d), .032, c); [bar4(m, (x * a, y, .0), (x * a, y, d), .032, c) for x in (-1, 1)]
+    k = round(w / 1.2); hw, cy = .43, (y1 + y2) / 2; C = [-w / 2 + .6 + i * 1.2 for i in range(k)]
+    def upright(x, y0, y3, z, r):       # split at the rails, so the rust has points to sit on
+        bar4(m, (x, y0, z), (x, y3, z), r, c)
+    for x in np.linspace(-a, a, round(2 * a / .125) + 1):
+        if min(abs(x - q) for q in C) < hw + .035: upright(x, b0, y1, d, t); upright(x, y2, h, d, t)
+        else: upright(x, b0, h, d, t if abs(x) < a - .01 else .034)
+    for q in C: [bar4(m, (q + s * hw, y1, d), (q + s * hw, y2, d), .026, c) for s in (-1, 1)]; flower_panel(m, q, cy, hw, (y2 - y1) / 2, d, c)
+    for x in (-a, a): [upright(x, b0, h, z, t) for z in np.linspace(.02, d, 5)[:-1]]
+    for z in np.linspace(.08, d - .08, 3): bar4(m, (-a, b0, z), (a, b0, z), t, c)
+    R0, R1, U = np.array([0, h + .3, 0.]), np.array([0, h + .06, d + .2]), np.array([0, -.016, 0]); X = np.array([1., 0, 0])     # roof: ribs on top, one flat sheet below, held by bent rafters
+    m.shade = lambda p, n: 1 - .2 * noise(p[0] * 3, p[2] * 4) - np.array([.02, .16, .22]) * max(0, noise(p[0] * 5, p[2] * 7, 4) - .55) * 2; m.tin(X * (-a - .08) + R0, X * (a + .08) + R0, R1 - R0, (0, 1, .32), '#a8b8b0', 'body', .19, .018, two=False, bits=1); m.shade = None
+    m.quad('body', *[X * s * (a + .08) + r - (0, .003, 0) for s, r in ((-1, R0), (1, R0), (1, R1), (-1, R1))], '#8f9a94', (0, -1, -.3))
+    m.shade = rust
+    for x in np.linspace(-a, a, k + 1): p = X * x; bar4(m, p + R0 + U, p + R1 + U - (R1 - R0) * .03, .024, c); bar4(m, p + (0, h, d), p + (0, h + .115, d), .024, c)
+    m.shade = None; y = b0 + .015; F = lambda P, k, o=(0, 0, 1): (m.quad('body', *P, k, o), m.quad('body', *P, k, -np.array(o, float)))
+    x, z = -w * .3, .3; m.rod('body', (x, y, z), (x, y + .17, z), .075, '#9a5a40', .105, 8, False); m.quad('body', *[(x + .1 * u, y + .15, z + .1 * v) for u, v in ((-.8, -.8), (.8, -.8), (.8, .8), (-.8, .8))], '#3b2c22', (0, 1, 0))   # clay pot
+    for i in range(7): t0 = i * 2.4; r, e, g = (.2, .47, .30) if i < 5 else (.09, .58, .36); A = lambda q, r, h: (x + q * math.cos(t0) * r - math.sin(t0) * .045 * (h[1]), y + h[0], z + q * math.sin(t0) * r * .8 + math.cos(t0) * .045 * h[1]); F([(x, y + .14, z), A(.55, r, (g, 1)), A(1, r, (e - .06, 0)), A(.55, r, (g, -1))], ('#4f7d3c', '#6a9450', '#3f6b35')[i % 3], (math.cos(t0) * .2, 1, math.sin(t0) * .2 + .1))
+    x, W2 = w * (.2 if k > 1 else .24), .2 if k > 1 else .13; m.box('body', x - W2, y, .16, x + W2, y + .17, .4, '#d3d6cf', 'bt'); m.quad('body', (x - W2, y + .165, .16), (x + W2, y + .165, .16), (x + W2, y + .165, .4), (x - W2, y + .165, .4), '#4a382a', (0, 1, 0))         # foam box with spring onions
+    for i in range(7 if k > 1 else 6): n = 7 if k > 1 else 6; u = x - W2 + .04 + (2 * W2 - .08) * i / (n - 1); v = .22 + .12 * (i * .618 % 1); q = .03 * math.sin(i * 2.1); H = .24 + .1 * (i * .38 % 1); F([(u - .012, y + .165, v), (u + .012, y + .165, v), (u + q + .008, y + .165 + H * .6, v), (u + q * 3, y + .165 + H, v + .02)], ('#5e9a45', '#86b45c')[i % 2])
+    m.shade = None; return m
 def grille_wide(): return grille(2.4)
 def grille_half(): return grille(1.2)
 

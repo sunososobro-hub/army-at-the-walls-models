@@ -1635,7 +1635,7 @@
     "window_wide": {
      "zh": "鋁窗（四片）",
      "file": "house_parts/windows/window_wide.glb",
-     "tris": 136,
+     "tris": 288,
      "size": [
       2.4,
       1.4,
@@ -1645,7 +1645,7 @@
     "window_half": {
      "zh": "鋁窗（兩片）",
      "file": "house_parts/windows/window_half.glb",
-     "tris": 84,
+     "tris": 176,
      "size": [
       1.2,
       1.4,
@@ -1655,7 +1655,7 @@
     "window_bath": {
      "zh": "浴室氣窗",
      "file": "house_parts/windows/window_bath.glb",
-     "tris": 84,
+     "tris": 176,
      "size": [
       0.7,
       0.6,
@@ -1665,7 +1665,7 @@
     "door_balcony": {
      "zh": "陽台落地門",
      "file": "house_parts/windows/door_balcony.glb",
-     "tris": 128,
+     "tris": 240,
      "size": [
       2.4,
       2.2,
@@ -1675,7 +1675,7 @@
     "grille_wide": {
      "zh": "鐵窗（大）",
      "file": "house_parts/windows/grille_wide.glb",
-     "tris": 1188,
+     "tris": 1398,
      "size": [
       2.76,
       2.05,
@@ -1685,7 +1685,7 @@
     "grille_half": {
      "zh": "鐵窗（小）",
      "file": "house_parts/windows/grille_half.glb",
-     "tris": 812,
+     "tris": 858,
      "size": [
       1.56,
       2.05,
