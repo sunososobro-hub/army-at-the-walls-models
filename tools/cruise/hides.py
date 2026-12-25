@@ -13,7 +13,7 @@ def around(m, mat, hem, w, d, y, z=0, sides=1, n=12, amp=.018, fl=.02, x=0):
 # roulette_skirt is made by hiding.py
 # lounger_towel is made by hiding.py
 # grand_piano is made by hiding.py
-# luggage_pile is made by service.py
+# luggage_pile is made by freight.py
 # trash_cart is made by carts.py
 # hedge_box is made by hedge.py
 # beach_cabin is made by leisure.py
