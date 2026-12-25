@@ -699,12 +699,12 @@
      "file": "vehicles/pickup_body.glb",
      "mid": "vehicles/pickup_body_mid.glb",
      "far": "vehicles/pickup_body_far.glb",
-     "tris": 56038,
-     "tris_mid": 12327,
-     "tris_far": 2787,
+     "tris": 53842,
+     "tris_mid": 15189,
+     "tris_far": 4161,
      "size": [
       2.37,
-      1.74,
+      1.73,
       5.71
      ],
      "parts": [
