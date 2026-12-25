@@ -756,7 +756,7 @@
     "double_bed": {
      "zh": "雙人床",
      "file": "furniture/cabin/double_bed.glb",
-     "tris": 9704,
+     "tris": 13104,
      "size": [
       1.67,
       1.16,
@@ -768,7 +768,7 @@
     "wardrobe": {
      "zh": "衣櫃",
      "file": "furniture/cabin/wardrobe.glb",
-     "tris": 5139,
+     "tris": 5335,
      "size": [
       1.59,
       2.21,
@@ -783,7 +783,7 @@
     "shower_stall": {
      "zh": "淋浴間",
      "file": "furniture/cabin/shower_stall.glb",
-     "tris": 5362,
+     "tris": 5926,
      "size": [
       1.31,
       2.28,
@@ -797,7 +797,7 @@
     "bookcase": {
      "zh": "書櫃",
      "file": "furniture/cabin/bookcase.glb",
-     "tris": 6891,
+     "tris": 9080,
      "size": [
       1.64,
       2.55,
@@ -824,11 +824,11 @@
     "wardrobe_clothes": {
      "zh": "衣櫃裡的衣服",
      "file": "furniture/cabin/wardrobe_clothes.glb",
-     "tris": 8899,
+     "tris": 11037,
      "size": [
       1.31,
       1.79,
-      0.62
+      0.63
      ],
      "parts": [],
      "note": "掛進 wardrobe 裡（同原點、同方向），中間空出一個人的位置"
@@ -841,7 +841,7 @@
     "buffet_table": {
      "zh": "自助餐台",
      "file": "furniture/dining/buffet_table.glb",
-     "tris": 12217,
+     "tris": 16709,
      "size": [
       1.6,
       1.42,
@@ -855,7 +855,7 @@
     "round_table": {
      "zh": "圓餐桌",
      "file": "furniture/dining/round_table.glb",
-     "tris": 12178,
+     "tris": 17179,
      "size": [
       1.61,
       1.24,
@@ -869,7 +869,7 @@
     "kitchen_counter": {
      "zh": "料理台",
      "file": "furniture/dining/kitchen_counter.glb",
-     "tris": 5552,
+     "tris": 7524,
      "size": [
       1.6,
       1.22,
@@ -881,7 +881,7 @@
     "kitchen_cupboard": {
      "zh": "高櫥櫃",
      "file": "furniture/dining/kitchen_cupboard.glb",
-     "tris": 6273,
+     "tris": 7868,
      "size": [
       1.38,
       2.2,

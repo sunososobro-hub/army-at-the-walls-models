@@ -8,7 +8,7 @@
     "bamboo": {
      "zh": "竹子",
      "file": "nature/bamboo.glb",
-     "tris": 1092,
+     "tris": 1091,
      "size": [
       1.02,
       4.15,
@@ -263,7 +263,7 @@
     "house_brick_old": {
      "zh": "老街屋",
      "file": "buildings/house_brick_old.glb",
-     "tris": 7606,
+     "tris": 8527,
      "size": [
       6.8,
       5.85,
@@ -327,21 +327,21 @@
     "shop_flower": {
      "zh": "花店",
      "file": "buildings/shop_flower.glb",
-     "tris": 5042,
+     "tris": 10775,
      "size": [
       4.6,
-      4.76,
-      5.74
+      4.99,
+      5.87
      ]
     },
     "shop_flower_2f": {
      "zh": "花店（兩層）",
      "file": "buildings/shop_flower_2f.glb",
-     "tris": 5962,
+     "tris": 11111,
      "size": [
       4.6,
-      7.58,
-      5.76
+      7.83,
+      5.82
      ]
     },
     "shop_generic": {
@@ -357,31 +357,31 @@
     "shop_jinzhi": {
      "zh": "金紙香燭店",
      "file": "buildings/shop_jinzhi.glb",
-     "tris": 2178,
+     "tris": 3961,
      "size": [
       4.2,
-      4.65,
-      4.85
+      4.8,
+      4.91
      ]
     },
     "shop_noodle": {
      "zh": "古早味麵店",
      "file": "buildings/shop_noodle.glb",
-     "tris": 1936,
+     "tris": 3733,
      "size": [
       4.6,
-      4.78,
-      6.49
+      4.94,
+      6.5
      ]
     },
     "shop_noodle_2f": {
      "zh": "古早味麵店（兩層）",
      "file": "buildings/shop_noodle_2f.glb",
-     "tris": 1638,
+     "tris": 3668,
      "size": [
       4.6,
-      7.58,
-      6.16
+      7.74,
+      6.2
      ]
     },
     "shop_sign_tea": {
@@ -419,11 +419,11 @@
     "shop_tea_2f": {
      "zh": "珍珠茶坊（兩層）",
      "file": "buildings/shop_tea_2f.glb",
-     "tris": 1778,
+     "tris": 3836,
      "size": [
       4.6,
-      7.56,
-      4.83
+      7.72,
+      5.04
      ]
     },
     "stall_old": {
@@ -675,7 +675,7 @@
     "stone_lantern": {
      "zh": "石燈籠",
      "file": "lighting/stone_lantern.glb",
-     "tris": 836,
+     "tris": 1220,
      "size": [
       1.4,
       2.38,
