@@ -190,7 +190,7 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
         P, O = limb(p, [(-.06, .050), (.30, .063), (.98, .053), (1.93, .058)], 6); P = clean(P); parts.append(tube(P, np.array([sleeve, sleeve * 1.05, sleeve, sleeve * .95]), O))
         parts.append(cap(P[-1], P[-1].mean(0) - dn * .025, dn, sleeve * .35))                      # the dark inside of the sleeve
         if not civ:
-            for k, (u, v) in enumerate((((-.10, .060), (.24, .077)), ((.20, .071), (.52, .076)))): P, O = limb(p, [u, v], 6); parts.append(plates(clean(P), O, I0, 40 + i * 2 + k))
+            for k, (u, v) in enumerate((((-.20, .026), (.24, .077)), ((.20, .071), (.52, .076)))): P, O = limb(p, [u, v], 6); parts.append(plates(clean(P), O, I0, 40 + i * 2 + k))
         # the hand: open, limp, back of the hand up
         h = unit(dn * .6 + unit(Rj['Grip.' + sd] @ man.J['Grip.' + sd] - Rj['Grip.' + sd] @ man.J['Forearm.' + sd]) * .4); up = np.array([0, 0, 1.]); up = unit(up - (up @ h) * h); e = np.cross(h, up); o = C - dn * .040; a = np.radians([0, 60, 120, 180, 240, 300])
         lay = lambda x, wd, th, dz: o + h * x + up * dz + np.cos(a)[:, None] * e * wd + np.sin(a)[:, None] * up * th
@@ -245,9 +245,9 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
     else:                                                                                         # rows of plates, top to bottom; each row starts inside the one above and sits half a plate further round
         k, rows, k0 = ['cuirass'], [3, 7, 9], 1.05; trunk = np.concatenate([pts[q]['W'] for q in ('cuirass', 'belt')]); tt = cKDTree(np.concatenate([pts[q]['V'] for q in ('cuirass', 'belt')])); n = 11
         put = lambda y, o, k, a: (lambda q: settle(pose(q, trunk[tt.query(q, 5)[1]].mean(1)), g))(man.ring(k, y, a, o)); Y = [1.392, 1.305, 1.215, 1.125, 1.030]
-        for i in range(4): a = np.arange(n) * 2 * np.pi / n + (i % 2) * np.pi / n; A, B = put(Y[i] + .010, .007, k, a), put(Y[i + 1], .015, k, a); A = tuck(A, .84 if i == 0 else 1.); parts.append(plates(lay(np.array([A, B])), np.array([A.mean(0), B.mean(0)]), I0, i))
-        a = np.arange(n) * 2 * np.pi / n; A, B = put(1.036, .018, k, a), put(.985, .018, ['belt'], a); B = tuck(np.minimum(B, B.mean(0) + (B - B.mean(0)) * 1.0), .95); parts.append(tube(lay(np.array([A, B])), np.array([BELT * 1.25, BELT * .85]), np.array([A.mean(0), B.mean(0)])))
-        for i, (u, v, o) in enumerate(((.990, .885, .022), (.892, .775, .029))): q = c + i % 2; A, B = at(u, .015 + i * .005, q), at(v, o, q); A = A if i else A + unit(A.mean(0) - B.mean(0)) * .012; parts.append(plates(lay(np.array([A, B])), np.array([A.mean(0), B.mean(0)]), I0, 10 + i))
+        for i in range(4): a = np.arange(n) * 2 * np.pi / n + (i % 2) * np.pi / n; A, B = put(Y[i] + .010, .014 if i == 0 else .007, k, a), put(Y[i + 1], .015, k, a); A = tuck(A, .96 if i == 0 else 1.); parts.append(plates(lay(np.array([A, B])), np.array([A.mean(0), B.mean(0)]), I0, i))
+        a = np.arange(n) * 2 * np.pi / n; A, B = put(1.036, .018, k, a), put(.985, .018, ['belt'], a); B = tuck(np.minimum(B, B.mean(0) + (B - B.mean(0)) * 1.0), .95); L = tuck(A, .86) + unit(B.mean(0) - A.mean(0)) * .004; Q = np.array([L, A, B]); parts.append(tube(lay(Q), np.array([BELT * .8, BELT * 1.25, BELT * .85]), Q.mean(1) * [1, 1, 1] + np.array([1, 0, 0])[:, None] * (B.mean(0) - A.mean(0))))    # with its upper edge, so nothing shows through from the head side
+        for i, (u, v, o) in enumerate(((.990, .885, .022), (.892, .775, .029))): q = c + i % 2; A, B = at(u, .015 + i * .005, q), at(v, o, q); A = A if i else tuck(A, .90) + unit(A.mean(0) - B.mean(0)) * .012; parts.append(plates(lay(np.array([A, B])), np.array([A.mean(0), B.mean(0)]), I0, 10 + i))
     if civ: lift = unit(X[0].mean(0) - X[2].mean(0)); X[0] = tuck(X[0], .97) + lift * .035          # up under the belt
     P = X[rows][:, c]; C = base * fold[rows][:, c][..., None] * k0
     if not civ: C[0] *= .55; P[0] = tuck(P[0], .95)                                                                        # the robe comes out from under the scale skirt, in its shade
