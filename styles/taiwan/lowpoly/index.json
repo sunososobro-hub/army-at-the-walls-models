@@ -245,7 +245,7 @@
     "shop_bimo": {
      "zh": "筆墨鋪",
      "file": "buildings/shop_bimo.glb",
-     "tris": 1950,
+     "tris": 2913,
      "size": [
       4.4,
       4.7,
@@ -275,7 +275,7 @@
     "shop_generic": {
      "zh": "雜貨行",
      "file": "buildings/shop_generic.glb",
-     "tris": 1618,
+     "tris": 2427,
      "size": [
       4.6,
       4.78,
