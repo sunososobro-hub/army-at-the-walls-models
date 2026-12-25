@@ -1,0 +1,16 @@
+# Every push to main is copied to R2, where the games download from. Plan: docs/r2-plan.md
+name: r2
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: read, id-token: write}
+concurrency: {group: r2, cancel-in-progress: false}
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - run: python3 tools/r2/upload.py
