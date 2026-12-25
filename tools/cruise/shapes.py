@@ -1,4 +1,4 @@
-"""The 26 cruise-ship furniture and fitting models. python3 tools/cruise/shapes.py [name ...]   (reference sheets: docs in the README of styles/modern/realistic)"""
+"""The cruise-ship furniture and fitting models. python3 tools/cruise/shapes.py [name ...]   (reference sheets: docs in the README of styles/modern/realistic)"""
 import os, sys, json, time, numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from kit import *
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'styles', 'modern', 'realistic'); S = {}
@@ -190,42 +190,8 @@ def kitchen_cupboard(m):
         with m.part(f'door_{i}', (0, 0, 0)): zz = z - .02 - i * .022; m.box('Steel', x, .55, zz, W / 2 - .01, .74, .016, .003); m.panel('Steel', x, .55, zz + .008, W / 2 - .08, .66, .005, .012); m.box('Black', x * 1.72, .6, zz + .008, .03, .16, .003, .001); m.panel('Steel', x * 1.72, .6, zz + .011, .045, .175, .006, .008)
 
 # ---------- casino
-@shape('furniture', '輪盤賭桌', '輪盤是獨立零件 wheel，繞 y 軸轉')
-def roulette_table(m):
-    L, D, H = 1.6, 1.04, .86; hx, hz = L / 2, D / 2
-    out = [(x * (hx - .1) + .1 * sn(a + b), z * (hz - .1) + .1 * cs(a + b)) for x, z, b in ((1, 1, 0), (1, -1, pi / 2), (-1, -1, pi), (-1, 1, 3 * pi / 2)) for a in lin(0, pi / 2, 6)]; ring = lambda k, y: [(x * (1 - k / hx), y, z * (1 - k / hz)) for x, z in out]
-    m.grid('Mahogany', [ring(.05, H - .13), ring(.0, H - .1), ring(-.012, H - .05), ring(.0, H - .005), ring(.02, H + .012), ring(.05, H + .01), ring(.065, H - .02)], True, ang=55, uv=np.dstack(np.meshgrid(lin(0, 7, 25), lin(0, .35, 7)))[..., ::-1]); m.grid('Mahogany', [[(0, H - .13, 0)] * 24, ring(.05, H - .13)], True); m.grid('Brass', [ring(.066, H - .021), ring(.066, H - .012), ring(.076, H - .012), ring(.076, H - .021)], True)
-    f = np.array(ring(.066, H - .02)); c = np.repeat([[0, H - .02, 0]], len(f), 0); uv = lambda q: np.stack([q[:, 0] / (L - .13) + .5, .5 - q[:, 2] / (D - .13)], 1); T = [[c[i], f[i], f[(i + 1) % len(f)]] for i in range(len(f))]; m.tris('Felt', T, [uv(np.array(t)) for t in T], 30)
-    for x in (-.52, .52): 
-        m.box('Mahogany', x, .05, 0, .12, .1, D - .16, .02); m.box('Mahogany', x, H - .16, 0, .12, .08, D - .2, .015); m.box('Mahogany', x, .4, 0, .1, .66, .26, .012); m.box('Mahogany', x, .4, 0, .12, .5, .16, .01)
-        for z in (-1, 1): m.box('Mahogany', x, .13, z * .2, .09, .08, .2, .02); m.box('Mahogany', x, H - .24, z * .18, .09, .1, .14, .02); m.cyl('Brass', x, .008, z * (D / 2 - .13), .03, .016, 12)
-    m.box('Mahogany', 0, .36, 0, .95, .11, .05, .012); [m.box('Mahogany', s * .59, .36, 0, .03, .06, .07, .008) for s in (-1, 1)]
-    wx = -.47; m.lathe('Mahogany', [(.315, 0), (.325, .02), (.325, .05), (.3, .062), (.27, .05), (.245, .022)], 40, wx, H - .02, 0, ang=50); m.lathe('Brass', [(.247, .02), (.25, .028), (.243, .03), (.238, .02)], 40, wx, H - .02, 0)
-    with m.part('wheel', (wx, H - .02, 0)):
-        a = np.arange(40) / 40 * 2 * pi; R = [(.242, .02), (.2, .012), (.14, .016), (.1, .026), (0, .034)]; P = np.array([[(wx + r * sn(t), H - .02 + y, r * cs(t)) for t in np.r_[a, 0]] for r, y in R]); U = np.array([[(.5 + r / .242 * .47 * sn(t), .5 - r / .242 * .47 * cs(t)) for t in np.r_[a, 0]] for r, y in R]); m.grid('Wheel', P, uv=U)
-        m.lathe('Brass', [(.05, .028), (.045, .04), (.018, .05), (.014, .085), (.026, .1), (.016, .12), (.02, .13), (0, .145)], 20, wx, H - .02, 0); [m.tube('Brass', [(wx, H + .06, 0), (wx + .085 * sn(t), H + .055, .085 * cs(t))], .006, 6) or m.ball('Brass', wx + .09 * sn(t), H + .055, .09 * cs(t), .012, 10) for t in (0, pi / 2, pi, 3 * pi / 2)]; m.ball('Porcelain', wx + .17, H + .008, .06, .011, 10)
-    r = np.random.default_rng(2)
-    for x, z, n in ((-.1, -.36, 7), (-.02, -.37, 4), (.32, -.08, 3), (.45, .05, 5), (.05, .1, 2)): 
-        for k in range(n): m.cyl(['Velvet', 'Porcelain', 'Dark', 'Greens'][(n + k // 3) % 4], x + .003 * r.random(), H - .017 + .0055 * k + .003, z + .003 * r.random(), .021, .005, 14, ch=.001)
-@shape('furniture', '吃角子老虎機', '拉桿是獨立零件 lever，轉軸在底部')
-def slot_machine(m):
-    m.box('Mahogany', 0, .03, 0, .66, .06, .56, .015); m.box('Mahogany', 0, .42, 0, .58, .74, .48, .01); m.box('Mahogany', 0, .8, 0, .64, .05, .54, .015)
-    m.panel('Mahogany', 0, .42, .245, .5, .64, .022, .06); m.panel('Brass', 0, .42, .25, .36, .5, .008, .01)
-    for s in (-1, 1):
-        with m.at(s * .29, .42, 0, rot('y', 90 * s)): m.panel('Mahogany', 0, 0, .004, .42, .64, .02, .05)
-    m.box('Brass', 0, 1.02, 0, .48, .38, .4, .02); m.box('Brass', 0, 1.42, -.03, .46, .42, .34, .02); m.box('Brass', 0, .845, 0, .52, .04, .44, .012); m.box('Brass', 0, 1.215, .01, .52, .035, .42, .012); m.box('Brass', 0, 1.64, -.02, .5, .035, .38, .012)
-    a = lin(0, pi, 21); f = [(.23 * cs(t), 1.655 + .2 * sn(t) ** .8) for t in a]            # crown
-    for z, fl in ((.12, 0), (-.16, 1)): m.tris('Brass', [[(0, 1.655, z), (*f[i + fl], z), (*f[i + 1 - fl], z)] for i in range(20)], np.array([[(0, 0), f[i + fl], f[i + 1 - fl]] for i in range(20)]) * 2, 30)
-    m.grid('Brass', [[(*p, .12) for p in f], [(*p, -.16) for p in f]][::-1], ang=50); m.tube('Brass', [(*p, .125) for p in f], .016); m.tube('Brass', [(p[0] * .7, 1.66 + (p[1] - 1.655) * .68, .125) for p in f], .007); m.ball('Brass', 0, 1.89, 0, .04, 14); m.lathe('Brass', [(.05, 0), (.03, .02), (.02, .04)], 14, 0, 1.85, 0)
-    for i in range(7): t = pi * (i + .5) / 7; m.tube('Brass', [(.05 * cs(t), 1.665 + .05 * sn(t), .125), (.13 * cs(t), 1.665 + .115 * sn(t), .13)], [.012, .006], 6)
-    b = lin(-1, 1, 9); m.grid('Reels', [[(x, 1.45 + .085 * v, .12 + .035 * (1 - v * v)) for x in (-.165, .165)] for v in b], uv=np.array([[(u, .5 + .5 * v) for u in (0, 1)] for v in b])); m.panel('Brass', 0, 1.45, .155, .4, .24, .035, .035); [m.box('Brass', x, 1.45, .16, .008, .17, .012, .003) for x in (-.055, .055)]; m.grid('Glass', [[(x, y, .172) for x in (-.165, .165)] for y in (1.365, 1.535)])
-    m.panel('Brass', 0, 1.03, .205, .4, .3, .02, .03); m.box('Black', 0, 1.0, .2, .17, .1, .012, .004); m.panel('Brass', 0, 1.0, .212, .2, .13, .02, .02); m.torus('Brass', 0, 1.13, .205, .035, .008, 20, 6); m.box('Black', 0, 1.13, .205, .008, .04, .01, .002)
-    m.box('Brass', 0, .865, .245, .34, .02, .1, .006); m.box('Brass', 0, .885, .29, .34, .035, .012, .005); m.box('Brass', .2, 1.45, .15, .05, .2, .02, .008); [m.ball('RedEnamel', .2, 1.39 + i * .06, .162, .014, 10) for i in range(3)]
-    for s in (-1, 1):
-        for k in range(5): m.torus('Brass', s * .175, .93 + k * .05, .215, .017, .005, 14, 5)
-        m.cyl('Brass', s * .235, 1.42, .14, .016, .4, 10); m.cyl('Brass', s * .235, 1.02, .2, .016, .36, 10)
-    m.cyl('Brass', .27, 1.16, -.02, .045, .06, 18, 'x')
-    with m.part('lever', (.31, 1.16, -.02)): m.cyl('Brass', .315, 1.16, -.02, .03, .04, 16, 'x'); m.tube('Steel', [(.32, 1.16, -.02), (.335, 1.35, -.02), (.335, 1.56, -.02)], [.014, .011, .009]); m.ball('Black', .335, 1.59, -.02, .034, 16)
+# roulette_table is made by hiding.py
+# slot_machine is made by parlour.py
 @shape('furniture', '黃銅屏風', '四片摺屏，展開約 1.6 m')
 def folding_screen(m):
     w, H = .43, 1.95; x = -.79; z = .06
@@ -263,31 +229,8 @@ def potted_palm(m):
     m.tris('Leaf', P, U, 25)
 
 # ---------- theatre
-@shape('furniture', '劇院座椅', '椅墊是獨立零件 seat，可以翻起來')
-def theatre_seat(m):
-    W = .66
-    for s in (-1, 1):
-        x = s * (W / 2 - .03); m.box('Mahogany', x, .36, -.02, .035, .36, .3, .012); m.box('Mahogany', x, .53, .02, .04, .1, .44, .015)
-        m.box('Iron', x, .02, .16, .045, .04, .1, .01); m.box('Iron', x, .02, -.19, .045, .04, .1, .01); m.tube('Iron', [(x, .04, .17), (x, .14, .12), (x, .2, .1)], .018); m.tube('Iron', [(x, .04, -.2), (x, .14, -.13), (x, .2, -.1)], .018); m.box('Iron', x, .2, 0, .03, .03, .26, .006)
-        G = [(x, .6, -.2), (x, .625, -.1), (x, .63, .1), (x, .62, .2), (x, .58, .245), (x, .55, .225)]; m.tube('Mahogany', G, [.018, .026, .028, .028, .024, .014], 10); sheet(m, 'Velvet', .058, .27, .642, .024, 6, x, .02, 1, 6, 12); m.cyl('Brass', s * (W / 2 - .008), .36, .04, .022, .012, 14, 'x')
-    with m.at(0, .42, -.2, rot('x', -13)):
-        out = lambda k: [(x, y) for x, y in [(-(W / 2 - .06 - k), -.02 + k)] + [(-(W / 2 - .05 - k), .42)] + [((W / 2 - .05 - k) * -cs(t), .42 + (.17 - k) * sn(t)) for t in lin(.15, pi - .15, 13)] + [((W / 2 - .05 - k), .42), ((W / 2 - .06 - k), -.02 + k)]]
-        o = out(0); m.tube('Mahogany', [(x, y, 0) for x, y in o], .027, 10); m.box('Mahogany', 0, -.01, 0, W - .13, .05, .045, .012); m.ball('Mahogany', 0, .615, .005, .035, 12, .8); [m.tube('Mahogany', [(s * .03, .61, .01), (s * .1, .595, .012), (s * .16, .56, .01)], [.018, .014, .006], 8) for s in (-1, 1)]
-        i = np.array(out(.03)); c = i.mean(0)
-        for z, sg, mt in ((.0, 1, 'Velvet'), (-.0, -1, 'Mahogany')): m.grid(mt, [[(c[0] + (p[0] - c[0]) * r, c[1] + (p[1] - c[1]) * r, z + sg * (.065 if sg > 0 else .015) * (1 - r ** 5)) for p in i] for r in lin(1, 0, 9)], True, ang=80, flip=sg > 0)
-        [m.ball('Velvet', x, y, .062, .012, 8) for x, y in ((-.12, .2), (.12, .2), (0, .32), (-.12, .43), (.12, .43))]
-    with m.part('seat', (0, .4, -.14)):
-        m.box('Mahogany', 0, .385, .04, W - .11, .035, .42, .012); sheet(m, 'Velvet', W - .115, .43, .41, .085, 9, 0, .045, 2, 22, 18); m.tube('Gold', [(x, .408, z) for x, z in [(-.27, .262), (.27, .262)]], .006)
-@shape('furniture', '舞台布幕', '寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上；後面那片是獨立零件 drape')
-def stage_curtain(m):
-    W, H = 1.5, 3.0; m.box('Brass', 0, H - .06, 0, W + .06, .12, .1, .01); m.box('Brass', 0, H - .005, 0, W + .1, .02, .14, .006); m.box('Brass', 0, H - .125, 0, W + .08, .018, .12, .006)
-    with m.part('drape', (0, 0, 0)): drape(m, 'Velvet', [(-W / 2, -.02), (W / 2, -.02)], .015, H - .12, .05, 15, 12, .0, ('Gold', .13), 3, False)
-    G = []; tie = 1.12; n = 90      # left half drawn back to a tasselled cord
-    for y in lin(.015, H - .12, 34):
-        v = (y - tie) / (H - .12 - tie) if y > tie else (tie - y) / tie; right = -.52 + (W / 2 + .5) * v ** 1.7 * .75 if y > tie else -.52 + .3 * v ** .7; left = -W / 2; w = right - left; amp = .075 if v > .12 else .06
-        G.append([(left + w * u, y, .06 + amp * (.55 + .45 * sn(u * 2 * pi * 8 + 1.2 * sn(u * 9))) * (.5 + .5 * v if y > tie else .7 + .3 * v)) for u in lin(0, 1, n)])
-    m.grid('Velvet', G, ang=75); e = np.array([r[-1] for r in G]); E = np.stack([e + [-.012, 0, .012], e + [.05, 0, .006]], 1); m.grid('Gold', E, ang=80); h = np.array(G[0:2]); h[1] = h[0] + [0, .13, 0]; h[..., 2] += .008; m.grid('Gold', h, ang=80)
-    m.tube('Gold', [(-W / 2 - .02, tie + .1, 0), (-W / 2 + .0, tie + .05, .12), (-.63, tie - .01, .15), (-.52, tie, .12), (-.47, tie + .03, .03)], .014); m.tube('Gold', [(-.53, tie, .13), (-.52, tie - .18, .15), (-.52, tie - .3, .15)], .009); m.lathe('Gold', [(0, 0), (.036, .0), (.03, .1), (.016, .13), (.026, .155), (.016, .18), (0, .19)], 14, -.52, tie - .5, .15)
+# theatre_seat is made by parlour.py
+# stage_curtain is made by parlour.py
 def garment(m, x, y, z, mat, kind, seed, L):
     """costume on a hanger, seen edge-on: thin along x"""
     r = np.random.default_rng(seed); a = np.arange(22) / 22 * 2 * pi; G = []; q = r.random() * 6
@@ -304,39 +247,8 @@ def garment(m, x, y, z, mat, kind, seed, L):
 def wardrobe_clothes(m):
     for i, (x, l) in enumerate(((-.58, 1.16), (-.50, .95), (-.42, 1.24), (-.33, 1.02), (.36, 1.2), (.45, .9), (.54, 1.1))): garment(m, x, 1.86, 0, f'Costume{(i * 3 + 1) % 7}', i % 3 == 0, i + 20, l)
     for x, z in ((-.47, .02), (.47, .04)): m.box('Trunk', x, .25, z, .3, .16, .4, .02); m.box('Brass', x, .25, z + .2, .05, .05, .01, .003)
-@shape('furniture', '道具箱', '蓋子是獨立零件 lid，軸心在後緣；裡面是空的')
-def prop_trunk(m):
-    W, D, H = 1.25, .74, .82; hy = .6
-    def bands(y0, y1, lid):
-        h = y1 - y0; c = (y0 + y1) / 2; n = 2 if lid else 5
-        for i in range(n):
-            ph = h / n; y = y0 + ph * (i + .5)
-            if lid: m.box('Trunk', 0, y, 0, W - .02, ph - .004, D - .02, .006, 'x')
-            else: [m.box('Trunk', 0, y, q * (D / 2 - .025), W - .02, ph - .004, .03, .006, 'x') or m.box('Trunk', q * (W / 2 - .025), y, 0, .03, ph - .004, D - .08, .006, 'z') for q in (-1, 1)]   # hollow: somebody hides in here
-        if not lid: m.box('Dark', 0, y0 + .02, 0, W - .06, .02, D - .06, .002)
-        for s in (-1, 1):
-            for x in (-W / 2 + .02, -.24, .24, W / 2 - .02): m.box('Iron', x, c, s * (D / 2 - .008), .05, h, .012, .003); [m.ball('Brass', x + q, y0 + h * k, s * (D / 2), .006, 6) for q in (-.014, .014) for k in (.15, .5, .85)]
-            for z in (-D / 2 + .02, 0, D / 2 - .02): m.box('Iron', s * (W / 2 - .008), c, z, .012, h, .05, .003)
-        for y in ((y0 + .018, y1 - .018) if not lid else (y0 + .018,)):
-            for s in (-1, 1): m.box('Iron', 0, y, s * (D / 2 - .005), W, .032, .014, .003); m.box('Iron', s * (W / 2 - .005), y, 0, .014, .032, D, .003)
-    bands(.02, hy, 0); [m.box('Iron', x * (W / 2 - .04), .012, z * (D / 2 - .04), .09, .024, .09, .006) for x in (-1, 1) for z in (-1, 1)]
-    for s in (-1, 1): m.box('Trunk', 0, .32, s * (D / 2 + .004), W - .1, .05, .014, .005, 'x'); m.box('Brass', s * (W / 2 + .004), .42, 0, .012, .06, .3, .004); m.tube('Rope', [(s * (W / 2 + .01), .43, -.13), (s * (W / 2 + .035), .4, -.12), (s * (W / 2 + .045), .34, -.06), (s * (W / 2 + .045), .325, 0), (s * (W / 2 + .045), .34, .06), (s * (W / 2 + .035), .4, .12), (s * (W / 2 + .01), .43, .13)], .015, 8)
-    m.box('Brass', 0, .52, D / 2 + .006, .15, .13, .012, .006); m.box('Black', 0, .5, D / 2 + .013, .01, .03, .003, .001); [m.box('Brass', x, .53, D / 2 + .008, .05, .1, .016, .006) for x in (-.42, .42)]
-    with m.part('lid', (0, hy, -D / 2)):
-        bands(hy + .006, H, 1); [m.box('Iron', x, H + .002, 0, .05, .012, D, .003) for x in (-W / 2 + .02, -.24, .24, W / 2 - .02)]; [m.box('Trunk', 0, H + .004, z, W, .02, .05, .006, 'x') for z in (-.2, .2)]; [m.box('Iron', 0, H - .004, s * (D / 2 - .012), W, .03, .03, .004) for s in (-1, 1)]
-        m.box('Brass', 0, hy + .06, D / 2 + .012, .075, .12, .012, .005); m.ball('Brass', 0, hy + .04, D / 2 + .018, .018, 10); [m.box('Brass', x, hy + .045, D / 2 + .012, .04, .08, .012, .005) for x in (-.42, .42)]
-@shape('furniture', '舞台佈景板', '畫布正面朝 +z，背面有斜撐和沙包')
-def stage_flat(m):
-    W, H = 1.5, 2.6
-    for s in (-1, 1): m.box('Wood', s * (W / 2 - .03), H / 2 + .02, 0, .06, H - .04, .05, .006); m.box('Wood', s * (W / 2 - .03), .025, -.2, .07, .05, .85, .008)
-    for y in (H - .03, .1, H / 2): m.box('Wood', 0, y, 0 if y != H / 2 else -.01, W - .1, .06, .05 if y != H / 2 else .03, .006)
-    n = 24; k = 30; u, v = lin(0, 1, n), lin(0, 1, k); w, h = W - .15, H - .22; P = np.array([[(-w / 2 + w * a, .15 + h * b, .03 + .006 * sn(a * 9 + b * 4) + .008 * max(0, .15 - min(b, 1 - b)) * sn(a * 40) * 6) for a in u] for b in v]); m.grid('Seascape', P, uv=np.dstack(np.meshgrid(u, v)))
-    for i in range(9): x = -w / 2 + .04 + i * (w - .08) / 8; [m.tube('Rope', [(x, y, .034), (x, y + s * .05, .034), (x, y + s * .065, 0)], .004, 5) for y, s in ((.17 + h - .03, 1), (.18, -1))]
-    for i in range(12): y = .22 + i * (h - .12) / 11; [m.tube('Rope', [(s * (w / 2 - .02), y, .034), (s * (w / 2 + .03), y, .034), (s * (w / 2 + .045), y, 0)], .004, 5) for s in (-1, 1)]
-    for s in (-1, 1):
-        a, b = V(s * (W / 2 - .03), 1.75, -.02), V(s * (W / 2 - .03), .05, -.55); d = b - a; L = np.linalg.norm(d)
-        with m.at(*((a + b) / 2), rot('x', np.degrees(np.arctan2(.53, 1.7)))): m.box('Wood', 0, 0, 0, .045, L, .035, .005)
-        sheet(m, 'Canvas', .22, .36, .08, .1, 3, s * (W / 2 - .1), -.42, 3 + s, 14, 14); sheet(m, 'Canvas', .2, .3, .17, .09, 3, s * (W / 2 - .11), -.4, 6 + s, 14, 14) if s < 0 else None
+# prop_trunk is made by hiding.py
+# stage_flat is made by parlour.py
 
 # ---------- ship fittings
 def door_frame(m, w, H=2.4):

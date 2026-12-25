@@ -829,17 +829,17 @@
     "maitreya": {
      "zh": "彌勒佛",
      "file": "figures/maitreya.glb",
-     "tris": 1720,
+     "tris": 2456,
      "size": [
-      1.59,
-      2.07,
+      1.53,
+      2.05,
       1.03
      ]
     },
     "moai": {
      "zh": "摩艾",
      "file": "figures/moai.glb",
-     "tris": 1222,
+     "tris": 1434,
      "size": [
       1.33,
       2.64,
@@ -986,12 +986,8 @@
     "basketball_hoop": {
      "zh": "籃球架",
      "file": "outdoor/basketball_hoop.glb",
-     "tris": 188,
-     "size": [
-      1.8,
-      3.83,
-      1.65
-     ]
+     "tris": 474,
+     "size": [1.8, 3.83, 1.68]
     },
     "bench_stone": {
      "zh": "石腳長椅",
@@ -1007,40 +1003,28 @@
     "folding_chair": {
      "zh": "椅子",
      "file": "outdoor/folding_chair.glb",
-     "tris": 120,
-     "size": [
-      0.36,
-      0.74,
-      0.38
-     ]
+     "tris": 337,
+     "size": [0.37, 0.74, 0.38]
     },
     "gift_box": {
      "zh": "禮物盒",
      "file": "outdoor/gift_box.glb",
-     "tris": 48,
-     "size": [
-      1.02,
-      1.2,
-      1.02
-     ]
+     "tris": 238,
+     "size": [1.02, 1.19, 1.02]
     },
     "picnic_table": {
      "zh": "野餐桌",
      "file": "outdoor/picnic_table.glb",
-     "tris": 70,
-     "size": [
-      1.8,
-      0.78,
-      1.54
-     ]
+     "tris": 328,
+     "size": [1.8, 0.78, 1.54]
     },
     "railing": {
      "zh": "石欄杆",
      "file": "outdoor/railing.glb",
-     "tris": 580,
+     "tris": 848,
      "size": [
       2.08,
-      0.86,
+      0.85,
       0.38
      ],
      "mid": "outdoor/railing_mid.glb"
@@ -1048,9 +1032,9 @@
     "stool_red": {
      "zh": "紅板凳",
      "file": "outdoor/stool_red.glb",
-     "tris": 368,
+     "tris": 330,
      "size": [
-      0.34,
+      0.33,
       0.42,
       0.34
      ],
@@ -1059,17 +1043,17 @@
     "surfboard_rack": {
      "zh": "衝浪板架",
      "file": "outdoor/surfboard_rack.glb",
-     "tris": 84,
+     "tris": 480,
      "size": [
       2.4,
       2.05,
-      0.39
+      0.4
      ]
     },
     "table_wood": {
      "zh": "木桌",
      "file": "outdoor/table_wood.glb",
-     "tris": 596,
+     "tris": 372,
      "size": [
       1.4,
       0.78,
@@ -1080,10 +1064,10 @@
     "telescope_coin": {
      "zh": "投幣望遠鏡",
      "file": "outdoor/telescope_coin.glb",
-     "tris": 216,
+     "tris": 475,
      "size": [
       0.46,
-      1.37,
+      1.38,
       0.7
      ]
     },
