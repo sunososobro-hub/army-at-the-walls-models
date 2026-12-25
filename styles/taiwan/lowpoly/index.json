@@ -357,31 +357,31 @@
     "shop_jinzhi": {
      "zh": "金紙香燭店",
      "file": "buildings/shop_jinzhi.glb",
-     "tris": 2178,
+     "tris": 3961,
      "size": [
       4.2,
-      4.65,
-      4.85
+      4.8,
+      4.91
      ]
     },
     "shop_noodle": {
      "zh": "古早味麵店",
      "file": "buildings/shop_noodle.glb",
-     "tris": 1936,
+     "tris": 3733,
      "size": [
       4.6,
-      4.78,
-      6.49
+      4.94,
+      6.5
      ]
     },
     "shop_noodle_2f": {
      "zh": "古早味麵店（兩層）",
      "file": "buildings/shop_noodle_2f.glb",
-     "tris": 1638,
+     "tris": 3668,
      "size": [
       4.6,
-      7.58,
-      6.16
+      7.74,
+      6.2
      ]
     },
     "shop_sign_tea": {
