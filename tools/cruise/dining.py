@@ -144,8 +144,8 @@ def chafing(m, lite):
         with m.at(s * .240, .176, 0, rot('y', 90 * s)): dome(m, B, 0, 0, 0, .022, .014, 6 if lite else 10)
     q = 1.52; hy, hz = .172 + (R + .024) * .95 * sn(q), (R + .024) * cs(q); by, bz = .172 + R * .95 * sn(q), R * cs(q); rod(m, B, [(-.10, by, bz), (-.095, hy, hz), (.095, hy, hz), (.10, by, bz)], .0075, 4 if lite else 8, (0, 0), up=(0, bz - hz, hy - by))
     r = np.random.default_rng(3); m.quads(DARK, [[(-.217, .158, .137), (.217, .158, .137), (.217, .158, -.137), (-.217, .158, -.137)]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
-    for i in range(10 if lite else 16):                                                            # left half potatoes, right half sausages, some parsley
-        N = 5 if lite else 8; x = -.195 + (i % N) * .18 / (N - 1); z = (-.02, .075)[i // N] + r.uniform(-.015, .015)
+    for i in range(10 if lite else 14):                                                            # left half potatoes, right half sausages, some parsley
+        N = 5 if lite else 7; x = -.195 + (i % N) * .18 / (N - 1); z = (-.02, .075)[i // N] + r.uniform(-.015, .015)
         blob(m, c(F, 1, 1, .9) if i % 3 else c(F, 1, .75, .6), x, .168, z, .027 if not lite else .034, 5 if lite else 6, 2 if lite else 3, .8, 1.25, 1, rot('y', 60 * i))
     for i in range(4 if lite else 6): x = .035 + i * (.055 if lite else .034); rod(m, c(F, .62, .30, .35) if i % 2 else c(F, .75, .36, .4), [(x, .164, -.05), (x + .006, .176, -.03), (x + .008, .178, .07), (x + .002, .164, .115)] if not lite else [(x, .165, -.04), (x + .004, .178, .03), (x, .165, .11)], [.010, .0155, .0155, .009] if not lite else [.012, .022, .012], 4 if lite else 7, (1, 1))
     [leaf(m, -.10 + .05 * i, .192, .03 + .03 * (i % 2), i * 2.1, .045, .014, .25) for i in range(3 if lite else 6)]
@@ -199,7 +199,7 @@ def buffet_table(m, lite):
         for i in range(8): b = i / 8 * 2 * pi + .2; oyster(m, .128 * sn(b), .034, .112 * cs(b), np.degrees(b) + 180, .037, lite)
         for i in range(3): b = i / 3 * 2 * pi; oyster(m, .046 * sn(b), .050, .042 * cs(b), np.degrees(b) + 150, .034, lite)
         for i in range(2 if lite else 4): b = i / 4 * 2 * pi * (2 if lite else 1) + .6; wedge(m, .082 * sn(b), .062, .075 * cs(b), 70 * i, .022, lite)
-        [leaf(m, .165 * sn(b), .026, .145 * cs(b), b, .045, .016, .12) for b in np.arange(6 if lite else 14) / (6 if lite else 14) * 2 * pi]
+        [leaf(m, .165 * sn(b), .026, .145 * cs(b), b, .045, .016, .12) for b in np.arange(6 if lite else 9) / (6 if lite else 9) * 2 * pi]
     # fruit bowl
     with m.at(.12, y, .270):
         n = 10 if lite else 20; disc(m, B, [(.055, 0), (.030, .020), (.095, .040), (.135, .075), (.125, .073), (.06, .045)] if lite else [(.055, 0), (.058, .006), (.030, .014), (.026, .026), (.060, .036), (.105, .052), (.134, .078), (.138, .082), (.130, .080), (.100, .058), (.05, .044)], n, ang=45)
@@ -207,7 +207,7 @@ def buffet_table(m, lite):
         for (x, yy, z, r, col) in ((-.065, .095, .030, .040, c(P, .62, .05, .04)), (.010, .092, .072, .038, c(P, 1, .42, .06)), (.070, .095, .020, .040, c(P, 1, .42, .06)), (-.020, .094, -.055, .040, c(P, .46, .60, .12)), (.055, .095, -.060, .037, c(P, .62, .05, .04)), (-.080, .092, -.035, .036, c(P, 1, .42, .06)), (.0, .140, .005, .040, c(P, .46, .60, .12))):
             blob(m, col, x, yy, z, r, *k, .92); rod(m, DARK, [(x, yy + r * .85, z), (x + .006, yy + r * 1.2, z)], .0022, 3, (0, 1)) if not lite else None
         r = np.random.default_rng(1)
-        for i in range(7 if lite else 20): u = (i + .5) / (7 if lite else 20); blob(m, c(P, .16, .05, .20) if i % 3 else c(P, .24, .07, .25), .085 + .055 * u + r.uniform(-.018, .018) * (1.2 - u), .125 - .055 * u + r.uniform(-.004, .010), .070 + .045 * u + r.uniform(-.020, .020) * (1.2 - u), .0125 if not lite else .019, 5 if lite else 6, 2 if lite else 3)
+        for i in range(7 if lite else 14): u = (i + .5) / (7 if lite else 14); blob(m, c(P, .16, .05, .20) if i % 3 else c(P, .24, .07, .25), .085 + .055 * u + r.uniform(-.018, .018) * (1.2 - u), .125 - .055 * u + r.uniform(-.004, .010), .070 + .045 * u + r.uniform(-.020, .020) * (1.2 - u), .0145 if not lite else .019, 5 if lite else 6, 2 if lite else 3)
         for i in range(2 if lite else 3): b = .3 * i; rod(m, c(P, 1, .68, .08), [(-.03 + .085 * cs(t + 1.75), .110 + .022 * i + .055 * sn(t + 1.75) * .9 + .01, .035 - .028 * i + .012 * t) for t in lin(-.75, .95, 4 if lite else 7)], [.006, .017, .016, .004] if lite else [.005, .012, .0165, .0175, .016, .010, .004], 5, (1, 1), up=(0, 0, 1))
     # bread basket
     with m.at(.53, y, .255):
