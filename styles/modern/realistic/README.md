@@ -58,3 +58,12 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - Water, spray, drops on the glass and mist belong to the game.
 
 CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`).
+
+## The drowned, a truck driver and a rescue rope (11)
+
+- `apparitions/drowned_1` to `drowned_9`: nine different people, men and women, standing still, faces turned into a spiral. Turn the picture of material `SpiralFace` (centre 0.5, 0.5) to make the face move; share it with the emissive map. Meant for murky water, 3.5 m or more away. Feet at y = 0.
+- `characters/driver_man`: a man seated with his hands out to a wheel, same 24 bones as `athletes/`. Turn bone `head`. In `vehicles/pickup_body` he sits at (0.40, 0.02, 0.13).
+- `props/rescue_rope`: hangs down, origin at the top of its `loop`.
+- All made by `tools/drowned/build.mjs`: change a line in `PEOPLE` and run it again.
+
+CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.

@@ -94,9 +94,9 @@
      "tris_mid": 7598,
      "tris_far": 2127,
      "size": [
-      6.0,
+      6,
       0.42,
-      4.0
+      4
      ],
      "parts": []
     },
@@ -109,7 +109,7 @@
      "tris_mid": 6369,
      "tris_far": 1783,
      "size": [
-      14.0,
+      14,
       8.93,
       9.44
      ],
@@ -139,7 +139,7 @@
      "tris_mid": 8665,
      "tris_far": 2426,
      "size": [
-      90.0,
+      90,
       62.68,
       65.77
      ],
@@ -364,7 +364,7 @@
      "tris": 1268,
      "size": [
       0.96,
-      1.0,
+      1,
       0.97
      ],
      "parts": [],
@@ -494,6 +494,20 @@
       0.51
      ],
      "parts": []
+    },
+    "rescue_rope": {
+     "zh": "垂下來的救命繩",
+     "file": "props/rescue_rope.glb",
+     "tris": 1560,
+     "size": [
+      0.28,
+      5.81,
+      0.1
+     ],
+     "parts": [
+      "loop"
+     ],
+     "note": "原點在繩圈上緣，繩子往上 5.5 m；微微自發光，水裡看得到"
     }
    }
   },
@@ -546,7 +560,7 @@
      "file": "vehicles/ocean_liner.glb",
      "tris": 20800,
      "size": [
-      50.0,
+      50,
       80.5,
       333.5
      ],
@@ -1297,7 +1311,7 @@
      "file": "interiors/deck/funnel.glb",
      "tris": 1712,
      "size": [
-      6.0,
+      6,
       13.8,
       10.14
      ],
@@ -1560,6 +1574,151 @@
      ],
      "parts": [],
      "note": "只有動作：Idle、Walk、Run、Fear、ZIdle、ZWalk、ZBite、Turn（倒地變殭屍再爬起來，2.6 秒）"
+    },
+    "driver_man": {
+     "zh": "坐著開車的男人",
+     "file": "characters/driver_man.glb",
+     "tris": 29800,
+     "size": [
+      0.87,
+      1.11,
+      0.94
+     ],
+     "parts": [
+      "head"
+     ],
+     "note": "坐姿，手往前握方向盤；骨架跟 athletes 同一副。轉骨頭 head 就會轉頭。放進車裡：臀部在 y 約 0.87 m"
+    }
+   }
+  },
+  "apparitions": {
+   "zh": "靈異",
+   "items": {
+    "drowned_1": {
+     "zh": "溺水的人：長髮白洋裝的女人",
+     "file": "apparitions/drowned_1.glb",
+     "tris": 13448,
+     "size": [
+      0.48,
+      1.64,
+      0.41
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
+    },
+    "drowned_2": {
+     "zh": "溺水的人：短髮的男人",
+     "file": "apparitions/drowned_2.glb",
+     "tris": 13048,
+     "size": [
+      0.59,
+      1.87,
+      0.36
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
+    },
+    "drowned_3": {
+     "zh": "溺水的人：紅上衣短裙的女人",
+     "file": "apparitions/drowned_3.glb",
+     "tris": 13288,
+     "size": [
+      0.43,
+      1.62,
+      0.36
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
+    },
+    "drowned_4": {
+     "zh": "溺水的人：禿頭駝背的老人",
+     "file": "apparitions/drowned_4.glb",
+     "tris": 9447,
+     "size": [
+      0.43,
+      1.6,
+      0.63
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
+    },
+    "drowned_5": {
+     "zh": "溺水的人：胖的男人",
+     "file": "apparitions/drowned_5.glb",
+     "tris": 13047,
+     "size": [
+      0.8,
+      1.81,
+      0.42
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
+    },
+    "drowned_6": {
+     "zh": "溺水的人：長大衣盤髮的女人",
+     "file": "apparitions/drowned_6.glb",
+     "tris": 13720,
+     "size": [
+      0.48,
+      1.69,
+      0.38
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
+    },
+    "drowned_7": {
+     "zh": "溺水的人：伸手的年輕男人",
+     "file": "apparitions/drowned_7.glb",
+     "tris": 13048,
+     "size": [
+      0.56,
+      1.86,
+      0.76
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
+    },
+    "drowned_8": {
+     "zh": "溺水的人：白短髮的老太太",
+     "file": "apparitions/drowned_8.glb",
+     "tris": 13048,
+     "size": [
+      0.44,
+      1.5,
+      0.67
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
+    },
+    "drowned_9": {
+     "zh": "溺水的人：黃雨衣的男人",
+     "file": "apparitions/drowned_9.glb",
+     "tris": 14208,
+     "size": [
+      0.53,
+      1.83,
+      0.42
+     ],
+     "parts": [
+      "face"
+     ],
+     "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
     }
    }
   }
