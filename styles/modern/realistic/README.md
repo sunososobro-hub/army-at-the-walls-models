@@ -31,7 +31,7 @@ CC0 1.0, original work: designed with the owner's own AI-generated reference ima
 
 - Wall pieces (`interiors/walls/`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
 - `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/cruise/lod.mjs`.
-- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`. The lifeboat (node `cover` is the lid, hinge on the +x side): `python3 tools/cruise/lifeboat.py`. The bar (`bar_counter`, `bar_shelf`): `python3 tools/cruise/bar.py`. The two planters (`planter_tree`, `round_planter`): `python3 tools/cruise/planters.py`.
+- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`. The lifeboat (node `cover` is the lid, hinge on the +x side): `python3 tools/cruise/lifeboat.py`. The bar (`bar_counter`, `bar_shelf`): `python3 tools/cruise/bar.py`. The dining set (`round_table`, `buffet_table`, both with `_mid`, `kitchen_counter`, `kitchen_cupboard`): `python3 tools/cruise/dining.py`. The two planters (`planter_tree`, `round_planter`): `python3 tools/cruise/planters.py`.
 
 All original, CC0. Layout follows how large liners are arranged in general; no real ship, name or logo is copied.
 

@@ -92,73 +92,10 @@ def laundry_cart(m):
 # ---------- restaurant, kitchen
 def plate(m, x, y, z, r=.12): m.lathe('Porcelain', [(0, 0), (r * .6, 0), (r, .014), (r * .98, .018), (r * .62, .007), (0, .007)], 20, x, y, z, ang=60)
 def glass(m, x, y, z, s=1): m.lathe('Water', [(0, 0), (.03 * s, .002), (.004, .01), (.004, .07 * s), (.03 * s, .1 * s), (.034 * s, .15 * s)], 12, x, y, z, ang=80)
-@shape('furniture', '自助餐台', '寬 1.6 m，可以左右一直接下去；桌巾垂到地，正面（+z）那片是獨立零件 cloth', )
-def buffet_table(m):
-    W, D, H = 1.6, 1.0, .9; m.box('Damask', 0, H - .012, 0, W, .03, D, .012, 'x')
-    for s in (-1, 1):
-        with m.part('cloth' if s > 0 else 'body', (0, 0, 0)): drape(m, 'Damask', [(-s * W / 2, s * D / 2), (s * W / 2, s * D / 2)], .012, H - .01, .028, 14, 9, .035, ('Gold', .07), 2 + s, False)
-        m.box('Gold', 0, H - .035, s * (D / 2 + .012), W, .035, .012, .004)
-    for s in (-1, 1): G = [[(s * (W / 2 - .001), y, s * -z) for z in lin(-D / 2 - .03, D / 2 + .03, 6)] for y in lin(.012, H - .02, 4)]; m.grid('Damask', G)
-    with m.at(-.48, H, .05):   # roll-top chafing dish
-        for x in (-1, 1): [m.tube('Brass', [(x * .2, .0, z * .12), (x * .17, .06, z * .11), (x * .2, .12, z * .13)], .009) for z in (-1, 1)]
-        m.box('Brass', 0, .13, 0, .48, .06, .32, .02); m.box('Brass', 0, .165, 0, .51, .016, .35, .008); a = lin(0, pi, 15); m.grid('Brass', [[(x, .172 + .135 * sn(t), .16 * cs(t)) for x in (-.24, -.232, 0, .232, .24)] for t in a], ang=50, flip=False)
-        for s in (-1, 1): m.tris('Brass', [[(s * .24, .172, 0), (s * .24, .172 + .135 * sn(a[i + (s > 0)]), .16 * cs(a[i + (s > 0)])), (s * .24, .172 + .135 * sn(a[i + (s < 0)]), .16 * cs(a[i + (s < 0)]))] for i in range(14)], np.zeros((14, 3, 2)), 40)
-        m.tube('Brass', [(-.09, .3, .05), (-.08, .335, .06), (.08, .335, .06), (.09, .3, .05)], .008)
-    with m.at(.0, H, -.22):    # three-tier stand
-        m.cyl('Brass', 0, .24, 0, .008, .48, 10); m.torus('Brass', 0, .5, 0, .028, .006, 16, 6)
-        for y, r in ((.05, .17), (.21, .135), (.36, .1)): m.lathe('Brass', [(0, 0), (r * .8, 0), (r, .016), (r * .97, .02), (r * .78, .008), (0, .008)], 24, 0, y, 0); n = int(r * 70); [m.ball(['Food', 'Greens', 'Porcelain'][k % 3], r * .62 * sn(k * 2 * pi / n), y + .024, r * .62 * cs(k * 2 * pi / n), .024, 8, .8) for k in range(n)]
-    for x, z, r, f in ((-.1, .28, .15, 'Food'), (.2, .22, .13, 'Greens'), (.52, .27, .16, 'Food')): plate(m, x, H + .004, z, r); rr = np.random.default_rng(int(r * 100)); [m.ball(f, x + (rr.random() - .5) * r, H + .025, z + (rr.random() - .5) * r, .026 + .014 * rr.random(), 8, .7) for _ in range(9)]
-    for x in (.42, .64):       # drink urns
-        with m.at(x, H, -.2): m.lathe('Brass', [(0, 0), (.085, 0), (.08, .02), (.03, .035), (.03, .06), (.085, .085), (.085, .1), (0, .1)], 20); m.lathe('Water', [(.075, .1), (.078, .32)], 20); m.lathe('Porcelain', [(0, .101), (.07, .101), (.07, .22), (0, .22)], 16); m.lathe('Brass', [(.084, .32), (.084, .335), (.05, .36), (.012, .375), (.014, .4), (0, .41)], 20); m.cyl('Brass', 0, .13, .095, .009, .05, 8, 'z'); m.box('Brass', 0, .145, .115, .008, .03, .012, .003)
-@shape('furniture', '圓餐桌', '桌巾垂到地，桌底躲得下人；桌巾垂下來的部分是獨立零件 cloth，掀開看得到四支桌腳')
-def round_table(m):
-    r, H = .72, .78; c = [(r * sn(a), r * cs(a)) for a in np.arange(48) / 48 * 2 * pi]; m.lathe('Linen', [(r, H - .012), (r, H - .004), (r - .012, H), (0, H)], 48)
-    n = 96; a = np.arange(n) / n * 2 * pi; G = []       # square over-cloth: four points hang down, wine-red border
-    drop = lambda t: .13 + .2 * np.abs(cs(2 * t)) ** 1.6
-    def ov(v0, v1, out): return [[((r + out + .035 * v * drop(t) / .33 + .012 * sn(t * 15) * v) * sn(t), H - .006 - v * drop(t), (r + out + .035 * v * drop(t) / .33 + .012 * sn(t * 15) * v) * cs(t)) for t in a] for v in lin(v1, v0, 5)]
-    with m.part('cloth', (0, 0, 0)): drape(m, 'Linen', c, .01, H - .01, .045, 15, 9, .05, seed=3); m.grid('Linen', ov(0, 1, .022), True, ang=80); m.grid('Damask', ov(.68, .9, .026), True, ang=80)
-    m.lathe('Linen', [(r + .022, H - .008), (r + .014, H + .003), (0, H + .004)], 48, ang=70)
-    m.lathe('Mahogany', [(0, H - .05), (r - .03, H - .05), (r - .02, H - .02)], 32); m.lathe('Mahogany', [(r - .11, H - .05), (r - .11, H - .12), (r - .08, H - .12), (r - .08, H - .05)], 32)
-    for i in range(4): t = i * pi / 2 + pi / 4; m.lathe('Mahogany', [(0, 0), (.02, 0), (.026, .05), (.02, .1), (.03, H - .2), (.036, H - .12), (.036, H - .05)], 10, .56 * sn(t), 0, .56 * cs(t))
-    y = H + .005
-    for i in range(4):
-        t = i * pi / 2 + pi / 4; x, z = .46 * sn(t), .46 * cs(t); plate(m, x, y, z, .13); plate(m, x, y + .014, z, .085); glass(m, .4 * sn(t + .42), y, .4 * cs(t + .42)); sheet(m, 'Linen', .07, .1, y + .035, .03, 2, x, z, i, 8, 8)
-        for s in (-1, 1): 
-            with m.at(x, y + .004, z, rot('y', np.degrees(t))): m.box('Steel', s * .165, 0, 0, .012, .003, .17, .001); m.box('Steel', s * .165, 0, -.1, .022, .003, .05, .001)
-    m.lathe('Brass', [(0, 0), (.08, 0), (.085, .012), (.035, .03), (.014, .05), (.022, .09), (.011, .12), (.011, .24), (.024, .26), (.0, .28)], 20, 0, y, 0)
-    for x in (-1, 0, 1):
-        if x: m.tube('Brass', [(0, y + .19, 0)] + [(x * (.02 + .11 * t), y + .19 - .035 * sn(pi * t) + .05 * t, 0) for t in lin(.1, 1, 8)], .007)
-        yy = y + (.24 if x else .275); m.lathe('Brass', [(0, 0), (.012, .0), (.03, .014), (.03, .018), (.013, .02), (.013, .04), (0, .04)], 14, x * .13, yy, 0); m.cyl('Wax', x * .13, yy + .1, 0, .009, .14, 10)
-@shape('furniture', '料理台', '寬 1.6 m，可以左右接')
-def kitchen_counter(m):
-    W, D, H = 1.6, .8, .9; m.box('Steel', 0, H - .02, 0, W, .04, D, .006); m.box('Steel', 0, H + .07, -D / 2 + .012, W, .14, .024, .005)
-    for x in (-1, 1):
-        for z in (-1, 1): m.box('Steel', x * (W / 2 - .035), H / 2, z * (D / 2 - .05), .045, H - .04, .045, .004); m.cyl('Steel', x * (W / 2 - .035), .03, z * (D / 2 - .05), .028, .06, 12)
-    m.box('Steel', 0, .16, 0, W - .06, .025, D - .1, .004); m.box('Steel', -.24, .46, 0, 1.04, .02, D - .12, .004); m.box('Steel', 0, .5, -D / 2 + .06, W - .08, .78, .012, .002)
-    for x in (-.77, .28, .77): m.box('Steel', x, .47, 0, .014, .72, D - .11, .002)
-    zf = D / 2 - .035
-    for x in (-.505, .02): m.box('Steel', x, .775, zf, .5, .14, .02, .005); m.panel('Steel', x, .775, zf + .011, .46, .1, .006, .008); m.tube('Steel', [(x - .07, .77, zf + .01), (x - .065, .77, zf + .04), (x + .065, .77, zf + .04), (x + .07, .77, zf + .01)], .006)
-    m.box('Steel', .53, .5, zf, .47, .68, .02, .005); m.panel('Steel', .53, .5, zf + .011, .42, .62, .006, .01); m.box('Steel', .335, .55, zf + .03, .06, .03, .04, .008); [m.cyl('Steel', .765, y, zf + .012, .008, .07, 8) for y in (.27, .75)]
-    m.box('Black', .5, H + .002, .02, .44, .004, .42, .001); m.panel('Steel', .5, H + .004, .02, .48, .46, .012, .03); m.lathe('Steel', [(0, 0), (.024, 0), (.024, .05), (.011, .06), (.011, .1)], 14, .5, H, -.29); m.tube('Steel', [(.5, H + .08, -.29), (.5, H + .24, -.29)] + [(.5, H + .24 + .07 * sn(a), -.22 - .07 * cs(a)) for a in lin(.4, pi, 8)] + [(.5, H + .2, -.15)], .011); [m.box('Steel', .5 + s * .06, H + .055, -.29, .07, .014, .014, .005) for s in (-1, 1)]
-    m.box('Wood', -.5, H + .014, .1, .4, .026, .26, .008, 'x'); m.box('Wood', -.02, H + .014, .16, .32, .026, .24, .008, 'x'); [m.ball('Greens', -.55 + i * .05, H + .042, .1 + .03 * (-1) ** i, .02, 8) for i in range(5)]; m.box('Steel', -.4, H + .031, .15, .2, .003, .035, .001); m.box('Dark', -.26, H + .034, .15, .1, .016, .022, .005)
-    for x, z, r in ((-.2, -.14, .11), (.06, -.13, .14)): m.lathe('Steel', [(0, .0), (r * .5, 0), (r * .85, r * .35), (r, r * .73), (r * 1.05, r * .74), (r * 1.05, r * .77), (r * .98, r * .76), (r * .8, r * .36), (r * .45, .008), (0, .008)], 24, x, H, z, ang=60)
-    m.lathe('Steel', [(0, .001), (.12, .001), (.125, .012), (.0, .008)], 20, -.72, H, -.2)
-@shape('furniture', '高櫥櫃', '下櫃兩片拉門是獨立零件 door_0、door_1')
-def kitchen_cupboard(m):
-    W, D, H = 1.35, .66, 2.2; z = D / 2
-    for x in (-1, 1):
-        m.box('Steel', x * (W / 2 - .012), 1.13, -.06, .024, H - .16, D - .12, .003)
-        for q in (-1, 1): m.box('Steel', x * (W / 2 - .04), .06, q * (z - .05), .05, .12, .05, .006)
-    m.box('Steel', 0, 1.13, -z + .02, W, H - .16, .02, .002); m.box('Steel', 0, H - .02, -.05, W + .03, .04, D - .08, .008)
-    for y, d in ((.14, D), (.95, D + .02), (1.24, D - .16), (1.6, D - .12)): m.box('Steel', 0, y, 0 if d > .6 else -.06, W + (.03 if y == .95 else 0), .035, d, .005)
-    m.box('Steel', 0, .54, z - .05, .03, .8, .03, .003)
-    for i in range(16): m.box('Steel', -.6 + i * .08, 1.3, -.06, .012, .09, D - .2, .003); 
-    for i in range(12): 
-        with m.at(-.56 + i * .08, 1.36, -.08, rot('y', 90)): m.lathe('Porcelain', [(0, 0), (.08, .0), (.13, .012), (.08, .008), (0, .008)], 18, 0, .06, 0, rot('x', 90))
-    for i in range(2): 
-        x = (-.33, .33)[i]; m.box('Steel', x, 1.88, z - .115, W / 2 - .03, .5, .02, .005); m.panel('Steel', x, 1.88, z - .104, W / 2 - .09, .44, .006, .012); m.tube('Steel', [(x * .15, 1.76, z - .11), (x * .15, 1.77, z - .07), (x * .15, 1.88, z - .07), (x * .15, 1.89, z - .11)], .007); [m.box('Steel', x * 1.95, y, z - .1, .05, .035, .012, .004) for y in (1.7, 2.06)]
-        with m.part(f'door_{i}', (0, 0, 0)): zz = z - .02 - i * .022; m.box('Steel', x, .55, zz, W / 2 - .01, .74, .016, .003); m.panel('Steel', x, .55, zz + .008, W / 2 - .08, .66, .005, .012); m.box('Black', x * 1.72, .6, zz + .008, .03, .16, .003, .001); m.panel('Steel', x * 1.72, .6, zz + .011, .045, .175, .006, .008)
-
+# buffet_table is made by dining.py
+# round_table is made by dining.py
+# kitchen_counter is made by dining.py
+# kitchen_cupboard is made by dining.py
 # ---------- casino
 # roulette_table is made by hiding.py
 # slot_machine is made by parlour.py
