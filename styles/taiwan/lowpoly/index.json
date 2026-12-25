@@ -176,7 +176,7 @@
     "betel_palm": {
      "zh": "檳榔樹",
      "file": "nature/betel_palm.glb",
-     "tris": 1224,
+     "tris": 1832,
      "size": [
       4.05,
       9.85,
@@ -200,7 +200,7 @@
     "giant_taro": {
      "zh": "姑婆芋",
      "file": "nature/giant_taro.glb",
-     "tris": 880,
+     "tris": 1211,
      "size": [
       2.53,
       1.68,
@@ -212,7 +212,7 @@
     "rice_patch": {
      "zh": "水稻田塊",
      "file": "nature/rice_patch.glb",
-     "tris": 1152,
+     "tris": 1728,
      "size": [
       2.19,
       0.65,
@@ -236,7 +236,7 @@
     "river_rocks": {
      "zh": "河床卵石",
      "file": "nature/river_rocks.glb",
-     "tris": 1200,
+     "tris": 1314,
      "size": [
       3.57,
       0.9,
