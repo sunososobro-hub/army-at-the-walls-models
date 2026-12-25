@@ -25,8 +25,8 @@ for i, c in enumerate([(.42, .12, .13), (.80, .72, .55), (.16, .19, .24), (.62, 
 PLACE = {n: d for d, names in {
  "furniture/cabin": "double_bed bed_skirt wardrobe wardrobe_clothes shower_stall bookcase",
  "furniture/dining": "buffet_table round_table kitchen_counter kitchen_cupboard bar_counter bar_shelf",
- "furniture/leisure": "folding_screen roulette_table slot_machine theatre_seat stage_curtain stage_flat costume_rack prop_trunk display_case sun_lounger",
- "furniture/service": "staff_locker laundry_cart roll_cage cargo_crates towel_cart",
+ "furniture/leisure": "folding_screen roulette_table slot_machine theatre_seat stage_curtain stage_flat costume_rack prop_trunk display_case sun_lounger lounger_towel roulette_skirt grand_piano beach_cabin ad_board",
+ "furniture/service": "staff_locker laundry_cart roll_cage cargo_crates towel_cart trash_cart luggage_pile air_duct",
  "interiors/walls": "wall_cream wall_cream_rail wall_mahogany wall_crew wall_tile wall_deck shop_window_jewels shop_window_bar shop_window_clothes shop_window_perfume",
  "interiors/structure": "gallery_edge skylight pipe_rack grand_stair service_stair column",
  "interiors/deck": "swimming_pool hot_tub funnel water_slide helipad"

@@ -269,7 +269,10 @@ def motions():
     def low(k, j):   # on knees and elbows under something .7 m high, bottom over the origin
         d = {'Root': (58, 0, 0), 'Thigh.R': (-112, 0, 9), 'Shin.R': (138, 0, 0), 'Foot.R': (40, 0, 0), 'Thigh.L': (-108, 0, -9), 'Shin.L': (136, 0, 0), 'Foot.L': (40, 0, 0), 'Chest': (24 - 14 * k + .6 * j, 0, 0), 'Head': (22 - 72 * k + j, 3 * j, 8 * k), 'UpperArm.L': (-118 + 14 * k, 0, -4), 'UpperArm.R': (-118 + 14 * k, 0, 4), 'Forearm.L': (-58, 26, 0), 'Forearm.R': (-58, -26, 0)}
         return d, (0, lowest(d), -1.02)
-    return dict(Cower=(1., hid(cower)), CowerLow=(1., hid(low)), CowerFlat=(1., hid(flat)), ZIdle=(3.4, idle), ZWalk=(1.3, walk), ZBite=(.5, bite), Turn=(2.6, turn))
+    def press(k, j):   # standing, squeezed against something, hands at the chest
+        d = {'Root': (0, 0, 0), 'Thigh.R': (-14, 0, -3), 'Shin.R': (24, 0, 0), 'Foot.R': (-10, 0, 0), 'Thigh.L': (-10, 0, 3), 'Shin.L': (18, 0, 0), 'Foot.L': (-8, 0, 0), 'Chest': (14 - 10 * k + j, j, 0), 'Head': (26 - 34 * k + j, 3 * j, 6 * k), 'UpperArm.L': (-34 + j, 0, 9), 'UpperArm.R': (-34 - j, 0, -9), 'Forearm.L': (-104, 24, 0), 'Forearm.R': (-104, -24, 0), 'Grip.L': (12, 0, 0), 'Grip.R': (12, 0, 0)}
+        return d, (0, lowest(d), 0)
+    return dict(Press=(1., hid(press)), Cower=(1., hid(cower)), CowerLow=(1., hid(low)), CowerFlat=(1., hid(flat)), ZIdle=(3.4, idle), ZWalk=(1.3, walk), ZBite=(.5, bite), Turn=(2.6, turn))
 REST = {'Chest': (0, 1.14, 0), 'Head': (0, .46, .05), 'Thigh': (.11, .95, 0), 'Shin': (.01, -.42, .01), 'Foot': (.01, -.44, -.02)}
 def lowest(d):   # how far the root has to move so that the lowest part of the body lies on the floor
     def m(b): x, y, z, w = quat(d.get(b, (0, 0, 0))); return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
