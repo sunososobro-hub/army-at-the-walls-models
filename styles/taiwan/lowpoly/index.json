@@ -627,7 +627,7 @@
     "lantern_round": {
      "zh": "圓燈籠",
      "file": "lighting/lantern_round.glb",
-     "tris": 1728,
+     "tris": 3280,
      "size": [
       0.41,
       0.58,
@@ -639,7 +639,7 @@
     "lantern_shop": {
      "zh": "店面燈籠",
      "file": "lighting/lantern_shop.glb",
-     "tris": 1312,
+     "tris": 2070,
      "size": [
       0.33,
       0.49,
@@ -651,7 +651,7 @@
     "lantern_street": {
      "zh": "老街燈籠",
      "file": "lighting/lantern_street.glb",
-     "tris": 1312,
+     "tris": 2012,
      "size": [
       0.33,
       0.49,
