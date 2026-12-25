@@ -144,7 +144,7 @@
     "fort_gun_12cm": {
      "zh": "要塞砲（12 公分）",
      "file": "weapons/fort_gun_12cm.glb",
-     "tris": 4308,
+     "tris": 6398,
      "size": [
       4.8,
       2.37,
@@ -154,7 +154,7 @@
     "mountain_gun": {
      "zh": "山砲",
      "file": "weapons/mountain_gun.glb",
-     "tris": 740,
+     "tris": 1917,
      "size": [
       0.91,
       1.08,
