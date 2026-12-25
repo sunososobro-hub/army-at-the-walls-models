@@ -50,7 +50,7 @@
     "cherry_tree": {
      "zh": "櫻花樹",
      "file": "nature/cherry_tree.glb",
-     "tris": 1704,
+     "tris": 1769,
      "size": [
       5.5,
       5.76,
@@ -164,7 +164,7 @@
     "tree_round": {
      "zh": "圓樹",
      "file": "nature/tree_round.glb",
-     "tris": 1108,
+     "tris": 1045,
      "size": [
       3.24,
       4.22,
