@@ -1190,7 +1190,7 @@
     "towel_cart": {
      "zh": "毛巾車",
      "file": "furniture/service/towel_cart.glb",
-     "tris": 1056,
+     "tris": 1944,
      "size": [
       1.54,
       1.26,
@@ -1217,9 +1217,9 @@
     "trash_cart": {
      "zh": "大垃圾車",
      "file": "furniture/service/trash_cart.glb",
-     "tris": 2032,
+     "tris": 2916,
      "size": [
-      1.26,
+      1.25,
       1.11,
       1.0
      ],
