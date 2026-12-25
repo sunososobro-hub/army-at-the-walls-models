@@ -65,21 +65,8 @@ def service_stair(m):
 def column(m): m.box('GreenMarble', 0, .12, 0, .56, .24, .56, .02); m.lathe('Marble', [(.25, .24), (.25, .3), (.2, .36), (.19, 1.8), (.175, 3.0)], 20); m.lathe('Brass', [(.175, 3.0), (.2, 3.03), (.19, 3.08), (.27, 3.25), (.27, 3.3)], 20); m.box('Brass', 0, 3.35, 0, .58, .1, .58, .015)
 
 # ---------- fittings, machines, lamps
-@shape('fittings', '水密門', '門片是獨立零件 leaf，軸心在左邊', floor=False)
-def watertight_door(m):
-    r = lambda w, h, k=.28: [(x * (w / 2 - k) + k * cs(a + b), h / 2 + .12 + y * (h / 2 - k) + k * sn(a + b)) for x, y, b in ((1, 1, 0), (-1, 1, pi / 2), (-1, -1, pi), (1, -1, 3 * pi / 2)) for a in lin(0, pi / 2, 6)]
-    m.tube('Navy', [(x, y, .0) for x, y in r(1.2, 2.2)], .06, 6, True)
-    for sx in (-1, 1): m.box('CrewWhite', sx * .71, 1.7, 0, .18, 3.4, .14, .01)
-    m.box('CrewWhite', 0, 2.88, 0, 1.6, 1.04, .14, .01); m.box('Plate', 0, .06, 0, 1.25, .12, .16, .01)
-    with m.part('leaf', (-.56, 0, 0)):
-        L = r(1.12, 2.1, .24); c = len(L); fr = [(x, y, .05) for x, y in L]; bk = [(x, y, -.05) for x, y in L]; m.grid('WTDoor', [bk, fr], True, ang=50); q = (0, 1.17)
-        for P, z in ((fr, .05), (bk[::-1], -.05)): m.tris('WTDoor', [[(0, 1.17, z), P[i], P[(i + 1) % c]] for i in range(c)], [[(0, 0)] * 3] * c)
-        for z, s in ((.09, 1), (-.09, -1)):
-            m.torus('Steel', .0, 1.15, z + s * .03, .19, .016, 20, 6); m.cyl('Steel', 0, 1.15, z, .035, .1, 10, 'z'); [m.tube('Steel', [(-.19 * cs(a), 1.15 - .19 * sn(a), z + s * .03), (.19 * cs(a), 1.15 + .19 * sn(a), z + s * .03)], .01, 5) for a in (.3, 1.35, 2.4)]
-            for y in (.45, 1.85):
-                for x in (-.38, .38): m.box('Steel', x, y, z - s * .02, .2, .035, .03, .006)
-@shape('fittings', '消防箱', '掛牆，背面在 z=0', floor=False)
-def fire_box(m): m.box('RedEnamel', 0, 1.35, .11, .5, .66, .2, .012); m.panel('RedEnamel', 0, 1.35, .215, .42, .58, .012, .02); m.box('Steel', .16, 1.35, .225, .03, .1, .02, .004); m.torus('Canvas', 0, .72, .1, .17, .035, 20, 7); m.torus('Canvas', 0, .72, .16, .13, .035, 20, 7); m.lathe('Alarm', [(0, 0), (.06, 0), (.06, .09), (0, .13)], 12, 0, 1.7, .1); m.tube('RedEnamel', [(.3, 0, .06), (.3, 3.4, .06)], .03, 8); m.torus('RedEnamel', .3, 1.1, .13, .07, .01, 12, 5)
+# watertight_door is made by alarms.py
+# fire_box is made by alarms.py
 # elevator_door is made by doors.py
 @shape('lighting', '日光燈管', '頂在 y=0', floor=False)
 def tube_lamp(m): m.box('Steel', 0, -.12, 0, 1.3, .07, .2, .01); m.box('Tube', 0, -.175, 0, 1.24, .05, .13, .015); [m.cyl('Iron', x, -.05, 0, .01, .1, 6) for x in (-.5, .5)]

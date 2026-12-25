@@ -256,10 +256,10 @@
     "emergency_phone": {
      "zh": "求救電話",
      "file": "fittings/emergency_phone.glb",
-     "tris": 3612,
+     "tris": 5401,
      "size": [
       0.57,
-      0.63,
+      0.62,
       0.17
      ],
      "parts": [
@@ -306,7 +306,7 @@
     "watertight_door": {
      "zh": "水密門",
      "file": "fittings/watertight_door.glb",
-     "tris": 1672,
+     "tris": 2498,
      "size": [
       1.6,
       3.4,
@@ -320,11 +320,11 @@
     "fire_box": {
      "zh": "消防箱",
      "file": "fittings/fire_box.glb",
-     "tris": 1024,
+     "tris": 1464,
      "size": [
       0.63,
       3.4,
-      0.22
+      0.23
      ],
      "parts": [],
      "note": "掛牆，背面在 z=0"
