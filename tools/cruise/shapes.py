@@ -251,28 +251,8 @@ def wardrobe_clothes(m):
 # stage_flat is made by parlour.py
 
 # ---------- ship fittings
-def door_frame(m, w, H=2.4):
-    for s in (-1, 1): x = s * (w / 2 + .055); m.box('Mahogany', x, H / 2, 0, .11, H, .2, .008); [m.box('Mahogany', x + s * .01, H / 2, q * .105, .09, H, .02, .008) or m.box('Mahogany', x, .11, q * .115, .13, .22, .03, .008) for q in (-1, 1)]
-    m.box('Mahogany', 0, H - .06, 0, w + .02, .12, .2, .008); [m.box('Mahogany', 0, H - .05, q * .105, w + .22, .1, .024, .008) or m.box('Mahogany', 0, H + .01, q * .11, w + .28, .035, .05, .01) for q in (-1, 1)]; m.box('Brass', 0, .008, 0, w, .016, .2, .004)
-def handle(m, x, y):
-    for q in (-1, 1): m.box('Brass', x, y, q * .028, .045, .2, .008, .003); m.cyl('Brass', x, y + .03, q * .045, .012, .035, 12, 'z'); m.tube('Brass', [(x, y + .03, q * .06), (x + .03, y + .03, q * .064), (x + .12, y + .024, q * .062)], [.011, .01, .008]); m.box('Black', x, y - .05, q * .0325, .006, .022, .002, .0005)
-@shape('fittings', '客房艙門', '門片是獨立零件 leaf，軸心在 +x 側；門洞寬 0.92 m、高 2.28 m')
-def cabin_door(m):
-    w, h = .92, 2.28; door_frame(m, w)
-    with m.part('leaf', (w / 2, 0, 0)):
-        m.box('Mahogany', 0, h / 2 + .01, 0, w - .008, h - .02, .042, .004)
-        for q in (-1, 1): [m.panel('Mahogany', 0, y, q * .024, w - .2, hh, .022, .035, face=q) or m.box('Mahogany', 0, y, q * .023, w - .33, hh - .13, .014, .006) for y, hh in ((1.52, 1.16), (.58, .5))]; m.box('Brass', 0, .13, q * .0225, w - .06, .2, .004, .001)
-        handle(m, -w / 2 + .075, 1.02); [m.cyl('Brass', w / 2, y, .022, .009, .1, 10) for y in (.3, 1.15, 2.0)]
-@shape('fittings', '陽台玻璃門', '門片是獨立零件 leaf，軸心在 +x 側；門洞尺寸跟客房艙門一樣')
-def balcony_door(m):
-    w, h = .92, 2.28; door_frame(m, w)
-    with m.part('leaf', (w / 2, 0, 0)):
-        for s in (-1, 1): m.box('Mahogany', s * (w / 2 - .064), h / 2 + .01, 0, .12, h - .02, .042, .004)
-        for y, hh in ((h - .075, .13), (.12, .22), (1.13, .13)): m.box('Mahogany', 0, y, 0, w - .24, hh, .042, .004)
-        for y0, y1 in ((.23, 1.065), (1.195, 2.14)):
-            c, hh = (y0 + y1) / 2, y1 - y0; m.box('Glass', 0, c, 0, w - .24, hh, .008, .001); m.box('Mahogany', 0, c, 0, .024, hh, .034, .005); m.box('Mahogany', 0, c, 0, w - .24, .024, .034, .005); [m.panel('Brass', 0, c, q * .021, w - .21, hh + .03, .008, .016, face=q) for q in (-1, 1)]
-        for q in (-1, 1): [m.box('Brass', s * (w / 2 - .06), y, q * .0225, .1, .1, .004, .001) for s in (-1, 1) for y in (.08, h - .06)]
-        handle(m, -w / 2 + .062, 1.13); [m.cyl('Brass', w / 2, y, .022, .009, .1, 10) for y in (.3, 1.15, 2.0)]
+# cabin_door is made by doors.py
+# balcony_door is made by doors.py
 @shape('fittings', '求救電話', '掛牆用，背面在 z=0，原點在機身中心；聽筒是獨立零件 handset', floor=False)
 def emergency_phone(m):
     m.box('Cream', 0, 0, .008, .56, .6, .016, .005); m.box('RedEnamel', .04, .02, .075, .27, .42, .12, .025); m.box('RedEnamel', .04, .02, .13, .285, .435, .03, .014); [m.cyl('RedEnamel', .04 + x, y, .03, .022, .03, 12, 'z') for x in (-.09, .09) for y in (.25, -.21)]
@@ -296,22 +276,8 @@ def ceiling_lamp(m):
     m.lathe('Brass', [(.225, -.075), (.245, -.07), (.25, -.05), (.265, -.03), (.265, 0), (0, 0)][::1], 40, ang=45); n = 120; a = np.arange(n) / n * 2 * pi; k = 1 + .02 * np.where(np.arange(n) % 2, 1, -1); G = []
     for t in lin(0, pi / 2, 9): r = .228 * sn(t); G.append(np.stack([r * k * sn(a), np.full(n, -.07 - .075 * cs(t)), r * k * cs(a)], 1))
     m.grid('Lamp', G, True, ang=25); m.torus('Brass', 0, -.075, 0, .235, .012, 40, 8, 'y'); m.lathe('Brass', [(0, -.175), (.012, -.168), (.02, -.155), (.012, -.145), (0, -.145)], 14); [m.box('Brass', s * .25, -.06, 0, .035, .05, .05, .008) for s in (-1, 1)]
-@shape('fittings', '陽台欄杆', '寬 1.6 m，可以左右一直接')
-def balcony_railing(m):
-    W, H = 1.6, 1.1; m.lathe('Mahogany', [(.0, -W / 2), (.04, -W / 2), (.04, W / 2), (0, W / 2)], 18, 0, H - .035, 0, rot('z', 90), sz=1.05); m.box('Wood', 0, .025, 0, W, .05, .16, .008, 'x')
-    for y in (.17, .92): m.cyl('Brass', 0, y, 0, .017, W, 12, 'x', .001)
-    for x in (-W / 2 + .06, 0, W / 2 - .06): m.lathe('Brass', [(0, .05), (.055, .05), (.055, .062), (.03, .075), (.024, .1), (.024, .14), (.037, .155), (.037, .185), (.024, .2), (.024, .89), (.037, .905), (.037, .935), (.024, .95), (.024, 1.0), (.035, 1.015), (.035, 1.035), (0, 1.035)], 18, x, 0, 0)
-    b = [(.0085, .17), (.015, .2), (.008, .225), (.0085, .4), (.014, .53), (.0085, .66), (.008, .865), (.015, .89), (.0085, .92)]
-    for x in np.r_[lin(-.64, -.1, 5), lin(.1, .64, 5)]: m.lathe('Brass', b, 10, x, 0, 0, ang=60)
-@shape('fittings', '陽台隔板', '寬 1.5 m、高 1.85 m，擋住視線')
-def balcony_divider(m):
-    W, H = 1.5, 1.85
-    for s in (-1, 1): x = s * (W / 2 - .05); m.box('Cream', x, H / 2 - .01, 0, .1, H - .06, .1, .012, 'y'); m.box('Mahogany', x, H - .02, 0, .14, .05, .14, .012); m.box('Mahogany', x, H - .055, 0, .115, .025, .115, .008); m.box('Brass', x, .01, 0, .18, .02, .16, .004); [m.box('Brass', x, .1, q * .053, .07, .16, .006, .003) for q in (-1, 1)]
-    m.box('Mahogany', 0, H - .09, 0, W - .18, .07, .09, .015); m.box('Cream', 0, .13, 0, W - .18, .12, .06, .008, 'x'); m.box('Cream', 0, H - .19, 0, W - .18, .13, .06, .008, 'x'); m.box('Cream', 0, .9, 0, .11, H - .5, .06, .006, 'y'); [m.box('Cream', s * (W / 2 - .15), .9, 0, .1, H - .5, .06, .006, 'y') for s in (-1, 1)]
-    for s in (-1, 1): [m.box('Cream', s * (.055 + .0475 + i * .097), .92, 0, .094, H - .54, .03, .006, 'y') for i in range(6)]
-    for q in (-1, 1):
-        for sx in (-1, 1):
-            for y, sy in ((.13, 1), (H - .19, -1)): m.box('Brass', sx * (W / 2 - .16), y, q * .032, .13, .035, .005, .002); m.box('Brass', sx * (W / 2 - .115), y + sy * .06, q * .032, .035, .15, .005, .002)
+# balcony_railing is made by doors.py
+# balcony_divider is made by doors.py
 @shape('props', '老式滅火器', '壓把是獨立零件 lever')
 def fire_extinguisher(m):
     r = .078; p = [(0, 0), (r + .003, 0), (r + .003, .015), (r, .02)]; [p.extend([(r, y), (r + .004, y + .006), (r, y + .012)]) for y in (.045, .065, .085)]; p += [(r, .34)]; [p.extend([(r, y), (r + .004, y + .006), (r, y + .012)]) for y in (.35, .37, .39)]; p += [(r, .42), (r * .96, .445), (r * .8, .468), (r * .5, .485), (.028, .49), (0, .49)]

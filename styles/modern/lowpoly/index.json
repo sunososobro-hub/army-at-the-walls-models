@@ -109,7 +109,11 @@
      "zh": "主隊休息區",
      "file": "ballpark/simple/dugout_home.glb",
      "tris": 893,
-     "size": [14.34, 2.45, 2.07],
+     "size": [
+      14.34,
+      2.45,
+      2.07
+     ],
      "parts": [
       "shell"
      ]
@@ -118,7 +122,11 @@
      "zh": "客隊休息區",
      "file": "ballpark/simple/dugout_road.glb",
      "tris": 893,
-     "size": [14.34, 2.45, 2.07],
+     "size": [
+      14.34,
+      2.45,
+      2.07
+     ],
      "parts": [
       "shell"
      ]
@@ -126,7 +134,7 @@
     "ondeck": {
      "zh": "打擊準備區",
      "file": "ballpark/simple/ondeck.glb",
-     "tris": 160,
+     "tris": 190,
      "size": [
       1.524,
       0.018,
@@ -153,11 +161,11 @@
     "mound": {
      "zh": "投手丘",
      "file": "ballpark/simple/mound.glb",
-     "tris": 832,
+     "tris": 850,
      "size": [
-      5.5,
-      0.254,
-      5.5
+      5.475,
+      0.261,
+      5.475
      ],
      "parts": [
       "mound"
