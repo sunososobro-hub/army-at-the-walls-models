@@ -16,7 +16,7 @@
 
 ## 人物（8 人＋2 雙手，已完成）
 
-- 放 `styles/modern/realistic/characters/`：`guest_1` 到 `guest_6`（照圖由左到右）、`crew_man`、`crew_woman`，各有一個 `_zombie`（身體形狀完全一樣，只有皮不同，所以遠版共用活人的 `_mid`、`_far`）；手是 `hands_human`、`hands_zombie`。
+- 放 `styles/modern/realistic/characters/`：`guest_1` 到 `guest_6`（照圖由左到右）、`crew_man`、`crew_woman`，各有一個 `_zombie`（身體形狀完全一樣，只有皮不同，所以遠版共用活人的 `_mid`、`_far`）；手是 `hands_human`、`hands_zombie`（皮膚、指甲、袖子由 `tools/cruise/hands.py` 做）。
 - 遊戲同時有 51 個人，也要跑手機：近版 8,000 個三角形以內，另有 `_mid`（約 2,500）和 `_far`（約 800）。
 - 身體從 MakeHuman 的 `base.obj` 和 `targets/` 捏（CC0），不要從零做。衣服用它的 `helper-tights`、`helper-skirt` 往外長，輪廓對到設定圖。
 - 正反面直接投影設定圖當貼圖；殭屍圖位置相同，同一組 UV 就能換皮。邊緣要先往外補色，不要吃到灰背景。
