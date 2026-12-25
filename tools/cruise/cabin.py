@@ -51,11 +51,11 @@ def book(m, w, h, d, kind, r, gilt=True, top=True, sides=(1, 1)):
         zz = Z[1] + q; s = min(w * .20, .016); y = h * .62; m.quads(GILT, [[(0, y - s * 1.4, zz), (s, y, zz), (0, y + s * 1.4, zz), (-s, y, zz)]], [[(0, 0)] * 4], 20)
 def globe(m, x, y, z):
     m.lathe('Mahogany', [(.058, 0), (.058, .010), (.030, .020), (.010, .034), (.010, .066)], 10, x, y, z, ang=35)
-    m.lathe('Linen|.30,.44,.50', [(.082 * max(cs(t), 0) + 1e-4, .162 + .082 * sn(t)) for t in lin(-pi / 2, pi / 2, 7)], 12, x, y, z, ang=80)
+    m.lathe('Linen|.17,.31,.37', [(.082 * max(cs(t), 0) + 1e-4, .162 + .082 * sn(t)) for t in lin(-pi / 2, pi / 2, 7)], 12, x, y, z, ang=80)
     with m.at(x, y + .162, z, rot('z', -23) @ rot('y', 25)):
         rod(m, 'Brass', [(.094 * cs(t), .094 * sn(t), 0) for t in lin(-pi / 2, pi / 2, 8)], .0045, 4, (1, 1), up=(0, 0, 1))
-        for th, ph, a, b in ((.5, .35, .42, .30), (.9, -.25, .24, .34), (-.5, .15, .30, .42), (2.2, .3, .5, .32)):   # land
-            P = [(th + a * cs(t) * (1 + .25 * sn(3 * t + th)), ph + b * sn(t) * (1 + .2 * cs(2 * t))) for t in np.arange(7) / 7 * 2 * pi]; f = lambda u, v: (.0848 * cs(v) * sn(u), .0848 * sn(v), .0848 * cs(v) * cs(u)); P = [[f(th + (u - th) * k, ph + (v - ph) * k) for u, v in P] for k in (.5, 1)]; m.tris('Gold|.80,.80,.60', [(f(th, ph), P[0][i], P[0][(i + 1) % 7]) for i in range(7)] + [q for i in range(7) for q in ((P[0][i], P[1][i], P[1][(i + 1) % 7]), (P[0][i], P[1][(i + 1) % 7], P[0][(i + 1) % 7]))], np.zeros((21, 3, 2)), 80)
+        for th, ph, a, b in ((-.35, .38, .62, .34), (-.10, -.32, .26, .46), (1.25, .30, .40, .34), (-1.5, -.1, .34, .4)):   # land
+            P = [(th + a * cs(t) * (1 + .25 * sn(3 * t + th)), ph + b * sn(t) * (1 + .2 * cs(2 * t))) for t in np.arange(7) / 7 * 2 * pi]; f = lambda u, v: (.0848 * cs(v) * sn(u), .0848 * sn(v), .0848 * cs(v) * cs(u)); P = [[f(th + (u - th) * k, ph + (v - ph) * k) for u, v in P] for k in (.5, 1)]; m.tris('Linen|.56,.50,.27', [(f(th, ph), P[0][i], P[0][(i + 1) % 7]) for i in range(7)] + [q for i in range(7) for q in ((P[0][i], P[1][i], P[1][(i + 1) % 7]), (P[0][i], P[1][(i + 1) % 7], P[0][(i + 1) % 7]))], np.zeros((21, 3, 2)), 80)
 def clock(m, x, y, z):
     a = lin(0, pi, 9); o = [(-.095, 0), (-.095, .11)] + [(-.095 * cs(t), .11 + .085 * sn(t)) for t in a[1:-1]] + [(.095, .11), (.095, 0)]
     loft(m, 'Mahogany', [[(x + p * k, y + .014 + q * k, z + dz) for p, q in o] for k, dz in ((1, -.05), (1, .036), (.94, .044))], (0, 1), ang=35, out=None); bx(m, 'Mahogany', x, y + .007, z, .22, .014, .115)
@@ -65,7 +65,10 @@ def vase(m, x, y, z): m.lathe('Costume6|1,1,1', [(.036, 0), (.034, .012), (.060,
 @shape()
 def bookcase(m, lite=0):
     H = 2.55; zb, zf = -.25, .225
-    bx(m, M + '|.62,.60,.60', 0, 1.27, -.22, 1.50, 2.36, .02, 'xXyYz', 'y'); bx(m, M, 0, 1.27, -.24, 1.56, 2.5, .02, 'xXyYZ', 'y')
+    bx(m, M + '|.62,.60,.60', 0, 1.27, -.22, 1.50, 2.36, .02, 'xXyYz', 'y'); bx(m, M, 0, 1.27, -.236, 1.585, 2.5, .02, 'yYZ', 'y')
+    with turn(m, 0, 0, -.246, 180):                                                                 # the library shows the backs too: three framed fields, plinth and top rail
+        for x in (-.52, 0, .52): frame(m, M, x, 1.25, -.001, .50, 1.92, [(0, 0), (.004, .005), (.040, .005), (.052, 0)])
+        bx(m, M, 0, .085, -.008, 1.62, .17, .024, 'yz', 'x'); bx(m, M, 0, 2.44, -.008, 1.62, .20, .024, 'z', 'x')
     for s in (-1, 1):
         bx(m, M, s * .775, 1.27, -.015, .035, 2.40, .46, 'yYzZ', 'y')
         with turn(m, s * .7925, 0, -.015, 90 * s):                                                    # ends: two framed panels
