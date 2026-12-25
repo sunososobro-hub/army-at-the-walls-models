@@ -223,7 +223,7 @@
     "market_stall": {
      "zh": "夜市攤",
      "file": "buildings/market_stall.glb",
-     "tris": 2940,
+     "tris": 4397,
      "size": [
       3.12,
       2.04,
@@ -233,7 +233,7 @@
     "pavilion": {
      "zh": "涼亭",
      "file": "buildings/pavilion.glb",
-     "tris": 7992,
+     "tris": 10268,
      "size": [
       4.88,
       5.11,
