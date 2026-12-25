@@ -218,8 +218,8 @@ def funnel(m, lite=0):
         c = patch(s * pi / 2, 5.62, .10); m.ball('White', *c, .10, 6)
     # forward side: ladder up to the whistle platform
     zf = lambda y, o=0: 4.2 * K(y) + f(y) + o; Yp = 10.42; run = [.30, 2.4, 4.85, 7.5, Yp + .95]
-    for x in (-.21, .21): rod(m, 'White', [(x, y, zf(y, .16)) for y in run], .026, 4, (0, 1), up=(1, 0, 0), turn=pi / 4); [bx(m, 'White', x, y, zf(y, .08), .03, .05, .16, 'zZ') for y in (1.3, 3.6, 8.2)]
-    for y in np.arange(.55, Yp - .1, .385): m.quads('White', [[(-.21, y - .018, zf(y, .175)), (.21, y - .018, zf(y, .175)), (.21, y + .018, zf(y, .175)), (-.21, y + .018, zf(y, .175))]], np.zeros((1, 4, 2)), 10)
+    for x in (-.21, .21): rod(m, 'White', [(x, y, zf(y, .16)) for y in run], .026, 4, (0, 1), up=(1, 0, 0), turn=pi / 4); [bx(m, 'White', x, y, zf(y, .08), .03, .05, .16, 'zZ') for y in (1.3, 7.4)]
+    for y in np.arange(.55, Yp - .1, .44): m.quads('White', [[(-.21, y - .018, zf(y, .175)), (.21, y - .018, zf(y, .175)), (.21, y + .018, zf(y, .175)), (-.21, y + .018, zf(y, .175))]], np.zeros((1, 4, 2)), 10)
     X = lin(-1.15, 1.15, 5); inn = [(x, 4.2 * K(Yp) * np.sqrt(1 - (x / 2.68) ** 2) + f(Yp) - .02) for x in X]; out = [(x, z + (.86 if abs(x) > .3 else .86)) for x, z in inn]; lv = lambda P, y: [(x, y, z) for x, z in P]
     band(m, 'White|.80,.80,.80', [lv(inn, Yp), lv(out, Yp)], close=False); band(m, 'White|.6,.6,.6', [lv(inn, Yp - .07), lv(out, Yp - .07)], close=False, out=(0, -1, 0)); edge = [inn[0]] + out + [inn[-1]]; band(m, 'White', [lv(edge, Yp - .07), lv(edge, Yp + .04)], close=False, out=lambda p: (p[0] * .6, 0, 1))
     for y in (.50, .98): rod(m, 'White', lv(edge, Yp + y), .020, 4, up=(0, 1, 0))
@@ -262,10 +262,10 @@ def paint():
     chev = yellow & (((a / (2 * pi) * 72) % 1) < .5) & (np.abs(((a + pi / 4) % (pi / 2)) - pi / 4) < .20)
     C = np.zeros((n, n, 3), np.float32); C[white] = (222, 216, 200); C[yellow] = (226, 168, 34); C[navy | chev] = (28, 40, 58); al = (white | yellow | navy).astype(np.float32)
     wear = .5 * noise(9, 1) + .3 * noise(40, 2) + .2 * noise(260, 3); C *= (1 - .22 * np.clip((noise(24, 6) - .45) * 2, 0, 1))[..., None]
-    plank = np.abs(((x + 4.5) / .15) % 1 - .5) > .47; chip = wear > .635; al[chip & (noise(420, 4) > .30)] = 0; al[plank & (noise(70, 5) > .35)] *= .25
+    plank = np.abs(((x + 4.5) / .15) % 1 - .5) > .47; chip = wear > .70; al[chip & (noise(420, 4) > .30)] = 0; al[plank & (noise(70, 5) > .35)] *= .45
     tyre = np.zeros((n, n), np.float32)                                                                       # where the skids and wheels come down
     for cx, w, l, t in ((-1.25, .085, 1.5, .05), (1.22, .085, 1.5, -.04), (.15, .06, .9, .3), (-1.05, .07, 1.0, -.16), (1.5, .07, 1.1, .12)): u = (x - cx) * np.cos(t) + y * np.sin(t); v = -(x - cx) * np.sin(t) + y * np.cos(t); tyre = np.maximum(tyre, np.clip(1.4 - np.abs(u) / w, 0, 1) * np.clip((l - np.abs(v)) * 2, 0, 1) * np.clip(streak(int(cx * 100) % 97) * 1.5 - .15, 0, 1))
-    C = C * (1 - .62 * tyre[..., None]) + 16 * tyre[..., None]; al = np.maximum(al, .55 * tyre)
+    C = C * (1 - .45 * tyre[..., None]) + 16 * tyre[..., None]; al = np.maximum(al, .55 * tyre)
     P = np.dstack([C * al[..., None], al * 255]); P = cv2.resize(P, (N, N), interpolation=cv2.INTER_AREA); A_ = P[..., 3:] / 255; rgb = np.where(A_ > .02, P[..., :3] / np.maximum(A_, .02), 0)
     near = cv2.blur(P, (15, 15)); fill = near[..., :3] / np.maximum(near[..., 3:] / 255, .01); rgb = np.where(A_ > .02, rgb, np.clip(fill, 0, 255) * (near[..., 3:] > 2))   # colour bleeds into the clear part, or the edges turn black when seen from afar
     Image.fromarray(np.clip(np.dstack([rgb, P[..., 3]]), 0, 255).astype(np.uint8), 'RGBA').quantize(64, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(f'{TEX}/helipad_paint.png', optimize=True)
