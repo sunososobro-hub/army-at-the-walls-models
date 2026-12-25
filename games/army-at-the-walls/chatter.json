@@ -1,24 +1,28 @@
 {
-  "set": {"r": 45, "vol": 0.9, "max": 1, "calm": 0.017, "war": 0.017, "arrows": 0, "climb": 0, "manCd": 60, "fileCd": 60, "steadyK": 0.3, "foeK": 0.5, "leadK": 0.15, "duck": 0.35, "duckS": 1.8, "pitchLo": 0.93, "pitchHi": 1.08},
-  "lead": {
-    "man_captain": ["base/voice/man_captain/hold_on.mp3"]
-  },
-  "scared": {
-    "man_young": ["base/voice/man_young/help.mp3", "base/voice/man_young/dont_want_to_die.mp3"],
-    "man_old": ["base/voice/man_old/hide.mp3"],
-    "man_threatened": ["base/voice/man_threatened/let_me_go.mp3"]
-  },
-  "fight": {
-    "man_young": ["base/voice/man_young/stay_back.mp3", "base/voice/man_young/help.mp3"],
-    "man_old": ["base/voice/man_charge/effort_a.mp3", "base/voice/man_charge/effort_b.mp3"],
-    "man_threatened": ["base/voice/man_threatened/stay_back.mp3"]
-  },
-  "run": {
-    "man_young": ["base/voice/man_young/run.mp3"],
-    "man_old": ["base/voice/man_old/go.mp3"],
-    "man_captain": ["base/voice/man_captain/fall_back.mp3"]
-  },
-  "foe": {
-    "man_charge": ["base/voice/man_charge/charge.mp3", "base/voice/man_charge/go.mp3", "base/voice/man_charge/effort_a.mp3", "base/voice/man_charge/effort_b.mp3"]
-  }
+  "set": {"r": 45, "vol": 0.9, "max": 1, "calm": 0.017, "war": 0.017, "arrows": 0, "climb": 0, "manCd": 60, "fileCd": 60, "steadyK": 0.3, "foeK": 0.5, "leadK": 0.15, "duck": 0.35, "duckS": 1.8, "pitchLo": 0.93, "pitchHi": 1.08, "evGap": 1.0},
+  "lead": {"man_captain": ["base/voice/man_captain/hold_on.mp3"]},
+  "scared": {"man_young": ["base/voice/man_young/help.mp3", "base/voice/man_young/dont_want_to_die.mp3"], "man_old": ["base/voice/man_old/hide.mp3"], "man_threatened": ["base/voice/man_threatened/let_me_go.mp3"]},
+  "fight": {"man_young": ["base/voice/man_young/stay_back.mp3", "base/voice/man_young/help.mp3"], "man_old": ["base/voice/man_charge/effort_a.mp3", "base/voice/man_charge/effort_b.mp3"], "man_threatened": ["base/voice/man_threatened/stay_back.mp3"]},
+  "run": {"man_young": ["base/voice/man_young/run.mp3"], "man_old": ["base/voice/man_old/go.mp3"], "man_captain": ["base/voice/man_captain/fall_back.mp3"]},
+  "foe": {"man_charge": ["base/voice/man_charge/charge.mp3", "base/voice/man_charge/go.mp3", "base/voice/man_charge/effort_a.mp3", "base/voice/man_charge/effort_b.mp3"]},
+  "events": [
+    {"on": "shoot", "by": [0], "gap": 24, "say": {"archer_young": ["base/voice/archer_young/loose.mp3"], "archer_old": ["base/voice/archer_old/loose.mp3"]}},
+    {"on": "carry", "by": [0], "gap": 22, "say": {"archer_young": ["base/voice/archer_young/shoot_ladder_men.mp3"], "archer_old": ["base/voice/archer_old/shoot_ladder_men.mp3"]}},
+    {"on": "carry", "by": [1], "gap": 25, "say": {"archer_young": ["base/voice/archer_young/light_it_burn_ladder.mp3", "base/voice/archer_young/fire_arrows_at_ladder.mp3"], "archer_old": ["base/voice/archer_old/light_it_burn_ladder.mp3", "base/voice/archer_old/fire_arrows_at_ladder.mp3"]}},
+    {"on": "carry", "gap": 30, "say": {"lookout_young": ["base/voice/lookout_young/ladder_coming.mp3"], "lookout_old": ["base/voice/lookout_old/ladder_coming.mp3"]}},
+    {"on": "raised", "gap": 10, "say": {"lookout_young": ["base/voice/lookout_young/ladder_up.mp3"], "lookout_old": ["base/voice/lookout_old/ladder_up.mp3"]}},
+    {"on": "ladder", "by": [2], "gap": 16, "say": {"wallman_strong": ["base/voice/wallman_strong/hook_ladder.mp3", "base/voice/wallman_strong/push_it_over.mp3"], "wallman_young": ["base/voice/wallman_young/hook_ladder.mp3", "base/voice/wallman_young/push_it_over.mp3"]}},
+    {"on": "ladder", "by": [3], "gap": 16, "say": {"wallman_strong": ["base/voice/wallman_strong/drop_stones.mp3"], "wallman_young": ["base/voice/wallman_young/drop_stones.mp3"]}},
+    {"on": "ladder", "by": [3, 2], "gap": 40, "say": {"wallman_strong": ["base/voice/wallman_strong/pour_water.mp3"], "wallman_young": ["base/voice/wallman_young/pour_water.mp3"]}},
+    {"on": "climb", "gap": 18, "say": {"lookout_young": ["base/voice/lookout_young/someone_climbing.mp3"], "lookout_old": ["base/voice/lookout_old/someone_climbing.mp3"]}},
+    {"on": "wall", "gap": 15, "say": {"lookout_young": ["base/voice/lookout_young/enemy_on_wall.mp3"], "lookout_old": ["base/voice/lookout_old/enemy_on_wall.mp3"]}},
+    {"on": "lit", "gap": 12, "say": {"soldier_cheer": ["base/voice/soldier_cheer/its_burning.mp3"]}},
+    {"on": "fall", "gap": 10, "say": {"soldier_cheer": ["base/voice/soldier_cheer/ladder_down.mp3"]}},
+    {"on": "bridge", "gap": 15, "say": {"soldier_cheer": ["base/voice/soldier_cheer/bridge_broken.mp3"]}},
+    {"on": "hit", "by": [0, 1], "gap": 35, "p": 0.3, "say": {"soldier_cheer": ["base/voice/soldier_cheer/got_him.mp3"]}},
+    {"on": "arrows", "by": ["lead"], "gap": 35, "say": {"squad_leader": ["base/voice/squad_leader/heads_down.mp3"]}},
+    {"on": "shoot", "by": ["lead"], "gap": 70, "p": 0.3, "say": {"squad_leader": ["base/voice/squad_leader/bring_arrows.mp3"]}},
+    {"on": "death", "by": ["lead"], "gap": 30, "say": {"squad_leader": ["base/voice/squad_leader/fill_that_gap.mp3"]}},
+    {"on": "wall", "by": ["lead"], "gap": 25, "p": 0.6, "say": {"squad_leader": ["base/voice/squad_leader/stand_firm.mp3"]}}
+  ]
 }
