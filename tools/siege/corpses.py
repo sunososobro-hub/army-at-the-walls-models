@@ -262,7 +262,7 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
 
 def fit(M, box):
     """small stretch so the outer box is the one the game knows"""
-    lo, hi = np.array(box[0]), np.array(box[1]); a, b = M['V'].min(0), M['V'].max(0); s = (hi - lo) / (b - a); s = np.where(s > 1, np.maximum(1, s * .962), np.minimum(1, s * 1.038)); M['V'] = (M['V'] - (a + b) / 2) * s + (lo + hi) / 2; M['V'][:, 2] += lo[2] - M['V'][:, 2].min(); n = M['N'] / s; M['N'] = n / np.linalg.norm(n, axis=1, keepdims=True); return s
+    lo, hi = np.array(box[0]), np.array(box[1]); a, b = M['V'].min(0), M['V'].max(0); s = (hi - lo) / (b - a); s = np.where(s > 1, np.maximum(1, s * .962), np.minimum(1, s * 1.012)); M['V'] = (M['V'] - (a + b) / 2) * s + (lo + hi) / 2; M['V'][:, 2] += lo[2] - M['V'][:, 2].min(); n = M['N'] / s; M['N'] = n / np.linalg.norm(n, axis=1, keepdims=True); return s
 
 def save(path, name, M):
     F = M['F']; a = np.linalg.norm(np.cross(M['V'][F[:, 1]] - M['V'][F[:, 0]], M['V'][F[:, 2]] - M['V'][F[:, 0]]), axis=1); F = F[a > 1e-8]; u, inv = np.unique(F, return_inverse=True); F = inv.reshape(-1, 3)
