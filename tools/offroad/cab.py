@@ -60,7 +60,7 @@ def bar(P, W, T, wide, mat, node):
         d = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized(); w = (V3(wide) - d * d.dot(V3(wide))).normalized(); t = d.cross(w); S.append([p + w * W[i] * a + t * T[i] * b for a, b in ((-1, -1), (1, -1), (1, .4), (.6, 1), (-.6, 1), (-1, .4))])
     return loft(S, mat, node, closed=True, cap=True, angle=40)
 def text(s, c, h, mat, node, R=(-1, 0, 0), U=(0, 0, 1)):
-    k = bpy.data.curves.new('t', 'FONT'); k.body = s; k.size = h * 1.4; k.align_x = 'CENTER'; k.align_y = 'CENTER'; k.resolution_u = 1; o = bpy.data.objects.new('t', k); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o); bpy.data.objects.remove(o)
+    k = bpy.data.curves.new('t', 'FONT'); k.body = s; k.size = h * 1.4; k.align_x = 'CENTER'; k.align_y = 'CENTER'; k.resolution_u = 2 if h > .006 else 1; o = bpy.data.objects.new('t', k); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o); bpy.data.objects.remove(o)
     R, U = V3(R), V3(U); N = R.cross(U); me.transform(Matrix.Translation(V3(c)) @ Matrix((R, U, N)).transposed().to_4x4()); return add(me, mat, node, smooth=False)
 SEG7 = {c: s for c, s in zip('0123456789', ('abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'))}
 def seg7(s, c, h, mat, node, R=(1, 0, 0), U=(0, 0, 1)):
