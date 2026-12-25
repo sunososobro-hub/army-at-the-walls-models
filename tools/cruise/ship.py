@@ -14,7 +14,7 @@ MATS.update({
  'CrewWhite': dict(c='crew_white_c', r=.45, m=3.4), 'Navy': dict(col=(.028, .05, .095), r=.45), 'WTDoor': dict(col=(.06, .09, .12), r=.4), 'Skylight': dict(c='skylight_c', r=.4, em=(.95, .85, .65), et='skylight_c', two=1),
  'Hull': dict(col=(.018, .032, .07), r=.35), 'Boot': dict(col=(.23, .03, .03), r=.6), 'White': dict(col=(.72, .68, .58), r=.5), 'Facade': dict(c='balcony_wall_c', r=.7, em=(1, 1, 1), et='balcony_wall_e', two=1), 'Band': dict(c='window_band_c', r=.5, em=(1, 1, 1), et='window_band_e', two=1),
  'Pool': dict(col=(.02, .2, .26), r=.06, em=(.01, .16, .2)), 'Orange': dict(col=(.85, .2, .03), r=.45), 'Tube': dict(col=(.85, .92, 1), r=.4, em=(.85, .93, 1)), 'Alarm': dict(col=(.8, .05, .03), r=.3, em=(.9, .06, .03)), 'Yellow': dict(col=(.8, .52, .03), r=.6), 'Slide': dict(col=(.03, .22, .25), r=.25, two=1)})
-for i in range(4): MATS[f'Window{i}'] = dict(c=f'shop_window_{i}_c', r=.35, em=(.55, .55, .55), et=f'shop_window_{i}_c')
+for i in range(4): MATS[f'Window{i}'] = dict(c=f'shop_window_{i}_c', r=.35, em=(.55, .55, .55), et=f'shop_window_{i}_c')   # ad_board, bar_shelf
 W, HT = 1.6, 3.4
 def pic(m, mat, x0, y0, x1, y1, z): m.quads(mat, [[(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
 def slab(m, mat, x0, y0, x1, y1, z): k = MATS[mat].get('m', 1); m.quads(mat, [[(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]], [[(x0 / k, y0 / k), (x1 / k, y0 / k), (x1 / k, y1 / k), (x0 / k, y1 / k)]])
@@ -27,10 +27,6 @@ def panelled(m, base, trim, field, rail):
     if field: slab(m, field, -.66, 1.18, .66, 2.98, .024)
     m.panel(trim, 0, 2.08, .03, 1.36, 1.84, .022, .035); m.panel(trim, 0, .57, .03, 1.36, .56, .022, .035)
     if rail: m.tube('Brass', [(-W / 2, .9, .11), (W / 2, .9, .11)], .02, 8); [m.tube('Brass', [(x, .87, .03), (x, .87, .1), (x, .9, .11)], .011, 6) for x in (-.4, .4)]
-@shape('interiors', '船艙牆板', '奶油色，客房和走廊用', floor=False)
-def wall_cream(m): panelled(m, 'CreamPanel', 'CreamPanel', None, False)
-@shape('interiors', '走廊牆板', '奶油色，有黃銅扶手', floor=False)
-def wall_cream_rail(m): panelled(m, 'CreamPanel', 'CreamPanel', None, True)
 @shape('interiors', '桃花心木牆板', '中間是暗紅錦緞', floor=False)
 def wall_mahogany(m): panelled(m, 'Mahogany', 'Mahogany', 'Damask', False); m.panel('Brass', 0, 2.08, .036, 1.26, 1.74, .006, .008)
 @shape('interiors', '員工層鋼牆', '白漆鋼板，深藍踢腳，有扶手管', floor=False)
@@ -40,15 +36,7 @@ def wall_crew(m):
 def wall_tile(m): slab(m, 'Tile', -W / 2, 0, W / 2, 2.2, .025); slab(m, 'CrewWhite', -W / 2, 2.2, W / 2, HT, .02); m.box('Steel', 0, 2.2, .03, W, .03, .03, .004); m.box('GreenMarble', 0, .08, .035, W, .16, .04, .006)
 @shape('interiors', '船殼外牆', '頂樓甲板用，白漆鋼板有鉚釘', floor=False)
 def wall_deck(m): slab(m, 'White', -W / 2, 0, W / 2, HT, .02); m.box('White', 0, HT - .06, .05, W, .12, .1, .01); m.box('Brass', 0, .1, .03, W, .04, .03, .004); m.box('White', 0, 1.3, .03, W, .05, .03, .006); m.lathe('Lamp', [(0, 0), (.09, 0), (.08, .05), (0, .08)], 12, 0, 2.5, .03, rot('x', 90))
-def shop(k):
-    def f(m):
-        for x in (-1, 1): m.box('Mahogany', x * .7, 1.45, .1, .2, 2.9, .2, .012); m.panel('Brass', x * .7, 1.7, .203, .12, 1.9, .006, .008); m.box('GreenMarble', x * .7, .11, .12, .22, .22, .22, .01); m.box('Brass', x * .7, 2.84, .11, .23, .05, .23, .01)
-        m.box('Mahogany', 0, .36, .09, 1.2, .52, .16, .01); m.panel('Brass', 0, .37, .172, 1.06, .34, .008, .01); m.box('GreenMarble', 0, .09, .11, 1.2, .18, .2, .008); m.box('Mahogany', 0, .635, .12, 1.22, .05, .24, .012)
-        pic(m, f'Window{k}', -.61, .64, .61, 2.86, -.0 + .02); m.panel('Brass', 0, 1.72, .15, 1.2, 2.12, .03, .03)
-        m.box('Mahogany', 0, 3.06, .1, W, .42, .2, .01); m.panel('Brass', 0, 3.05, .203, 1.3, .24, .008, .012); m.box('Brass', 0, 2.87, .13, W, .025, .22, .005); m.box('Mahogany', 0, 3.33, .14, W, .14, .28, .03)
-        for x in (-.62, .62): m.lathe('Brass', [(0, 0), (.03, 0), (.045, .03), (.02, .06), (0, .07)], 10, x * 1.13, 1.95, .24); m.lathe('Lamp', [(.03, 0), (.06, .1), (.07, .16), (0, .16)], 10, x * 1.13, 2.02, .24); m.box('Brass', x * 1.13, 1.96, .22, .03, .03, .06, .004)
-    return f
-for k, z in enumerate(('珠寶', '酒吧', '服飾', '香水')): f = shop(k); f.__name__ = 'shop_window_' + ('jewels', 'bar', 'clothes', 'perfume')[k]; shape('interiors', f'{z}店面櫥窗', '櫥窗會發光', floor=False)(f)
+# wall_cream, wall_cream_rail and the four shop windows: tools/cruise/shopfronts.py
 @shape('interiors', '迴廊邊', '黃銅欄杆加大理石樓板邊，地板面在 y=0，樓板厚 0.6 m 往下', floor=False)
 def gallery_edge(m):
     m.box('Marble', 0, -.3, .0, W, .6, .16, .01); m.box('Marble', 0, -.04, .06, W, .1, .2, .03); m.box('Marble', 0, -.57, .05, W, .08, .18, .03); m.box('Brass', 0, .05, 0, W, .03, .05, .006); m.box('Mahogany', 0, 1.06, 0, W, .055, .085, .02); m.box('Brass', 0, .93, 0, W, .025, .03, .005)
