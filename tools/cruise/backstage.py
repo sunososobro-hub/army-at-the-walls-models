@@ -93,8 +93,7 @@ def staff_locker(m, lite=0):
             for y in (.36, 1.10, 1.84): m.lathe(LT, [(.0062, -.040), (.0072, -.036), (.0072, .036), (.0062, .040)], 6, cx + dw / 2 + .003, y, zf + .006, ang=40)
             # what people stick on their doors
             tape = lambda x, y, ww, h_, a, c, q=.001: put(m, 'Cream|' + c, [[(cx + x + (u * cs(a) - v * sn(a)), y + u * sn(a) + v * cs(a), f + q) for u, v in ((-ww, -h_), (ww, -h_), (ww, h_), (-ww, h_))]])
-            if i == 0:
-                n = 14; t = np.arange(n) / n * 2 * pi; [m.tris('Cream|' + c, [((cx + .075, 1.32, f + o), (cx + .075 + R * cs(t[k]), 1.32 + R * sn(t[k]), f + o), (cx + .075 + R * cs(t[(k + 1) % n]), 1.32 + R * sn(t[(k + 1) % n]), f + o)) for k in range(n)], np.full((n, 3, 2), .4), 20) for R, c, o in ((.042, '.92,.50,.12', .001), (.033, '1,.95,.80', .0016), (.019, '.92,.50,.12', .0022))]
+            if i == 0: tape(.065, 1.30, .050, .030, .10, '1,.97,.88'); tape(.0645, 1.306, .044, .017, .10, '.13,.30,.50', .0018); tape(.065, 1.306, .030, .0035, .10, '1,.97,.88', .0026)
             if i == 2: tape(.055, 1.28, .052, .068, -.05, '1,.97,.86'); tape(.057, 1.348, .022, .008, .06, '.88,.74,.42', .002); [tape(.055 + q, 1.315 - k * .017, l, .0022, -.05, '.25,.25,.30', .0018) for k, (l, q) in enumerate(((.026, -.012), (.038, 0), (.036, -.002), (.038, 0), (.022, -.016)))]
             if i == 1:                                                                             # inside of the middle door: mirror and two snapshots
                 back = lambda x, y, ww, h_, a, mt, q=.0225: put(m, mt, [[(cx + x - (u * cs(a) - v * sn(a)), y + u * sn(a) + v * cs(a), zf - q) for u, v in ((-ww, -h_), (ww, -h_), (ww, h_), (-ww, h_))]])
@@ -109,13 +108,15 @@ def chip(m, x, y, s, r, at):
 
 # ---------- linen
 WHITE, IVORY_, BLUE, ROSE, SKY = '1,1,.98', '.98,.94,.86', '.20,.33,.47', '.86,.60,.56', '.66,.78,.86'
-def bundle(m, x, y, z, rx, rz, h, tint, seed, n, rows, a=0, sink=.5, amp=1):
+def bundle(m, x, y, z, rx, rz, h, tint, seed, n, rows, a=0, sink=.5, amp=1, low=None, shut=False):
     """a sheet thrown down in a ball: soft folds in several directions, bent and broken, with sharp creases between them"""
     r = np.random.default_rng(seed); t = np.arange(n) / n * 2 * pi; ph = r.random(12) * 6; G = []; c, s = cs(a), sn(a); wob = 1 + .10 * sn(2 * t + ph[0]) + .08 * sn(3 * t + ph[1]) + .04 * sn(5 * t + ph[2]); ox, oz = r.uniform(-.32, .32, 2); W_ = r.uniform(0, pi, 5); fine = n > 24
     for q in lin(1, 0, rows):
         u, v = q * cs(t) * wob + ox * (1 - q ** 2), q * sn(t) * wob + oz * (1 - q ** 2); uu, vv = u + .22 * sn(3.1 * v + ph[3]) + .10 * sn(5.3 * v + ph[4]), v + .22 * sn(2.9 * u + ph[5]) + .10 * sn(6.1 * u + ph[6]); f = lambda i, k: ridge((uu * cs(W_[i]) + vv * sn(W_[i])) * k + ph[7 + i]) ** .7
         puff = .50 * f(0, 2.6) + .42 * f(1, 4.1) + (.30 * f(2, 6.3) * (.4 + .6 * f(3, 1.7)) if fine else .12)
         H = h * ((1 - q ** 2.2) - sink * q ** 5) + amp * h * .62 * (puff - .68) * (1 - .3 * q ** 4); R = 1 + .12 * amp * (puff - .68); X, Z = rx * u * R, rz * v * R; G.append(np.stack([x + X * c + Z * s, y + H, z - X * s + Z * c], 1))
+    if low is not None: G = [np.c_[g[:, 0], np.maximum(g[:, 1], low), g[:, 2]] for g in G]
+    if shut: e = G[0]; c0 = e.mean(0) - [0, .01, 0]; m.tris(f'Linen|{tint}', [(e[i], e[(i + 1) % n], c0) for i in range(n)], np.zeros((n, 3, 2)) + .3, 85)
     G[-1][:] = G[-1].mean(0); m.grid(f'Linen|{tint}', [g[::-1] for g in G], True, ang=85)
 def hang(m, x, wd, path, bands, nc, seed, side=1, wave=.007):
     """cloth over an edge: path [(z, y) ...] from inside to the hem, bands [(share of the length, colour) ...]"""
@@ -171,10 +172,10 @@ def laundry_cart(m, lite):
         for z in (-1, 1): castor(m, x * .448, z * .262, .070, y0 - .022, z, brake=z > 0, n=10 if lite else 18, w=.034, metal='Steel')
     # the wash
     with m.part('sheets', (0, y1, 0)):
-        n, k = (18, 6) if lite else (38, 13); m.grid('Linen|.80,.78,.74', [[(x, .845 + .04 * (1 - abs(x) / .55) * (1 - abs(z) / .35), z) for x in (-.545, 0, .545)] for z in (.345, 0, -.345)], ang=80)
-        for i, (x, y, z, rx, rz, h, c, a) in enumerate(((-.335, .865, -.10, .205, .205, .115, WHITE, .3), (.345, .865, .06, .195, .215, .105, WHITE, 1.2), (.05, .87, -.13, .24, .175, .145, IVORY_, -.3), (-.10, .87, .14, .225, .165, .125, WHITE, .5), (.36, .865, -.18, .165, .135, .100, SKY, .2), (-.38, .865, .17, .15, .135, .085, ROSE, -.5), (.13, .90, .10, .165, .150, .125, WHITE, 2.0))): bundle(m, x, y, z, rx, rz, h, c, i + 11, n, k, a)
+        n, k = (18, 6) if lite else (38, 13); m.grid('Linen|.92,.90,.86', [[(x, .796 - (0 if abs(x) > .5 or abs(z) > .3 else .035 * ridge(9 * x + 5 * z) + .02 * ridge(13 * z - 4 * x)), z) for x in lin(-.545, .545, 7 if lite else 17)] for z in lin(.345, -.345, 5 if lite else 11)], ang=80)      # the underside is seen when somebody lifts the wash
+        for i, (x, y, z, rx, rz, h, c, a) in enumerate(((-.335, .865, -.10, .205, .205, .115, WHITE, .3), (.345, .865, .06, .195, .215, .105, WHITE, 1.2), (.05, .87, -.13, .24, .175, .145, IVORY_, -.3), (-.10, .87, .14, .225, .165, .125, WHITE, .5), (.36, .865, -.18, .165, .135, .100, SKY, .2), (-.39, .835, .16, .15, .135, .060, ROSE, -.5), (.13, .90, .10, .165, .150, .125, WHITE, 2.0))): bundle(m, x, y, z, rx, rz, h, c, i + 11, n, k, a, sink=.62, low=.800)
         over = lambda l: [(.17, .945), (.30, .925), (.375, .900), (.394, .872), (.396, .80), (.397, .88 - l * .55), (.398, .88 - l)]
-        nc = 5 if lite else 13; hang(m, -.27, .25, over(.36), ((.60, WHITE), (.67, BLUE), (.71, WHITE), (.78, BLUE), (1, WHITE)) if not lite else ((.62, WHITE), (.76, BLUE), (1, WHITE)), nc, 2)
+        nc = 5 if lite else 13; hang(m, -.375, .22, over(.36), ((.60, WHITE), (.67, BLUE), (.71, WHITE), (.78, BLUE), (1, WHITE)) if not lite else ((.62, WHITE), (.76, BLUE), (1, WHITE)), nc, 2)
         hang(m, .345, .20, over(.23), ((1, IVORY_),), nc, 5); hang(m, -.12, .30, over(.30), ((.74, WHITE), (.86, ROSE), (1, WHITE)), nc, 8, -1)
 
 # ---------- towel cart: the teak cabinet of carts.py, everything on it is new
@@ -237,7 +238,7 @@ def roll_cage(m, lite):
         put(m, O, [[(.150, y - .040, zz + .009), (.186, y - .040, zz + .009), (.180, y - .235, zz + .012), (.144, y - .232, zz + .012)]])
     with m.part('sheets', (0, 0, 0)):
         nx, nz = (19, 15) if lite else (31, 23); drapery(m, nx, nz, lite); n, k = (16, 6) if lite else (24, 9)
-        bundle(m, .30, .56, -.17, .20, .155, .15, SKY, 23, n, k, .2, sink=.35); bundle(m, -.275, .925, -.05, .215, .20, .085, WHITE, 31, n, k, .8, sink=.30)
+        bundle(m, .30, .56, -.17, .20, .155, .15, SKY, 23, n, k, .2, sink=.35, shut=True); bundle(m, -.275, .925, -.05, .215, .20, .085, WHITE, 31, n, k, .8, sink=.30)
 def drapery(m, nx, nz, lite):
     """one sheet over the two cartons on the left: tight on the lid, hanging in cones from the edges, a blue border along the hem"""
     x0, x1, z_0, z_1, top = -.515, -.005, -.30, .235, .885; u, v = np.meshgrid(lin(-1, 1, nx), lin(-1, 1, nz)); cx, cz = (x0 + x1) / 2, (z_0 + z_1) / 2; hx, hz = (x1 - x0) / 2, (z_1 - z_0) / 2; hem = .255

@@ -27,45 +27,7 @@ def sheet(m, mat, w, d, y, thick, bump, x=0, z=0, seed=0, nx=26, nz=26, over=.0)
 # wardrobe is made by armoire.py
 # bed_skirt is made by armoire.py
 # shower_stall is made by closet.py
-@shape('furniture', '員工置物櫃', '三片門是獨立零件 door_0 到 door_2')
-def staff_locker(m):
-    W, H, D = 1.35, 2.05, .52; z = D / 2
-    m.box('Locker', 0, H / 2 + .06, -z + .01, W, H - .12, .02, .003); m.box('Locker', 0, H - .01, 0, W, .025, D, .004); m.box('Locker', 0, .13, 0, W, .03, D, .004)
-    for i in range(4): x = -W / 2 + .012 + i * (W - .024) / 3; m.box('Locker', x, H / 2 + .06, 0, .022, H - .13, D, .003)
-    for x in (-1, 1):
-        for q in (-1, 1): m.box('Locker', x * (W / 2 - .04), .06, q * (z - .04), .05, .12, .05, .005)
-    w = (W - .024) / 3
-    for i in range(3):
-        cx = -W / 2 + .012 + w * (i + .5); zf = z - .008
-        with m.part(f'door_{i}', (cx + w / 2 - .015, 0, zf)):
-            m.box('Locker', cx, H / 2 + .065, zf, w - .028, H - .2, .018, .004); m.panel('Locker', cx, H / 2 + .065, zf + .01, w - .05, H - .23, .008, .012)
-            for y0 in (1.72, .3):
-                for k in range(5):
-                    with m.at(cx, y0 + k * .032, zf + .012, rot('x', 32)): m.box('Locker', 0, 0, 0, w - .17, .024, .004, .001)
-                    m.box('Black', cx, y0 + k * .032 - .012, zf + .0095, w - .17, .009, .002, .0005)
-            m.box('Brass', cx, 1.93, zf + .012, .1, .045, .005, .002); m.box('Cream', cx, 1.93, zf + .0145, .082, .028, .002, .0005)
-            m.box('Brass', cx - w / 2 + .085, 1.17, zf + .013, .055, .13, .01, .004); m.box('Black', cx - w / 2 + .085, 1.175, zf + .018, .032, .075, .004, .002); m.box('Brass', cx - w / 2 + .085, 1.155, zf + .026, .016, .06, .012, .004)
-            [m.cyl('Locker', cx + w / 2 - .016, y, zf + .01, .007, .07, 8) for y in (.35, 1.1, 1.85)]
-@shape('furniture', '洗衣推車', '床單是獨立零件 sheets')
-def laundry_cart(m):
-    W, D, y0, y1 = 1.12, .72, .2, .86; tp = rect(W, D, .06); bt = rect(W * .9, D * .86, .06)
-    for (o, y) in ((tp, y1), (bt, y0), ([(a[0] * .5 + b[0] * .5, a[1] * .5 + b[1] * .5) for a, b in zip(tp, bt)], (y0 + y1) / 2)): m.tube('Steel', [(x * 1.02, y, z * 1.02) for x, z in o], .011, 8, True)
-    G = []
-    for v in lin(0, 1, 7): bul = .015 * sn(pi * v); G.append([((a[0] * (1 - v) + b[0] * v) * (.985 + bul), y0 + (y1 - y0) * v, (a[1] * (1 - v) + b[1] * v) * (.985 + bul)) for a, b in zip(bt, tp)])
-    fine = np.array(G); q = np.concatenate([fine, fine[:, :1]], 1); d = lin(0, len(tp), 97); q = np.stack([np.stack([np.interp(d, np.arange(len(tp) + 1), r[:, k]) for k in range(3)], 1) for r in q]); w = .008 * sn(d * 5)[None, :, None] * sn(lin(0, pi, 7))[:, None, None]; q = q * np.array([1, 1, 1]) + q * [1, 0, 1] * w; m.grid('Canvas', q, ang=80); m.box('Canvas', 0, y0 + .02, 0, W * .86, .012, D * .82)
-    for x in lin(-1, 1, 6): [m.tube('Steel', [(x * W * .44, y0, s * D * .44), (x * W * .49, y1, s * D * .51)], .006, 6) for s in (-1, 1)]
-    for z in lin(-1, 1, 4): [m.tube('Steel', [(s * W * .46, y0, z * D * .4), (s * W * .51, y1, z * D * .46)], .006, 6) for s in (-1, 1)]
-    for s in (-1, 1): X = s * (W / 2 + .012); m.tube('Steel', [(X, y1 - .12, -.22), (X + s * .02, y1 + .1, -.22), (X + s * .025, y1 + .14, -.17), (X + s * .025, y1 + .14, .17), (X + s * .02, y1 + .1, .22), (X, y1 - .12, .22)], .014)
-    for x in (-1, 1):
-        for z in (-1, 1): X, Z = x * W * .4, z * D * .36; m.cyl('Steel', X, .17, Z, .022, .06, 12); m.cyl('Black', X, .07, Z, .07, .035, 20, 'x', .01); m.cyl('Steel', X, .07, Z, .025, .046, 10, 'x'); [m.box('Steel', X + q * .027, .11, Z, .005, .1, .04, .002) for q in (-1, 1)]
-    with m.part('sheets', (0, y1, 0)):
-        r = np.random.default_rng(4); a = lin(-1, 1, 44); X, Z = np.meshgrid(a, a); h = np.zeros_like(X)
-        for i in range(60): c, ph, f = r.random(2) * 2 - 1, r.random() * 6, 5 + 11 * r.random(); g = np.exp(-((X - c[0]) ** 2 + (Z - c[1]) ** 2) / .12); h += g * (np.abs(sn((X * cs(ph) + Z * sn(ph)) * f)) - .4) * .032
-        P = np.dstack([X * W * .485, y1 - .03 + .13 * (1 - X ** 4) * (1 - Z ** 4) + h, Z * D * .47]); m.grid('Linen', P[::-1], ang=60)
-        for x0, ln, s, wd in ((-.28, .4, 1, .3), (.25, .28, 1, .22), (.1, .32, -1, .34)):
-            G = []
-            for v in lin(0, 1, 12): z = D / 2 + .022 + .01 * sn(v * 5); G.append([(x0 + u * wd / 2 * (1 - .25 * v), y1 + .05 * cs(min(v * 5, pi / 2)) - max(0, v - .12) * ln, s * (z - .16 * max(0, .15 - v) / .15 + .014 * sn(u * 6 + v * 2))) for u in lin(-1, 1, 14)])
-            m.grid('Linen', G[::-1], ang=70, flip=s < 0)
+# staff_locker and laundry_cart are made by backstage.py
 
 # ---------- restaurant, kitchen
 def plate(m, x, y, z, r=.12): m.lathe('Porcelain', [(0, 0), (r * .6, 0), (r, .014), (r * .98, .018), (r * .62, .007), (0, .007)], 20, x, y, z, ang=60)
