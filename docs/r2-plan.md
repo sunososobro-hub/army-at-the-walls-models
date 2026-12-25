@@ -33,7 +33,7 @@ R2 → 遊戲內建。只維護這一套（owner 2026-12-24：不要維持兩套
 - 沒變的檔網址也不變，換版本時玩家只重新下載有改的檔。
 - 清單只收 `base/`、`styles/`、`games/` 這類資料夾，不收 `docs/`、`tools/` 和根目錄的檔。
 - `r/` 和 `o/` 只會新增，不會改也不會刪。已上線的版本不會消失。
-- **搬資料夾**：在 `tools/r2/upload.py` 的 `MOVED` 加一行「新位置 → 舊位置」，之後的清單就同時有新舊兩種名字，走 R2 的遊戲不用改、不用重新部署。
+- **搬資料夾**：在 `tools/r2/moved.json` 加一行「新位置, 舊位置」，之後的清單就同時有新舊兩種名字，走 R2 的遊戲不用改、不用重新部署。`python3 tools/r2/upload.py --list <commit>` 印出一個 commit 的清單。
 
 ## 遊戲怎麼接
 
@@ -50,7 +50,7 @@ manager.setURLModifier(u => {
 });
 ```
 
-**不要自己把 glb 的網址換成 `o/…` 再丟給載入器**：有些 glb 用相對路徑抓貼圖（`three-kingdoms-realistic` 的 `tex/`、`modern-realistic` 的 `../../base/`），那樣貼圖會全部找不到。不是用 three.js 載入器抓的檔（`fetch`）要自己查一次清單。
+**不要自己把 glb 的網址換成 `o/…` 再丟給載入器**：有些 glb 用相對路徑抓貼圖（`three-kingdoms/realistic/characters` 的 `tex/`、`modern/realistic` 的 `../tex/`），那樣貼圖會全部找不到。不是用 three.js 載入器抓的檔（`fetch`）要自己查一次清單。
 
 ## 快取和限流（2026-12-25 加的，在 Cloudflare 的 jovenven.com 設定裡，不在這個倉庫）
 
@@ -67,26 +67,13 @@ manager.setURLModifier(u => {
 - 上傳失敗，GitHub 的 Actions 頁會是紅的，重跑一次就會補齊。版本檔還沒改的話，玩家不受影響。
 - 推完模型，**等 Actions 變綠再改版本檔**，不然那幾分鐘玩家看到的是內建模型。
 
-## 資料夾要改成的樣子（owner 2026-12-24 同意，還沒搬）
+## 資料夾（2026-12-25 搬好）
 
-這裡是零件工廠：先分題材，再分畫風，不照遊戲分。每一層怎麼分看 [`tree-rules.md`](tree-rules.md)。
+先分題材，再分畫風，不照遊戲分，規則看 [`tree-rules.md`](tree-rules.md)。新舊位置的對照在 `tools/r2/moved.json`，每張清單同時寫兩個名字。
 
-```
-base/                         全部共用（現在只有貼圖）
-styles/three-kingdoms/        lowpoly/  realistic/
-styles/taiwan/                lowpoly/  realistic/
-styles/modern/                lowpoly/  realistic/
-```
-
-- `games/` 要拿掉。攻城的 59 個 glb 搬到 `three-kingdoms/lowpoly/`，棒球的 22 個搬到 `modern/lowpoly/`；球員身體的專用檔回 cloudball 倉庫。
-- 版本檔和遊戲設定不是零件，跟著搬到 R2，不放在這棵樹裡。
-- **現在不要搬**：已上線的舊版遊戲還直接讀這個倉庫的舊路徑。三個遊戲走 R2 的新版都上正式站後再搬，搬的時候在 `MOVED` 加一行，遊戲不用再改。
-- `modern-realistic` 的 glb 用 `../../base/` 抓貼圖，搬深一層後要改成 `../../../base/`。
-
-## 順序（不能顛倒）
-
-1. 遊戲先看得懂 R2，並上正式站。
-2. 之後才可以搬動或刪 `main` 上的舊檔。舊 commit 不能消失（不准強推），正式站鎖在舊版本上。
+- 搬的時候 cloudball 正式站還是 2026-11-28 的版本，比這個倉庫還早，沒有讀這裡，所以不用等它換新版。
+- 正式站鎖在搬家前的 commit，那些清單沒有變。舊 commit 不能消失。
+- 四個 `modern/realistic/characters/athlete_*.glb` 裡的貼圖路徑改深了兩層，舊名字抓得到檔、但貼圖會不見。沒有遊戲在用。
 
 ## 進度
 

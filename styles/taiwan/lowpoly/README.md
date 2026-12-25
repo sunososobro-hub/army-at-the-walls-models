@@ -1,4 +1,4 @@
-# taiwan-lowpoly
+# taiwan/lowpoly
 
 114 low-poly scenery models from the Yunlian Temple (雲蓮寺) web game, sorted by folder.
 

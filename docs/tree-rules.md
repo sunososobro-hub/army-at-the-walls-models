@@ -45,18 +45,14 @@
 
 ## 搬動
 
-- 遊戲看得懂新位置並上了正式站，才能搬。做法和順序看 [`r2-plan.md`](r2-plan.md)。
-- 搬完跑 `python3 tools/catalog.py --update`。
+2026-12-25 已經照這棵樹搬好。之後要再搬一個檔或資料夾：
 
-## 現在還沒照規則的地方
+1. `git mv` 過去，在 `tools/r2/moved.json` 加一行 `["新位置", "舊位置"]`（資料夾結尾要有 `/`，**只加不刪**）。之後的清單會同時寫新舊兩個名字，遊戲不用改、不用重新部署。
+2. glb 用相對路徑抓貼圖的（`tex/…`、`../tex/…`），跟貼圖一起搬，不然會變白。
+3. 跑 `python3 tools/catalog.py --update`，照片用 `tools/shots.mjs` 重拍。
 
-資料夾還沒搬，**搬之前新檔先放現在的舊位置**，不要自己先開新路徑，遊戲會找不到。
+舊名字只給已經做好的遊戲用。**新檔一律放新位置，新遊戲一律寫新位置。**
 
-| 現在 | 要變成 |
-|---|---|
-| `styles/three-kingdoms-lowpoly/` | `styles/three-kingdoms/lowpoly/`；`parts/`→`characters/`、頭飾→`headwear/`、`rig.glb`→`anims/` |
-| `styles/three-kingdoms-realistic/` | `styles/three-kingdoms/realistic/characters/`；`nature/`→`realistic/nature/` |
-| `styles/taiwan-lowpoly/`、`taiwan-realistic/` | `styles/taiwan/lowpoly/`、`realistic/`，裡面的分類不變 |
-| `styles/modern-realistic/` | `styles/modern/realistic/characters/` |
-| `games/army-at-the-walls/` 的模型 | `styles/three-kingdoms/lowpoly/` 各分類 |
-| `games/cloudball/shapes/` | `styles/modern/lowpoly/` 各分類 |
+## 還留在 `games/` 的
+
+每個遊戲的版本檔、設定、台詞、音效清單，和 `games/cloudball/body/`（球員身體的專用檔，要回 cloudball 倉庫）。模型不要再放進去。

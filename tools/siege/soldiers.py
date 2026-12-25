@@ -1,4 +1,4 @@
-"""Mid and far soldiers (issue #15): rework of styles/three-kingdoms-realistic/lod/soldier_* and far_*.
+"""Mid and far soldiers (issue #15): rework of styles/three-kingdoms/realistic/crowd/soldier_* and far_*.
   python3 tools/siege/soldiers.py <out folder>        (numpy only; reads the earlier files from git commit SRC)
 Keeps the MakeHuman body, pose and weapons of the earlier files, and replaces what gives the silhouette: ribbed helmet with rim and neck guard,
 lapped rows of lamellar, shoulder guards, split tassets, pleated skirt; every vertex is recoloured and darkened where little sky reaches it.

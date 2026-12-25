@@ -1,5 +1,5 @@
 """Turn cloudball's packed player bodies into plain .glb files (one per build). Needs numpy.
-Usage: python3 base/tools/pack_to_glb.py <folder> styles/modern-realistic
+Usage: python3 base/tools/pack_to_glb.py <folder> styles/modern/realistic/characters
 <folder> holds players.b64.txt copied from cloudball assets/ and skin_uv.b64.txt rebuilt from it with cloudball's
 assets/tools/skin_uv.py (needs MakeHuman base.obj). The skin_uv.b64.txt committed in cloudball may be older than the body file.
 Input: players.b64.txt (format in cloudball assets/tools/pack_players.py) and skin_uv.b64.txt (assets/tools/skin_uv.py); both CC0,
@@ -8,7 +8,7 @@ import base64, json, struct, sys, os
 import numpy as np
 
 SRC, OUT = sys.argv[1:3]
-SKIN_TEX = '../../base/textures/skin/skin_light.jpg'
+SKIN_TEX = '../../../../base/textures/skin/skin_light.jpg'
 # cloudball group -> (material name, base colour sRGB, roughness)
 MATS = {'jersey': ('Shirt', 0xb9bcc0, .9), 'pants': ('Pants', 0x5a6068, .9), 'skin': ('Skin', None, .6), 'dark': ('Leather', 0x2a2522, .6),
         'sock': ('Socks', 0x8a8d92, .95), 'hair': ('Hair', 0x1c1613, .8), 'eyeWhite': ('EyeWhite', 0xf2f0ea, .3), 'iris': ('Iris', 0x2c1a10, .2)}

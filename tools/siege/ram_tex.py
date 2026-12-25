@@ -1,11 +1,12 @@
 """Full texture for the battering ram and the small cart wheel: timber, raw hide, iron, end grain, rope. Same cells as ram.py uses.
-  python3 tools/siege/ram_tex.py      writes games/army-at-the-walls/mods/tex/siege_kit.webp (colour) and siege_kit_n.webp (relief), 1024 x 1024
+  python3 tools/siege/ram_tex.py      writes styles/three-kingdoms/lowpoly/tex/siege_kit.webp (colour) and siege_kit_n.webp (relief), 1024 x 1024
 It is multiplied by the vertex colours, so it is pale and nearly neutral. Timber starts from base/textures/surface/wood_planks_c.jpg (the owner's, CC0); the rest is painted here."""
 import os
+import where
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as blur, map_coordinates, zoom
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = os.path.join(ROOT, 'games/army-at-the-walls/mods/tex')
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = where.TEX
 N = 1024; rng = np.random.default_rng(35)                    # one cell, painted at twice the final size
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 def field(h, w, fy, fx):

@@ -26,20 +26,37 @@ def parts(folder, want=lambda f: True, ext=('.glb',)):
     d = P(folder)
     return [zh(f) for f in sorted(os.listdir(d)) if f.endswith(ext) and not LOD.search(f) and want(f)] if os.path.isdir(d) else []
 
-def indexed(folder):
-    return [(c['zh'], [i['zh'] for i in c['items'].values()]) for c in json.load(open(P(folder, 'index.json'), encoding='utf8'))['categories'].values()]
+# the shelves: (id, theme, style, folder). A shelf with an index.json is read from it, otherwise from its folders
+SHELVES = [('three-kingdoms-lowpoly', '三國', '低模'), ('three-kingdoms-realistic', '三國', '寫實'), ('taiwan-lowpoly', '台灣', '低模'), ('taiwan-realistic', '台灣', '寫實'), ('modern-lowpoly', '現代', '低模'), ('modern-realistic', '現代', '寫實')]
+KIND = {'characters': '人物', 'headwear': '頭飾', 'weapons': '兵器', 'siege': '攻城器械', 'camp': '營地', 'animals': '動物', 'buildings': '建築', 'nature': '植物石頭', 'crowd': '遠景士兵', 'anims': '動作', 'fallen': '倒地的人', 'soldiers': '士兵', 'civilians': '百姓', 'first_person': '第一人稱的手', 'assembled': '組好的樣子'}
+EXTRA = {'assembled', 'anims'}          # shown, but not counted as parts: whole figures made of other parts, and motions
+place = lambda i: 'styles/' + '/'.join(i.rsplit('-', 1))
+
+def kinds(i):
+    """[(kind, [(name, file), ...], counted)] of a shelf, in tree order"""
+    d = place(i); out = []; seen = set()
+    if os.path.exists(P(d, 'index.json')):
+        for c in json.load(open(P(d, 'index.json'), encoding='utf8'))['categories'].values():
+            its = [(x['zh'], f"{d}/{x['file']}") for x in c['items'].values()]; seen |= {f for _, f in its}; out.append([c['zh'], its, True])
+    for r, ds, fs in os.walk(P(d)):
+        ds.sort(); rel = os.path.relpath(r, ROOT).replace(os.sep, '/'); k = rel[len(d) + 1:].split('/')
+        far = k[-1] == 'assembled'; names = [f for f in sorted(fs) if f.endswith('.glb') and not f.endswith('_clips.glb') and (f.endswith('_mid.glb') if far else not LOD.search(f) or os.path.dirname(rel) + '/' + LOD.sub('.glb', f) not in seen and LOD.sub('.glb', f) not in fs)]
+        its = [(zh(f.replace('_mid.glb', '.glb').lower()) if far else zh(f), f'{rel}/{f}') for f in names if f'{rel}/{f}' not in seen]
+        if its and k[0]: out.append([KIND.get(k[-1], zh(k[-1] + '.glb')), its, k[-1] not in EXTRA])
+    order = list(KIND.values()); n = sum(k in dict.fromkeys(c['zh'] for c in json.load(open(P(d, 'index.json'), encoding='utf8'))['categories'].values()) for k, _, _ in out) if os.path.exists(P(d, 'index.json')) else 0
+    return out[:n] + sorted(out[n:], key=lambda x: order.index(x[0]) if x[0] in order else .5)
 
 def tree():
-    L, R = 'styles/three-kingdoms-lowpoly', 'styles/three-kingdoms-realistic'
-    people = [f'{zh(d)}：{"、".join(parts(f"{L}/parts/{d}"))}' for d in ZH if d != 'common' and os.path.isdir(P(L, 'parts', d))]
-    n_people = sum(len(parts(f'{L}/parts/{d}')) for d in ZH if os.path.isdir(P(L, 'parts', d)))
-    low3 = [('人物', people, n_people), ('頭飾', parts(L + '/parts/common')), ('動作', parts(L + '/anims')), ('兵器', parts(L + '/weapons')), ('骨架', parts(L))]
-    real3 = [('士兵', parts(R, lambda f: not f.startswith('civ_'))), ('百姓', parts(R, lambda f: f.startswith('civ_'))),
-             ('植物石頭', [i['zh'] for i in json.load(open(P(R, 'nature/index.json'), encoding='utf8'))['items'].values()])]
     tex = [(zh(d), parts('base/textures/' + d, ext=('.jpg', '.png', '.webp'))) for d in sorted(os.listdir(P('base/textures')))]
-    return [('全部共用', '貼圖', [('', tex)]), ('三國', '個', [('低模', low3), ('寫實', real3)]),
-            ('台灣', '個', [('低模', indexed('styles/taiwan-lowpoly')), ('寫實', indexed('styles/taiwan-realistic'))]),
-            ('現代', '個', [('低模', []), ('寫實', [('運動員', parts('styles/modern-realistic'))] + indexed('styles/modern-realistic'))])]
+    out = [('全部共用', '貼圖', [('', tex)])]
+    for i, theme, style in SHELVES:
+        ks = {}
+        for k, its, counted in kinds(i):
+            if counted: ks[k] = ks.get(k, 0) + len(its)
+        row = (style, [(k, [], n) for k, n in ks.items()])
+        if out[-1][0] == theme: out[-1][2].append(row)
+        else: out.append((theme, '個', [row]))
+    return out
 
 size = lambda k: k[2] if len(k) > 2 else len(k[1])
 total = lambda kinds: sum(map(size, kinds))
@@ -77,17 +94,7 @@ def lists():
 
 def shelves():
     """every model with its file, for tools/shots.mjs: [{id, title, kinds: [[kind, [[name, file], ...]], ...]}]"""
-    L, R, A, C = 'styles/three-kingdoms-lowpoly', 'styles/three-kingdoms-realistic', 'games/army-at-the-walls', 'games/cloudball'
-    ls = lambda d, want=lambda f: True: [[zh(f), f'{d}/{f}'] for f in sorted(os.listdir(P(d))) if f.endswith('.glb') and not LOD.search(f) and want(f)]
-    idx = lambda d: [[c['zh'], [[i['zh'], f"{d}/{i['file']}"] for i in c['items'].values()]] for c in json.load(open(P(d, 'index.json'), encoding='utf8'))['categories'].values()]
-    out = [('taiwan-lowpoly', '台灣・低模', idx('styles/taiwan-lowpoly')), ('taiwan-realistic', '台灣・寫實', idx('styles/taiwan-realistic')),
-           ('three-kingdoms-lowpoly', '三國・低模', [['組好的樣子', [[zh(n.lower()), f'{L}/lod/{n}_mid.glb'] for n in ('Recruit', 'Veteran', 'Farmer', 'Woman', 'Elder', 'Grandmother')]]]
-            + [[zh(d), ls(f'{L}/parts/{d}')] for d in ZH if os.path.isdir(P(L, 'parts', d))] + [['頭飾', ls(L + '/parts/common')], ['兵器', ls(L + '/weapons')]]),
-           ('three-kingdoms-realistic', '三國・寫實', [['士兵', ls(R, lambda f: not f.startswith('civ_'))], ['百姓', ls(R, lambda f: f.startswith('civ_'))]]),
-           ('modern-realistic', '現代・寫實', [['運動員', ls('styles/modern-realistic')]] + idx('styles/modern-realistic'))]
-    if os.path.isdir(P(A, 'mods')): out.append(('siege', '還沒歸位：攻城', [['攻城', ls(A + '/mods') + ls(A + '/weapons')]]))
-    if os.path.isdir(P(C, 'shapes')): out.append(('baseball', '還沒歸位：棒球', [['棒球', [[i['name_zh'], f"{C}/{i['file']}"] for i in json.load(open(P(C, 'index.json'), encoding='utf8'))['models']]]]))
-    return [dict(id=a, title=b, kinds=c) for a, b, c in out]
+    return [dict(id=i, title=f'{a}・{b}', kinds=[[k, its] for k, its, _ in kinds(i) if k != '動作']) for i, a, b in SHELVES]
 
 def main():
     T = tree(); open(P('docs/tree.svg'), 'w', encoding='utf8').write(svg(T))
