@@ -589,13 +589,13 @@
      "file": "vehicles/offroad_body.glb",
      "mid": "vehicles/offroad_body_mid.glb",
      "far": "vehicles/offroad_body_far.glb",
-     "tris": 34098,
-     "tris_mid": 7501,
-     "tris_far": 1697,
+     "tris": 44276,
+     "tris_mid": 11242,
+     "tris_far": 2488,
      "size": [
       1.96,
       1.72,
-      4.11
+      4.12
      ],
      "parts": [
       "door_l",
@@ -631,13 +631,13 @@
      "file": "vehicles/offroad_wheel.glb",
      "mid": "vehicles/offroad_wheel_mid.glb",
      "far": "vehicles/offroad_wheel_far.glb",
-     "tris": 11720,
-     "tris_mid": 2572,
-     "tris_far": 585,
+     "tris": 8178,
+     "tris_mid": 3607,
+     "tris_far": 877,
      "size": [
-      0.35,
-      0.89,
-      0.89
+      0.34,
+      0.88,
+      0.88
      ],
      "parts": []
     },
@@ -646,13 +646,13 @@
      "file": "vehicles/offroad_roof_rack.glb",
      "mid": "vehicles/offroad_roof_rack_mid.glb",
      "far": "vehicles/offroad_roof_rack_far.glb",
-     "tris": 3296,
-     "tris_mid": 724,
-     "tris_far": 164,
+     "tris": 4536,
+     "tris_mid": 768,
+     "tris_far": 204,
      "size": [
-      1.38,
+      1.39,
       0.16,
-      1.84
+      1.83
      ],
      "parts": []
     },
