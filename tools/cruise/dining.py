@@ -22,7 +22,7 @@ def leaf(m, x, y, z, a, l, w, up=.3, col=V):
     d = A([sn(a), up, cs(a)]) * l; n = A([cs(a), 0, -sn(a)]) * w; p = A([x, y, z]); m.quads(col, [[p, p + d * .5 + n - [0, w * .3, 0], p + d, p + d * .5 - n - [0, w * .3, 0]]], [[(0, 0), (.1, 0), (.1, .1), (0, .1)]], 30)
 def rose(m, x, y, z, r, col, lite, R=None):
     if lite: m.lathe(col, [(r * .5, 0), (r, r * .6), (r * .55, r * 1.05), (0, r * .8)], 6, x, y, z, R, 50); return
-    Q = R if R is not None else np.eye(3); m.lathe(col, [(r * .30, 0), (r * .62, r * .35), (r * .50, r * .95)], 7, x, y, z, Q, 80)
+    Q = R if R is not None else np.eye(3); m.lathe(col, [(r * .30, 0), (r * .62, r * .35), (r * .50, r * .80), (r * .20, r * 1.02), (0, r * .90)], 7, x, y, z, Q, 80)
     with m.at(x, y, z, Q):
         for k, r0, h, lean, w, sh in ((5, .56, .92, .46, .72, .1), (4, .36, 1.06, .20, .60, .9), (3, .16, 1.10, .06, .42, .3)):       # three whorls of petals, the outer ones curl over
             for i in range(k):

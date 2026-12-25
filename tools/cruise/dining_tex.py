@@ -9,7 +9,7 @@ def orm(name, r, m): save(name, np.dstack([np.full_like(r, 255), r * 255, m * 25
 
 # satin stainless sheet: hair lines along U so fine that they read as a sheen, never as wood grain; the wear is in the gloss, not in the colour
 N = 512; hair = fbm(101, 2, 256, 1); s = fbm(102, 3, 3, 5); wipe = fbm(103, 3, 9, 3); y, x = np.mgrid[0:N, 0:N] / N
-save('sheet_steel_c', ramp(.5 + .22 * (hair - .5) + .30 * (s - .5), 'aeb2b3', 'c6c9c9', 'd8dad9')); orm('sheet_steel_orm', .27 + .05 * hair + .10 * s + .07 * wipe, np.full((N, N), .80, np.float32))
+save('sheet_steel_c', ramp(.5 + .22 * (hair - .5) + .30 * (s - .5), 'aeb6ba', 'c5cbce', 'd8dcdd')); orm('sheet_steel_orm', .27 + .05 * hair + .10 * s + .07 * wipe, np.full((N, N), .62, np.float32))
 
 # table linen: white on white leaves, plain weave, one ironing crease
 def leafy(u, v, k):
