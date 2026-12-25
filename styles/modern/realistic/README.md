@@ -21,7 +21,7 @@ An ageing luxury liner: mahogany, brass, red velvet, cream paint. `index.json` l
 - Textures are shared in `tex/`, not embedded: keep the folder layout. Soft shadows are baked into vertex colours (`COLOR_0`).
 - All geometry and textures are made by code: `tools/cruise/textures.py` and `tools/cruise/shapes.py` (`pip install bpy opencv-python-headless`). Change a shape there and run `python3 tools/cruise/shapes.py <name>`.
 - Reference sheets: `docs/refs/cruise/`.
-- People in `characters/`: 8 passengers and crew, each with a `_zombie` on the same body, first person hands, and `people_clips.glb` with every motion. Made by `tools/cruise/people.py` (needs the MakeHuman data, see its top); 15-bone rig shared with the `civ_*` villagers.
+- People in `characters/`: 8 passengers and crew, each with a `_zombie` on the same body, first person hands, and `people_clips.glb` with every motion. Made by `tools/cruise/people.py` (needs the MakeHuman data, see its top); 15-bone rig shared with the `civ_*` villagers. The two crew members then get their uniform from `tools/cruise/crew.py`: running `people.py` for them brings the old torn shirt back.
 
 CC0 1.0, original work: designed with the owner's own AI-generated reference images.
 

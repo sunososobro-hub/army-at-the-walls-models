@@ -1494,7 +1494,7 @@
     "crew_man": {
      "zh": "男船員",
      "file": "characters/crew_man.glb",
-     "tris": 8032,
+     "tris": 8088,
      "size": [
       0.66,
       1.79,
@@ -1506,7 +1506,7 @@
     "crew_man_zombie": {
      "zh": "男船員（殭屍）",
      "file": "characters/crew_man_zombie.glb",
-     "tris": 8032,
+     "tris": 8088,
      "size": [
       0.66,
       1.79,
@@ -1518,7 +1518,7 @@
     "crew_woman": {
      "zh": "女船員",
      "file": "characters/crew_woman.glb",
-     "tris": 8811,
+     "tris": 8493,
      "size": [
       0.59,
       1.71,
@@ -1530,7 +1530,7 @@
     "crew_woman_zombie": {
      "zh": "女船員（殭屍）",
      "file": "characters/crew_woman_zombie.glb",
-     "tris": 8811,
+     "tris": 8493,
      "size": [
       0.59,
       1.71,
