@@ -561,11 +561,11 @@
     "lifeboat": {
      "zh": "救生艇",
      "file": "vehicles/lifeboat.glb",
-     "tris": 1620,
+     "tris": 2425,
      "size": [
-      1.64,
-      3.07,
-      4.64
+      1.63,
+      3.05,
+      4.66
      ],
      "parts": [
       "cover"
