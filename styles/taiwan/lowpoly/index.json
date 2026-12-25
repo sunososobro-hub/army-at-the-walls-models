@@ -154,11 +154,11 @@
     "tetrapod": {
      "zh": "消波塊",
      "file": "nature/tetrapod.glb",
-     "tris": 32,
+     "tris": 192,
      "size": [
-      1.44,
-      1.44,
-      1.44
+      1.42,
+      1.4,
+      1.42
      ]
     },
     "tree_round": {
@@ -630,61 +630,61 @@
     "dragon_dance": {
      "zh": "舞龍",
      "file": "festival/dragon_dance.glb",
-     "tris": 3472,
+     "tris": 4167,
      "size": [
-      1.55,
-      2.86,
-      9.38
+      1.57,
+      2.84,
+      9.34
      ]
     },
     "lion_dance": {
      "zh": "舞獅",
      "file": "festival/lion_dance.glb",
-     "tris": 750,
+     "tris": 2492,
      "size": [
-      0.92,
+      0.96,
       1.71,
-      2.28
+      2.32
      ]
     },
     "lion_dance_red": {
      "zh": "舞獅（紅頭）",
      "file": "festival/lion_dance_red.glb",
-     "tris": 750,
+     "tris": 2492,
      "size": [
-      0.92,
+      0.96,
       1.71,
-      2.28
+      2.32
      ]
     },
     "puppet_elder": {
      "zh": "布袋戲：長者",
      "file": "festival/puppet_elder.glb",
-     "tris": 912,
+     "tris": 1791,
      "size": [
-      0.61,
+      0.63,
       0.97,
-      0.61
+      0.63
      ]
     },
     "puppet_hero": {
      "zh": "布袋戲：主角",
      "file": "festival/puppet_hero.glb",
-     "tris": 1094,
+     "tris": 1764,
      "size": [
-      0.61,
+      0.63,
       1.21,
-      0.61
+      0.63
      ]
     },
     "puppet_rival": {
      "zh": "布袋戲：對手",
      "file": "festival/puppet_rival.glb",
-     "tris": 976,
+     "tris": 1783,
      "size": [
-      0.61,
-      1.01,
-      0.61
+      0.63,
+      0.97,
+      0.63
      ]
     },
     "snowman": {
@@ -729,7 +729,7 @@
     "arhat_sit_banana_leaf": {
      "zh": "羅漢：芭蕉",
      "file": "figures/arhat_sit_banana_leaf.glb",
-     "tris": 656,
+     "tris": 2180,
      "size": [
       1.77,
       1.8,
@@ -739,7 +739,7 @@
     "arhat_sit_chin_hand": {
      "zh": "羅漢：托腮",
      "file": "figures/arhat_sit_chin_hand.glb",
-     "tris": 600,
+     "tris": 2242,
      "size": [
       1.26,
       1.37,
@@ -749,7 +749,7 @@
     "arhat_sit_lotus_open_hands": {
      "zh": "羅漢：開掌",
      "file": "figures/arhat_sit_lotus_open_hands.glb",
-     "tris": 624,
+     "tris": 2056,
      "size": [
       1.26,
       1.37,
@@ -759,7 +759,7 @@
     "arhat_sit_side_earpick": {
      "zh": "羅漢：挖耳",
      "file": "figures/arhat_sit_side_earpick.glb",
-     "tris": 612,
+     "tris": 2020,
      "size": [
       1.26,
       1.37,
@@ -769,7 +769,7 @@
     "arhat_sit_tiger_head": {
      "zh": "羅漢：伏虎",
      "file": "figures/arhat_sit_tiger_head.glb",
-     "tris": 896,
+     "tris": 2468,
      "size": [
       1.77,
       1.37,
@@ -779,7 +779,7 @@
     "arhat_stand_bowl_up": {
      "zh": "羅漢：舉缽",
      "file": "figures/arhat_stand_bowl_up.glb",
-     "tris": 676,
+     "tris": 2283,
      "size": [
       1.05,
       2.22,
@@ -789,7 +789,7 @@
     "arhat_stand_pagoda": {
      "zh": "羅漢：托塔",
      "file": "figures/arhat_stand_pagoda.glb",
-     "tris": 676,
+     "tris": 2448,
      "size": [
       1.03,
       2.46,
@@ -799,7 +799,7 @@
     "arhat_stand_raft": {
      "zh": "羅漢：渡筏",
      "file": "figures/arhat_stand_raft.glb",
-     "tris": 640,
+     "tris": 2172,
      "size": [
       1.67,
       2.22,
@@ -809,7 +809,7 @@
     "arhat_stand_staff_broom": {
      "zh": "羅漢：持杖掃帚",
      "file": "figures/arhat_stand_staff_broom.glb",
-     "tris": 756,
+     "tris": 2471,
      "size": [
       1.37,
       2.51,
@@ -819,7 +819,7 @@
     "kaizhang_king": {
      "zh": "開漳聖王",
      "file": "figures/kaizhang_king.glb",
-     "tris": 522,
+     "tris": 2498,
      "size": [
       1.3,
       2.12,
@@ -856,11 +856,11 @@
     "bicycle": {
      "zh": "腳踏車",
      "file": "vehicles/bicycle.glb",
-     "tris": 232,
+     "tris": 766,
      "size": [
-      0.5,
+      0.52,
       0.97,
-      1.66
+      1.68
      ]
     },
     "boat_festive": {
@@ -886,11 +886,11 @@
     "ferry_small": {
      "zh": "小渡船",
      "file": "vehicles/ferry_small.glb",
-     "tris": 144,
+     "tris": 758,
      "size": [
       1.9,
       2.5,
-      4.85
+      5.04
      ]
     },
     "hang_glider": {
@@ -926,11 +926,11 @@
     "scooter": {
      "zh": "機車",
      "file": "vehicles/scooter.glb",
-     "tris": 280,
+     "tris": 786,
      "size": [
-      0.62,
-      1.02,
-      1.72
+      0.63,
+      1.05,
+      1.73
      ]
     },
     "surfboard": {
@@ -1390,6 +1390,438 @@
       0.58,
       1.01,
       0.11
+     ]
+    }
+   }
+  },
+  "house_parts": {
+   "zh": "房屋零件",
+   "items": {
+    "arcade": {
+     "zh": "騎樓",
+     "file": "house_parts/ground_floor/arcade.glb",
+     "tris": 532,
+     "size": [
+      4.5,
+      3.6,
+      3.9
+     ],
+     "sockets": {
+      "shutter": [
+       [
+        0,
+        0.15,
+        -3.2
+       ]
+      ],
+      "room": [
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "up": [
+       [
+        0,
+        3.6,
+        0
+       ]
+      ]
+     },
+     "tint_texture": "base/textures/surface/wall_tile_c.webp"
+    },
+    "room": {
+     "zh": "一樓空屋",
+     "file": "house_parts/ground_floor/room.glb",
+     "tris": 502,
+     "size": [
+      4.5,
+      3.6,
+      8.82
+     ],
+     "sockets": {
+      "window_half": [
+       [
+        1.1,
+        1.0,
+        -12.0,
+        180
+       ]
+      ]
+     }
+    },
+    "shutter": {
+     "zh": "鐵捲門",
+     "file": "house_parts/ground_floor/shutter.glb",
+     "tris": 744,
+     "size": [
+      3.8,
+      2.75,
+      0.24
+     ]
+    },
+    "shutter_half": {
+     "zh": "鐵捲門（半開）",
+     "file": "house_parts/ground_floor/shutter_half.glb",
+     "tris": 552,
+     "size": [
+      3.8,
+      2.75,
+      0.24
+     ]
+    },
+    "shutter_dented": {
+     "zh": "鐵捲門（撞凹）",
+     "file": "house_parts/ground_floor/shutter_dented.glb",
+     "tris": 1920,
+     "size": [
+      3.8,
+      2.75,
+      0.31
+     ]
+    },
+    "shell": {
+     "zh": "樓層側牆和後牆",
+     "file": "house_parts/walls/shell.glb",
+     "tris": 882,
+     "size": [
+      4.5,
+      3.3,
+      12.12
+     ],
+     "sockets": {
+      "window_half": [
+       [
+        -1.0,
+        1.0,
+        -12.0,
+        180
+       ]
+      ],
+      "window_bath": [
+       [
+        1.2,
+        1.75,
+        -12.0,
+        180
+       ]
+      ],
+      "ac": [
+       [
+        -1.9,
+        0.45,
+        -12.0,
+        180
+       ]
+      ],
+      "up": [
+       [
+        0,
+        3.3,
+        0
+       ]
+      ]
+     }
+    },
+    "front_wide": {
+     "zh": "外牆：一扇大窗",
+     "file": "house_parts/walls/front_wide.glb",
+     "tris": 454,
+     "size": [
+      4.5,
+      3.3,
+      0.7
+     ],
+     "sockets": {
+      "window_wide": [
+       [
+        0,
+        1.0,
+        0
+       ]
+      ],
+      "ac": [
+       [
+        1.62,
+        0.3,
+        0
+       ]
+      ],
+      "up": [
+       [
+        0,
+        3.3,
+        0
+       ]
+      ]
+     },
+     "tint_texture": "base/textures/surface/wall_tile_c.webp"
+    },
+    "front_two": {
+     "zh": "外牆：兩扇窗",
+     "file": "house_parts/walls/front_two.glb",
+     "tris": 500,
+     "size": [
+      4.5,
+      3.3,
+      0.55
+     ],
+     "sockets": {
+      "window_half": [
+       [
+        -1.05,
+        1.0,
+        0
+       ],
+       [
+        1.05,
+        1.0,
+        0
+       ]
+      ],
+      "ac": [
+       [
+        -1.05,
+        0.22,
+        0
+       ]
+      ],
+      "up": [
+       [
+        0,
+        3.3,
+        0
+       ]
+      ]
+     },
+     "tint_texture": "base/textures/surface/wall_tile_c.webp"
+    },
+    "front_balcony": {
+     "zh": "外牆：陽台",
+     "file": "house_parts/walls/front_balcony.glb",
+     "tris": 506,
+     "size": [
+      4.5,
+      3.3,
+      1.6
+     ],
+     "sockets": {
+      "door_balcony": [
+       [
+        0,
+        0.12,
+        -1.3
+       ]
+      ],
+      "ac": [
+       [
+        -1.4,
+        0.1,
+        -1.05,
+        90
+       ]
+      ],
+      "up": [
+       [
+        0,
+        3.3,
+        0
+       ]
+      ]
+     },
+     "tint_texture": "base/textures/surface/wall_tile_c.webp"
+    },
+    "window_wide": {
+     "zh": "鋁窗（四片）",
+     "file": "house_parts/windows/window_wide.glb",
+     "tris": 136,
+     "size": [
+      2.4,
+      1.4,
+      0.11
+     ]
+    },
+    "window_half": {
+     "zh": "鋁窗（兩片）",
+     "file": "house_parts/windows/window_half.glb",
+     "tris": 84,
+     "size": [
+      1.2,
+      1.4,
+      0.11
+     ]
+    },
+    "window_bath": {
+     "zh": "浴室氣窗",
+     "file": "house_parts/windows/window_bath.glb",
+     "tris": 84,
+     "size": [
+      0.7,
+      0.6,
+      0.11
+     ]
+    },
+    "door_balcony": {
+     "zh": "陽台落地門",
+     "file": "house_parts/windows/door_balcony.glb",
+     "tris": 128,
+     "size": [
+      2.4,
+      2.2,
+      0.11
+     ]
+    },
+    "grille_wide": {
+     "zh": "鐵窗（大）",
+     "file": "house_parts/windows/grille_wide.glb",
+     "tris": 1188,
+     "size": [
+      2.76,
+      2.05,
+      0.76
+     ]
+    },
+    "grille_half": {
+     "zh": "鐵窗（小）",
+     "file": "house_parts/windows/grille_half.glb",
+     "tris": 812,
+     "size": [
+      1.56,
+      2.05,
+      0.76
+     ]
+    },
+    "ac_split": {
+     "zh": "分離式冷氣室外機",
+     "file": "house_parts/utilities/ac_split.glb",
+     "tris": 1180,
+     "size": [
+      0.93,
+      0.92,
+      0.5
+     ]
+    },
+    "ac_window": {
+     "zh": "窗型冷氣",
+     "file": "house_parts/utilities/ac_window.glb",
+     "tris": 468,
+     "size": [
+      0.82,
+      1.01,
+      0.56
+     ]
+    },
+    "roof_flat": {
+     "zh": "頂樓和女兒牆",
+     "file": "house_parts/roofs/roof_flat.glb",
+     "tris": 1182,
+     "size": [
+      4.5,
+      1.06,
+      12.09
+     ],
+     "sockets": {
+      "stair_house": [
+       [
+        0,
+        0,
+        -8.6
+       ]
+      ],
+      "water_tank": [
+       [
+        -1.0,
+        0,
+        -10.6
+       ],
+       [
+        1.0,
+        0,
+        -10.6
+       ]
+      ],
+      "roof_tin": [
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "tin_room": [
+       [
+        0,
+        0,
+        -4.2
+       ]
+      ]
+     },
+     "tint_texture": "base/textures/surface/wall_tile_c.webp"
+    },
+    "stair_house": {
+     "zh": "樓梯間",
+     "file": "house_parts/roofs/stair_house.glb",
+     "tris": 390,
+     "size": [
+      3.16,
+      2.54,
+      3.83
+     ],
+     "sockets": {
+      "window_bath": [
+       [
+        0.7,
+        1.2,
+        0
+       ]
+      ],
+      "water_tank": [
+       [
+        0,
+        2.54,
+        -1.7
+       ]
+      ]
+     }
+    },
+    "roof_tin": {
+     "zh": "鐵皮屋頂",
+     "file": "house_parts/roofs/roof_tin.glb",
+     "tris": 3132,
+     "size": [
+      4.76,
+      3.44,
+      12.6
+     ]
+    },
+    "tin_room": {
+     "zh": "頂樓加蓋鐵皮屋",
+     "file": "house_parts/roofs/tin_room.glb",
+     "tris": 2318,
+     "size": [
+      4.6,
+      2.84,
+      5.9
+     ]
+    },
+    "water_tank": {
+     "zh": "水塔（直立）",
+     "file": "house_parts/utilities/water_tank.glb",
+     "tris": 1648,
+     "size": [
+      1.14,
+      2.51,
+      1.17
+     ]
+    },
+    "water_tank_flat": {
+     "zh": "水塔（橫躺）",
+     "file": "house_parts/utilities/water_tank_flat.glb",
+     "tris": 1560,
+     "size": [
+      2.1,
+      1.55,
+      0.99
      ]
     }
    }
