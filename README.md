@@ -9,7 +9,17 @@
 ## 模型長這樣（點開看照片）
 
 <!-- tree:start -->
-<details open><summary><b>台灣・低模</b>　114 個</summary><br>
+<details open><summary><b>三國・低模</b>　96 個</summary><br>
+
+![三國・低模的模型照片](docs/shots/three-kingdoms-lowpoly.webp)
+
+</details>
+<details><summary><b>三國・寫實</b>　35 個</summary><br>
+
+![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
+
+</details>
+<details><summary><b>台灣・低模</b>　114 個</summary><br>
 
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
@@ -19,29 +29,14 @@
 ![台灣・寫實的模型照片](docs/shots/taiwan-realistic.webp)
 
 </details>
-<details><summary><b>三國・低模</b>　35 個</summary><br>
+<details><summary><b>現代・低模</b>　22 個</summary><br>
 
-![三國・低模的模型照片](docs/shots/three-kingdoms-lowpoly.webp)
-
-</details>
-<details><summary><b>三國・寫實</b>　12 個</summary><br>
-
-![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
+![現代・低模的模型照片](docs/shots/modern-lowpoly.webp)
 
 </details>
 <details><summary><b>現代・寫實</b>　93 個</summary><br>
 
 ![現代・寫實的模型照片](docs/shots/modern-realistic.webp)
-
-</details>
-<details><summary><b>還沒歸位：攻城</b>　60 個</summary><br>
-
-![還沒歸位：攻城的模型照片](docs/shots/siege.webp)
-
-</details>
-<details><summary><b>還沒歸位：棒球</b>　22 個</summary><br>
-
-![還沒歸位：棒球的模型照片](docs/shots/baseball.webp)
 
 </details>
 <!-- tree:end -->

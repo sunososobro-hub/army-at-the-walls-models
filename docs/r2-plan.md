@@ -73,7 +73,7 @@ manager.setURLModifier(u => {
 
 - 搬的時候 cloudball 正式站還是 2026-11-28 的版本，比這個倉庫還早，沒有讀這裡，所以不用等它換新版。
 - 正式站鎖在搬家前的 commit，那些清單沒有變。舊 commit 不能消失。
-- 四個 `modern/realistic/characters/athlete_*.glb` 裡的貼圖路徑改深了兩層，舊名字抓得到檔、但貼圖會不見。沒有遊戲在用。
+- 四個 `modern/realistic/characters/athlete_*.glb` 裡的貼圖路徑改深了兩層，所以沒有留舊名字。沒有遊戲在用。
 
 ## 進度
 
