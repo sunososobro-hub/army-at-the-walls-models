@@ -1,4 +1,4 @@
-"""Street furniture seen from the air and up close: styles/taiwan/lowpoly/street/ and machines/. All shapes are written here, nothing is imported.
+"""Street furniture seen from the air and up close: styles/taiwan/lowpoly/street/ (cranes and wind turbine: machines.py). All shapes are written here, nothing is imported.
   python3 tools/street/build.py        needs numpy
 One mesh, one primitive, vertex colours, no texture. Metres, ground at y = 0, front +z.
 Wires hang from fixed points, so do not move them: utility_pole x = +-0.5, +-1 at y 9.01; transmission_tower see SOCKETS; wire is 50 m along x, ends at y 0."""
@@ -131,37 +131,7 @@ def shrub_cluster():
     for i in range(11): a, d = r.random() * 6.28, 2.9 * math.sqrt(r.random()); R = .7 + r.random() * .55; m.ball((d * math.cos(a), R * .45, d * math.sin(a)), R, C[i % 4], 6, 4, .8, .35, i)
     return m
 
-def lattice(m, a, b, w, col, n, t=.12, up=(0, 1, 0)):
-    a, b, x, y = m.frame(a, b, up); C = [x * i * w / 2 + y * j * w / 2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    for c in C: m.beam(a + c, b + c, t, col)
-    for k in range(n):
-        p, q = a + (b - a) * k / n, a + (b - a) * (k + 1) / n
-        for i in range(4): j = (i + 1) % 4; m.beam(p + C[i if k % 2 else j], q + C[j if k % 2 else i], t * .6, col)
-
-def tower_crane():
-    m = Mesh(); m.box(-3.2, -.5, -3.2, 3.2, 1.2, 3.2, CONCRETE); lattice(m, (0, 1.2, 0), (0, 46, 0), 1.9, YELLOW, 18, .2); m.rod((0, 46, 0), (0, 47, 0), 1.5, DARK, k=12); lattice(m, (0, 47, 0), (0, 55.5, 0), 1.2, YELLOW, 4, .16)
-    lattice(m, (0, 48, 1), (0, 48, 42), 1.3, YELLOW, 18, .16); lattice(m, (0, 48, -1), (0, 48, -13), 1.3, YELLOW, 5, .16); m.box(-1.2, 45.7, -13, 1.2, 48.4, -10.2, CONCRETE); m.box(1.0, 46.9, .3, 2.6, 49.1, 2.4, WHITE); m.box(1.1, 47.7, 2.4, 2.5, 48.9, 2.45, '#5d8796')
-    for z in (28, 40, -12): m.rod((0, 55.4, 0), (0, 48.6, z), .06, DARK, k=4, caps=False)
-    m.box(-.6, 46.9, 24, .6, 47.4, 25.6, DARK); m.rod((0, 47, 24.8), (0, 27, 24.8), .05, DARK, k=4, caps=False); m.box(-.3, 26, 24.5, .3, 27, 25.1, RED); return m
-
-def crawler_crane():
-    m = Mesh()
-    for s in (-1, 1): m.box(s * 1.75 - .45, .15, -2.9, s * 1.75 + .45, 1.0, 2.9, DARK); [m.rod((s * 1.75 - .46, .57, z), (s * 1.75 + .46, .57, z), .57, DARK, k=10) for z in (-2.85, 2.85)]
-    m.box(-1.3, .6, -1.5, 1.3, 1.2, 1.5, DARK); m.rod((0, 1.2, 0), (0, 1.45, 0), 1.1, DARK, k=12); m.box(-1.5, 1.45, -3.6, 1.5, 3.1, 1.2, YELLOW); m.box(-1.6, 1.45, -4.4, 1.6, 2.9, -3.6, '#55595c'); m.box(-1.5, 1.45, 1.2, -.45, 3.3, 2.5, YELLOW); m.box(-1.45, 2.2, 2.5, -.5, 3.15, 2.54, '#5d8796')
-    lattice(m, (.4, 1.9, 1.4), (.4, 20.6, 9.6), .95, RED, 13, .13); m.rod((.4, 3.1, -3.2), (.4, 20.4, 9.5), .05, DARK, k=4, caps=False); m.rod((.4, 20.4, 9.9), (.4, 6, 9.9), .04, DARK, k=4, caps=False); m.box(.15, 5.2, 9.65, .65, 6, 10.15, YELLOW); return m
-
-def wind_turbine():                     # hub height 0.66, tip 1.0: the game scales it to the real height
-    m = Mesh(); m.rod((0, -.01, 0), (0, .655, 0), .017, WHITE, .010, 12); m.beam((0, .665, -.045), (0, .665, .035), .026, WHITE, .028); m.rod((0, .665, .035), (0, .665, .06), .014, WHITE, .004, 10)
-    for i in range(3):
-        a = math.radians(90 + i * 120); d = np.array([math.cos(a), math.sin(a), 0]); s = np.array([-d[1], d[0], 0]); o = np.array([0, .665, .045]); z = np.array([0, 0, .004])
-        P = [(.01, -.006, .008), (.07, -.007, .02), (.2, -.005, .011), (.335, -.001, .003)]
-        for (r0, a0, b0), (r1, a1, b1) in zip(P, P[1:]):
-            c = [o + d * r0 + s * a0, o + d * r0 + s * b0, o + d * r1 + s * b1, o + d * r1 + s * a1]; m.quad(*[c[0] + z, c[3] + z, c[2] + z, c[1] + z][::-1], WHITE) if np.cross(c[1] - c[0], c[2] - c[0])[2] > 0 else m.quad(c[0] + z, c[3] + z, c[2] + z, c[1] + z, WHITE)
-            m.quad(c[0], c[3], c[2], c[1], WHITE) if np.cross(c[1] - c[0], c[2] - c[0])[2] > 0 else m.quad(c[0], c[1], c[2], c[3], WHITE)
-    return m
-
-PARTS = {'street': ('路邊設施', [(utility_pole, '電線杆'), (transmission_tower, '電塔'), (wire, '電線'), (hydrant, '消防栓'), (bus_stop, '公車亭'), (ad_pillar, '廣告柱'), (bench_park, '公園長椅'), (stone_stele, '石碑'), (ring_sculpture, '鋼環雕塑'), (shrub_cluster, '矮樹叢')]),
-         'machines': ('機具', [(tower_crane, '塔式吊車'), (crawler_crane, '履帶吊車'), (wind_turbine, '風力發電機（1 公尺高，遊戲自己放大）')])}
+PARTS = {'street': ('路邊設施', [(utility_pole, '電線杆'), (transmission_tower, '電塔'), (wire, '電線'), (hydrant, '消防栓'), (bus_stop, '公車亭'), (ad_pillar, '廣告柱'), (bench_park, '公園長椅'), (stone_stele, '石碑'), (ring_sculpture, '鋼環雕塑'), (shrub_cluster, '矮樹叢')])}
 if __name__ == '__main__':
     F = os.path.join(OUT, 'index.json'); raw = open(F, encoding='utf8').read(); ix = json.loads(raw)
     for kind, (zh, fs) in PARTS.items():
