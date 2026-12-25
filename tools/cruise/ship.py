@@ -116,18 +116,7 @@ def swimming_pool(m):
         s = np.sign(z); [m.tube('Steel', [(x + q, .5, z), (x + q, 1.25, z - s * .1), (x + q, 1.35, z - s * .35), (x + q, 1.2, z - s * .55), (x + q, .2, z - s * .62)], .022, 7) for q in (-.28, .28)]
 @shape('interiors', '按摩池', '直徑 3 m，池邊高 0.7 m', reach=1.)
 def hot_tub(m): m.lathe('Teak', [(1.5, 0), (1.5, .64), (1.46, .7), (1.15, .7)], 32); m.lathe('Tile', [(1.15, .52), (1.15, .7)], 32, ang=20); m.lathe('Pool', [(1.16, .55), (0, .56)], 32); m.lathe('Brass', [(1.505, .05), (1.52, .08), (1.505, .11)], 32); [m.box('Teak', 0, .12 + .2 * i, 1.75 - .25 * i, 1.0, .24, .3, .012) for i in range(2)]
-@shape('vehicles', '救生艇', '長 1.6 x 8 m 掛在吊架上，艇在離地 1.2 m；人躲在帆布下；上蓋是獨立零件 cover，軸心在 +x 側')
-def lifeboat(m):
-    n = 15; T = lin(-1, 1, n); b = np.maximum(1 - np.abs(T) ** 2.6, 0) ** .6 * .72 + .02
-    row = lambda k, y: [(b[i] * k, y + .22 * T[i] ** 2 * (1 if y < 1.9 else .3), T[i] * 2.3) for i in range(n)]
-    R = [row(0, 1.0), row(.62, 1.1), row(.95, 1.45), row(1, 1.85)]; m.grid('Orange', R, flip=True); m.grid('Orange', [[(-x, y, z) for x, y, z in q] for q in R]); Q = [row(1, 1.85), row(.92, 2.15), row(.6, 2.4), row(0, 2.48)]; 
-    I = [[(x * .95, y + .04, z * .97) for x, y, z in q] for q in R]; m.grid('White', I); m.grid('White', [[(-x, y, z) for x, y, z in q] for q in I], flip=True); [m.box('Teak', 0, 1.5, z, 1.2, .04, .26, .008) for z in (-1.25, 1.25)]
-    with m.part('cover', (.7, 1.9, 0)):
-        m.grid('White', Q, flip=True); m.grid('White', [[(-x, y, z) for x, y, z in q] for q in Q]); Q = [[(x * .98, y - .03, z * .98) for x, y, z in q] for q in Q]; m.grid('White', Q); m.grid('White', [[(-x, y, z) for x, y, z in q] for q in Q], flip=True)
-    for s in (-1, 1):
-        m.tube('Black', [(s * (x + .02), y, z) for x, y, z in R[3]], .03, 5)
-        with m.part('cover', (.7, 1.9, 0)): [m.box('Black', s * b[i] * .97, 2.03, T[i] * 2.3, .03, .16, .32, .01) for i in (4, 6, 8, 10)]
-    for z in (-1.7, 1.7): m.tube('White', [(.78, 0, z), (.78, 2.6, z), (.6, 2.95, z), (.1, 3.0, z)], .07, 8); m.cyl('Iron', .02, 2.7, z, .012, .55, 5)
+# lifeboat is made by lifeboat.py
 @shape('interiors', '煙囪', '奶油色加黃銅環，橢圓，高 13 m', reach=3.)
 def funnel(m):
     f = lambda y: -.16 * y; P = [(1, 0), (1, .5), (.97, 1), (.93, 6), (.9, 9.6), (.95, 9.8), (.95, 10.1), (.9, 10.3), (.88, 12.6), (.92, 13), (.8, 13), (.78, 12)]; a = np.arange(36) / 36 * 2 * pi
