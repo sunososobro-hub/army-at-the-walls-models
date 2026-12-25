@@ -108,7 +108,7 @@
     "flower_pot_street": {
      "zh": "老街花盆",
      "file": "nature/flower_pot_street.glb",
-     "tris": 1640,
+     "tris": 2414,
      "size": [
       0.48,
       0.74,
@@ -154,7 +154,7 @@
     "tetrapod": {
      "zh": "消波塊",
      "file": "nature/tetrapod.glb",
-     "tris": 192,
+     "tris": 392,
      "size": [
       1.42,
       1.4,
