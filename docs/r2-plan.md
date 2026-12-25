@@ -52,6 +52,13 @@ manager.setURLModifier(u => {
 
 **不要自己把 glb 的網址換成 `o/…` 再丟給載入器**：有些 glb 用相對路徑抓貼圖（`three-kingdoms-realistic` 的 `tex/`、`modern-realistic` 的 `../../base/`），那樣貼圖會全部找不到。不是用 three.js 載入器抓的檔（`fetch`）要自己查一次清單。
 
+## 快取和限流（2026-12-25 加的，在 Cloudflare 的 jovenven.com 設定裡，不在這個倉庫）
+
+- `o/` 和 `r/` 在 Cloudflare 有快取，同一個檔不用每次都去 R2 讀；網址後面的 `?…` 不算不同的檔。`v/` 不快取，404 也不快取。
+- 同一個 IP 10 秒內超過 600 次會被擋 10 秒。遊戲開場一次抓的檔要遠低於這個數（雲蓮寺全部是 198 個）。
+- 跨站讀取的標頭（`Access-Control-Allow-Origin: *`）由 Cloudflare 固定加上，不要拿掉，不然快取裡的檔遊戲會讀不到。
+- 免費額度每月：讀 1,000 萬次、寫 100 萬次、空間 10 GB。寫入只來自推 `main`，所以小改動攢一批再推。
+
 ## 自動上傳
 
 `.github/workflows/r2.yml` → `tools/r2/upload.py` → `tools/r2/worker.js`（Cloudflare Worker `meshmoor-upload`）→ R2 的 `meshmoor` 空間。
