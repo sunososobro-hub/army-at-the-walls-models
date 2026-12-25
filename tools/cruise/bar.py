@@ -114,4 +114,6 @@ def bar_shelf(m, lite=0):
             R = {'round': .050, 'decanter': .058, 'wine': .038, 'gin': .042}.get(k, .044) * r.uniform(.94, 1.06); bottle(m, x, y, -.02 + r.uniform(-.02, .035), R, {'round': .235, 'decanter': .25, 'wine': .285, 'gin': .255}.get(k, .26) * r.uniform(.94, 1.04), k, c, r.integers(4), r.integers(5), half=True)
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or S: m = Bar(n); S[n][0](m, 0); p = os.path.join(ROOT, DIR, n + '.glb'); print(n, *m.save(p), os.path.getsize(p))
+    idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8'))
+    for n in sys.argv[1:] or list(S): m = Bar(n); S[n][0](m, 0); p = os.path.join(ROOT, DIR, n + '.glb'); tri, size = m.save(p); print(f'{n:14s}{tri:6d} tris {os.path.getsize(p) // 1024:4d} KB {size}'); I['categories'][DIR]['items'][n].update(tris=tri, size=size)
+    json.dump(I, open(idx, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
