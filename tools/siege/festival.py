@@ -161,7 +161,7 @@ def lion(name, BODY, BAND, SKIN, TRIM, WHITE, BLACK, METAL, GLASS, RED):
         K.sheet(('body', BAND), [[cloth(bow(t) + k * half(t), t, o) for t in TT] for k, o in ((1, .0), (.8, .02), (-.8, .02), (-1, .0))], (0, .7, c), 40)
     def fringe(a, b, o):
         a, b, o = V(*a), V(*b), unit(o); m = (a + b) / 2; u = V(0, .04, 0); lo = [a + o * .02 - V(0, .025, 0), b + o * .02 - V(0, .025, 0)]
-        K.face(('body', WHITE), [a + u + o * .004, b + u + o * .004, lo[1], lo[0]], o, 60); K.face(('body', WHITE), [lo[0], lo[1], m + o * .008 - V(0, .095, 0)], o, 60); K.face(('body', WHITE), [lo[0], lo[1], m + o * .004 - V(0, .095, 0)], -o, 60)
+        K.face(('body', WHITE), [a + u + o * .004, b + u + o * .004, lo[1], lo[0]], o, 60); K.face(('body', WHITE), [lo[0], lo[1], m + o * .008 - V(0, .095, 0)], o, 60); K.face(('body', WHITE), [a - o * .012, b - o * .012, m + o * .001 - V(0, .097, 0)], -o, 60)
     n = 18; zz = [mix(.60, -1.05, i / n) for i in range(n + 1)]
     for s in (-1, 1):
         for i in range(n): fringe(cloth(zz[i], s), cloth(zz[i + 1], s), (s, 0, 0))
@@ -183,15 +183,14 @@ GREEN, RED, WHITE, BLACK, METAL, GOLD, WOOD, GLOW = range(8)
 def scale_ring(K, key, fin, c, s, d=(0, 0, 1), n=12):
     """one body segment: two rows of scallops on a barrel, so that it joins its neighbours at any angle; the game repeats segA and segB"""
     d = unit(d); x = unit(np.cross((0, 1, 0), d)); y = np.cross(d, x); c = V(*c); P = []
-    for r, z, zig in ((.185, .372, 0), (.283, .20, 0), (.316, -.02, .045), (.285, .0, .0), (.300, -.20, .045), (.20, -.33, 0)):
+    for r, z, zig in ((0, .385, 0), (.283, .20, 0), (.316, -.02, .045), (.285, .0, .0), (.300, -.20, .045), (0, -.385, 0)):
         P.append([c + s * (r * (cos(a) * x + sin(a) * y) * V(1, 1, 1) + d * (z + (zig if k % 2 else -zig))) for k, a in [(k, 2 * pi * k / n) for k in range(n + 1)]])
     K.sheet(key, P, c, 38)
     f = lambda z, h, w=0: c + s * (d * z + y * h + x * w)                                          # back fin: a flame leaning backwards
     A, B, C, T1, T2 = f(.17, .27), f(-.17, .285), f(0, .27, .05), f(-.10, .475), f(-.235, .375); D = f(0, .27, -.05)
     for q in (C, D):
         o = q - f(0, .27)
-        for t in ((A, q, T1), (q, B, T1), (q, B, T2)): K.face(fin, t, o)
-        K.face(fin, (B, T2, T1), o)
+        for t in ((A, q, T1), (q, T2, T1), (q, B, T2)): K.face(fin, t, o)
 
 def dragon():
     K = Kit(); H = 'head'; X = -.0218; J = json.load(open(os.path.join(os.path.dirname(__file__), 'festival_dragon.json')))
@@ -212,8 +211,10 @@ def dragon():
     J2 = [(3.12, 2.08, .24, .05, .09), (3.30, 2.045, .215, .035, .075), (3.48, 2.005, .185, .03, .07), (3.64, 1.975, .165, .035, .055), (3.74, 1.975, .11, .03, .035)]
     K.sheet((H, GREEN), [ring(*s, 8) for s in J2], [V(X, s[1], s[0]) for s in J2], 60); K.face((H, GREEN), ring(*J2[-1], 8)[:8], (0, 0, 1))
     g = lambda z, y, w: [V(X - w, y - .012, z), V(X - w * .5, y, z), V(X + w * .5, y, z), V(X + w, y - .012, z)]
-    K.sheet((H, RED), [g(3.10, 2.15, .21), g(3.30, 2.095, .195), g(3.48, 2.045, .165), g(3.64, 2.02, .14), g(3.725, 2.015, .08)], (X, 1.8, 3.4), 50)
-    K.sheet((H, RED), [[p - V(0, .02, 0) for p in g(z, y, w)] for z, y, w in ((3.14, 2.11, .24), (3.33, 2.14, .23), (3.46, 2.145, .175), (3.62, 2.135, .16), (3.78, 2.145, .13))], (X, 2.5, 3.4), 50)
+    gum = [g(3.16, 2.13, .17), g(3.30, 2.095, .195), g(3.48, 2.045, .165), g(3.64, 2.02, .14), g(3.725, 2.015, .08)]
+    roof = [[p - V(0, .02, 0) for p in g(z, y, w)] for z, y, w in ((3.14, 2.11, .19), (3.33, 2.14, .175), (3.46, 2.145, .15), (3.62, 2.135, .14), (3.78, 2.145, .11))]
+    for P in (gum, roof):
+        for y in (1.6, 2.7): K.sheet((H, RED), [[p + V(0, .004 if y < 2 else 0, 0) for p in q] for q in P], (X, y, 3.4), 50)
     K.tube((H, RED), [(X, 2.10, 3.22), (X, 2.085, 3.45), (X, 2.065, 3.66), (X, 2.10, 3.80), (X, 2.15, 3.85)], [.07, .075, .06, .04, 0], 6, 70, False, .35)
     for s in (-1, 1):
         for z, w, l in ((3.77, .115, .05), (3.70, .178, .115), (3.58, .165, .05), (3.47, .178, .05), (3.36, .215, .045)): K.tooth((H, WHITE), (X + s * w, 2.145, z), .024, (X + s * w, 2.145 - l, z))
@@ -342,7 +343,7 @@ def rival():
         for k in range(5): a = pi + (k - 2) * .42; p = robe(a, .57, .0); K.tuft(('body', 1), p, V(sin(a) * .20, y0 + .665, cos(a) * .165), .045, .3, V(cos(a), 0, -sin(a)))     # standing collar
     def head(K, fp, hy, y0):
         L = lambda a: mix(36 - 12 * max(0, 1 - abs(a) / 14), -30, step(42, 90, abs(a))); HA = range(-180, 181, 30); K.sheet(('head', 4), [[fp(a, mix(L(a), 90, t), o) for a in HA] for t, o in ((0, .003), (.12, .020), (.4, .026), (.72, .020), (1, .012))], (0, hy, 0), 70)
-        for s in (-1, 1): K.tuft(('head', 4), fp(s * 52, 38, .018), (s * .162, hy - .20, .075), .03, .5, (0, 0, 1), (s * .022, .03, .02)); K.tuft(('head', 4), fp(s * 110, 0, .01), (s * .165, hy - .19, -.09), .05, .5, (0, 0, 1), (s * .01, 0, 0))
+        for s in (-1, 1): K.tuft(('head', 4), fp(s * 52, 38, .002), (s * .162, hy - .20, .075), .03, .5, (0, 0, 1), (s * .022, .03, .02)); K.tuft(('head', 4), fp(s * 110, 6, -.012), (s * .165, hy - .19, -.09), .05, .5, (0, 0, 1), (s * .01, 0, 0))
         K.tube(('head', 4), [(0, hy + .02, -.12), (0, hy - .09, -.15), (0, hy - .21, -.165), (0, hy - .30, -.175)], [.09, .10, .07, 0], 8, 70, True, .4, (0, 0, 1))
         # high bun in a black and gold crown, red pin and plume
         t = lambda r, y, z=-.02: [V(r * sin(a), y0 + y, r * cos(a) + z) for a in [2 * pi * k / 10 for k in range(11)]]
@@ -356,8 +357,8 @@ def rival():
         # folding fan, red with gold sticks, held open in the right hand
         o = V(.196, y0 + .245, .125); R = lambda a, r, z=0: o + V(-sin(rad(a)) * r, cos(rad(a)) * r, .02 + z)
         FA = [-34 + 13 * i for i in range(9)]
-        for zz in (1, -1): K.sheet(('armR', 6), [[R(a, r, (.004 if i % 2 else -.004) + zz * .0015) for i, a in enumerate(FA)] for r in (.05, .172)], (o[0], o[1] + .1, o[2] + .02 - zz), 20)
-        K.sheet(('armR', 'gold'), [[R(a, r, (.004 if i % 2 else -.004) + .004) for i, a in enumerate(FA)] for r in (.158, .176)], (o[0], o[1] + .1, o[2] - 1), 20); K.sheet(('armR', 'gold'), [[R(a, r, (.004 if i % 2 else -.004) - .004) for i, a in enumerate(FA)] for r in (.158, .176)], (o[0], o[1] + .1, o[2] + 1), 20)
+        for zz in (1, -1): K.sheet(('armR', 6), [[R(a, r, (.004 if i % 2 else -.004) + zz * .0045) for i, a in enumerate(FA)] for r in (.05, .172)], (o[0], o[1] + .1, o[2] + .02 - zz), 20)
+        K.sheet(('armR', 'gold'), [[R(a, r, (.004 if i % 2 else -.004) + .008) for i, a in enumerate(FA)] for r in (.158, .176)], (o[0], o[1] + .1, o[2] - 1), 20); K.sheet(('armR', 'gold'), [[R(a, r, (.004 if i % 2 else -.004) - .008) for i, a in enumerate(FA)] for r in (.158, .176)], (o[0], o[1] + .1, o[2] + 1), 20)
         for a in (-34, 18, 70): K.tube(('armR', 1), [o + V(0, -.02, .015), R(a, .06), R(a, .176)], [.008, .007, .004], 4)
     look = dict(body=body, head=head, eye=(.75, 3), mouth=[(-11, -27), (-5, -29), (0, -29), (6, -28), (13, -25)], brow=(3, [(8, 9), (19, 15), (31, 22), (44, 29)], [.006, .010, .008, .001]))
     return puppet('puppet_rival', .018, C, look, {'white': ('f4efe2', 1), 'gold': ('e8a820', 1), 'lip': ('8e2f2a', 1)})
