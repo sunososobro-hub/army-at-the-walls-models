@@ -11,14 +11,19 @@ def shape(mid=True):
 A = lambda p: np.asarray(p, float)
 
 # ---------- helpers: uv by the main direction of each face, wood grain along `grain`, `k` = metres per tile
-def put(m, mat, Q, grain='y', k=None, ang=45):
-    Q = A(Q); k = k or MATS[mat].get('m', 1); n = np.cross(Q[:, 2] - Q[:, 0], Q[:, 3] - Q[:, 1]); ax = np.abs(n).argmax(1); g = 'xyz'.index(grain); U = np.zeros((*Q.shape[:2], 2))
+def put(m, mat, Q, grain='y', k=None, ang=45, ax=None):
+    Q = A(Q); k = k or MATS[mat].get('m', 1); n = np.cross(Q[:, 2] - Q[:, 0], Q[:, 3] - Q[:, 1]); ax = np.abs(n).argmax(1) if ax is None else np.full(len(Q), ax); g = 'xyz'.find(grain); U = np.zeros((*Q.shape[:2], 2))
+    if grain == 'long':                                                          # wood runs along each face, as a joiner cuts it
+        e = Q.max(1) - Q.min(1)
+        for i, G in enumerate('xyz'): w = e.argmax(1) == i; put(m, mat, Q[w], G, k, ang) if w.any() else None
+        return
     for a in range(3):
         o = [i for i in range(3) if i != a]; v = g if g != a else o[1]; u = [i for i in o if i != v][0]; w = ax == a; U[w] = np.stack([Q[w][..., u], Q[w][..., v]], -1) / k
     m.quads(mat, Q, U + m.rng.random(2), ang)
-def loft(m, mat, R, caps=(1, 1), close=True, grain='y', k=None, ang=45, out=None):
+def loft(m, mat, R, caps=(1, 1), close=True, grain=None, k=None, ang=45, out=None, ax=None):
     """skin over rings of points; turned so that it faces outwards (or towards `out`, a direction)"""
     R = A(R); C = np.concatenate([R, R[:, :1]], 1) if close else R; Q = np.stack([C[:-1, :-1], C[:-1, 1:], C[1:, 1:], C[1:, :-1]], 2).reshape(-1, 4, 3)
+    nq = len(Q)
     for on, r, rev in ((caps[0], C[0], 1), (caps[1], C[-1], 0)):
         if on:
             c = r[:-1].mean(0) if on == 1 else A(on); q = []; n = len(r) - 1       # two edges of the rim per face
@@ -26,7 +31,7 @@ def loft(m, mat, R, caps=(1, 1), close=True, grain='y', k=None, ang=45, out=None
             if n % 2: q.append([r[n - 1], r[n], c, c])
             q = A(q); Q = np.concatenate([Q, q[:, ::-1] if rev else q])
     n = np.cross(Q[:, 2] - Q[:, 0], Q[:, 3] - Q[:, 1]); s = (n @ A(out)).sum() if out is not None else (n * (Q.mean(1) - R.reshape(-1, 3).mean(0))).sum()
-    put(m, mat, Q if s > 0 else Q[:, ::-1], grain, k, ang)
+    Q = Q if s > 0 else Q[:, ::-1]; put(m, mat, Q[:nq], grain or ('long' if mat in ('Mahogany', 'Wood', 'Teak') else 'y'), k, ang, ax); put(m, mat, Q[nq:], grain or 'y', k, ang) if len(Q) > nq else None
 def bx(m, mat, x, y, z, w, h, d, skip='', grain=None, k=None):
     """plain box; `skip` names faces nobody sees: x X y Y z Z (small = minus side)"""
     s = A([w, h, d]) / 2; Q = []; grain = grain or 'xyz'[int(np.argmax(s))]
@@ -49,7 +54,7 @@ def frame(m, mat, x, y, z, w, h, steps, cap=None, ck=None, **kw):
 def dome(m, mat, x, y, z, r, h, seg=8, sz=(1, 1), rows=((1, 0), (.75, .66), (0, 1)), ang=80, k=None):
     """a stud or button facing +z"""
     a = np.arange(seg) / seg * 2 * pi; loft(m, mat, [np.stack([x + r * q * cs(a) * sz[0], y + r * q * sn(a) * sz[1], np.full(seg, z + h * t)], 1) for q, t in rows[:-1]], (0, (x, y, z + h * rows[-1][1])), out=(0, 0, 1), ang=ang, k=k)
-def rod(m, mat, pts, r, seg=6, caps=(1, 1), sq=(1, 1), up=(1, 0, 0), k=None, grain='y', ang=60, turn=0):
+def rod(m, mat, pts, r, seg=6, caps=(1, 1), sq=(1, 1), up=(1, 0, 0), k=None, grain=None, ang=60, turn=0):
     """bar along a path with an oval or (seg=4) square section; r may change along it"""
     p = A(pts); t = np.gradient(p, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); u = np.cross(t, A(up)); u /= np.linalg.norm(u, axis=1, keepdims=True); w = np.cross(t, u); r = np.broadcast_to(r, len(p)); a = np.arange(seg) / seg * 2 * pi + turn
     loft(m, mat, [p[i] + r[i] * (np.outer(cs(a), u[i]) * sq[0] + np.outer(sn(a), w[i]) * sq[1]) for i in range(len(p))], caps, ang=ang, k=k, grain=grain)
@@ -82,13 +87,13 @@ def theatre_seat(m, lite):
         for q in b:
             v = q / NY; row = []
             for p in a:
-                u = 2 * p / NX - 1; top = .40 + .148 * max(1 - abs(u) ** 2.3, 0) ** .5; edge = max((1 - abs(u) ** 5) * (1 - abs(2 * v - 1) ** 7), 0) ** .6; puff = abs(sn(pi * (p + q) / 2) * sn(pi * (p - q) / 2)) ** .6
-                row.append((u * .249, .012 + v * (top - .012), .018 + edge * (.026 + .030 * puff)))
+                u = 2 * p / NX - 1; top = .40 + .162 * max(1 - abs(u) ** 2.6, 0) ** .5; edge = max((1 - abs(u) ** 5) * (1 - abs(2 * v - 1) ** 7), 0) ** .6; puff = abs(sn(pi * (p + q) / 2) * sn(pi * (p - q) / 2)) ** .6
+                row.append((u * .262, .012 + v * (top - .012), .010 + edge * (.032 + (.038 if lite else .032) * puff)))
             G.append(row)
-        loft(m, 'Velvet', G, (0, 0), False, k=1.2, ang=85, out=(0, 0, 1))
+        loft(m, 'Velvet', G, (0, 0), False, ax=2, k=1.2, ang=85, out=(0, 0, 1))
         for i in range(1, NX):
             for j in range(1, NY):
-                if (i + j) % 2 == 0: g = G[j * st][i * st]; dome(m, 'Velvet', g[0], g[1], g[2] - .002, .0095, .008, 4 if lite else 7, k=1.2, rows=((1, 0), (0, 1)) if lite else ((1, 0), (.75, .66), (0, 1)))
+                if (i + j) % 2 == 0: g = G[j * st][i * st]; dome(m, 'Velvet', g[0], g[1], g[2] - .002, .013 if lite else .0095, .009, 5 if lite else 7, k=1.2, rows=((1, 0), (0, 1)) if lite else ((1, 0), (.75, .66), (0, 1)))
         # carved shell on the crown
         k = 11 if lite else 21; t = lin(-.12, pi + .12, k); w = np.where(np.arange(k) % 2, 1, .84); R = lambda f, z, h: [(f * .062 * cs(q) * g, .575 + f * .07 * sn(q) * g, z + h * (g > .9)) for q, g in zip(t, w)]
         for sg in (1, -1): loft(m, 'Mahogany', [R(1, 0, 0), R(.94, sg * .016, sg * .008), R(.3, sg * .026, 0), R(.02, sg * .034, 0)], (0, 0), False, out=(0, 0, sg), ang=35)
@@ -128,7 +133,7 @@ def slot_machine(m, lite):
     for s in (-1, 1): frame(m, 'Brass', s * .145, 1.1, .203, .062, .1, [(0, 0), (.004, .009)], 'Brass', B, k=B); dome(m, 'Steel', s * .145, 1.066, .212, .008, .005, 6)
     bx(m, 'Black', .145, 1.105, .2115, .007, .038, .003, 'z'); dome(m, 'RedEnamel', -.145, 1.108, .212, .014, .012, 8 if lite else 12, k=1.6)
     frame(m, 'Brass', 0, .925, .203, .2, .086, [(0, 0), (.004, .012), (.014, .012), (.018, .002)], 'Black', k=B)
-    q = 9 if lite else 17; a = lin(-pi / 2, pi / 2, q); loft(m, 'Brass', [[(r * sn(t), y, .2 + r * .68 * cs(t)) for t in a] for r, y in ((.06, .852), (.11, .858), (.134, .885), (.14, .908), (.134, .913), (.122, .9), (.09, .876), (.0, .872))], (0, 0), False, k=B, ang=50, out=None)
+    q = 9 if lite else 17; a = lin(-pi / 2, pi / 2, q); loft(m, 'Brass', [[(r * sn(t), y, .2 + r * .68 * cs(t)) for t in a] for r, y in ((.06, .852), (.11, .858), (.134, .885), (.14, .908), (.134, .913), (.122, .9), (.09, .876), (.0, .872))], (0, 0), False, k=B, ang=50)
     # head: arched case
     n = 13 if lite else 25; y0, cy = 1.232, 1.64; ring = lambda k, z: [(a, b, z) for a, b in arch(k, n, y0, cy)]
     loft(m, 'Brass', [ring(.012, -.2), ring(0, -.188), ring(0, -.12), ring(-.008, -.114), ring(-.008, -.098), ring(0, -.092), ring(0, .04), ring(-.008, .046), ring(-.008, .062), ring(0, .068), ring(0, .128), ring(.006, .138), ring(.022, .138), ring(.03, .12)], ((0, 1.5, -.2), (0, 1.5, .12)), k=B, ang=40)
@@ -137,8 +142,8 @@ def slot_machine(m, lite):
     k = 7 if lite else 11; t = lin(0, pi, 2 * k + 1); pt = lambda r, f, z: ((.198 * f) * -cs(r), 1.628 + .168 * f * sn(r), z)
     for i in range(2 * k):
         a, b = t[i], t[i + 1]; h = (a + b) / 2
-        if i % 2: put(m, 'RedEnamel', [[pt(a, .28, .1225), pt(a, 1, .1225), pt(b, 1, .1225), pt(b, .28, .1225)]], k=1.6)
-        else: put(m, 'Brass', [[pt(a, .28, .122), pt(a, 1, .122), pt(h, 1, .134), pt(h, .28, .15)], [pt(h, .28, .15), pt(h, 1, .134), pt(b, 1, .122), pt(b, .28, .122)]], k=B, ang=8)
+        if i % 2: put(m, 'RedEnamel', [[pt(b, .28, .124), pt(b, 1, .124), pt(a, 1, .124), pt(a, .28, .124)]], k=1.6)
+        else: put(m, 'Brass', [[pt(h, .28, .15), pt(h, 1, .134), pt(a, 1, .122), pt(a, .28, .122)], [pt(b, .28, .122), pt(b, 1, .122), pt(h, 1, .134), pt(h, .28, .15)]], k=B, ang=8)
     a = lin(0, pi, 9 if lite else 15); loft(m, 'Brass', [[(-r * cs(t), 1.628 + r * .9 * sn(t), z) for t in a] for r, z in ((.062, .12), (.058, .146), (.03, .158), (0, .162))], (0, 0), False, out=(0, 0, 1), k=B, ang=50)
     rod(m, 'Brass', [(-.206, 1.618, .128), (.206, 1.618, .128)], .015, 6 if lite else 10, up=(0, 1, 0), caps=(1, 1), k=B)
     m.lathe('Brass', [(.05, 1.838), (.046, 1.85), (.022, 1.858), (.018, 1.868), (.034, 1.884), (.036, 1.9), (.024, 1.92), (0, 1.93)], 8 if lite else 14, 0, 0, -.03)
@@ -162,13 +167,13 @@ def cushion(m, mat, L, w, th, segs, per=3, k=1.1, gap=.35):
         for j in range(per + (i == segs - 1)): t = j / per; z.append((i + t) * L / segs); h.append(t)
     R = []; N = len(z)
     for i, (q, t) in enumerate(zip(z, h)):
-        end = i in (0, N - 1); s = 1 - gap * (1 - sn(pi * (t if not end else 0)) ** .5) * (1.0 if not end else 1.25); a = w / 2 - .012 * (1 - s) / gap; y1 = -.02 * (1 - s) / gap; y0 = -th + .006 * (1 - s) / gap
+        end = i in (0, N - 1); s = 1 - gap * (1 - sn(pi * (t if not end else 0)) ** .5) * (1.0 if not end else 1.25); a = w / 2 - .012 * (1 - s) / gap; y1 = -.03 * (1 - s) / gap; y0 = -th + .006 * (1 - s) / gap
         R.append([(-a + .035, y0, q), (a - .035, y0, q), (a, y0 + th * .28, q), (a, y1 - th * .24, q), (a - .03, y1 - th * .04, q), (a * .5, y1, q), (-a * .5, y1, q), (-a + .03, y1 - th * .04, q), (-a, y1 - th * .24, q), (-a, y0 + th * .28, q)])
     loft(m, mat, R, (1, 1), k=k, ang=70, grain='z')
 @shape(mid=False)
 def sun_lounger(m, lite):
     for s in (-1, 1):
-        x = s * .33; m.box('Teak', x, .3, .15, .055, .075, 1.5, .01); bx(m, 'Teak', x, .3, .905, .058, .078, .02, 'z', 'y')
+        x = s * .33; m.box('Teak', x, .3, .15, .055, .075, 1.5, .01)
         rod(m, 'Teak', [(x, .27, -.5), (x, 0, -.545)], [.036, .03], 4, turn=pi / 4, caps=(0, 1), ang=20); rod(m, 'Teak', [(x, .27, .8), (x, .05, .8)], [.036, .03], 4, turn=pi / 4, caps=(0, 1), ang=20)
         # wheel: teak disc, rubber tyre, brass-less hub
         with m.at(s * .392, .09, .8, rot('z', -90)): m.lathe('Black', [(.066, -.02), (.084, -.022), (.09, -.012), (.09, .012), (.084, .022), (.066, .02)], 16, ang=45); m.lathe('Teak', [(0, -.012), (.067, -.012)][::1] if s < 0 else [(.067, .012), (0, .012)], 16); m.lathe('Black', [(.02, .012), (.018, .028), (0, .03)] if s > 0 else [(0, -.03), (.018, -.028), (.02, -.012)], 8)
@@ -184,10 +189,11 @@ def sun_lounger(m, lite):
         loft(m, 'Linen', [[(x * w, .1 + h * (.95 if abs(x) < .7 else .55 if abs(x) < .95 else .2), z) for x in (-1, -.9, -.45, .45, .9, 1)] + [(w, .098, z), (-w, .098, z)] for z, w, h in P], (1, 1), k=1.1, ang=75)
         for s in (-1, 1): put(m, 'Canvas', [[(s * .13 - .016, y1, z1), (s * .13 + .016, y1, z1), (s * .13 + .016, y2, z2), (s * .13 - .016, y2, z2)] for (y1, z1), (y2, z2) in (((.118, -.77), (.1, -.832)), ((.1, -.832), (.0, -.835)), ((.0, -.835), (-.01, -.7)))], ang=20)
     with m.at(0, .445, -.49): cushion(m, 'Canvas', 1.35, .63, .088, 6)
-    # folded towel: three soft leaves, the fold to the front
-    for i in range(3):
-        y = .437 + i * .016; o = .008 * (i % 2); Q = [(.262 - o, .012), (.25 - o, .017), (.25 - o, .0), ]
-        loft(m, 'Linen', [[(.05 + a, y + b, z) for a, b in ((-.245 + o, 0), (-.25 + o, .008), (-.24 + o, .0165), (.0, .018), (.24 - o, .0165), (.25 - o, .008), (.245 - o, 0))] for z in (.31 + o, .315 + o, .5, .685 - o, .69 - o)], (1, 1), ang=60)
+    # bath towel folded in two thick soft leaves
+    for y, h, q in ((.432, .026, 0), (.456, .028, .006)):
+        R = []
+        for z, i, f in ((.312, .035, .35), (.322, .012, .8), (.36, 0, 1), (.5, 0, 1.08), (.64, 0, 1), (.678, .012, .8), (.688, .035, .35)): a = .25 - i - q; c = y + h * .5; R.append([(.05 + dx * a, c + dy * h * .5 * f, z + (q if z < .5 else -q)) for dx, dy in ((-.96, -.9), (-1, 0), (-.95, .8), (0, 1.1), (.95, .8), (1, 0), (.96, -.9))])
+        loft(m, 'Linen', R, (1, 1), ang=75)
 
 # ---------- stage curtain
 def folds(u, n, seed):
