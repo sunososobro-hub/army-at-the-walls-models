@@ -1787,7 +1787,7 @@
     "roof_flat": {
      "zh": "頂樓和女兒牆",
      "file": "house_parts/roofs/roof_flat.glb",
-     "tris": 1388,
+     "tris": 1786,
      "size": [
       4.5,
       1.06,
@@ -1833,10 +1833,10 @@
     "stair_house": {
      "zh": "樓梯間",
      "file": "house_parts/roofs/stair_house.glb",
-     "tris": 472,
+     "tris": 708,
      "size": [
-      3.16,
-      2.54,
+      3.22,
+      2.64,
       3.83
      ],
      "sockets": {
