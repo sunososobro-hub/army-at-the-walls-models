@@ -1021,10 +1021,10 @@
     "railing": {
      "zh": "石欄杆",
      "file": "outdoor/railing.glb",
-     "tris": 580,
+     "tris": 848,
      "size": [
       2.08,
-      0.86,
+      0.85,
       0.38
      ],
      "mid": "outdoor/railing_mid.glb"
@@ -1032,9 +1032,9 @@
     "stool_red": {
      "zh": "紅板凳",
      "file": "outdoor/stool_red.glb",
-     "tris": 368,
+     "tris": 330,
      "size": [
-      0.34,
+      0.33,
       0.42,
       0.34
      ],
@@ -1043,17 +1043,17 @@
     "surfboard_rack": {
      "zh": "衝浪板架",
      "file": "outdoor/surfboard_rack.glb",
-     "tris": 84,
+     "tris": 480,
      "size": [
       2.4,
       2.05,
-      0.39
+      0.4
      ]
     },
     "table_wood": {
      "zh": "木桌",
      "file": "outdoor/table_wood.glb",
-     "tris": 596,
+     "tris": 372,
      "size": [
       1.4,
       0.78,
@@ -1064,10 +1064,10 @@
     "telescope_coin": {
      "zh": "投幣望遠鏡",
      "file": "outdoor/telescope_coin.glb",
-     "tris": 216,
+     "tris": 475,
      "size": [
       0.46,
-      1.37,
+      1.38,
       0.7
      ]
     },
