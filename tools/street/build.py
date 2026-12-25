@@ -1,8 +1,8 @@
 """Street furniture seen from the air and up close: styles/taiwan/lowpoly/street/ (cranes and wind turbine: machines.py). All shapes are written here, nothing is imported.
-  python3 tools/street/build.py        needs numpy
+  python3 tools/street/build.py [name ...]        needs numpy; pole, tower, stele and shrubs are in poles.py
 One mesh, one primitive, vertex colours, no texture. Metres, ground at y = 0, front +z.
 Wires hang from fixed points, so do not move them: utility_pole x = +-0.5, +-1 at y 9.01; transmission_tower see SOCKETS; wire is 50 m along x, ends at y 0."""
-import json, math, os, struct
+import json, math, os, struct, sys
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.path.join(ROOT, 'styles/taiwan/lowpoly')
 SOCKETS = [(-8.66, 20.256), (-6.706, 27.766), (7.0, 27.766), (8.948, 20.256), (.142, 20.256)]
@@ -52,57 +52,18 @@ class Mesh:
         open(os.path.join(d, name + '.glb'), 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(buf)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(buf), 0x4E4942) + buf)
         return {'file': f'{kind}/{name}.glb', 'tris': len(ix) // 3, 'size': [round(float(v), 2) for v in hi - lo]}
 
-def utility_pole():                     # concrete pole with the yellow and black warning bands every street here has
-    m = Mesh(); r = lambda y: .19 - .008 * y; m.rod((0, -.8, 0), (0, 9.5, 0), r(0), CONCRETE, r(9.5))
-    for i in range(6): y = .5 + i * .25; m.rod((0, y, 0), (0, y + .25, 0), r(y) + .012, BLACK if i % 2 else YELLOW, r(y + .25) + .012, caps=False)
-    for y in (8.75, 7.7): m.beam((-1.2, y, 0), (1.2, y, 0), .1, STEEL)
-    for x in (-1, -.5, .5, 1): m.rod((x, 8.8, 0), (x, 9.01, 0), .055, '#7a4a33', .035, 6)
-    for s in (-1, 1): m.beam((s * .75, 7.7, 0), (0, 7.1, 0), .05, STEEL)
-    for x in (-.48, .48): m.rod((x, 5.9, .12), (x, 6.95, .12), .24, '#a9b0ad', k=10); m.rod((x, 6.95, .12), (x, 7.15, .12), .05, '#7a4a33', k=6)
-    m.beam((-.8, 5.85, .12), (.8, 5.85, .12), .1, STEEL); m.box(-.17, 2.2, .15, .17, 2.75, .32, '#c9ccc8'); m.box(-.12, 1.75, .16, .12, 2.1, .2, WHITE); return m
-
-def transmission_tower():
-    m = Mesh(); W = [(0, 3.9), (9, 2.3), (17, 1.3), (20.4, 1.05), (27.9, .55)]
-    for (y0, a), (y1, b) in zip(W, W[1:]):
-        C = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; n = 3 if y0 < 17 else 2
-        for i in range(4): m.beam((C[i][0] * a, y0 - (1 if y0 == 0 else 0), C[i][1] * a), (C[i][0] * b, y1, C[i][1] * b), .2, STEEL)
-        for k in range(n):
-            w0, w1 = a + (b - a) * k / n, a + (b - a) * (k + 1) / n; h0, h1 = y0 + (y1 - y0) * k / n, y0 + (y1 - y0) * (k + 1) / n
-            for i in range(4):
-                (p, q), (u, v) = C[i], C[(i + 1) % 4]; m.beam((p * w0, h0, q * w0), (u * w1, h1, v * w1), .1, STEEL); m.beam((u * w0, h0, v * w0), (p * w1, h1, q * w1), .1, STEEL)
-    for x, y in SOCKETS:
-        if abs(x) > 1:
-            e = 1 if x > 0 else -1; t = y + .9
-            for z in (-.7, .7): m.beam((0, t + .5, z), (x, t, 0), .13, STEEL); m.beam((0, t - 1, z), (x, t, 0), .11, STEEL)
-            for f in (.35, .65): m.beam((x * f, t + .5 * (1 - f), 0), (x * f, t - 1 + f, 0), .08, STEEL)
-        else: m.beam((x, y + .9, -1), (x, y + .9, 1), .12, STEEL)
-        m.rod((x, y, 0), (x, y + .85, 0), .11, '#7a4a33', k=6)
-    for i in range(4): m.box(*[(-4.4, 3.4)[i % 2], -1, (-4.4, 3.4)[i // 2], (-3.4, 4.4)[i % 2], .35, (-3.4, 4.4)[i // 2]], CONCRETE)
-    return m
-
 def wire():
     m = Mesh(); y = lambda x: -1.38 * (1 - (x / 25) ** 2); X = np.linspace(-25, 25, 17)
     for a, b in zip(X, X[1:]): m.rod((a, y(a), 0), (b, y(b), 0), .028, BLACK, k=4, caps=False)
     return m
 
-def stone_stele():                      # memorial: stepped base, upright slab, dark face, no writing
-    m = Mesh()
-    for i, w in enumerate((2.9, 2.35, 1.8)): m.box(-w, i * .28 - (.8 if i == 0 else 0), -w, w, i * .28 + .28, w, ('#a8a59c', '#b4b1a8', '#bfbcb2')[i])
-    m.box(-1.25, .84, -.8, 1.25, 1.75, .8, '#8f8d86'); m.box(-.85, 1.75, -.42, .85, 6.2, .42, '#a19e95'); m.box(-.6, 2.3, .42, .6, 5.7, .45, '#4c4f50'); m.box(-1.05, 6.2, -.58, 1.05, 6.5, .58, '#8f8d86')
-    a = [(-1.05, 6.5, .58), (1.05, 6.5, .58), (1.05, 6.5, -.58), (-1.05, 6.5, -.58)]; t = (0, 7.1, 0)
-    for i in range(4): m.tri(a[i], a[(i + 1) % 4], t, '#8f8d86')
-    return m
-
-def shrub_cluster():
-    m = Mesh(); r = np.random.default_rng(7); C = ('#4d7a3a', '#5a8a42', '#436d36', '#668f4a')
-    for i in range(11): a, d = r.random() * 6.28, 2.9 * math.sqrt(r.random()); R = .7 + r.random() * .55; m.ball((d * math.cos(a), R * .45, d * math.sin(a)), R, C[i % 4], 6, 4, .8, .35, i)
-    return m
-
 if __name__ == '__main__':
-    import furniture                    # hydrant, bus stop, pillar, bench, rings: second round (#307), it imports this file
-    PARTS = {'street': ('路邊設施', [(utility_pole, '電線杆'), (transmission_tower, '電塔'), (wire, '電線'), (furniture.hydrant, '消防栓'), (furniture.bus_stop, '公車亭'), (furniture.ad_pillar, '廣告柱'), (furniture.bench_park, '公園長椅'), (stone_stele, '石碑'), (furniture.ring_sculpture, '鋼環雕塑'), (shrub_cluster, '矮樹叢')])}
-    F = os.path.join(OUT, 'index.json'); raw = open(F, encoding='utf8').read(); ix = json.loads(raw)
+    import furniture, poles             # second rounds (#307, #309), both import this file
+    PARTS = {'street': ('路邊設施', [(poles.utility_pole, '電線杆'), (poles.transmission_tower, '電塔'), (wire, '電線'), (furniture.hydrant, '消防栓'), (furniture.bus_stop, '公車亭'), (furniture.ad_pillar, '廣告柱'), (furniture.bench_park, '公園長椅'), (poles.stone_stele, '石碑'), (furniture.ring_sculpture, '鋼環雕塑'), (poles.shrub_cluster, '矮樹叢')])}
+    F = os.path.join(OUT, 'index.json'); raw = open(F, encoding='utf8').read(); ix = json.loads(raw); only = sys.argv[1:]
     for kind, (zh, fs) in PARTS.items():
-        ix['categories'][kind] = {'zh': zh, 'items': {f.__name__: {'zh': z, **f().save(kind, f.__name__)} for f, z in fs}}
-        for k, v in ix['categories'][kind]['items'].items(): print(k, v['tris'], v['size'])
+        items = ix['categories'].setdefault(kind, {'zh': zh, 'items': {}})['items']
+        for f, z in fs:
+            k = f.__name__
+            if not only or k in only: items[k] = {'zh': z, **f().save(kind, k)}; print(k, items[k]['tris'], items[k]['size'])
     open(F, 'w', encoding='utf8').write(json.dumps(ix, ensure_ascii=False, indent=1 if '\n ' in raw else None) + ('\n' if raw.endswith('\n') else ''))
