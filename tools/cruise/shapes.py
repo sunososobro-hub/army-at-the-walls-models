@@ -144,11 +144,7 @@ def porthole(m):
         with m.at(.4 * cs(t), .4 * sn(t), .04, rot('z', np.degrees(t))): m.box('Brass', 0, 0, .008, .09, .036, .02, .006); m.cyl('Brass', .012, 0, .04, .012, .07, 12, 'z'); m.box('Brass', .012, 0, .075, .02, .09, .012, .005); [m.ball('Brass', .012, s * .045, .078, .013, 8) for s in (-1, 1)]
     for y in (-.05, .05): m.box('Brass', -.41, y, .045, .07, .04, .035, .008)
     m.cyl('Brass', -.425, 0, .055, .013, .2, 12)
-@shape('lighting', '圓形吸頂燈', '掛天花板用，頂面在 y=0，燈往下；燈罩材質叫 Lamp，會自發光', floor=False)
-def ceiling_lamp(m):
-    m.lathe('Brass', [(.225, -.075), (.245, -.07), (.25, -.05), (.265, -.03), (.265, 0), (0, 0)][::1], 40, ang=45); n = 120; a = np.arange(n) / n * 2 * pi; k = 1 + .02 * np.where(np.arange(n) % 2, 1, -1); G = []
-    for t in lin(0, pi / 2, 9): r = .228 * sn(t); G.append(np.stack([r * k * sn(a), np.full(n, -.07 - .075 * cs(t)), r * k * cs(a)], 1))
-    m.grid('Lamp', G, True, ang=25); m.torus('Brass', 0, -.075, 0, .235, .012, 40, 8, 'y'); m.lathe('Brass', [(0, -.175), (.012, -.168), (.02, -.155), (.012, -.145), (0, -.145)], 14); [m.box('Brass', s * .25, -.06, 0, .035, .05, .05, .008) for s in (-1, 1)]
+# ceiling_lamp is made by freight.py
 # balcony_railing is made by doors.py
 # balcony_divider is made by doors.py
 @shape('props', '老式滅火器', '壓把是獨立零件 lever')
