@@ -575,11 +575,11 @@
     "ocean_liner": {
      "zh": "超大型郵輪",
      "file": "vehicles/ocean_liner.glb",
-     "tris": 20800,
+     "tris": 31086,
      "size": [
-      50,
-      80.5,
-      333.5
+      50.0,
+      80.16,
+      333.54
      ],
      "parts": [],
      "note": "全長 330 m，船頭朝 +z；水線在 y=0，水下 9 m。遠景和選單用"
@@ -896,11 +896,11 @@
     "bar_counter": {
      "zh": "吧台",
      "file": "furniture/dining/bar_counter.glb",
-     "tris": 1212,
+     "tris": 1793,
      "size": [
       1.6,
       1.43,
-      0.88
+      0.89
      ],
      "parts": [],
      "note": "寬 1.6 m，可以左右接；客人在 +z"
@@ -908,7 +908,7 @@
     "bar_shelf": {
      "zh": "酒櫃",
      "file": "furniture/dining/bar_shelf.glb",
-     "tris": 618,
+     "tris": 3968,
      "size": [
       1.64,
       2.55,

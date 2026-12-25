@@ -10,7 +10,7 @@
 | `heads` `heads_zombie` | 8 個人的頭部特寫，兩張位置一樣（乘客 1–6、男船員、女船員） | 貼在臉上用 |
 | `crew_and_hands` | 男女船員、滅火器、第一人稱的活人手和殭屍手 | 完成；船員的殭屍版是把活人圖弄綠 |
 | `mood` | 走廊氣氛 | 給燈光參考 |
-| `liner_exterior` | 整艘船：側面、俯視、斜角 | 完成，`tools/cruise/ship.py` 的 `ocean_liner`（煙囪改成奶油色加黃銅環，避免像現有船公司） |
+| `liner_exterior` | 整艘船：側面、俯視、斜角 | 完成，`tools/cruise/liner.py` 的 `ocean_liner`（煙囪改成奶油色加黃銅環，避免像現有船公司） |
 | `street` `crew_passage` `top_deck` | 室內大街、員工通道、頂樓甲板 | 完成，同一支程式 |
 | `shopfront` `shop_windows` `skylight_floor` `balcony_wall` | 店面、櫥窗、天窗和地板、陽台牆 | 直接裁成貼圖，`tools/cruise/ship_textures.py` |
 
