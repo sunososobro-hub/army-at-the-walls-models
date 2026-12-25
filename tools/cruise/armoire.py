@@ -70,7 +70,7 @@ def wardrobe(m, lite=0):
             for y in (.338, 1.912): bx(m, M, 0, y, .026, a + .018, .014, .102, 'z', 'x')
     n = 9; X = lin(-.68, .68, n + 1); g = .007                                                         # tongue-and-groove boards with a V between them
     for i in range(n): k = 1 - .16 * (i * 5 % 4) / 3; a, b = X[i], X[i + 1]; loft(m, f'{M}|{.80 * k:.2f},{.74 * k:.2f},{.72 * k:.2f}', [[(p, y, q) for p, q in ((a, -.296), (a + g, -.288), (b - g, -.288), (b, -.296))] for y in (.165, 2.07)], (0, 0), close=False, ang=20, out=(0, 0, 1), grain='y')
-    put(m, M + '|.6,.6,.6', [[(.70, .10, -.34), (-.70, .10, -.34), (-.70, 2.19, -.34), (.70, 2.19, -.34)]])
+    put(m, M + '|.6,.6,.6', [[(a, p, q), (-a, p, q), (-a, r, q), (a, r, q)] for a, p, r, q in ((.720, .165, 2.065, -.340), (.735, 0, .100, -.360), (.750, .095, .170, -.358), (.750, 2.060, 2.206, -.379))])
     bx(m, M, 0, .150, -.010, 1.40, .040, .64, 'xXyz', 'x'); bx(m, IN, 0, 2.075, -.010, 1.40, .030, .64, 'xXzY', 'x'); bx(m, M, 0, .184, .298, 1.30, .028, .012, 'xXy', 'x')
     # plinth
     apron(m, 1.47, .362, .105, 33)
@@ -123,14 +123,11 @@ def wardrobe(m, lite=0):
 def inside(m, c, s):
     """what hangs on the back of each door; facing +z here, at most 4 cm deep"""
     y = 1.62; x0, x1 = c - .185, c + .185; r = np.random.default_rng(7)
-    for x in (x0, x1): m.lathe('Brass', [(.015, 0), (.013, .005), (.006, .008), (.006, .026)], 7, x, y, .001, rot('x', 90), ang=35)
-    rod(m, 'Brass', [(x0 - .014, y, .026), (x1 + .014, y, .026)], .0055, 6, (1, 1), up=(0, 1, 0))
     if s < 0:
+        for x in (x0, x1): m.lathe('Brass', [(.015, 0), (.013, .005), (.006, .008), (.006, .026)], 7, x, y, .001, rot('x', 90), ang=35)
+        rod(m, 'Brass', [(x0 - .014, y, .026), (x1 + .014, y, .026)], .0055, 6, (1, 1), up=(0, 1, 0))
         for i, k in enumerate(('.42,.05,.07', '.10,.16,.26', '.55,.42,.16', '.13,.27,.20', '.36,.12,.28')): tie(m, c + (-.140, -.072, .002, .070, .142)[i], y, .026, k, (.52, .47, .55, .50, .53)[i], r)
-    else:                                                                                                # white silk scarf, and the card with the boat drill
-        X = lin(-.055, .055, 7); f = lambda v, o: [(c + .10 + x * (.80 + .25 * v), y + .008 - v * .56, .030 + o + .0055 * sn(x * 95 + 2 * v) * (.5 + .5 * v)) for x in X]
-        m.grid('Linen|.97,.94,.86', [f(v, .004) for v in (1, .66, .33, .04, 0)], ang=80); m.grid(f'Linen|{WINE}', [f(v, .0052) for v in (.93, .86)], ang=80)
-        for i in range(12): q = f(1, .004); p = c + .10 + 1.05 * (-.052 + i * .0095); m.tris('Linen|.97,.94,.86', [[(p - .003, y - .550, .034), (p, y - .590, .034), (p + .003, y - .550, .034)]], [[(0, 0), (.01, .05), (.02, 0)]], 20)
+    else:                                                                                                # the card with the boat drill, near the hinges: the free edge of this door swings into the cabin wall
         x, v = c - .085, y - .20; frame(m, 'Brass', x, v, .006, .150, .210, [(0, -.004), (.002, .004), (.007, .005), (.010, .001)], 'Linen|1,.95,.82')
         for i, (a, h) in enumerate(((.050, .010), (.034, .005), (.052, .003), (.052, .003), (.045, .003), (.052, .003), (.052, .003), (.030, .003))): q = v + .078 - (0, .018, .038, .053, .068, .089, .104, .119)[i]; k = -.052 if i > 1 else -a; e = x + (a if i < 2 else -.052 + 2 * a); m.quads(f'Linen|{WINE}' if i == 0 else 'Linen|.20,.15,.12', [[(x + k, q - h / 2, .0078), (e, q - h / 2, .0078), (e, q + h / 2, .0078), (x + k, q + h / 2, .0078)]], [[(0, 0), (.1, 0), (.1, .01), (0, .01)]])
 def jacket(m, x, y, z):
