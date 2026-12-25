@@ -1,7 +1,7 @@
 // Light copies (<name>_mid.glb) of the cruise models for games with hundreds of them on screen.
 //   npm i @gltf-transform/core @gltf-transform/functions meshoptimizer ; NODE_DIR=<node_modules> node tools/cruise/lod.mjs <target triangles> <category/name> ...
 import path from 'node:path'; import fs from 'node:fs'; import { fileURLToPath, pathToFileURL } from 'node:url';
-const N = process.env.NODE_DIR, im = p => import(pathToFileURL(path.join(N, p)).href), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../styles/modern-realistic');
+const N = process.env.NODE_DIR, im = p => import(pathToFileURL(path.join(N, p)).href), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../styles/modern/realistic');
 const { NodeIO } = await im('@gltf-transform/core/dist/index.js'), { weld, simplify, prune } = await im('@gltf-transform/functions/dist/index.js'), { MeshoptSimplifier } = await im('meshoptimizer/index.js'); await MeshoptSimplifier.ready;
 const [want, ...names] = process.argv.slice(2), io = new NodeIO(); const tris = d => d.getRoot().listMeshes().flatMap(m => m.listPrimitives()).reduce((a, p) => a + p.getIndices().getCount() / 3, 0);
 for (const n of names) {

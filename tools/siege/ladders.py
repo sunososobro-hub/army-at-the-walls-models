@@ -1,14 +1,15 @@
 """Scaling ladder and its wheeled base (issues 12, 36).  python3 tools/siege/ladders.py [ladder|ladder_cart]
 The game multiplies vertex colour x its 2x2 picture atlas x one brown tint (#8a6a44), front faces only. So: colours here are display values made for that tint
 (iron is bluish to come out grey), uv points into an atlas cell: WOOD = tex/wood.jpg (ten planks side by side, grain along v), PLAIN = grey noise.
-TEXCOORD_1 lies on our own trim sheet mods/tex/ladder.webp (ladders_paint.py). The game ignores it until it is hooked up: uv = uv2, map = that picture, vertex colours and tint stay.
+TEXCOORD_1 lies on our own trim sheet lowpoly/tex/ladder.webp (ladders_paint.py). The game ignores it until it is hooked up: uv = uv2, map = that picture, vertex colours and tint stay.
 Fixed by the game: rungs at y = .35 + .4 n, rails at x = +-.42, rail length 12.6, climbers on the +z side, wall on the -z side."""
 import json, math, os, random, struct, sys
+import where
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
 from ladders_paint import ROWS, ENDS
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
+OUT = None
 WOOD, HIDE, PLAIN = (0, .5), (.5, .5), (.5, 0)
 OAK, OAK2, END, ROPE, IRON, HOOK = (.82, .94, 1.13), (.69, .79, .95), (.92, .96, .98), (1.34, 1.68, 2.05), (.60, .75, 1.10), (.80, 1.00, 1.44)
 A = np.array
@@ -199,4 +200,4 @@ def ladder_cart():
     m.ao(.45, 48, .55); return m
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ['ladder', 'ladder_cart']: globals()[n]().save(os.path.join(OUT, n + '.glb'), n)
+    for n in sys.argv[1:] or ['ladder', 'ladder_cart']: globals()[n]().save(where.put(n, OUT), n)

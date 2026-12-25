@@ -1,4 +1,4 @@
-# modern-realistic
+# modern/realistic
 
 ## People
 
@@ -31,7 +31,7 @@ CC0 1.0, original work: designed with the owner's own AI-generated reference ima
 
 - Wall pieces (`interiors/walls/`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
 - `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/cruise/lod.mjs`.
-- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern-realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`.
+- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`.
 
 All original, CC0. Layout follows how large liners are arranged in general; no real ship, name or logo is copied.
 
@@ -54,7 +54,7 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 
 **Valley** (`nature/`)
 - `slate_bank` is a 6 x 4 m patch with sunken edges: overlap them. `slate_cliff` (14 x 9 m) and `forest_slope` (90 x 62 m, for 40 m away or more) have a front only; put trees in front of the slope.
-- Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms-realistic/nature`.
+- Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms/realistic/nature`.
 - Water, spray, drops on the glass and mist belong to the game.
 
 CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`).

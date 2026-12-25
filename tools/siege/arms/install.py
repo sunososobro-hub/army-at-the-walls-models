@@ -1,7 +1,7 @@
 """Put the new shield and sword into army_armor.glb (Shu) and wei_sword.glb (Wei). Names, bones, clips and grip points stay. Writes into meshmoor."""
 import json, struct, numpy as np, cv2, os, sys
 from fit import *
-D = np.load('shape.npz'); OUT = '/home/claude/meshmoor/styles/three-kingdoms-realistic/'; TEX = 1024
+D = np.load('shape.npz'); OUT = '/home/claude/meshmoor/styles/three-kingdoms/realistic/characters/'; TEX = 1024
 def frames(V, Sw):
     e, R, t, mx = icp(SH, V, starts); assert mx < 1e-3, ('shield', e, mx)
     a, s = sword_frame(Sw); a = -a if abs(s.min()) > abs(s.max()) else a; c = Sw.mean(0); s = (Sw - c) @ a; top = s.max(); o = top - .875; per = Sw - c - np.outer(s, a); gm = per[(s > o - .11) & (s < o + .073)].mean(0); sp = per[s > top - 1e-3].mean(0) - gm

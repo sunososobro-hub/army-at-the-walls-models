@@ -1,10 +1,10 @@
 """Cruise passengers and crew, living and undead. A MakeHuman body (CC0) is posed like the reference sheet, pushed out to the outline of
 the drawing, dressed (jacket skirts, dresses, caps, hair) and painted by projecting the front and back drawings and the head close-ups on it.
   MH_DATA=<makehuman>/makehuman/data python3 tools/cruise/people.py [name ...]     needs numpy scipy opencv bpy
-Rig: the same 15 bones as styles/three-kingdoms-realistic/civ_*.glb (all rest rotations zero), so their clips fit."""
+Rig: the same 15 bones as styles/three-kingdoms/realistic/characters/civ_*.glb (all rest rotations zero), so their clips fit."""
 import os, sys, json, struct, numpy as np, cv2
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter1d as g1, gaussian_filter as gf
-ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(ME, '../..'); REF = LIB + '/docs/refs/cruise/'; OUT = LIB + '/styles/modern-realistic/characters/'; MH = os.environ.get('MH_DATA', '/tmp/mh/makehuman/data')
+ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(ME, '../..'); REF = LIB + '/docs/refs/cruise/'; OUT = LIB + '/styles/modern/realistic/characters/'; MH = os.environ.get('MH_DATA', '/tmp/mh/makehuman/data')
 Q = 2688 / 2576.   # the numbers below were read off a 2576 px wide view of the sheets; the head sheet is in its own pixels
 # c: middle of the body in the front / back drawing, top: top of the head, sh / wr: shoulder joint and wrist beside the middle, hem: end of the loose cloth
 # head: middle, top, eyes, distance between the eyes, base of the nose, mouth, chin (px in heads.jpg)
@@ -315,10 +315,10 @@ def hand(undead):
     return V_, F_, N, uv, np.clip(I * 255, 0, 255)
 def hands():
     for z in (0, 1):
-        V, F, N, uv, I = hand(z); n = 'hands_zombie' if z else 'hands_human'; cv2.imwrite(LIB + f'/styles/modern-realistic/tex/{n}_c.jpg', I[..., ::-1].astype(np.uint8), [1, 88]); W = np.zeros((len(V), 15)); W[:, 0] = 1; save(OUT + n + '.glb', dict(V=V, F=F, W=W, N=N, UV=uv, J=np.zeros((15, 3))), n + '_c.jpg', None); raw = open(OUT + n + '.glb', 'rb').read(); L = struct.unpack_from('<I', raw, 12)[0]; j = json.loads(raw[20:20 + L]); j['nodes'] = [dict(name='hand', mesh=0)]; j['scenes'] = [dict(nodes=[0])]; j.pop('skins'); [j['meshes'][0]['primitives'][0]['attributes'].pop(k) for k in ('JOINTS_0', 'WEIGHTS_0')]; s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); rest = raw[20 + L:]; open(OUT + n + '.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(s) + len(rest)) + struct.pack('<I4s', len(s), b'JSON') + s + rest); print(n, len(F), 'tris', np.round(V.min(0), 2), np.round(V.max(0), 2))
+        V, F, N, uv, I = hand(z); n = 'hands_zombie' if z else 'hands_human'; cv2.imwrite(LIB + f'/styles/modern/realistic/tex/{n}_c.jpg', I[..., ::-1].astype(np.uint8), [1, 88]); W = np.zeros((len(V), 15)); W[:, 0] = 1; save(OUT + n + '.glb', dict(V=V, F=F, W=W, N=N, UV=uv, J=np.zeros((15, 3))), n + '_c.jpg', None); raw = open(OUT + n + '.glb', 'rb').read(); L = struct.unpack_from('<I', raw, 12)[0]; j = json.loads(raw[20:20 + L]); j['nodes'] = [dict(name='hand', mesh=0)]; j['scenes'] = [dict(nodes=[0])]; j.pop('skins'); [j['meshes'][0]['primitives'][0]['attributes'].pop(k) for k in ('JOINTS_0', 'WEIGHTS_0')]; s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); rest = raw[20 + L:]; open(OUT + n + '.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(s) + len(rest)) + struct.pack('<I4s', len(s), b'JSON') + s + rest); print(n, len(F), 'tris', np.round(V.min(0), 2), np.round(V.max(0), 2))
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); T = LIB + '/styles/modern-realistic/tex/'
-    if sys.argv[1:] in ([], ["hands"]): clips(OUT + 'people_clips.glb', LIB + '/styles/three-kingdoms-realistic/civ_farmer.glb'); hands()
+    os.makedirs(OUT, exist_ok=True); T = LIB + '/styles/modern/realistic/tex/'
+    if sys.argv[1:] in ([], ["hands"]): clips(OUT + 'people_clips.glb', LIB + '/styles/three-kingdoms/realistic/characters/civ_farmer.glb'); hands()
     for n in [a for a in sys.argv[1:] if a != "hands"] or (list(P) if len(sys.argv) < 2 else []):
         for t, suf in enumerate(('', '_mid', '_far')):
             G = build(n, t)
