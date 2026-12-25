@@ -42,7 +42,7 @@ def case(m, r, X, Z, H, zc, boards, post=.07, rim=.03, lip=.05):
         for (y0, o0), (y1, o1), ac in zip(R, R[1:], [(0, .2), (.2, .4), (.4, .5), (.5, 1), (0, .3)]): timber(at, -w - o0, w + o0, y0, y1, o0, o1, False, ks[7], o0 - o1, ac)
 
 def hedge_box(m):
-    r = np.random.default_rng(3); m.soft = .55; m.mass = out_of_slab
+    r = np.random.default_rng(3); m.soft = .55; m.mass = out_of_slab; m.ao = (.72, .4)
     case(m, r, .75, .25, .485, ZC, (6, 2)); a, b = .70, .20
     m.grid('Dark', [[(x, .505 + (.03 * r.random() if abs(x) < a - .01 and abs(z) < b - .01 else 0), ZC + z) for x in lin(-a, a, 7)] for z in lin(b, -b, 4)], ang=80)
     for s, name in ((-1, 'leaf_L'), (1, 'leaf_R')):
@@ -51,27 +51,27 @@ def hedge_box(m):
             half(m, r, s)
 
 def half(m, r, s):
-    """one half of the clipped hedge: a dark lumpy inside, then leaves spread evenly over the faces, thin where the two halves meet"""
+    """one half of the clipped hedge: a dark lumpy inside, then leaves spread evenly over the faces, also where the halves meet: the game pulls them apart right in front of the player"""
     x0, x1 = (-.02, SLAB[0] - .04); y0, y1 = MID[1] - SLAB[1] + .03, MID[1] + SLAB[1] - .05; h = SLAB[2] - .035
-    ring = [(x0, h), ((x0 + x1) / 2, h), (x1 - .07, h), (x1, h - .07), (x1, -h + .07), (x1 - .07, -h), ((x0 + x1) / 2, -h), (x0, -h)]; ring = ring if s < 0 else ring[::-1]
+    ring = [(x0, h - .07), (x0 + .07, h), (x1 - .07, h), (x1, h - .07), (x1, -h + .07), (x1 - .07, -h), (x0 + .07, -h), (x0, -h + .07)]; ring = ring if s < 0 else ring[::-1]
     cx = (x0 + x1) / 2; rows = []
     for y, k in ((y0, 0), (y0, .8), (y0 + .1, 1), ((y0 + y1) / 2, 1), (y1 - .07, 1), (y1, .8), (y1, 0)):
         rows.append([V(s * (cx + (x - cx) * k), y, ZC + z * k) + (r.uniform(-.016, .016, 3) * (0 if k == 0 else 1)) for x, z in ring])
     for row in rows:
         for p in row: m.tint[key(p)] = .22
     m.grid('Leaf', [q[::-1] for q in rows], True, ang=80)
-    W, Hh, D = SLAB; faces = [((0, 0, 1), W * 2 * Hh, 1.), ((0, 0, -1), W * 2 * Hh, .9), ((s, 0, 0), 2 * D * 2 * Hh, 1.), ((0, 1, 0), W * 2 * D, 1.25), ((-s, 0, 0), 2 * D * 2 * Hh, .3)]; N = 384; tot = sum(q * k for _, q, k in faces)
+    W, Hh, D = SLAB; faces = [((0, 0, 1), W * 2 * Hh, .95), ((0, 0, -1), W * 2 * Hh, .8), ((s, 0, 0), 2 * D * 2 * Hh, .85), ((0, 1, 0), W * 2 * D, 1.25), ((-s, 0, 0), 2 * D * 2 * Hh, 1.05)]; N = 384; tot = sum(q * k for _, q, k in faces)
     for nrm, area, k in faces:
         n = int(round(N * area * k / tot)); nrm = V(*nrm); inner = nrm[0] == -s; g = (.7548777, .5698403); o = r.random(2)
         for i in range(n):
             u, v = (o[0] + i * g[0]) % 1, (o[1] + i * g[1]) % 1           # evenly spread, never in rows
             if nrm[2]: p = V(s * W * u, MID[1] + Hh * (2 * v - 1), ZC + nrm[2] * D)
             elif nrm[1]: p = V(s * W * u, MID[1] + Hh, ZC + D * (2 * v - 1))
-            else: p = V(s * (.03 if inner else W), MID[1] + Hh * (2 * v - 1), ZC + D * (2 * u - 1) * (.7 if inner else 1))
+            else: p = V(s * (-.03 if inner else W), MID[1] + Hh * (2 * v - 1), ZC + D * (2 * u - 1) * (.76 if inner else 1))
             d0 = nrm if inner else out_of_slab(p + nrm * .02); q = p - MID; c = np.clip(q, -(SLAB - RND), SLAB - RND)
             if not inner: p = MID + c + d0 * RND if np.linalg.norm(q - c) > 1e-6 else p     # follow the rounded edge
-            p = p - d0 * r.uniform(.0, .055); t = unit(np.cross(d0, r.normal(size=3)) + V(0, .45, 0)); d = unit(t + d0 * r.uniform(.2, .7)); L = .152 * r.uniform(.8, 1.25)
-            low = np.clip((p[1] - .62) / .5, 0, 1); ivory(m, r, p - d * L * .35, d, d0, L, .084 * r.uniform(.85, 1.2), r.random(2), r.uniform(.6, 1.) * (.78 + .22 * low) * (.6 if inner else 1))
+            p = p - d0 * r.uniform(.0, .055); t = unit(np.cross(d0, r.normal(size=3)) + V(0, .45, 0)); d = unit(t + d0 * (r.uniform(.05, .3) if inner else r.uniform(.2, .7))); L = .152 * r.uniform(.8, 1.25)
+            low = np.clip((p[1] - .62) / .5, 0, 1); ivory(m, r, p - d * L * .35, d, d0, L, .084 * r.uniform(.85, 1.2), r.random(2), r.uniform(.6, 1.) * (.78 + .22 * low) * (.8 if inner else 1))
 
 def potted_palm_mid(m):
     m.ao = (.4, .6); m.soft = .45; m.mass = lambda P: (lambda d: d / np.linalg.norm(d, axis=1, keepdims=True))(P - V(0, .45, 0))
