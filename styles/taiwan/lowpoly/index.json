@@ -1215,7 +1215,7 @@
     "snack_pack": {
      "zh": "紙包點心",
      "file": "handheld/snack_pack.glb",
-     "tris": 24,
+     "tris": 330,
      "size": [
       0.09,
       0.13,
@@ -1225,7 +1225,7 @@
     "snack_sausage": {
      "zh": "烤香腸",
      "file": "handheld/snack_sausage.glb",
-     "tris": 164,
+     "tris": 286,
      "size": [
       0.04,
       0.31,
@@ -1235,17 +1235,17 @@
     "tea_basket": {
      "zh": "茶簍（背）",
      "file": "handheld/tea_basket.glb",
-     "tris": 256,
+     "tris": 392,
      "size": [
       0.34,
       0.5,
-      0.61
+      0.59
      ]
     },
     "umbrella": {
      "zh": "紙傘",
      "file": "handheld/umbrella.glb",
-     "tris": 462,
+     "tris": 552,
      "size": [
       1.07,
       1.06,
