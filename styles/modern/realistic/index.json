@@ -1453,11 +1453,11 @@
     "swimming_pool": {
      "zh": "泳池",
      "file": "interiors/deck/swimming_pool.glb",
-     "tris": 456,
+     "tris": 2276,
      "size": [
-      11.12,
-      1.37,
-      11.12
+      11.13,
+      1.38,
+      11.13
      ],
      "parts": [],
      "note": "11.2 x 11.2 m，池邊高 0.5 m，水會發光"
@@ -1465,11 +1465,11 @@
     "hot_tub": {
      "zh": "按摩池",
      "file": "interiors/deck/hot_tub.glb",
-     "tris": 504,
+     "tris": 2516,
      "size": [
-      3.04,
+      3.01,
       0.7,
-      3.42
+      3.41
      ],
      "parts": [],
      "note": "直徑 3 m，池邊高 0.7 m"
@@ -1477,11 +1477,11 @@
     "funnel": {
      "zh": "煙囪",
      "file": "interiors/deck/funnel.glb",
-     "tris": 1712,
+     "tris": 2589,
      "size": [
-      6,
+      6.09,
       13.8,
-      10.14
+      10.27
      ],
      "parts": [],
      "note": "奶油色加黃銅環，橢圓，高 13 m"
@@ -1489,11 +1489,11 @@
     "water_slide": {
      "zh": "螺旋滑水道",
      "file": "interiors/deck/water_slide.glb",
-     "tris": 4292,
+     "tris": 5936,
      "size": [
-      6.23,
-      10.13,
-      6.23
+      6.31,
+      10.3,
+      6.24
      ],
      "parts": [],
      "note": "高 9 m，佔地直徑約 6 m"
@@ -1501,11 +1501,11 @@
     "helipad": {
      "zh": "停機坪標線",
      "file": "interiors/deck/helipad.glb",
-     "tris": 676,
+     "tris": 786,
      "size": [
-      9.1,
+      9.11,
       0.14,
-      9.12
+      9.11
      ],
      "parts": [],
      "note": "直徑 9 m，平貼地面"

@@ -97,27 +97,7 @@ def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Ir
 # dropped_luggage is made by luggage.py
 # planter_tree and round_planter are made by planters.py
 # ---------- top deck
-@shape('interiors', '泳池', '11.2 x 11.2 m，池邊高 0.5 m，水會發光', reach=1.)
-def swimming_pool(m):
-    w = 5.55; P = lambda k, y: [(x, y, z) for x, z in rect(2 * k, 2 * k, .9)]; m.grid('Teak', [P(w, 0), P(w, .46), P(w - .05, .5), P(w - .95, .5)][:], True, ang=35, flip=False); m.grid('Tile', [P(w - .95, .5), P(w - .97, .2)], True); L = P(w - .96, .32); m.tris('Pool', [[(0, .32, 0), L[i], L[(i + 1) % len(L)]] for i in range(len(L))], [[(0, 0)] * 3] * len(L)); m.grid('Lamp', [P(w + .012, .04), P(w + .012, .1)], True)
-    for x, z in ((-3, w - .5), (3, -w + .5)):
-        s = np.sign(z); [m.tube('Steel', [(x + q, .5, z), (x + q, 1.25, z - s * .1), (x + q, 1.35, z - s * .35), (x + q, 1.2, z - s * .55), (x + q, .2, z - s * .62)], .022, 7) for q in (-.28, .28)]
-@shape('interiors', '按摩池', '直徑 3 m，池邊高 0.7 m', reach=1.)
-def hot_tub(m): m.lathe('Teak', [(1.5, 0), (1.5, .64), (1.46, .7), (1.15, .7)], 32); m.lathe('Tile', [(1.15, .52), (1.15, .7)], 32, ang=20); m.lathe('Pool', [(1.16, .55), (0, .56)], 32); m.lathe('Brass', [(1.505, .05), (1.52, .08), (1.505, .11)], 32); [m.box('Teak', 0, .12 + .2 * i, 1.75 - .25 * i, 1.0, .24, .3, .012) for i in range(2)]
-# lifeboat is made by lifeboat.py
-@shape('interiors', '煙囪', '奶油色加黃銅環，橢圓，高 13 m', reach=3.)
-def funnel(m):
-    f = lambda y: -.16 * y; P = [(1, 0), (1, .5), (.97, 1), (.93, 6), (.9, 9.6), (.95, 9.8), (.95, 10.1), (.9, 10.3), (.88, 12.6), (.92, 13), (.8, 13), (.78, 12)]; a = np.arange(36) / 36 * 2 * pi
-    ring = lambda k, y: [(3.0 * k * sn(t), y, 4.2 * k * cs(t) + f(y)) for t in a]
-    m.grid('White', [ring(*p) for p in P[:5]], True); m.grid('Brass', [ring(*p) for p in P[4:8]], True); m.grid('White', [ring(*p) for p in P[7:9]], True); m.grid('Brass', [ring(*p) for p in P[8:11]], True); m.grid('Dark', [ring(*p) for p in P[10:]], True)
-    m.grid('Navy', [ring(.945, 5), ring(.94, 6.4)], True); [m.grid('Brass', [ring(k, y), ring(k + .012, y + .06), ring(k, y + .12)], True) for k, y in ((.947, 4.85), (.942, 6.4))]; [m.cyl('Dark', x, 13, f(13) + z, .55, 1.6, 14) for x, z in ((-.9, -1.4), (.9, -1.4), (0, .6), (-.9, 2.2), (.9, 2.2))]
-@shape('interiors', '螺旋滑水道', '高 9 m，佔地直徑約 6 m', reach=2.)
-def water_slide(m):
-    m.cyl('White', 0, 4.8, 0, .28, 9.6, 14); t = lin(0, 1, 90); P = np.stack([2.5 * cs(t * 5 * pi), 9 - 7.8 * t, 2.5 * sn(t * 5 * pi)], 1); P = np.concatenate([P, [[P[-1][0] - .2, 1.0, -1.6 - 0 * 1]]])[:90]; m.tube('Slide', P, .62, 12); [m.torus('White', *P[i], .64, .04, 14, 5, 'y') for i in range(4, 88, 12)]
-    for i in range(8, 88, 10): m.tube('White', [(0, P[i][1] - .3, 0), (P[i][0] * .8, P[i][1] - .62, P[i][2] * .8)], .06, 6)
-    m.lathe('White', [(0, 9.0), (1.3, 9.0), (1.3, 9.12), (0, 9.12)], 20); m.torus('Brass', 0, 10.1, 0, 1.25, .03, 24, 6, 'y'); [m.cyl('Brass', 1.25 * cs(a), 9.6, 1.25 * sn(a), .02, 1, 5) for a in lin(0, 2 * pi, 13)[:-1]]
-@shape('interiors', '停機坪標線', '直徑 9 m，平貼地面', floor=False)
-def helipad(m): m.lathe('Yellow', [(4.0, .012), (4.35, .012)][::-1], 40); m.lathe('White', [(2.7, .012), (2.9, .012)][::-1], 40); [m.box('White', x, .012, z, w, .012, d, .001) for x, z, w, d in ((-.8, 0, .4, 2.6), (.8, 0, .4, 2.6), (0, 0, 1.4, .4))]; [m.ball('Lamp', 4.5 * cs(a), .04, 4.5 * sn(a), .07, 6) for a in lin(0, 2 * pi, 17)[:-1]]
+# lifeboat is made by lifeboat.py; swimming_pool, hot_tub, water_slide, helipad and funnel by topdeck.py
 
 # ocean_liner, the whole ship, is made by liner.py
 
