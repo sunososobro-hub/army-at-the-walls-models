@@ -1,0 +1,53 @@
+{
+ "about": "Flat tree pictures, 512 px, made by tools/billboards/bake.mjs from our own models. fill = part of the picture height the tree takes: draw the square at height / fill.",
+ "items": {
+  "tree_broadleaf_tall": {
+   "zh": "高闊葉樹",
+   "color": "tree_broadleaf_tall_c.webp",
+   "normal": "tree_broadleaf_tall_n.webp",
+   "from": "styles/modern/realistic/nature/tree_broadleaf_tall.glb",
+   "height": 9.22,
+   "fill": 1
+  },
+  "tree_broadleaf_wide": {
+   "zh": "寬闊葉樹",
+   "color": "tree_broadleaf_wide_c.webp",
+   "normal": "tree_broadleaf_wide_n.webp",
+   "from": "styles/modern/realistic/nature/tree_broadleaf_wide.glb",
+   "height": 8.21,
+   "fill": 0.851
+  },
+  "cedar": {
+   "zh": "杉樹",
+   "color": "cedar_c.webp",
+   "normal": "cedar_n.webp",
+   "from": "styles/taiwan/lowpoly/nature/cedar.glb",
+   "height": 15.12,
+   "fill": 1
+  },
+  "banyan": {
+   "zh": "榕樹",
+   "color": "banyan_c.webp",
+   "normal": "banyan_n.webp",
+   "from": "styles/taiwan/lowpoly/nature/banyan.glb",
+   "height": 14.93,
+   "fill": 1
+  },
+  "court_tree": {
+   "zh": "庭院樹",
+   "color": "court_tree_c.webp",
+   "normal": "court_tree_n.webp",
+   "from": "styles/taiwan/lowpoly/nature/court_tree.glb",
+   "height": 10.5,
+   "fill": 1
+  },
+  "palm": {
+   "zh": "椰子樹",
+   "color": "palm_c.webp",
+   "normal": "palm_n.webp",
+   "from": "styles/taiwan/lowpoly/nature/palm.glb",
+   "height": 8.22,
+   "fill": 1
+  }
+ }
+}
