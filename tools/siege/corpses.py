@@ -13,7 +13,7 @@ GAME_BOX = {0: ((-.322, 0, -.143), (.332, 1.778, .233)), 1: ((-.165, .02, -.311)
             3: ((-.444, 0, -.199), (.356, 2.013, .38)), 4: ((-.356, 0, -.199), (.444, 2.013, .38))} # outer boxes of the shapes the game draws itself
 hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
-unit3 = lambda v: v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)
+unit3 = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 def rot(axis, deg):
     a, t = unit(axis), np.radians(deg); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]); return np.eye(3) + np.sin(t) * K + (1 - np.cos(t)) * K @ K
 def aim(a, b):
