@@ -1115,7 +1115,7 @@
     "bowl": {
      "zh": "碗",
      "file": "handheld/bowl.glb",
-     "tris": 92,
+     "tris": 391,
      "size": [
       0.15,
       0.17,
@@ -1125,7 +1125,7 @@
     "box": {
      "zh": "紙箱",
      "file": "handheld/box.glb",
-     "tris": 24,
+     "tris": 116,
      "size": [
       0.27,
       0.19,
@@ -1135,7 +1135,7 @@
     "broom": {
      "zh": "掃把",
      "file": "handheld/broom.glb",
-     "tris": 44,
+     "tris": 394,
      "size": [
       0.21,
       1.2,
@@ -1145,7 +1145,7 @@
     "brush": {
      "zh": "毛筆",
      "file": "handheld/brush.glb",
-     "tris": 36,
+     "tris": 364,
      "size": [
       0.02,
       0.22,
@@ -1155,7 +1155,7 @@
     "camera": {
      "zh": "相機（掛脖）",
      "file": "handheld/camera.glb",
-     "tris": 80,
+     "tris": 395,
      "size": [
       0.32,
       0.44,
