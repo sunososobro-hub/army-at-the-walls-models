@@ -40,7 +40,7 @@ All original, CC0. Layout follows how large liners are arranged in general; no r
 An old off-road truck and a grey slate valley in the rain. `index.json` lists sizes, triangle counts, movable parts and their pivots. Most have `_mid` and `_far` copies. Pictures are inside the files, except the leaves and bark in `nature/tex/`.
 
 **Truck** (`vehicles/offroad_*`), our own design: no real make, badge or plate.
-- `offroad_body` comes without wheels. Recolour with the colour of material `Paint` (default yellow). Moves: `door_l`, `door_r` (about y), `tailgate` (hinge at its foot, about x), `hood`.
+- `offroad_body` comes without wheels. Recolour with the colour of material `Paint` (default yellow). Moves: `door_l`, `door_r` (about y), `tailgate` (hinge at its foot, about x), `hood`. The mud on the paint is a thin see-through layer of its own (material `Mud`, webp picture), so it stays mud-coloured when `Paint` changes.
 - `offroad_wheel` turns about x, outside towards +x; turn it 180 degrees about y for the right side. Places: x = +-0.80, y = 0.44, z = 1.20 (front) and -1.15 (rear).
 - `offroad_roof_rack` goes at (0, 1.846, -0.68).
 - `offroad_cockpit` is the inside seen by the driver, same origin as the body. Hide the body's `cabin` and `windshield` when it is in. Eye about (0.36, 1.50, -0.12) looking to +z. Moves: `wiper_l`, `wiper_r` (about the glass normal), `steering_wheel`, `mirror`.
@@ -57,7 +57,11 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms/realistic/nature`.
 - Water, spray, drops on the glass and mist belong to the game.
 
+<<<<<<< HEAD
 CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`; `slate_cliff`, `slate_bank` and `forest_slope` now come from `valley_field.py`).
+=======
+CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`). Body, wheel and roof rack now come from `truck.py` (run it after `vehicles.py` and `pack.py`).
+>>>>>>> origin/main
 
 ## The drowned, a truck driver and a rescue rope (11)
 

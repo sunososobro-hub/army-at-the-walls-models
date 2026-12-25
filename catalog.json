@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "f561ce58240b98e10685c159c5dcaf7913bff3fb",
+   "ref": "aece8740656e347c59160189c0e18e4fce0f8146",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 40.7,
+   "size_mb": 41.0,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -39,11 +39,19 @@
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
+<<<<<<< HEAD
    "ref": "233cf0259d5b3d43a13ea59dacd0501fe32aaecc",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
    "size_mb": 14.1,
+=======
+   "ref": "42abc4a26efe33f8ad11fa2c23a6007fc538690f",
+   "license": "CC0 1.0",
+   "credit": "",
+   "list": "index.json",
+   "size_mb": 14.8,
+>>>>>>> origin/main
    "models": 212
   },
   "taiwan-realistic": {
@@ -72,14 +80,14 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "98ba23a24cfa3041417834715c767e8a1c44fbc1",
+   "ref": "858a1b38b2a68e68cbd6deda1594c1bd96cc8955",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 71.9,
+   "size_mb": 73.5,
    "models": 205
   }
  }
