@@ -50,7 +50,7 @@
     "cherry_tree": {
      "zh": "櫻花樹",
      "file": "nature/cherry_tree.glb",
-     "tris": 1704,
+     "tris": 1769,
      "size": [
       5.5,
       5.76,
@@ -164,7 +164,7 @@
     "tree_round": {
      "zh": "圓樹",
      "file": "nature/tree_round.glb",
-     "tris": 1108,
+     "tris": 1045,
      "size": [
       3.24,
       4.22,
@@ -829,17 +829,17 @@
     "maitreya": {
      "zh": "彌勒佛",
      "file": "figures/maitreya.glb",
-     "tris": 1720,
+     "tris": 2456,
      "size": [
-      1.59,
-      2.07,
+      1.53,
+      2.05,
       1.03
      ]
     },
     "moai": {
      "zh": "摩艾",
      "file": "figures/moai.glb",
-     "tris": 1222,
+     "tris": 1434,
      "size": [
       1.33,
       2.64,
@@ -986,12 +986,8 @@
     "basketball_hoop": {
      "zh": "籃球架",
      "file": "outdoor/basketball_hoop.glb",
-     "tris": 188,
-     "size": [
-      1.8,
-      3.83,
-      1.65
-     ]
+     "tris": 474,
+     "size": [1.8, 3.83, 1.68]
     },
     "bench_stone": {
      "zh": "石腳長椅",
@@ -1007,32 +1003,20 @@
     "folding_chair": {
      "zh": "椅子",
      "file": "outdoor/folding_chair.glb",
-     "tris": 120,
-     "size": [
-      0.36,
-      0.74,
-      0.38
-     ]
+     "tris": 337,
+     "size": [0.37, 0.74, 0.38]
     },
     "gift_box": {
      "zh": "禮物盒",
      "file": "outdoor/gift_box.glb",
-     "tris": 48,
-     "size": [
-      1.02,
-      1.2,
-      1.02
-     ]
+     "tris": 238,
+     "size": [1.02, 1.19, 1.02]
     },
     "picnic_table": {
      "zh": "野餐桌",
      "file": "outdoor/picnic_table.glb",
-     "tris": 70,
-     "size": [
-      1.8,
-      0.78,
-      1.54
-     ]
+     "tris": 328,
+     "size": [1.8, 0.78, 1.54]
     },
     "railing": {
      "zh": "石欄杆",
@@ -1215,7 +1199,7 @@
     "snack_pack": {
      "zh": "紙包點心",
      "file": "handheld/snack_pack.glb",
-     "tris": 24,
+     "tris": 330,
      "size": [
       0.09,
       0.13,
@@ -1225,7 +1209,7 @@
     "snack_sausage": {
      "zh": "烤香腸",
      "file": "handheld/snack_sausage.glb",
-     "tris": 164,
+     "tris": 286,
      "size": [
       0.04,
       0.31,
@@ -1235,17 +1219,17 @@
     "tea_basket": {
      "zh": "茶簍（背）",
      "file": "handheld/tea_basket.glb",
-     "tris": 256,
+     "tris": 392,
      "size": [
       0.34,
       0.5,
-      0.61
+      0.59
      ]
     },
     "umbrella": {
      "zh": "紙傘",
      "file": "handheld/umbrella.glb",
-     "tris": 462,
+     "tris": 552,
      "size": [
       1.07,
       1.06,
