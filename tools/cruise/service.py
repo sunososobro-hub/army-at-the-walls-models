@@ -8,8 +8,9 @@ import kit, parlour
 class Mats(dict):
     def __missing__(s, k): return s[k.split('|')[0]]
 S = {}; DIR = 'furniture/service'; MATS = kit.MATS = parlour.MATS = Mats(MATS)
-MATS['Wood'] = dict(c='teak_c', r=.86, m=1)                                                  # sawn planks cut out of the deck picture
-MATS['Trunk'] = dict(c='canvas_c', r=.52, m=.5, col=(.50, .25, .11))                         # leather
+# The game shares materials by name between models, so `Wood` and `Trunk` keep their old values and every new look has a new name
+MATS['Plank'] = dict(c='teak_c', r=.86, m=1)                                                 # sawn planks cut out of the deck picture
+MATS['Leather'] = dict(c='canvas_c', r=.52, m=.5, col=(.50, .25, .11)); MATS['Cardboard'] = dict(c='canvas_c', r=.88, m=.5, col=(.72, .50, .29))
 def shape(mid=False, **kw):
     def d(f): S[f.__name__] = (f, mid, kw); return f
     return d
@@ -23,7 +24,7 @@ class Svc(Model):
             for k, (U, i, ao) in mats.items():
                 b, _, c = k.partition('|'); c = A([float(v) for v in c.split(',')]) if c else np.ones(3)
                 ao = np.clip(ao * (1 + np.where(U[:, 4] < 0, .30, .06) * U[:, 4]), .1, 1)      # what looks down is darker
-                if b == 'Wood': ao = .62 + .38 * ao                                             # a plank has corners only, and those sit in the dark under the battens
+                if b == 'Plank': ao = .62 + .38 * ao                                             # a plank has corners only, and those sit in the dark under the battens
                 if b == 'Steel': ao = .5 + .5 * ao                                              # the same for sheet metal between two flanges
                 by.setdefault(b, []).append((U, i, ao[:, None] * c))
             out[n] = {}
@@ -88,7 +89,7 @@ def air_duct(m, lite=0):
     for s in (-1, 1):
         for t in (-1, 1):
             with m.at(hx + s * .205, hy + t * .13, z + .026, rot('z', 90 + 14 * s * t)): bx(m, 'Iron', 0, 0, .008, .06, .018, .012, 'z')
-    rod(m, 'Iron', [(hx - .06, hy, z + .026), (hx - .06, hy, z + .05), (hx + .06, hy, z + .05), (hx + .06, hy, z + .026)], .006, 4, (0, 0), up=(0, 1, 0))
+    rod(m, 'Iron', [(hx - .06, hy, z + .022), (hx - .06, hy, z + .05), (hx + .06, hy, z + .05), (hx + .06, hy, z + .022)], .006, 4, (0, 0), up=(0, 1, 0))
     # warning plate: black triangle, exclamation mark, lines of print
     px, py, z = X, 1.45, Z + d / 2 + .009; frame(m, 'Yellow', px, py, z - .009, .40, .15, [(0, 0), (0, .010), (.002, .012)], 'Yellow'); z += .0052
     for x0, x1, y in ((-.05, .175, .034), (-.05, .15, .006), (-.05, .165, -.014), (-.05, .11, -.034)): flat(m, 'Black', [(px + x0, py + y - .005 - .005 * (y > .03)), (px + x1, py + y - .005 - .005 * (y > .03)), (px + x1, py + y + .005 + .005 * (y > .03)), (px + x0, py + y + .005 + .005 * (y > .03))], z)
@@ -108,7 +109,7 @@ def air_duct(m, lite=0):
         n = 9
         for i in range(n):
             y = .212 + i * .0795; P = [(-.030, -.004), (-.014, .012), (.012, .017), (.022, .022), (.022, .0195), (.013, .0145), (-.011, .0095), (-.026, -.004)]
-            loft(m, 'Steel|.86,.88,.90', [[(x, y - a, z + b - .006) for a, b in P] for x in (-.582, .582)], (0, 0), ang=35, grain='x')
+            loft(m, 'Steel|.86,.88,.90', [[(x, y + a * .86, z + b - .006) for a, b in P] for x in (-.582, .582)], (0, 0), ang=35, grain='y')
         bx(m, ST, 0, .53, z - .004, .022, .70, .006, 'yY')
         for s in (-1, 1):
             with m.at(s * .35, .155, z + .018): m.lathe('Steel|.62,.64,.66', [(.017, 0), (.015, .006), (0, .006)], 8, 0, 0, 0, rot('x', 90)); bar(m, 'Steel|.12,.12,.12', (-.010, -.004), (.010, .004), .004, .0068)
@@ -121,7 +122,7 @@ def board(m, x, y, z, w, h, t, a=0, ends=True, tone=None, ch=.004):
     """a sawn plank facing +z, back at z; w along x, h along y, turned by `a` degrees; four edges eased"""
     long = w >= h; L, B = max(w, h), min(w, h); r = m.rng; j = r.integers(len(PL)); u0, u1 = PL[j]; lo, hi = (SEAM[j] + .01, 1.0) if SEAM[j] < .5 else (0.0, SEAM[j] - .01); k = min(1, (hi - lo) / L); v0 = lo + r.random() * max(0, hi - lo - L * k); q = min((u1 - u0), B * 1.0); c0 = u0 + r.random() * (u1 - u0 - q)
     uv = lambda p, dz: ((c0 + (p[1 if long else 0] / B + .5) * q), v0 + (p[0 if long else 1] / L + .5) * L * k + dz)
-    tone = (tone or 1) * r.uniform(.72, 1); g = r.uniform(-.03, .03); mat = f'Wood|{min(1, tone + g):.2f},{tone:.2f},{max(0, tone - g):.2f}'
+    tone = (tone or 1) * r.uniform(.72, 1); g = r.uniform(-.03, .03); mat = f'Plank|{min(1, tone + g):.2f},{tone:.2f},{max(0, tone - g):.2f}'
     O = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]; I = [(p * (1 - 2 * ch / w), q_ * (1 - 2 * ch / h)) for p, q_ in O]; F = [(*p, t) for p in I]; E = [(*p, t - ch) for p in O]; K = [(*p, 0) for p in O]
     Q, U = [F], [[uv(p, 0) for p in F]]
     for i in range(4):
@@ -129,7 +130,7 @@ def board(m, x, y, z, w, h, t, a=0, ends=True, tone=None, ch=.004):
         if e and not ends: continue
         n = (i + 1) % 4; Q += [[E[i], E[n], F[n], F[i]], [K[i], K[n], E[n], E[i]]]; U += [[uv(p, 0) for p in Q[-2]], [uv(E[i], 0), uv(E[n], 0), uv(E[n], .02), uv(E[i], .02)]]
     with m.at(x, y, z, rot('z', a) if a else None): m.quads(mat, Q, U, 25)
-INK = 'Wood|.13,.10,.09'
+INK = 'Plank|.13,.10,.09'
 def mark_up(m, x, y, z, s):
     """this side up: two arrows on a line"""
     for q in (-1, 1): flat(m, INK, [(x + (q * .5 - .11) * s, y + .12 * s), (x + (q * .5 + .11) * s, y + .12 * s), (x + (q * .5 + .11) * s, y + .7 * s), (x + (q * .5 - .11) * s, y + .7 * s)], z); flat(m, INK, [(x + (q * .5 - .32) * s, y + .7 * s), (x + (q * .5 + .32) * s, y + .7 * s), (x + q * .5 * s, y + 1.15 * s)], z)
@@ -152,7 +153,7 @@ def corner(m, w, h, d, s=.085, t=.004):
             nail(m, 'Iron|.5,.5,.5', x - s * .62, -s * .25, z + .0005, .007); nail(m, 'Iron|.5,.5,.5', x - s * .22, -s * .72, z + .0005, .007)
 def crate(m, w, h, d, style, rows, tone, foot=True):
     """dark core, planks on it, battens on the planks; w x h x d is the outer size, origin in the middle"""
-    t, b = .02, .022; bx(m, 'Wood|.10,.08,.07', 0, 0, 0, w - 2 * (t + b) + .01, h - .05, d - 2 * (t + b) + .01, 'y')
+    t, b = .02, .022; bx(m, 'Plank|.10,.08,.07', 0, 0, 0, w - 2 * (t + b) + .01, h - .05, d - 2 * (t + b) + .01, 'y')
     for a in (0, 90, 180, 270):
         W_, D_ = (w, d) if a % 180 == 0 else (d, w); z = D_ / 2 - t - b; iw = W_ - 2 * b; front = a == 0
         with turn(m, 0, 0, 0, a):
@@ -180,11 +181,11 @@ def cargo_crates(m, lite=0):
         for a in (0, 90, 180, 270):                                                              # skids
             if a % 180 == 0:
                 for x in (-.5, 0, .5):
-                    with turn(m, 0, -.4375, 0, a): bx(m, 'Wood|.5,.47,.44', x, -.005, .56, .12, .01, .1, 'yYz')
+                    with turn(m, 0, -.4375, 0, a): bx(m, 'Wood', x, -.005, .56, .12, .01, .1, 'yYz')
     with turn(m, -.25, 1.25, 0, 8):
         crate(m, .81, .70, .90, 'V', 0, .84); mark_up(m, .02, -.12, .45 - .022 + .003, .17)
         for s in (-1, 1):                                                                       # rope handles
-            with turn(m, 0, 0, 0, 90 * s): rod(m, 'Wood|.95,.9,.8', [(-.13, .10, .385), (-.12, .05, .42), (0, .005, .428), (.12, .05, .42), (.13, .10, .385)], .011, 5, (0, 0), up=(0, 0, 1))
+            with turn(m, 0, 0, 0, 90 * s): rod(m, 'Plank|.95,.9,.8', [(-.13, .10, .385), (-.12, .05, .42), (0, .005, .428), (.12, .05, .42), (.13, .10, .385)], .011, 5, (0, 0), up=(0, 0, 1))
     with turn(m, .42, 1.15, .1, -12): crate(m, .52, .5, .615, 'H', 4, 1.0); corner(m, .52, .5, .615, .07); digits(m, 'C 18', 0, -.045, .3075 - .022 + .003, .09)
     with turn(m, -.2, 1.78, 0, 20): crate(m, .56, .36, .61, 'S', 3, .92); mark_glass(m, 0, -.055, .305 - .022 + .003, .085)
 
@@ -224,12 +225,12 @@ CR, RED, NAVY, GRN, GOLD = '1,.95,.82', '.62,.10,.08', '.08,.14,.30', '.08,.30,.
 def luggage_pile(m, lite=0):
     T = lambda s, y, t: turn(m, s * .36, y, .12, t)
     with m.part('pile_L', (0, 0, 0)):
-        with T(-1, 0, 2): case(m, .72, .418, .46, 'Trunk', strap='Dark', caps='Dark'); sticker(m, .285, .16, .2312, .10, .075, 9, CR, NAVY); sticker(m, 0, .09, .2312, .10, .085, -6, RED, CR, 1)
-        with T(-1, .42, -5): case(m, .66, .358, .42, 'Costume6', strap='Trunk', caps='Trunk'); sticker(m, -.27, .13, .2112, .085, .085, 0, GOLD, NAVY, 1)
-        with T(-1, .78, 8): case(m, .5, .255, .36, 'Costume0', .6, strap=None, caps='Trunk')
+        with T(-1, 0, 2): case(m, .72, .418, .46, 'Leather', strap='Dark', caps='Dark'); sticker(m, .285, .16, .2312, .10, .075, 9, CR, NAVY); sticker(m, 0, .09, .2312, .10, .085, -6, RED, CR, 1)
+        with T(-1, .42, -5): case(m, .66, .358, .42, 'Costume6', strap='Trunk', caps='Leather'); sticker(m, -.27, .13, .2112, .085, .085, 0, GOLD, NAVY, 1)
+        with T(-1, .78, 8): case(m, .5, .255, .36, 'Costume0', .6, strap=None, caps='Leather')
     with m.part('pile_R', (0, 0, 0)):
-        with T(1, 0, -3): case(m, .70, .458, .48, 'Costume4', strap='Trunk', caps='Trunk'); sticker(m, .02, .11, .2412, .13, .09, 5, CR, RED); sticker(m, -.285, .19, .2412, .075, .10, -8, GRN, CR, 0)
-        with T(1, .46, 6): case(m, .6, .318, .42, 'Trunk', strap=None, caps='Dark'); sticker(m, .225, .09, .2112, .09, .09, 12, NAVY, GOLD, 1); sticker(m, -.235, .10, .2112, .11, .075, -5, GOLD, RED)
+        with T(1, 0, -3): case(m, .70, .458, .48, 'Costume4', strap='Trunk', caps='Leather'); sticker(m, .02, .11, .2412, .13, .09, 5, CR, RED); sticker(m, -.285, .19, .2412, .075, .10, -8, GRN, CR, 0)
+        with T(1, .46, 6): case(m, .6, .318, .42, 'Leather', strap=None, caps='Dark'); sticker(m, .225, .09, .2112, .09, .09, 12, NAVY, GOLD, 1); sticker(m, -.235, .10, .2112, .11, .075, -5, GOLD, RED)
         with T(1, .78, -7): case(m, .55, .295, .34, 'Costume3', strap='Dark', caps='Dark')
         with m.at(.36, 1.075, .12):                                                               # hat box: lid, ribbon round and over it, a bow
             c = 'Costume2'; m.lathe(c, [(.158, 0), (.158, .118), (.170, .118), (.170, .162), (0, .170)], 14, ang=35); m.lathe('Linen|.72,.20,.20', [(.1585, .044), (.162, .045), (.162, .075)], 14, ang=35)
@@ -240,14 +241,14 @@ def luggage_pile(m, lite=0):
 
 # ---------- roll cage
 def carton(m, x, y, z, w, h, d, a=0, ink=True, tape=True):
-    C = 'Trunk'
+    C = 'Cardboard'
     with turn(m, x, y, z, a):
         bx(m, C, 0, h / 2, 0, w, h, d, 'yY'); g = .003                                              # two flaps that do not quite meet
-        put(m, C, [[(-w / 2, h, q0), (-w / 2, h + (.004 if q1 > 0 else 0), q1), (w / 2, h + (.004 if q1 > 0 else 0), q1), (w / 2, h, q0)][:: 1] for q0, q1 in ((d / 2, g),)], 'x'); put(m, C, [[(w / 2, h, -d / 2), (-w / 2, h, -d / 2), (-w / 2, h, -g), (w / 2, h, -g)][::1]], 'x'); put(m, 'Trunk|.15,.12,.1', [[(-w / 2, h - .002, g), (w / 2, h - .002, g), (w / 2, h - .002, -g), (-w / 2, h - .002, -g)]], 'x')
+        put(m, C, [[(-w / 2, h, d / 2), (w / 2, h, d / 2), (w / 2, h + .004, g), (-w / 2, h + .004, g)], [(w / 2, h, -d / 2), (-w / 2, h, -d / 2), (-w / 2, h, -g), (w / 2, h, -g)]], 'x'); put(m, 'Cardboard|.15,.12,.1', [[(-w / 2, h - .002, g), (w / 2, h - .002, g), (w / 2, h - .002, -g), (-w / 2, h - .002, -g)]], 'x')
         if tape:
             b = .026; e = .0055; put(m, 'Canvas', [[(-w / 2 - .002, h + e, b), (w / 2 + .002, h + e, b), (w / 2 + .002, h + e, -b), (-w / 2 - .002, h + e, -b)]] + [[(s * (w / 2 + .002), h + e, s * b), (s * (w / 2 + .002), h - .075, s * b), (s * (w / 2 + .002), h - .068, -s * b), (s * (w / 2 + .002), h + e, -s * b)] for s in (-1, 1)], 'x', ang=20)
         if ink:
-            I = 'Trunk|.22,.16,.14'; f = d / 2 + .002
+            I = 'Cardboard|.22,.16,.14'; f = d / 2 + .002
             for q in (0, 1): X = w / 2 - .06 - q * .05; flat(m, I, [(X - .006, .05), (X + .006, .05), (X + .006, .085), (X - .006, .085)], f); flat(m, I, [(X - .018, .085), (X + .018, .085), (X, .112)], f)
             for yy, l in ((.10, .17), (.075, .12), (.05, .15)): flat(m, I, [(-w / 2 + .05, yy), (-w / 2 + .05 + l, yy), (-w / 2 + .05 + l, yy + .012), (-w / 2 + .05, yy + .012)], f)
 @shape(mid=True)
@@ -276,8 +277,9 @@ def roll_cage(m, lite):
     rod(m, G, [(-X, 1.74, -Z), (X, 1.74, -Z)], .011, seg - 2, (0, 0), up=(0, 1, 0)); rod(m, G, [(-X, .34, -Z), (X, .34, -Z)], .009, seg - 2, (0, 0), up=(0, 1, 0))
     for y in lin(.34, 1.74, 6)[1:-1]: wire((-X, y, -Z), (X, y, -Z), .0055, (0, 1, 0))
     for x in lin(-X, X, 10 if lite else 13)[1:-1]: wire((x, .34, -Z + .008), (x, 1.74, -Z + .008), .0042)
-    # what it carries
-    carton(m, -.27, .22, -.05, .50, .34, .55, 0); carton(m, -.255, .56, -.05, .53, .33, .50, 2, tape=not lite); carton(m, .30, .22, 0, .48, .29, .60, 0)
+    # what it carries, on a wooden floor board
+    bx(m, 'Trunk', 0, .226, 0, 1.10, .012, .70, 'y')
+    carton(m, -.27, .232, -.05, .50, .328, .55, 0); carton(m, -.255, .56, -.05, .53, .33, .50, 2, tape=not lite); carton(m, .30, .232, 0, .48, .278, .60, 0)
     with m.part('gate', (-X, 0, Z)):
         z = Z; a, b = -X + .022, X - .024; y0, y1 = .352, 1.735
         for p, q, u in (((a, y0, z), (b, y0, z), (0, 1, 0)), ((a, y1, z), (b, y1, z), (0, 1, 0)), ((a, y0, z), (a, y1, z), (1, 0, 0)), ((b, y0, z), (b, y1, z), (1, 0, 0))): rod(m, G, [p, q], .0085, seg - 2, (0, 0), up=u)
@@ -288,10 +290,10 @@ def roll_cage(m, lite):
         frame(m, 'Steel|.95,.97,1', -.02, 1.32, z + .004, .22, .13, [(0, 0), (0, .005), (.004, .006)], 'Steel|.80,.83,.80')
         for yy, l, hh in ((1.345, .16, .018), (1.315, .11, .010), (1.29, .14, .010)): flat(m, 'Steel|.10,.14,.20', [(-.10, yy), (-.10 + l, yy), (-.10 + l, yy + hh), (-.10, yy + hh)], z + .0125)
     with m.part('sheets', (0, 0, 0)):                                                                                                 # linen thrown over the boxes: high on the left, sliding down to the right, hem hanging over the edges
-        nx, nz = (13, 10) if lite else (23, 17); u, v = np.meshgrid(lin(-1, 1, nx), lin(-1, 1, nz)); x = u * .53; z = v * .345 - .012; r = np.random.default_rng(8)
+        e = .022 * lite; nx, nz = (17, 13) if lite else (23, 17); u, v = np.meshgrid(lin(-1, 1, nx), lin(-1, 1, nz)); x = u * .53; z = v * .345 - .012; r = np.random.default_rng(8)
         far = lambda x0, x1, z0, z1: np.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(z0 - z, z - z1), 0)); wave = sn(x * 23 + z * 27)
         heap = lambda cx, cz, a, sx, sz: a * np.exp(-(((x - cx) / sx) ** 2 + ((z - cz) / sz) ** 2) ** 1.4)
-        left = .915 + heap(-.27, -.04, .20, .23, .24) - 2.7 * far(-.60, .045, -.31, .235) * (1 + .22 * wave); right = .545 + heap(.30, 0, .25, .22, .27) - 2.7 * far(-1, .50, -.29, .29) * (1 + .2 * wave)
+        left = .915 + heap(-.27, -.04, .20, .23, .24) - 2.7 * far(-.60, .045 + e, -.31 - e, .235 + e) * (1 + .22 * wave); right = .545 + heap(.30, 0, .25, .22, .27) - 2.7 * far(-1, .50, -.29 - e, .29 + e) * (1 + .2 * wave)
         y = np.maximum(left, right); dip = np.zeros_like(y)
         for i in range(8): ph = r.random() * 6; f = 6 + 8 * r.random(); w = r.random() * pi; dip += .011 * (1 - np.abs(sn((x * cs(w) + z * sn(w)) * f + ph))) ** 2
         y = np.maximum(y + dip, .40); edge = np.maximum(np.abs(v) - .82, 0) / .18; z = z + .014 * wave * edge * np.sign(v)
@@ -301,8 +303,6 @@ if __name__ == '__main__':
     idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8'))
     for n in sys.argv[1:] or list(S):
         f, mid, kw = S[n]
-        if n == 'roll_cage': MATS['Trunk'] = dict(c='canvas_c', r=.62, m=.5, col=(.72, .50, .29))        # cardboard
-        else: MATS['Trunk'] = dict(c='canvas_c', r=.52, m=.5, col=(.50, .25, .11))
         for lite in ((0, 1) if mid else (0,)):
             m = Svc(n); f(m, lite); p = os.path.join(ROOT, DIR, n + '_mid' * lite + '.glb'); tri, size = m.save(p, **kw); print(f'{n + "_mid" * lite:20s}{tri:6d} tris {os.path.getsize(p) // 1024:4d} KB {size}', flush=True)
             if not lite: I['categories'][DIR]['items'][n].update(tris=tri, size=size)
