@@ -1,0 +1,58 @@
+{
+ "rig": "anims/rig.glb",
+ "characters": {
+  "recruit": {
+   "armor": "characters/recruit/armor.glb",
+   "head": "characters/recruit/head.glb",
+   "helmet": "characters/recruit/helmet.glb",
+   "items": "characters/recruit/items.glb",
+   "outfit": "characters/recruit/outfit.glb",
+   "shoes": "characters/recruit/shoes.glb",
+   "head_bare": "characters/recruit/head_bare.glb"
+  },
+  "veteran": {
+   "armor": "characters/veteran/armor.glb",
+   "head": "characters/veteran/head.glb",
+   "helmet": "characters/veteran/helmet.glb",
+   "items": "characters/veteran/items.glb",
+   "outfit": "characters/veteran/outfit.glb",
+   "shoes": "characters/veteran/shoes.glb"
+  },
+  "farmer": {
+   "head": "characters/farmer/head.glb",
+   "items": "characters/farmer/items.glb",
+   "outfit": "characters/farmer/outfit.glb",
+   "shoes": "characters/farmer/shoes.glb"
+  },
+  "elder": {
+   "head": "characters/elder/head.glb",
+   "items": "characters/elder/items.glb",
+   "outfit": "characters/elder/outfit.glb",
+   "shoes": "characters/elder/shoes.glb"
+  },
+  "woman": {
+   "head": "characters/woman/head.glb",
+   "outfit": "characters/woman/outfit.glb",
+   "shoes": "characters/woman/shoes.glb"
+  },
+  "grandmother": {
+   "head": "characters/grandmother/head.glb",
+   "outfit": "characters/grandmother/outfit.glb",
+   "shoes": "characters/grandmother/shoes.glb"
+  }
+ },
+ "anims": {
+  "farmer": "anims/farmer.glb",
+  "elder": "anims/elder.glb",
+  "woman": "anims/woman.glb",
+  "grandmother": "anims/grandmother.glb"
+ },
+ "headwear": {
+  "helmet_iron": "headwear/helmet_iron.glb",
+  "helmet_leather": "headwear/helmet_leather.glb",
+  "helmet_cloth": "headwear/helmet_cloth.glb",
+  "hair_topknot": "headwear/hair_topknot.glb",
+  "hair_loose": "headwear/hair_loose.glb",
+  "hair_bun": "headwear/hair_bun.glb"
+ }
+}
