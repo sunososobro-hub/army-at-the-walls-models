@@ -61,7 +61,7 @@
    "name_zh": "現代低模",
    "look": "low-poly, baseball gear and ballpark",
    "path": "styles/modern/lowpoly",
-   "ref": "d9a6cfb8a05b6ee7a639c11e19ea1c9a0bab208b",
+   "ref": "eacc9a21f4b059ed13a81a592dde86d0ebb7246c",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -72,14 +72,14 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "0646cb2389247741702d7c89197742e5453394c4",
+   "ref": "5b456d2cccef1413be16852f389d256dac690637",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 66.3,
+   "size_mb": 66.8,
    "models": 205
   }
  }

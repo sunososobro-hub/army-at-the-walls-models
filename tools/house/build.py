@@ -394,22 +394,122 @@ def grille(w):                          # 鐵窗: a steel cage outside the windo
 def grille_wide(): return grille(2.4)
 def grille_half(): return grille(1.2)
 
+# ---- pieces shared by the air conditioners and the water tanks
+def tri(m, mat, P, N, col):
+    """one triangle, turned to face its normals"""
+    P = [np.asarray(p, float) for p in P]; N = [np.asarray(n, float) for n in N]; g = np.cross(P[1] - P[0], P[2] - P[0])
+    if np.linalg.norm(g) < 1e-10: return
+    if g @ sum(N) < 0: P = P[::-1]; N = N[::-1]
+    for p, n in zip(P, N): n = n / np.linalg.norm(n); m.v.setdefault(mat, []).append((*p, *n, p[0] + p[2], -p[1], *np.clip(lin(col) * (m.shade(p, n) if m.shade else 1), 0, 1)))
+def turn(m, mat, c, prof, col, k=24, axis='y', sharp=50, t0=0., t1=2 * math.pi):
+    """profile [(radius, height)] turned around an axis through c, rounded over wherever the profile bends less than `sharp` degrees"""
+    T = np.linspace(t0, t1, k + 1); ax, u, v = {'y': ((0, 1, 0), (0, 0, 1), (1, 0, 0)), 'x': ((1, 0, 0), (0, 1, 0), (0, 0, 1)), 'z': ((0, 0, 1), (1, 0, 0), (0, 1, 0))}[axis]; ax, u, v = map(np.array, (ax, u, v)); d = lambda t: math.cos(t) * u + math.sin(t) * v
+    S = [np.array([h1 - h0, r0 - r1]) / math.hypot(r1 - r0, h1 - h0) for (r0, h0), (r1, h1) in zip(prof, prof[1:])]; c = np.array(c, float); lim = math.cos(math.radians(sharp))
+    for i, ((r0, h0), (r1, h1)) in enumerate(zip(prof, prof[1:])):
+        a = S[i] + S[i - 1] if i and S[i] @ S[i - 1] > lim else S[i]; b = S[i] + S[i + 1] if i + 1 < len(S) and S[i] @ S[i + 1] > lim else S[i]
+        for p, q in zip(T, T[1:]):
+            A, B, C, E = c + d(p) * r0 + ax * h0, c + d(q) * r0 + ax * h0, c + d(q) * r1 + ax * h1, c + d(p) * r1 + ax * h1; na, nb, nc, ne = d(p) * a[0] + ax * a[1], d(q) * a[0] + ax * a[1], d(q) * b[0] + ax * b[1], d(p) * b[0] + ax * b[1]
+            tri(m, mat, (A, B, C), (na, nb, nc), col); tri(m, mat, (A, C, E), (na, nc, ne), col)
+def pipe(m, mat, pts, r, col, k=6, bend=.05, end=True):
+    """tube through the points, every corner a rounded elbow"""
+    P = [np.array(p, float) for p in pts]; Q = [P[0]]
+    for a, b, c in zip(P, P[1:], P[2:]):
+        u, v = a - b, c - b; lu, lv = np.linalg.norm(u), np.linalg.norm(v); e = min(bend, lu * .45, lv * .45); s, t = b + u / lu * e, b + v / lv * e; Q += [s, (s + t) / 4 + b / 2, t]
+    Q.append(P[-1]); D = [np.subtract(b, a) / np.linalg.norm(np.subtract(b, a)) for a, b in zip(Q, Q[1:])]; x, _ = m.frame(Q[0], Q[1]); R = []
+    for i, q in enumerate(Q):
+        d = D[0] if i == 0 else D[-1] if i == len(Q) - 1 else D[i - 1] + D[i]; d = d / np.linalg.norm(d); x = x - d * (x @ d); x /= np.linalg.norm(x); y = np.cross(d, x); R.append([x * math.cos(t) + y * math.sin(t) for t in np.linspace(0, 2 * math.pi, k + 1)])
+    for i in range(len(Q) - 1):
+        for a, b, c, d in zip(R[i], R[i][1:], R[i + 1][1:], R[i + 1]): m.quad(mat, Q[i] + a * r, Q[i] + b * r, Q[i + 1] + c * r, Q[i + 1] + d * r, col, a + b, [a, b, c, d])
+    if end: [tri(m, mat, (Q[-1], Q[-1] + a * r, Q[-1] + b * r), [D[-1]] * 3, col) for a, b in zip(R[-1], R[-1][1:])]
+def iron(m, mat, a, b, u, v, w, col, t=.006, bits=2):
+    """angle iron from a to b: two plates along the unit directions u and v, their shared corner on the line a-b; bits: pieces along it, so rust can fade"""
+    a, b, u, v = (np.array(q, float) for q in (a, b, u, v))
+    if bits > 1: [iron(m, mat, lerp(a, b, i / bits), lerp(a, b, (i + 1) / bits), u, v, w, col, t, 1) for i in range(bits)]; return
+    for p, n in ((u, v), (v, u)): m.quad(mat, a, a + p * w, b + p * w, b, col, -n); m.quad(mat, a + n * t, a + p * w + n * t, b + p * w + n * t, b + n * t, col, n); m.quad(mat, a + p * w, a + p * w + n * t, b + p * w + n * t, b + p * w, col, p)
+def old_iron(joints=(), s=0., most=.85, reach=.09, span=None):
+    """paint or zinc that has rusted, worst at the joints (heights; span: half width and half depth, rails rust at their ends only)"""
+    def f(p, n): r = max([math.exp(-abs(p[1] - j) / reach) for j in joints] or [0]) * (.1 + 1.1 * noise(p[0] * 7, p[2] * 7, s)) * (1 if span is None else min(1, .12 + max(abs(p[0]) / span[0], abs(p[2]) / span[1]) ** 6 * .9)) + .8 * max(0, noise(p[0] * 5 + p[1] * 9, p[2] * 5, s) - .55); r = min(most, r); return (1 - .16 * noise(p[0] * 9, p[1] * 7, s)) * (1 - r + r * np.array([.62, .3, .16]))
+    return f
+
 # ---- air conditioners: origin on the wall, bottom of the unit
 def ac_split():
-    m = Mesh(); w, h, z0, z1 = .41, .56, .12, .44; m.shade = grime(foot=.18, rough=.2, s=2); m.box('body', -w, 0, z0, w, h, z1, '#dedcd2'); m.shade = None; c = np.array([-.11, .28, z1 + .004]); R = .225
-    P = [c + R * np.array([math.cos(t), math.sin(t), 0]) for t in np.linspace(0, 2 * math.pi, 21)]
-    for p, q in zip(P, P[1:]): m.quad('body', c, p, (p + q) / 2, q, '#2d3133', (0, 0, 1))
-    for r in (.06, .12, .175, .228): Q = [c + [r * math.cos(t), r * math.sin(t), .012] for t in np.linspace(0, 2 * math.pi, 17)]; [m.bar('body', p, q, .009, '#c9c8c0') for p, q in zip(Q, Q[1:])]
-    for t in np.arange(0, 2 * math.pi, math.pi / 4): m.bar('body', c + [0, 0, .014], c + [.228 * math.cos(t), .228 * math.sin(t), .014], .01, '#c9c8c0')
-    for y in np.arange(.08, .5, .05): m.box('body', .2, y, z1, .36, y + .02, z1 + .008, '#9b9a92', 'k')
-    for x in (-.3, .3): m.bar('metal', (x, -.02, 0), (x, -.02, .5), .035, RUST); m.bar('metal', (x, -.34, .01), (x, -.03, .42), .028, RUST); m.bar('metal', (x, -.36, .015), (x, 0, .015), .035, RUST)
-    m.rod('body', (w, .15, .25), (w + .09, .15, .22), .03, '#e6e4da', k=6); m.rod('body', (w + .08, .16, .2), (w + .08, .16, 0), .03, '#e6e4da', k=6); m.rod('body', (w + .08, .13, .22), (w + .08, -.3, .05), .012, '#b9b7ac', k=5); return m
+    m = Mesh(); w, h, z0, z1, e = .405, .55, .12, .435, .022; I, O = '#e3e1d6', '#d5d2c5'; T = 2 * math.pi
+    def dirt(p, n): k = .93 - .22 * noise(p[0] * 3, p[1] * 3, 2) - .3 * math.exp(-max(0, p[1]) / .06) * (.4 + noise(p[0] * 6, p[2] * 6, 1)); r = .8 * math.exp(-max(0, p[1]) / .05) * max(0, noise(p[0] * 8, p[2] * 5, 4) - .3) * 1.6; return k * (1 - r + r * np.array([.7, .42, .25]))
+    m.shade = dirt; c = np.array([-.115, .272]); R, r2 = .225, .238; x0, x1, y0, y1 = -w + e, .15, 0., h - .03
+    # front, fan side: a plate with a round hole, a pressed rim, a dark well with the blades in it
+    A = sorted([*np.linspace(0, T, 20, endpoint=False), *[math.atan2(y - c[1], x - c[0]) % T for x in (x0, x1) for y in (y0, y1)]]); A.append(A[0] + T); d = lambda t: np.array([math.cos(t), math.sin(t)])
+    def edge(t): u = d(t); s = min([((x1 if u[0] > 0 else x0) - c[0]) / u[0] if abs(u[0]) > 1e-6 else 9, ((y1 if u[1] > 0 else y0) - c[1]) / u[1] if abs(u[1]) > 1e-6 else 9]); return c + u * s
+    at = lambda t, r, z: (*(c + d(t) * r), z)
+    for p, q in zip(A, A[1:]):
+        m.shade = dirt; m.quad('body', at(p, r2, z1), at(q, r2, z1), (*edge(q), z1), (*edge(p), z1), I, (0, 0, 1)); o = (*d((p + q) / 2), .8); m.quad('body', at(p, r2, z1), at(q, r2, z1), at(q, R, z1 + .012), at(p, R, z1 + .012), I, o)
+        m.shade = None; u = -np.array(o); m.quad('body', at(p, R, z1 + .012), at(q, R, z1 + .012), at(q, R - .012, z1 - .07), at(p, R - .012, z1 - .07), '#6d6f6b', (u[0], u[1], 0)); tri(m, 'body', (at(p, R, z1 - .07), at(q, R, z1 - .07), (*c, z1 - .07)), [(0, 0, 1)] * 3, '#23282a')
+    m.shade = lambda p, n: .75 + .9 * math.hypot(p[0] - c[0], p[1] - c[1])
+    for i in range(3):                  # blades: broad at the tip, twisted
+        t = i * T / 3 + .5; r = (.05, .13, .205); lo = [at(t - .10, r[0], z1 - .062), at(t - .30, r[1], z1 - .064), at(t - .12, r[2], z1 - .066)]; hi = [at(t + .75, r[0], z1 - .026), at(t + .95, r[1], z1 - .03), at(t + 1.32, r[2], z1 - .04)]
+        for j in (0, 1): m.quad('body', lo[j], lo[j + 1], hi[j + 1], hi[j], '#7e8789', (0, 0, 1))
+    m.shade = None; turn(m, 'body', (*c, z1), [(.058, -.06), (.05, -.022), (0, -.016)], '#646d70', 10, 'z')
+    m.shade = lambda p, n: 1 - .25 * noise(p[0] * 9, p[1] * 9, 3); zz = lambda r: z1 + .016 + .014 * (1 - (r / R) ** 2)     # wire guard, slightly domed
+    for r, k in ((.055, 10), (.112, 16), (.168, 20)):
+        for p, q in zip(np.linspace(0, T, k + 1), np.linspace(0, T, k + 1)[1:]):
+            for a, b in ((-.0045, 0), (0, .0045)): m.quad('body', at(p, r + a, zz(r) + (a == 0) * .005), at(q, r + a, zz(r) + (a == 0) * .005), at(q, r + b, zz(r) + (b == 0) * .005), at(p, r + b, zz(r) + (b == 0) * .005), '#cfcdc3', (*(d(p) * np.sign(a + b)), 1))
+    for i in range(12):
+        t = i * T / 12; s = np.array([-math.sin(t), math.cos(t), 0]) * .0035; P = [np.array(at(t, r, zz(r) + .003)) for r in (.055, .15, R)]
+        for a, b in zip(P, P[1:]): m.quad('body', a - s, a + s, b + s, b - s, '#cfcdc3', (0, 0, 1))
+    tri_c = [at(t, .056, zz(.03) + .004) for t in np.linspace(0, T, 11)]; [tri(m, 'body', ((*c, zz(0) + .006), a, b), [(0, 0, 1)] * 3, '#d8d6cb') for a, b in zip(tri_c, tri_c[1:])]
+    # front, compressor side: seam, louvres that throw a shadow, name plate, coloured energy label
+    m.shade = dirt; m.wall('body', 'z+', z1, x1, w - e, 0, h - .03, I, step=.26); m.shade = None; m.quad('body', (x1 - .002, .01, z1 + .001), (x1 + .003, .01, z1 + .001), (x1 + .003, y1, z1 + .001), (x1 - .002, y1, z1 + .001), '#77766e', (0, 0, 1))
+    for y in np.arange(.235, .47, .034): m.quad('body', (.18, y, z1 + .001), (.355, y, z1 + .001), (.355, y + .02, z1 + .001), (.18, y + .02, z1 + .001), '#34393a', (0, 0, 1)); m.quad('body', (.18, y + .024, z1), (.355, y + .024, z1), (.355, y + .009, z1 + .014), (.18, y + .009, z1 + .014), I, (0, 1, 1))
+    f = z1 + .002; [m.quad('body', (a, b, f), (u, b, f), (u, v, f), (a, v, f), col, (0, 0, 1)) for a, b, u, v, col in ((.19, .125, .27, .2, '#eceae0'), (.197, .18, .263, .193, '#3f7f5c'), (.197, .135, .235, .172, '#d9a13a'), (.29, .15, .35, .185, '#a4a7a5'))]
+    # rounded corners, sides, back, lid with a lip
+    m.shade = dirt; B = (0, .07, h - .03)
+    for x in (-1, 1):
+        for a, b in zip(B, B[1:]): m.quad('body', (x * (w - e), a, z1), (x * w, a, z1 - e), (x * w, b, z1 - e), (x * (w - e), b, z1), I, (x, 0, 1), [(0, 0, 1), (x, 0, 0), (x, 0, 0), (0, 0, 1)])
+        m.wall('body', 'x+' if x > 0 else 'x-', x * w, z0, z1 - e, 0, h - .03, O, step=.26)
+    m.shade = None; m.box('body', -w, 0, z0, w, h - .03, z1 - e, '#8f8f88', 'lrtf'); m.shade = dirt; g = .006; lid = [(-w - g, z0 - g), (w + g, z0 - g), (w + g, z1 - e), (w - e, z1 + g), (-w + e, z1 + g), (-w - g, z1 - e)]; q = .014
+    for (a, b), (u, v) in zip(lid, lid[1:] + lid[:1]):
+        o = np.array([a + u, .0, b + v - 2 * (z0 + z1) / 2]); s = lambda x, z: (x - math.copysign(q, x), z - math.copysign(q, z - .27)); m.quad('body', (a, h - .034, b), (u, h - .034, v), (u, h - .008, v), (a, h - .008, b), O, o); (a2, b2), (u2, v2) = s(a, b), s(u, v); m.quad('body', (a, h - .008, b), (u, h - .008, v), (u2, h + .003, v2), (a2, h + .003, b2), '#ebe9df', o + [0, 1, 0]); tri(m, 'body', ((a2, h + .003, b2), (u2, h + .003, v2), (0, h + .008, .27)), [(0, 1, 0)] * 3, '#e6e4d9')
+    # left side: grab hole and coil slots; right side: valve cover, two brass valves, taped copper pipes into the wall, grey drain pipe
+    m.shade = None
+    for z in np.arange(.15, .39, .03): m.quad('body', (-w - .001, .06, z), (-w - .001, .06, z + .017), (-w - .001, .47, z + .017), (-w - .001, .47, z), '#4a4f4f', (-1, 0, 0))
+    m.shade = dirt; m.box('body', w, .2, .17, w + .03, .42, .37, O, 'l'); m.shade = None
+    for z, y in ((.23, .13), (.31, .1)): m.rod('body', (w, y, z), (w + .045, y, z), .016, '#b08d4a', k=6)
+    m.shade = lambda p, n: 1 - .3 * noise(p[0] * 20 + p[2] * 25, p[1] * 25, 1)
+    for z, y, x, r in ((.31, .1, .05, .021), (.23, .13, .085, .021)): pipe(m, 'body', [(w + .03, y, z), (w + x, y, z), (w + x, .04 + y * .3, z - .06), (w + x, .02 + y * .4, .04), (w + x, -.12, .024), (w + x, -.3, .024)], r, '#e4e1d3', k=6, bend=.04)
+    m.shade = None; pipe(m, 'body', [(w, .165, .2), (w + .02, .165, .16), (w + .02, .1, .02), (w + .02, -.22, .014)], .007, '#3b3e40', k=4, bend=.03)
+    for y in (-.09, -.23): m.box('body', w + .022, y, .0, w + .112, y + .014, .048, '#b9bdbd', 'k')
+    # brackets of angle iron: post on the wall, arm, brace, bolts; rubber feet between arm and unit
+    m.shade = old_iron((-.02, -.33), 2)
+    for x in (-1, 1): X = x * .305; iron(m, 'metal', (X, -.355, .0), (X, -.004, .0), (-x, 0, 0), (0, 0, 1), .038, '#a9adab'); iron(m, 'metal', (X, -.012, .0), (X, -.012, .498), (-x, 0, 0), (0, -1, 0), .038, '#a9adab'); m.bar('metal', (X - x * .006, -.32, .02), (X - x * .006, -.04, .4), .012, '#a9adab', .03)
+    m.shade = None
+    for x in (-1, 1): [m.rod('metal', (x * .287, y, .006), (x * .287, y, .018), .011, '#8d8f8d', k=6) for y in (-.31, -.1)]; [m.box('body', x * .287 - .025, -.014, z - .025, x * .287 + .025, .0, z + .025, '#2f3233', 't') for z in (.17, .39)]
+    return m
 
 def ac_window():                        # sits in the wall under a small tin roof
-    m = Mesh(); w = .33; m.shade = grime(foot=.2, rough=.2, s=6); m.box('body', -w, 0, 0, w, .43, .42, '#d3cfc1', 'k'); m.shade = None; m.quad('body', (-w + .04, .05, .423), (w - .04, .05, .423), (w - .04, .38, .423), (-w + .04, .38, .423), '#3a3d3c', (0, 0, 1))
-    for x in np.linspace(-w + .05, w - .05, 14): m.bar('body', (x, .05, .43), (x, .38, .43), .012, '#c2beb1')
-    for x in (-1, 1): [m.box('body', *((x * w, y, .1) if x > 0 else (x * w - .006, y, .1)), *((x * w + .006, y + .02, .36) if x > 0 else (x * w, y + .02, .36)), '#8f8c80') for y in np.arange(.08, .36, .05)]; m.bar('metal', (x * .27, -.02, 0), (x * .27, -.02, .44), .035, RUST); m.bar('metal', (x * .27, -.33, .01), (x * .27, -.03, .36), .025, RUST)
-    m.tin((-w - .08, .66, 0), (w + .08, .66, 0), (0, -.13, .56), (0, 1, .23), '#a5b0ac', 'body', .13, .015, bits=1); return m
+    m = Mesh(); w, h, z = .33, .43, .42; C = '#d8d4c6'; f = z - .045
+    def dirt(p, n): r = min(.8, .9 * math.exp(-max(0, p[1]) / .04) * noise(p[0] * 7, p[2] * 7, 6) + .5 * max(0, noise(p[0] * 9, p[2] * 9, 3) - .55) * math.exp(-max(0, p[1]) / .2)); return (.92 - .22 * noise(p[0] * 3, p[1] * 3 + p[2] * 3, 6)) * (1 - r + r * np.array([.66, .38, .22]))
+    m.shade = dirt; hole = (-w + .03, .04, w - .03, h - .045); m.wall('body', 'z+', z, -w, w, 0, h, C, [hole], step=.34, deep=.045)
+    for s, n in ((-1, 'x-'), (1, 'x+')): m.wall('body', n, s * w, 0, z, 0, h, C, step=.22)
+    m.quad('body', (-w, h, 0), (w, h, 0), (w, h, z), (-w, h, z), C, (0, 1, 0)); m.quad('body', (-w, 0, 0), (w, 0, 0), (w, 0, z), (-w, 0, z), '#8d8a80', (0, -1, 0))
+    # the coil: fins stand in front of a dark back, copper bends at one end, two flat guard bars across
+    m.shade = None; a, b, c, d = hole; m.quad('body', (a, b, f), (c, b, f), (c, d, f), (a, d, f), '#2c3132', (0, 0, 1)); m.shade = lambda p, n: 1 - .35 * noise(p[0] * 8, p[1] * 8, 2) - .25 * math.exp(-(p[1] - b) / .05)
+    for x in np.linspace(a + .012, c - .075, 25): m.quad('body', (x, b, f + .016), (x + .0115, b, f + .004), (x + .0115, d, f + .004), (x, d, f + .016), '#aeb4b3', (.5, 0, 1))
+    for y in np.linspace(b + .03, d - .06, 4):
+        q = [(c - .07, y, f + .008), (c - .034, y, f + .013), (c - .018, y + .018, f + .014), (c - .034, y + .036, f + .013), (c - .07, y + .036, f + .008)]; [m.rod('body', p, r, .0065, '#a8704a', k=3, caps=False) for p, r in zip(q, q[1:])]
+    m.shade = dirt
+    for y in (.155, .285): m.quad('body', (a, y, z - .004), (c, y, z - .004), (c, y + .012, z - .004), (a, y + .012, z - .004), C, (0, 0, 1)); m.quad('body', (a, y, z - .004), (c, y, z - .004), (c, y, z - .016), (a, y, z - .016), '#77746a', (0, -1, 0))
+    for s in (-1, 1):                   # side louvres: dark slot under a pressed lip
+        for y in np.arange(.1, .36, .052): X = s * (w + .001); m.shade = None; m.quad('body', (X, y, .13), (X, y, .37), (X, y + .024, .37), (X, y + .024, .13), '#3b3f3e', (s, 0, 0)); m.shade = dirt; m.quad('body', (X, y + .034, .13), (X, y + .034, .37), (X + s * .016, y + .014, .37), (X + s * .016, y + .014, .13), C, (s, 1, 0))
+    # wooden frame that closes the hole in the wall, with putty; drip hose; name plate
+    m.shade = lambda p, n: 1 - .4 * noise(p[0] * 12, p[1] * 12, 1)
+    for q in ((-w - .035, -.0, 0, -w, h + .035, .022), (w, -.0, 0, w + .035, h + .035, .022), (-w, h, 0, w, h + .035, .022)): m.box('body', *q, '#a58f70', 'k')
+    m.shade = None; pipe(m, 'body', [(.2, .0, .37), (.2, -.05, .36), (.21, -.12, .03), (.21, -.3, .012)], .009, '#c9c7bb', k=5, bend=.04); m.quad('body', (-.29, .394, z + .002), (-.19, .394, z + .002), (-.19, .42, z + .002), (-.29, .42, z + .002), '#8f9694', (0, 0, 1))
+    m.shade = old_iron((-.02, -.32), 5)
+    for s in (-1, 1): X = s * .285; iron(m, 'metal', (X, -.335, 0), (X, -.003, 0), (-s, 0, 0), (0, 0, 1), .032, '#a9adab'); iron(m, 'metal', (X, -.003, 0), (X, -.003, .438), (-s, 0, 0), (0, -1, 0), .034, '#a9adab'); m.bar('metal', (X - s * .008, -.3, .016), (X - s * .008, -.03, .36), .01, '#a9adab', .024)
+    # tin roof: ribs run to the front, folded strip against the wall, front edge turned down, held by two struts
+    m.shade = old_iron((.66,), 1, .5, .05); r = lambda z: .655 - .13 * z / .56
+    m.tin((-w - .08, .655, 0), (w + .08, .655, 0), (0, -.13, .56), (0, 1, .23), '#a5b5ae', 'body', .13, .015, bits=2); m.quad('body', (-.41, .675, .004), (.41, .675, .004), (.41, .66, .04), (-.41, .66, .04), '#b9beb9', (0, 1, .5))
+    for s in (-1, 1): m.bar('body', (s * .36, r(0) - .012, .0), (s * .36, r(.55) - .012, .55), .016, '#8d9491'); m.bar('body', (s * .36, .47, .006), (s * .36, r(.4) - .02, .4), .012, '#8d9491'); m.bar('body', (s * .36, .45, .006), (s * .36, .64, .006), .016, '#8d9491', .01)
+    m.bar('body', (-.4, r(.54) - .014, .54), (.4, r(.54) - .014, .54), .014, '#8d9491'); return m
 
 # ---- roof
 RUSTY = np.array([.72, .47, .33])
@@ -546,31 +646,73 @@ def tin_room():                         # 頂樓加蓋: a closed tin room 4.2 wi
     m.box('body', -w - .18, yb - .12, zb - .02, w + .18, yb - .02, zb + .09, '#aab3b4', 't'); m.quad('body', (-w - .17, yb - .05, zb - .01), (w + .17, yb - .05, zb - .01), (w + .17, yb - .05, zb + .08), (-w - .17, yb - .05, zb + .08), '#4d5557', (0, 1, 0)); x = w - .25; m.rod('body', (x, yb - .12, zb + .035), (x, yb - .3, -d - .075), .033, '#c3c0b2', k=6, caps=False); m.rod('body', (x, yb - .29, -d - .075), (x, .08, -d - .075), .033, '#c3c0b2', k=6); return m
 
 # ---- water tanks
+STAINLESS = '#e3e7e8'
+def bead(r, a, b, n, up=.018):
+    """profile of a straight wall from height a to b with n rounded ribs pressed out"""
+    P, s = [(r, a)], (b - a) / n
+    for i in range(n): c = a + (i + .5) * s; P += [(r, c - .034), (r + up, c), (r, c + .034)]
+    return P + [(r, b)]
+def water_stain(axis=1, s=0.):
+    """dull patches and chalky runs below the ribs"""
+    return lambda p, n: 1 - .16 * noise(p[0] * 4, p[1] * 5 + p[2] * 3, s) - .13 * max(0, noise(p[0] * 13, p[2] * 13, s + 2) - .35) * (abs(n[1]) < .5)
+def manhole(m, y, r=.19):
+    """neck, lid with an overhanging rim, handle, clasp; y: where the neck starts"""
+    turn(m, 'metal', (0, y, 0), [(r - .02, 0), (r - .02, .05)], '#b9bfc1', 14); turn(m, 'metal', (0, y, 0), [(r - .004, .045), (r, .05), (r, .078), (r - .02, .092), (r * .45, .108), (0, .112)], '#d3d8da', 14)
+    pipe(m, 'metal', [(-.055, y + .1, 0), (-.055, y + .137, 0), (.055, y + .137, 0), (.055, y + .1, 0)], .008, '#aab0b2', k=4, bend=.02, end=False); m.box('metal', -.018, y + .0, r - .022, .018, y + .075, r + .012, '#9ba1a3', 'kb')
+def valve(m, p, d, col='#b8322a'):
+    """ball valve: brass body on the pipe, coloured lever; d: pipe direction, 0 x, 1 y, 2 z"""
+    p = np.array(p, float); e = np.eye(3)[d]; m.rod('body', p - e * .04, p + e * .04, .036, '#a98b4e', k=6); o = np.array([0, 0, 1.]) if d != 2 else np.array([0, 1., 0]); m.rod('body', p, p + o * .055, .012, '#a98b4e', k=5, caps=False); m.bar('body', p + o * .06 - e * .015, p + o * .06 + e * .1, .024, col, .012)
+def sticker(m, R, y, t, half, tall, axis='y', c=0.):
+    """maker's label glued around the shell: white sheet, red band, blue drop, grey lines"""
+    m.shade = None
+    def patch(a0, a1, y0, y1, r, col, k):
+        for a, b in zip(np.linspace(a0, a1, k + 1), np.linspace(a0, a1, k + 1)[1:]):
+            P = [(math.sin(q) * r, v, math.cos(q) * r) for q, v in ((a, y0), (b, y0), (b, y1), (a, y1))]; N = [(math.sin(q), 0, math.cos(q)) for q in (a, b, b, a)]
+            if axis == 'x': P = [(v, c + math.cos(q) * r, math.sin(q) * r) for v, q in ((y0, a), (y1, a), (y1, b), (y0, b))]; N = [(0, math.cos(q), math.sin(q)) for q in (a, a, b, b)]
+            m.quad('body', *P, col, np.sum(N, 0), N)
+    return patch
+
+def stand(m, X, Z, top, low, col, s=0):
+    """four angle iron legs on cement blocks, two rows of rails, braces at the back and the sides"""
+    m.shade = old_iron((.06, low, top), s, .85, .06, (X, Z))
+    for x in (-1, 1):
+        for z in (-1, 1): iron(m, 'body', (x * X, .05, z * Z), (x * X, top, z * Z), (-x, 0, 0), (0, 0, -z), .055, col)
+    for y, w in ((top, .05), (low, .04)):
+        for z in (-1, 1): iron(m, 'body', (-X, y, z * Z), (X, y, z * Z), (0, -1, 0), (0, 0, -z), w, col)
+        for x in (-1, 1): iron(m, 'body', (x * X, y, -Z), (x * X, y, Z), (0, -1, 0), (-x, 0, 0), w, col)
+    for x in (-1, 1): m.bar('body', (x * (X - .012), low, -Z + .02), (x * (X - .012), top - .05, Z - .02), .01, col, .03)
+    m.bar('body', (-X + .02, low, -Z + .012), (X - .02, top - .05, -Z + .012), .03, col, .01)
+    m.shade = lambda p, n: 1 - .4 * noise(p[0] * 9, p[1] * 7 + p[2] * 9)
+    for x in (-1, 1):
+        for z in (-1, 1): a, b = x * (X - .02), z * (Z - .02); m.box('body', a - .08, 0, b - .08, a + .08, .06, b + .08, CEMENT, 'b')
+
 def water_tank():                       # stainless steel, upright, on a steel stand
-    m = Mesh(); y, R, H = .75, .55, 1.35; m.shade = lambda p, n: 1 - .15 * noise(p[0] * 4, p[1] * 6); P = [(0, 0), (R * .55, 0), (R, .1)]; n = 5; s = (H - .1) / n
-    for i in range(n): b = .1 + i * s; P += [(R, b + s * .35), (R + .022, b + s * .5), (R, b + s * .65), (R, b + s)]
-    P += [(R * .93, H + .06), (R * .42, H + .25), (R * .4, H + .3), (0, H + .33)]; m.lathe('metal', (0, y, 0), P, '#dfe3e4', 24); m.lathe('metal', (0, y + H + .3, 0), [(.17, 0), (.17, .07), (.12, .1), (0, .11)], '#c5cacc', 14)
-    L = .42; c = '#7f8a8e'; m.shade = lambda p, n: 1 - .4 * noise(p[0] * 9, p[1] * 7)
-    for x in (-L, L):
-        for z in (-L, L): m.bar('body', (x, 0, z), (x, y + .05, z), .06, c); m.box('body', x - .08, 0, z - .08, x + .08, .04, z + .08, CEMENT, 'b')
-    for q in (y - .03, .25):
-        for u in (-L, L): m.bar('body', (-L, q, u), (L, q, u), .05, c); m.bar('body', (u, q, -L), (u, q, L), .05, c)
-    for u in (-L, L): m.bar('body', (-L, .25, u), (L, y - .05, u), .03, c)
-    m.shade = None; m.rod('body', (.3, y + .02, 0), (.3, 0, 0), .028, '#c9c5b6', k=6); m.rod('body', (0, y + 1.25, -R - .03), (0, 0, -R - .03), .022, '#5f7fa0', k=6); m.rod('body', (0, y + 1.25, -R - .03), (0, y + 1.25, -R + .05), .022, '#5f7fa0', k=6); return m
+    m = Mesh(); y, R, H = .75, .554, 1.37; m.shade = water_stain()
+    turn(m, 'metal', (0, y, 0), [(0, .03), (R * .8, .012), (R - .03, .0), (R, .035), *bead(R, .07, H - .05, 5), (R - .004, H - .015), (R - .035, H + .012), (R * .8, H + .075), (R * .55, H + .165), (R * .3, H + .24)], STAINLESS, 24)
+    manhole(m, y + H + .232); m.shade = None; t = 2.2; u = np.array([math.sin(t), 0, math.cos(t)]); v = np.array([math.cos(t), 0, -math.sin(t)]) * .009      # weld down the side
+    m.quad('metal', u * (R + .002) - v + [0, y + .05, 0], u * (R + .002) + v + [0, y + .05, 0], u * (R + .002) + v + [0, y + H - .03, 0], u * (R + .002) - v + [0, y + H - .03, 0], '#8f9698', u)
+    p = sticker(m, R, 0, 0, 0, 0); k = y + .07 + (H - .12) * .5; q = R + .0195; p(-.42, .42, k - .14, k + .14, q, '#eceae2', 5); p(-.42, .42, k + .07, k + .14, q + .002, '#b23a32', 5); p(-.36, -.2, k - .09, k + .04, q + .002, '#2f6ea3', 1); [p(-.12, .34 - .1 * (i == 2), k + .015 - i * .045, k + .032 - i * .045, q + .002, '#7d8488', 3) for i in range(3)]
+    stand(m, .43, .43, y + .012, .25, '#8b979a', 1); [m.bar('body', (x, y - .02, -.42), (x, y - .02, .42), .05, '#7d888b', .05) for x in (-.2, .2)]
+    m.shade = lambda p, n: 1 - .25 * noise(p[0] * 9, p[1] * 5, 3); B = -R - .024
+    pipe(m, 'body', [(0, 0, B), (0, y + 1.22, B), (0, y + 1.22, -R + .03)], .022, '#5f87ad', bend=.07); m.rod('body', (0, y + 1.22, B + .03), (0, y + 1.22, B + .044), .04, '#8d9496', k=8); [m.box('body', -.04, h, B - .018, .04, h + .02, -R + .02, '#9aa1a2', 'k') for h in (y + .3, y + .84)]
+    pipe(m, 'body', [(.3, y + .02, .1), (.3, y - .16, .1), (.3, y - .16, .3), (.3, 0, .3)], .026, '#cfccbf', bend=.06); valve(m, (.3, .4, .3), 1)                                          # to the house
+    pipe(m, 'body', [(-.3, y + .02, .0), (-.3, y - .2, .0), (-.3, .1, .1), (-.3, .05, .34)], .018, '#9aa09f', k=5); valve(m, (-.3, y - .16, .0), 1, '#3f6f9d'); return m      # drain
 
 def water_tank_flat():                  # stainless steel, lying on its side
-    m = Mesh(); R, L, y = .48, .85, .95; m.shade = lambda p, n: 1 - .15 * noise(p[0] * 5, p[1] * 5); T = np.linspace(0, 2 * math.pi, 23); P = [(0, -L - .2), (.25, -L - .17), (.42, -L - .08), (R, -L)]
-    for i in range(6): b = -L + 2 * L * i / 6; s = 2 * L / 6; P += [(R, b + s * .35), (R + .02, b + s * .5), (R, b + s * .65), (R, b + s)]
-    P += [(.42, L + .08), (.25, L + .17), (0, L + .2)]; d = lambda t: np.array([0, math.cos(t), math.sin(t)]); c = np.array([0, y, 0])
-    for (r0, a), (r1, b) in zip(P, P[1:]):
-        t = np.array([r1 - r0, b - a]); t = t / np.linalg.norm(t); N = lambda q: d(q) * t[1] + np.array([-t[0], 0, 0])
-        for p, q in zip(T, T[1:]): m.quad('metal', c + d(p) * r0 + [a, 0, 0], c + d(q) * r0 + [a, 0, 0], c + d(q) * r1 + [b, 0, 0], c + d(p) * r1 + [b, 0, 0], '#dfe3e4', N((p + q) / 2), [N(p), N(q), N(q), N(p)])
-    m.lathe('metal', (0, y + R - .02, 0), [(.17, 0), (.17, .1), (.12, .13), (0, .14)], '#c5cacc', 14); g = '#7f8a8e'
-    for x in (-.6, .6):
-        for z in (-.36, .36): m.bar('body', (x, 0, z), (x, y - .22, z), .06, g)
-        m.bar('body', (x, y - .5, -.4), (x, y - .5, .4), .06, g); m.bar('body', (x, y - .5, 0), (x, y - .46, 0), .3, g)
-    for z in (-.36, .36): m.bar('body', (-.6, .2, z), (.6, .2, z), .05, g)
-    m.rod('body', (.3, y - R, 0), (.3, 0, 0), .028, '#c9c5b6', k=6); return m
+    m = Mesh(); R, L, y = .475, .85, .95; m.shade = water_stain(0, 3); cap = [(0, .2), (.13, .195), (.2, .18), (.215, .186), (.23, .172), (.33, .13), (.42, .07), (.462, .025)]
+    turn(m, 'metal', (0, y, 0), [*[(r, -L - h) for r, h in cap], *bead(R, -L, L, 6, .02), *[(r, L + h) for r, h in cap[::-1]]], STAINLESS, 20, 'x')
+    manhole(m, y + R - .025); m.shade = None; m.quad('metal', (-L, y - .335, .3395), (L, y - .335, .3395), (L, y - .322, .352), (-L, y - .322, .352), '#8f9698', (0, -1, 1))
+    p = sticker(m, R, 0, 0, 0, 0, 'x', y); q = R + .0215; p(1.1, 1.52, -.23, .23, q, '#eceae2', 3); p(1.1, 1.22, -.23, .23, q + .002, '#b23a32', 1); p(1.28, 1.46, -.2, -.11, q + .002, '#2f6ea3', 1); [p(1.28 + i * .08, 1.31 + i * .08, -.06, .2 - .08 * (i == 2), q + .002, '#7d8488', 1) for i in range(3)]
+    # cradle: legs up the sides, saddles bent to the shell, straps over it
+    g = '#8b979a'; stand(m, .62, .37, y - .36, .2, g, 4); m.shade = old_iron((y - .36,), 4, .8, .1)
+    for x in (-.565, .565):
+        T = np.linspace(math.pi - .86, math.pi + .86, 7); S = lambda t, r: np.array([x, y + math.cos(t) * r, math.sin(t) * r])
+        for a, b in zip(T, T[1:]):
+            for r0, r1 in ((R + .001, R + .05),): [m.quad('body', *[S(t, r) + [s * .025, 0, 0] for t, r in ((a, r0), (b, r0), (b, r1), (a, r1))], g, (s, 0, 0)) for s in (-1, 1)]; o = S((a + b) / 2, 1) - [x, y, 0]; m.quad('body', S(a, r1) - [.025, 0, 0], S(b, r1) - [.025, 0, 0], S(b, r1) + [.025, 0, 0], S(a, r1) + [.025, 0, 0], g, o)
+        m.bar('body', (x, y - R - .06, -.36), (x, y - R - .06, .36), .05, g, .05)
+    m.shade = lambda p, n: 1 - .25 * noise(p[0] * 9, p[1] * 5, 3)
+    pipe(m, 'body', [(.3, y - R + .02, 0), (.3, .3, 0), (.3, .3, .2), (.3, 0, .2)], .026, '#cfccbf', bend=.06); valve(m, (.3, .16, .2), 1)
+    pipe(m, 'body', [(-.28, 0, -.455), (-.28, y, -.468), (-.28, y + .27, -.468), (-.28, y + .27, -.36)], .021, '#5f87ad', k=5, bend=.06); m.rod('body', (-.28, y + .27, -.415), (-.28, y + .27, -.4), .038, '#8d9496', k=8); return m
 
 PARTS = [(arcade, '騎樓', 'wall_tile'), (room, '一樓空屋', None), (shutter, '鐵捲門', None), (shutter_half, '鐵捲門（半開）', None), (shutter_dented, '鐵捲門（撞凹）', None),
          (shell, '樓層側牆和後牆', None), (front_wide, '外牆：一扇大窗', 'wall_tile'), (front_two, '外牆：兩扇窗', 'wall_tile'), (front_balcony, '外牆：陽台', 'wall_tile'),
