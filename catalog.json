@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "dcf78ac24c2498de132c69b699e0b85aa41a8882",
+   "ref": "17c116c2377e9096b2db746a49b5ce7c7cad7dd4",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 31.6,
+   "size_mb": 30.9,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -50,11 +50,11 @@
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "dcf78ac24c2498de132c69b699e0b85aa41a8882",
+   "ref": "17c116c2377e9096b2db746a49b5ce7c7cad7dd4",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 6.0,
+   "size_mb": 7.5,
    "models": 25
   },
   "modern-lowpoly": {
