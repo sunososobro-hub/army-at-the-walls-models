@@ -986,12 +986,8 @@
     "basketball_hoop": {
      "zh": "籃球架",
      "file": "outdoor/basketball_hoop.glb",
-     "tris": 188,
-     "size": [
-      1.8,
-      3.83,
-      1.65
-     ]
+     "tris": 474,
+     "size": [1.8, 3.83, 1.68]
     },
     "bench_stone": {
      "zh": "石腳長椅",
@@ -1007,32 +1003,20 @@
     "folding_chair": {
      "zh": "椅子",
      "file": "outdoor/folding_chair.glb",
-     "tris": 120,
-     "size": [
-      0.36,
-      0.74,
-      0.38
-     ]
+     "tris": 337,
+     "size": [0.37, 0.74, 0.38]
     },
     "gift_box": {
      "zh": "禮物盒",
      "file": "outdoor/gift_box.glb",
-     "tris": 48,
-     "size": [
-      1.02,
-      1.2,
-      1.02
-     ]
+     "tris": 238,
+     "size": [1.02, 1.19, 1.02]
     },
     "picnic_table": {
      "zh": "野餐桌",
      "file": "outdoor/picnic_table.glb",
-     "tris": 70,
-     "size": [
-      1.8,
-      0.78,
-      1.54
-     ]
+     "tris": 328,
+     "size": [1.8, 0.78, 1.54]
     },
     "railing": {
      "zh": "石欄杆",
