@@ -1,4 +1,4 @@
-"""Round, shop and old street lanterns, second round (#298), low-poly: near, _mid, _far (level q = 0, 1, 2). python3 tools/temple/lanterns.py [name ...]
+"""Round, shop and old street lanterns, second round (#298), low-poly: near, _mid, _far (level q = 0, 1, 2; lantern_round_far is still the one from lighting_more.py). python3 tools/temple/lanterns.py [name ...]
 Same nodes, materials and outer box as the files on the shelf; colours that were not there are body_2 / c_<hex>. Kit, save and the folded paper come from tools/siege."""
 import os, sys
 import numpy as np
@@ -125,4 +125,4 @@ def lantern_street(q):
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['lantern_round', 'lantern_shop', 'lantern_street']:
-        for q, s in enumerate(('', '_mid', '_far')): save(globals()[n](q), n + s)
+        for q, s in enumerate(('', '_mid') if n == 'lantern_round' else ('', '_mid', '_far')): save(globals()[n](q), n + s)
