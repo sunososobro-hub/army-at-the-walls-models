@@ -41,7 +41,7 @@ def mould(m, x, y, z, w, prof, side=None, ang=25):
 
 def leaf(m, x, y, z, a, l, w, up=.004):
     c, s = cs(a), sn(a); p = lambda u, v, q: (x + u * c - v * s, y + u * s + v * c, z + q); tip, b0, l_, r_, top = p(l, 0, 0), p(0, 0, 0), p(l * .45, w, 0), p(l * .45, -w, 0), p(l * .45, 0, up)
-    m.tris('Brass', [(b0, r_, top), (r_, tip, top), (tip, l_, top), (l_, b0, top)], np.full((4, 3, 2), .3) + A([(0, 0), (.02, 0), (.01, .02)]), 20)
+    m.tris(GILT, [(b0, r_, top), (r_, tip, top), (tip, l_, top), (l_, b0, top)], np.full((4, 3, 2), .3) + A([(0, 0), (.02, 0), (.01, .02)]), 20)
 def wreath(m, x, y, z, R, n=9):
     """laurel wreath, tied at the bottom, open at the top"""
     for s in (-1, 1):
