@@ -152,7 +152,7 @@ def mound():
             if s: tri(A[i], B[j], B[i]); tri(A[i], A[j], B[j])
             else: tri(A[i], A[j], B[i]); tri(A[j], B[j], B[i])
     # the rubber: a slab with a dark rim (normals to the side), lower than a shoe sole is thick
-    x0, x1, z0, z1 = RUB; y = H + .002; t = .010; w = .028; S = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]; O = [(x0 - w, z0 - w), (x1 + w, z0 - w), (x1 + w, z1 + w), (x0 - w, z1 + w)]
+    x0, x1, z0, z1 = RUB; y = H + .002; t = .007; w = .028; S = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]; O = [(x0 - w, z0 - w), (x1 + w, z0 - w), (x1 + w, z1 + w), (x0 - w, z1 + w)]
     K.face([V(a, y + t, b) for a, b in S], up)
     for i in range(4): j = (i + 1) % 4; K.face([V(O[i][0], y + .003, O[i][1]), V(O[j][0], y + .003, O[j][1]), V(S[j][0], y + t, S[j][1]), V(S[i][0], y + t, S[i][1])], up, None, [(0, -1, 0)] * 4)
     P, N, _, F = K.arrays(); return {'mound': (P, N, None, None, F)}
