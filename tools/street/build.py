@@ -85,32 +85,6 @@ def wire():
     for a, b in zip(X, X[1:]): m.rod((a, y(a), 0), (b, y(b), 0), .028, BLACK, k=4, caps=False)
     return m
 
-def hydrant():
-    m = Mesh(); m.rod((0, -.1, 0), (0, .06, 0), .19, RED, k=10); m.rod((0, .06, 0), (0, .62, 0), .115, RED, k=10); m.rod((0, .6, 0), (0, .66, 0), .15, RED, k=10); m.ball((0, .66, 0), .125, RED, 10, 6); m.rod((0, .76, 0), (0, .86, 0), .035, RED, k=5)
-    for a, b in (((-.2, .47, 0), (.2, .47, 0)), ((0, .42, 0), (0, .42, .2))): m.rod(a, b, .065, WHITE)
-    return m
-
-def bus_stop():                         # shelter: back glass, bench, green roof, round route sign on its own post
-    m = Mesh()
-    for x in (-1.4, 1.4): m.beam((x, 0, -.5), (x, 2.4, -.5), .09, STEEL); m.beam((x, 2.36, -.5), (x, 2.5, .75), .08, STEEL)
-    m.beam((-1.65, 2.5, .15), (1.65, 2.5, .15), 1.5, GREEN, .09); m.box(-1.65, 2.3, .84, 1.65, 2.52, .9, '#f2efe6'); m.box(-1.34, .45, -.52, .5, 2.05, -.48, '#a9c6cc'); m.box(.6, .35, -.56, 1.34, 2.05, -.46, '#e8e2d2'); m.box(.68, .5, -.46, 1.26, 1.9, -.45, '#4f8fb0')
-    for i in range(3): m.box(-1.2, .45, -.36 + i * .13, .45, .49, -.26 + i * .13, WOOD)
-    for x in (-1, .25): m.box(x - .03, 0, -.34, x + .03, .45, -.02, DARK)
-    m.rod((2.05, 0, .55), (2.05, 2.7, .55), .035, STEEL, k=6); m.rod((2.05, 2.75, .52), (2.05, 2.75, .58), .27, '#2a6fa8', k=16); m.rod((2.05, 2.75, .581), (2.05, 2.75, .585), .17, WHITE, k=16); m.box(1.87, 1.25, .57, 2.23, 2.25, .61, WHITE); m.box(1.87, 2.05, .611, 2.23, 2.25, .614, GREEN); return m
-
-def ad_pillar():
-    m = Mesh(); m.rod((0, 0, 0), (0, .35, 0), .78, CONCRETE, .72, 16); m.rod((0, .35, 0), (0, 3.2, 0), .62, '#e9e4d6', k=16)
-    for i, c in enumerate(('#c9483b', '#3f8ba0', '#e0b13a', '#4f8a5b')):
-        a = i * math.pi / 2; u = np.array([math.sin(a), 0, math.cos(a)]); m.beam(u * .6 + [0, .75, 0], u * .6 + [0, 2.85, 0], .78, c, .1, up=u)
-    m.rod((0, 3.2, 0), (0, 3.4, 0), .74, GREEN, k=16); m.rod((0, 3.4, 0), (0, 4.0, 0), .74, GREEN, .08, 16); m.ball((0, 4.05, 0), .11, YELLOW); return m
-
-def bench_park():
-    m = Mesh()
-    for x in (-.6, .6): m.box(x - .04, 0, -.24, x + .04, .42, -.17, DARK); m.box(x - .04, 0, .17, x + .04, .42, .24, DARK); m.box(x - .04, .38, -.24, x + .04, .43, .24, DARK); m.beam((x, .42, -.2), (x, .92, -.33), .07, DARK)
-    for i in range(4): m.box(-.8, .43, -.2 + i * .115, .8, .47, -.1 + i * .115, WOOD)
-    for i in range(3): y = .56 + i * .13; z = -.2 - (y - .42) * .26; m.box(-.8, y - .045, z + .03, .8, y + .045, z + .065, WOOD)
-    return m
-
 def stone_stele():                      # memorial: stepped base, upright slab, dark face, no writing
     m = Mesh()
     for i, w in enumerate((2.9, 2.35, 1.8)): m.box(-w, i * .28 - (.8 if i == 0 else 0), -w, w, i * .28 + .28, w, ('#a8a59c', '#b4b1a8', '#bfbcb2')[i])
@@ -119,20 +93,14 @@ def stone_stele():                      # memorial: stepped base, upright slab, 
     for i in range(4): m.tri(a[i], a[(i + 1) % 4], t, '#8f8d86')
     return m
 
-def ring_sculpture():                   # three steel rings leaning on each other
-    m = Mesh(); m.box(-1.5, -.3, -1.5, 1.5, .35, 1.5, CONCRETE)
-    for R, y, tilt, c in ((2.3, 2.75, .25, '#c24a35'), (1.55, 3.0, 1.3, '#d9dcdb'), (.9, 3.1, 2.3, '#e0b13a')):
-        k = 28; P = [np.array([math.cos(t) * R * math.cos(tilt), y + math.sin(t) * R, math.cos(t) * R * math.sin(tilt)]) for t in np.linspace(0, 2 * math.pi, k + 1)]
-        for a, b in zip(P, P[1:]): m.rod(a, b, .13, c, k=6, caps=False)
-    return m
-
 def shrub_cluster():
     m = Mesh(); r = np.random.default_rng(7); C = ('#4d7a3a', '#5a8a42', '#436d36', '#668f4a')
     for i in range(11): a, d = r.random() * 6.28, 2.9 * math.sqrt(r.random()); R = .7 + r.random() * .55; m.ball((d * math.cos(a), R * .45, d * math.sin(a)), R, C[i % 4], 6, 4, .8, .35, i)
     return m
 
-PARTS = {'street': ('路邊設施', [(utility_pole, '電線杆'), (transmission_tower, '電塔'), (wire, '電線'), (hydrant, '消防栓'), (bus_stop, '公車亭'), (ad_pillar, '廣告柱'), (bench_park, '公園長椅'), (stone_stele, '石碑'), (ring_sculpture, '鋼環雕塑'), (shrub_cluster, '矮樹叢')])}
 if __name__ == '__main__':
+    import furniture                    # hydrant, bus stop, pillar, bench, rings: second round (#307), it imports this file
+    PARTS = {'street': ('路邊設施', [(utility_pole, '電線杆'), (transmission_tower, '電塔'), (wire, '電線'), (furniture.hydrant, '消防栓'), (furniture.bus_stop, '公車亭'), (furniture.ad_pillar, '廣告柱'), (furniture.bench_park, '公園長椅'), (stone_stele, '石碑'), (furniture.ring_sculpture, '鋼環雕塑'), (shrub_cluster, '矮樹叢')])}
     F = os.path.join(OUT, 'index.json'); raw = open(F, encoding='utf8').read(); ix = json.loads(raw)
     for kind, (zh, fs) in PARTS.items():
         ix['categories'][kind] = {'zh': zh, 'items': {f.__name__: {'zh': z, **f().save(kind, f.__name__)} for f, z in fs}}
