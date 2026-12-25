@@ -1005,9 +1005,9 @@
     "costume_rack": {
      "zh": "戲服架",
      "file": "furniture/leisure/costume_rack.glb",
-     "tris": 12352,
+     "tris": 17408,
      "size": [
-      1.81,
+      1.83,
       1.92,
       0.61
      ],
@@ -1033,11 +1033,11 @@
     "display_case": {
      "zh": "玻璃展示櫃",
      "file": "furniture/leisure/display_case.glb",
-     "tris": 1436,
+     "tris": 2112,
      "size": [
       1.3,
-      1.04,
-      0.68
+      1.07,
+      0.66
      ],
      "parts": [],
      "note": "寬 1.3 m"
@@ -1099,11 +1099,11 @@
     "beach_cabin": {
      "zh": "泳池更衣間",
      "file": "furniture/leisure/beach_cabin.glb",
-     "tris": 2424,
+     "tris": 2822,
      "size": [
-      1.48,
-      2.63,
-      1.5
+      1.5,
+      2.56,
+      1.51
      ],
      "parts": [
       "door_L",
@@ -1114,9 +1114,9 @@
     "ad_board": {
      "zh": "立式看板",
      "file": "furniture/leisure/ad_board.glb",
-     "tris": 902,
+     "tris": 1110,
      "size": [
-      1.33,
+      1.34,
       2.17,
       0.6
      ],

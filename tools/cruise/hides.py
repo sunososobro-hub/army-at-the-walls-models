@@ -50,18 +50,7 @@ def hedge_box(m):
             [m.tube('Wood', [(s * x, .52, .12), (s * (x + .02), 1.0, .13), (s * x, 1.6, .12)], .016, 5) for x in (.16, .38, .6)]; m.box('Leaf', s * .38, 1.12, .12, .58, 1.0, .2, .08)
             for _ in range(230):
                 p = np.array([s * (.02 + .72 * r.random()), .56 + 1.2 * r.random(), .12 + (.16 + .1 * r.random()) * r.choice([-1, 1])]); v = r.normal(size=3) * [.6, .6, .3] + [0, .5, np.sign(p[2] - .12)]; v /= np.linalg.norm(v); u = np.cross(v, r.normal(size=3)); u /= np.linalg.norm(u); w = np.cross(v, u); q = .062; m.quads('Leaf', [[p - u * q - w * q, p + u * q - w * q, p + u * q + w * q + v * q, p - u * q + w * q + v * q]], [[(0, 0), (.4, 0), (.4, .4), (0, .4)]], 80)
-@shape('furniture', '泳池更衣間', '藍白木板小屋，寬 1.4 m、高 2.5 m；兩片門是獨立零件 door_L、door_R，軸心在外側')
-def beach_cabin(m):
-    W, D, H = 1.4, 1.3, 2.1; z = D / 2; two = lambda i: 'White' if i % 2 else 'Costume6'
-    for i in range(8): x = -W / 2 + (i + .5) * W / 8; m.box(two(i), x, H / 2 + .05, -z, W / 8 - .004, H, .03, .004); y = H + .05; h = .36 * (1 - abs(x) / (W / 2)) + .05; m.box(two(i), x, y + h / 2, z, W / 8 - .004, h, .03, .004)
-    for s in (-1, 1): [m.box(two(i), s * W / 2, H / 2 + .05, -z + (i + .5) * D / 7, .03, H, D / 7 - .004, .004) for i in range(7)]; m.box('Teak', s * (W / 2 - .02), H / 2, z, .09, H + .1, .09, .008)
-    for s in (-1, 1):
-        with m.at(s * W / 4, H + .27, 0, rot('z', -s * 27)): m.box('Teak', 0, 0, 0, W / 2 + .16, .04, D + .2, .008)
-    m.box('Teak', 0, .03, 0, W, .06, D, .006); m.box('Teak', 0, H + .06, z, W, .08, .06, .008); m.box('Teak', 0, 1.7, -z + .05, W - .1, .06, .03, .004); [m.tube('Brass', [(x, 1.7, -z + .06), (x, 1.68, -z + .12), (x, 1.72, -z + .13)], .008, 6) for x in (-.4, 0, .4)]
-    for s, n in ((-1, 'door_L'), (1, 'door_R')):
-        w = W / 2 - .07
-        with m.part(n, (s * w, 0, z)):
-            [m.box(two(i + (s > 0)), s * (i + .5) * w / 4, 1.09, z, w / 4 - .003, 1.96, .025, .004) for i in range(4)]; [m.box('Teak', s * w / 2, y, z + .018, w - .02, .08, .015, .004) for y in (.35, 1.85)]; m.ball('Brass', s * .06, 1.08, z + .04, .022, 10)
+# beach_cabin is made by leisure.py
 @shape('furniture', '通風管', '從天花板接下來的大風管，靠牆；網罩是獨立零件 grille，軸心在上緣')
 def air_duct(m):
     W, H, D = 1.36, 1.0, .95; m.box('Steel', 0, .06, 0, W, .04, D, .006); m.box('Steel', 0, H, 0, W, .04, D, .006); [m.box('Steel', s * W / 2, H / 2 + .03, 0, .04, H, D, .006) for s in (-1, 1)]; m.box('Black', 0, H / 2, -D / 2, W, H, .03, .004)
@@ -72,12 +61,7 @@ def air_duct(m):
         [m.box('Steel', 0, y, D / 2 + .04, W - .1, .04, .03, .005) for y in (.15, H - .09)]; [m.box('Steel', s * (W / 2 - .08), H / 2 + .03, D / 2 + .04, .05, H - .2, .03, .005) for s in (-1, 1)]
         for i in range(9):
             with m.at(0, .22 + i * .077, D / 2 + .04, rot('x', 35)): m.box('Steel', 0, 0, 0, W - .18, .05, .006, .002)
-@shape('furniture', '立式看板', '寬 1.3 m、高 2.1 m，後面躲得下人；看板是獨立零件 board，軸心在 -x 側')
-def ad_board(m):
-    [m.box('Brass', s * .5, .03, 0, .08, .06, .6, .015) for s in (-1, 1)]; m.cyl('Brass', -.66, 1.05, .1, .025, 2.1, 12); m.ball('Brass', -.66, 2.13, .1, .045, 12)
-    with m.part('board', (-.66, 0, .1)):
-        m.box('Mahogany', 0, 1.12, .1, 1.26, 1.94, .05, .01); pic(m, 'Window3', -.56, .5, .56, 1.86, .131); m.panel('Brass', 0, 1.18, .13, 1.18, 1.42, .02, .03); m.box('Damask', 0, .32, .13, 1.12, .26, .01, .003); m.box('Brass', 0, 2.0, .13, .9, .1, .02, .01)
-        for x in (-.4, 0, .4): m.cyl('Lamp', x, 2.12, .13, .035, .05, 12)
+# ad_board is made by leisure.py
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(S); idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8'))
     for n in pick:
