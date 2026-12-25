@@ -317,7 +317,7 @@
     "shop_bimo": {
      "zh": "筆墨鋪",
      "file": "buildings/shop_bimo.glb",
-     "tris": 2913,
+     "tris": 4571,
      "size": [
       4.4,
       4.7,
@@ -347,7 +347,7 @@
     "shop_generic": {
      "zh": "雜貨行",
      "file": "buildings/shop_generic.glb",
-     "tris": 2427,
+     "tris": 3927,
      "size": [
       4.6,
       4.78,
@@ -387,7 +387,7 @@
     "shop_sign_tea": {
      "zh": "茶字招牌",
      "file": "buildings/shop_sign_tea.glb",
-     "tris": 266,
+     "tris": 389,
      "size": [
       1.04,
       0.84,
@@ -399,7 +399,7 @@
     "shop_sweet": {
      "zh": "甜點餅鋪",
      "file": "buildings/shop_sweet.glb",
-     "tris": 1626,
+     "tris": 3862,
      "size": [
       4.6,
       4.76,
@@ -409,7 +409,7 @@
     "shop_tea": {
      "zh": "珍珠茶坊",
      "file": "buildings/shop_tea.glb",
-     "tris": 1662,
+     "tris": 3798,
      "size": [
       4.6,
       4.78,
