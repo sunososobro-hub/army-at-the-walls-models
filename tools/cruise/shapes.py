@@ -1,0 +1,109 @@
+"""The cruise-ship furniture and fitting models. python3 tools/cruise/shapes.py [name ...]   (reference sheets: docs in the README of styles/modern/realistic)"""
+import os, sys, json, time, numpy as np
+sys.path.insert(0, os.path.dirname(__file__)); from kit import *
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'styles', 'modern', 'realistic'); S = {}
+def shape(cat, zh, note='', **kw):
+    def d(f): S[f.__name__] = (cat, zh, note, f, kw); return f
+    return d
+sn, cs, pi = np.sin, np.cos, np.pi; lin = np.linspace
+
+def drape(m, mat, loop, y0, y1, amp=.03, n=22, rows=9, flare=.03, hem=None, seed=1, close=True):
+    """cloth hanging from a closed outline (list of x,z), folds grow downwards"""
+    L = np.array(loop, float); C = np.concatenate([L, L[:1]]) if close else L; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; k = n * 6; t = lin(0, d[-1], k, endpoint=not close); P = np.stack([np.interp(t, d, C[:, i]) for i in (0, 1)], 1)
+    T = np.roll(P, -1, 0) - np.roll(P, 1, 0) if close else np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); N = np.stack([-T[:, 1], T[:, 0]], 1); r = np.random.default_rng(seed); ph = t / d[-1] * 2 * pi * n + 1.1 * sn(t / d[-1] * 2 * pi * 3 + seed); a = .75 + .5 * np.interp(t, lin(0, d[-1], n + 1), np.r_[r.random(n), 0])
+    G = []
+    for v in lin(0, 1, rows): q = P + N * ((sn(ph) * a * amp + flare) * v ** .7)[:, None]; G.append(np.stack([q[:, 0], np.full(k, y1 + (y0 - y1) * v), q[:, 1]], 1))
+    G = np.array(G)[::-1]; m.grid(mat, G, close, ang=75)
+    if hem: h = G[:2].copy(); h[1] = h[0] + (h[1] - h[0]) * hem[1] / max(abs(h[1, 0, 1] - h[0, 0, 1]), 1e-6); h[..., 0] += .0; c = N * .004; h[..., 0] += c[:, 0]; h[..., 2] += c[:, 1]; m.grid(hem[0], h, close, ang=75)
+    return G
+rect = lambda w, d, r=.03: [(x * (w / 2 - r) + r * sn(a + b), z * (d / 2 - r) + r * cs(a + b)) for x, z, b in ((1, 1, 0), (1, -1, pi / 2), (-1, -1, pi), (-1, 1, 3 * pi / 2)) for a in lin(0, pi / 2, 4)]
+def sheet(m, mat, w, d, y, thick, bump, x=0, z=0, seed=0, nx=26, nz=26, over=.0):
+    """soft slab: pillow, mattress top, folded cloth"""
+    r = np.random.default_rng(seed); f = r.random((5, 3)); a = lin(-1, 1, nx); b = lin(-1, 1, nz); X, Z = np.meshgrid(a, b); e = (1 - np.abs(X) ** bump) * (1 - np.abs(Z) ** bump); wr = sum(sn(X * (2 + 7 * q[0]) + Z * (6 * q[1] - 3) + q[2] * 6) for q in f) / 5; h = np.maximum(e, 0) ** .45
+    top = np.dstack([X * w / 2, y + thick * h * (1 + .1 * wr), Z * d / 2]); top[..., 0] += x; top[..., 2] += z; m.grid(mat, top[::-1], ang=80); lo = top.copy(); lo[..., 1] = y - thick * .35 * h; m.grid(mat, lo, ang=80)
+
+# ---------- cabin
+# double_bed is made by cabin.py
+# wardrobe is made by armoire.py
+# bed_skirt is made by armoire.py
+# shower_stall is made by closet.py
+# staff_locker and laundry_cart are made by backstage.py
+
+# ---------- restaurant, kitchen
+def plate(m, x, y, z, r=.12): m.lathe('Porcelain', [(0, 0), (r * .6, 0), (r, .014), (r * .98, .018), (r * .62, .007), (0, .007)], 20, x, y, z, ang=60)
+def glass(m, x, y, z, s=1): m.lathe('Water', [(0, 0), (.03 * s, .002), (.004, .01), (.004, .07 * s), (.03 * s, .1 * s), (.034 * s, .15 * s)], 12, x, y, z, ang=80)
+# buffet_table is made by dining.py
+# round_table is made by dining.py
+# kitchen_counter is made by dining.py
+# kitchen_cupboard is made by dining.py
+# ---------- casino
+# roulette_table is made by hiding.py
+# slot_machine is made by parlour.py
+# folding_screen is made by salon.py
+@shape('nature', '大型盆栽')
+def potted_palm(m):
+    m.box('Mahogany', 0, .04, 0, .42, .08, .42, .015); m.lathe('Brass', [(0, .08), (.15, .08), (.155, .1), (.08, .13), (.06, .17), (.08, .19), (.15, .22), (.235, .31), (.262, .41), (.255, .5), (.225, .55), (.235, .57), (.285, .59), (.285, .605), (.235, .6), (.215, .56), (0, .555)], 36, ang=50)
+    m.lathe('Dark', [(.222, .565), (0, .585)], 20); [m.tube('Brass', [((.15 + .1 * v) * sn(t), .215 + .16 * v ** 1.5, (.15 + .1 * v) * cs(t)) for v in lin(0, 1, 5)], [.004, .012, .015, .012, .003], 6) for t in np.arange(18) / 18 * 2 * pi]
+    for s in (-1, 1): m.torus('Brass', s * .285, .44, 0, .04, .008, 18, 6, 'x'); m.ball('Brass', s * .262, .485, 0, .026, 12)
+    r = np.random.default_rng(8); P, U = [], []
+    def frond(az, el, L, y0, droop):
+        d = V(sn(az), 0, cs(az)); sd = V(cs(az), 0, -sn(az)); t = lin(0, 1, 9); e = el - droop * t ** 1.4; st = L / 8; q = np.cumsum(np.r_[[[0, 0, 0]], [st * (d * cs(k) + V(0, sn(k), 0)) for k in e[:-1]]], 0) + V(0, y0, 0) + d * .03; m.tube('Leaf', q, .009 * (1 - .8 * t) + .001, 5); n = 19
+        for i in range(n):
+            u = .2 + .8 * i / (n - 1); c = np.array([np.interp(u, t, q[:, k]) for k in range(3)]); k = np.interp(u, t, e); fw = d * cs(k) + V(0, sn(k), 0); up = np.cross(fw, sd); up = up if up[1] > 0 else -up; ln = L * .36 * sn(pi * min(u * .85 + .14, 1)) + .05
+            for s in (-1, 1):
+                di = fw * (.55 + .5 * u) + sd * s * (1.05 - .6 * u) + up * .28; di /= np.linalg.norm(di); a = c; b = c + di * ln * .5; e2 = c + di * ln - V(0, .28 * ln, 0); wv = np.cross(di, up); wv /= np.linalg.norm(wv); wv *= .017 * (1 + r.random() * .4); P.extend([[a, b - wv, b + wv], [b - wv, e2, b + wv]]); U.extend([[(.5, 0), (.4, .5), (.6, .5)], [(.4, .5), (.5, 1), (.6, .5)]])
+    for i in range(15): frond(i * 2.4 + r.random() * .4, 1.5 - .055 * i + .08 * r.random(), 1.0 + .3 * r.random(), .57, .6 + .05 * i)
+    m.tris('Leaf', P, U, 20)
+    P, U = [], []
+    for i in range(26):
+        az = i * 2.4; d = V(sn(az), 0, cs(az)); s = V(cs(az), 0, -sn(az)); R = .1 + .13 * r.random(); h = .14 + .16 * r.random(); a = d * .05 + V(0, .57, 0); b = d * R + V(0, .57 + h, 0); c = d * (R + .15) + V(0, .55 + h * .75, 0); w = s * .042; P += [[a, b + w, b], [a, b, b - w], [b, b + w, c], [b - w, b, c]]; U += [[(.5, 0), (.7, .5), (.5, .5)], [(.5, 0), (.5, .5), (.3, .5)], [(.5, .5), (.7, .5), (.5, 1)], [(.3, .5), (.5, .5), (.5, 1)]]
+    m.tris('Leaf', P, U, 25)
+
+# ---------- theatre
+# theatre_seat is made by parlour.py
+# stage_curtain is made by parlour.py
+def garment(m, x, y, z, mat, kind, seed, L):
+    """costume on a hanger, seen edge-on: thin along x"""
+    r = np.random.default_rng(seed); a = np.arange(22) / 22 * 2 * pi; G = []; q = r.random() * 6
+    for v in lin(0, 1, 10):
+        w = np.interp(v, [0, .06, .14, .42, 1], [.05, .17, .2, .15 if kind else .19, .24 if kind else .2]); t = np.interp(v, [0, .1, .45, 1], [.025, .04, .035, .055]); f = 1 + (.22 if kind else .06) * v * sn(a * 6 + q); G.append(np.stack([x + t * sn(a) * f + .012 * sn(v * 3 + q), np.full(22, y - v * L), z + w * cs(a) * f], 1))
+    m.grid(mat, G[::-1], True, ang=75)
+    for s in (-1, 1):
+        sl = .22 if kind else .58; m.tube(mat, [(x, y - .05, z + s * .15), (x, y - .1, z + s * .2), (x + .01, y - .1 - sl * .5, z + s * .225), (x + .015, y - .1 - sl, z + s * .22)], [.03, .042, .036, .04], 10)
+        if not kind: m.torus('Gold', x + .015, y - .06 - sl, z + s * .22, .038, .006, 12, 5, 'y')
+    if kind: g = G[-1]; m.grid('Linen', [np.stack([x + (p[:, 0] - x) * 1.1, p[:, 1] + d, z + (p[:, 2] - z) * 1.05], 1) for p, d in ((g, -.035), (g, .03))], True, ang=75)
+    m.tube('Steel', [(x, y - .035, z - .17), (x, y + .03, z), (x, y - .035, z + .17)], .005, 6); m.tube('Steel', [(x, y + .03, z)] + [(x, y + .07 + .022 * sn(t), z + .022 * cs(t)) for t in lin(-1.2, 3.2, 9)], .003, 5)
+# costume_rack is made by showcase.py
+# wardrobe_clothes is made by closet.py
+# prop_trunk is made by hiding.py
+# stage_flat is made by parlour.py
+
+# ---------- ship fittings
+# cabin_door is made by doors.py
+# balcony_door is made by doors.py
+# emergency_phone is made by alarms.py
+@shape('fittings', '黃銅舷窗', '掛牆用，背面在 z=0，原點在圓心，外徑 0.9 m', floor=False)
+def porthole(m):
+    R = rot('x', 90); m.lathe('Brass', [(.45, 0), (.45, .022), (.44, .03), (.385, .032), (.38, .05), (.365, .058), (.345, .055), (.335, .03), (.335, 0)], 48, 0, 0, 0, R, ang=45); m.torus('Brass', 0, 0, .05, .355, .016, 48, 8); m.lathe('Glass', [(.338, .012), (.2, .02), (0, .024)], 36, 0, 0, 0, R, ang=80)
+    [m.lathe('Brass', [(.0, 0), (.016, .0), (.014, .012), (0, .015)][::1], 8, .417 * cs(t), .417 * sn(t), .03, R) for t in np.arange(12) / 12 * 2 * pi + .13]
+    for t in np.radians([40, 140, 220, 320]):
+        with m.at(.4 * cs(t), .4 * sn(t), .04, rot('z', np.degrees(t))): m.box('Brass', 0, 0, .008, .09, .036, .02, .006); m.cyl('Brass', .012, 0, .04, .012, .07, 12, 'z'); m.box('Brass', .012, 0, .075, .02, .09, .012, .005); [m.ball('Brass', .012, s * .045, .078, .013, 8) for s in (-1, 1)]
+    for y in (-.05, .05): m.box('Brass', -.41, y, .045, .07, .04, .035, .008)
+    m.cyl('Brass', -.425, 0, .055, .013, .2, 12)
+# ceiling_lamp is made by freight.py
+# balcony_railing is made by doors.py
+# balcony_divider is made by doors.py
+@shape('props', '老式滅火器', '壓把是獨立零件 lever')
+def fire_extinguisher(m):
+    r = .078; p = [(0, 0), (r + .003, 0), (r + .003, .015), (r, .02)]; [p.extend([(r, y), (r + .004, y + .006), (r, y + .012)]) for y in (.045, .065, .085)]; p += [(r, .34)]; [p.extend([(r, y), (r + .004, y + .006), (r, y + .012)]) for y in (.35, .37, .39)]; p += [(r, .42), (r * .96, .445), (r * .8, .468), (r * .5, .485), (.028, .49), (0, .49)]
+    m.lathe('RedEnamel', p, 32, ang=45); m.lathe('Brass', [(.03, .485), (.036, .49), (.036, .505), (.026, .51), (.026, .52), (.018, .525), (.018, .55), (.024, .555), (.024, .575), (0, .58)], 18); m.box('Brass', 0, .565, 0, .03, .035, .075, .008)
+    P = [[(.0785 * sn(a) * 1.01, y, .0785 * cs(a) * 1.01) for a in lin(-.42, .42, 9)] for y in (.235, .295)]; m.grid('Brass', P); m.cyl('Brass', .035, .545, 0, .008, .04, 10, 'x'); m.lathe('Brass', [(0, 0), (.017, 0), (.017, .012), (0, .012)], 14, .055, .545, 0, rot('z', -90)); m.torus('Brass', .07, .47, .01, .016, .003, 14, 5)
+    m.tube('Brass', [(0, .575, -.02), (.0, .585, .02), (0, .578, .07), (0, .572, .1)], [.008, .008, .007, .006]); m.tube('Black', [(-.02, .54, 0), (-.06, .545, .01), (-.1, .52, .015), (-.115, .45, .015), (-.11, .3, .012), (-.1, .19, .01), (-.092, .13, .008)], .0085, 10); m.lathe('Brass', [(0, 0), (.009, 0), (.012, .03), (.01, .06), (0, .06)], 12, -.092, .075, .008); m.box('RedEnamel', -.085, .12, .008, .02, .022, .03, .004)
+    with m.part('lever', (0, .585, -.02)): m.tube('Brass', [(0, .588, -.03), (0, .6, .01), (0, .622, .06), (0, .64, .115)], [.009, .009, .008, .006]); m.cyl('Brass', 0, .588, -.02, .008, .035, 10, 'x')
+
+if __name__ == '__main__':
+    pick = sys.argv[1:] or list(S); idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8')) if os.path.exists(idx) else dict(units='metres', front='+z', categories={}); ZH = dict(furniture='家具', fittings='門窗設備', lighting='燈', nature='植物', props='手持物')
+    for n in pick:
+        cat, zh, note, f, kw = S[n]; cat = PLACE.get(n, cat); t = time.time(); m = Model(n); f(m); os.makedirs(os.path.join(ROOT, cat), exist_ok=True); tri, size = m.save(os.path.join(ROOT, cat, n + '.glb'), '../' * (cat.count('/') + 1) + 'tex/', **kw)
+        it = dict(zh=zh, file=f'{cat}/{n}.glb', tris=tri, size=size, parts=[p for p in m.parts if p != 'body']); it.update(note=note) if note else 0; I['categories'].setdefault(cat, dict(zh=PLACE_ZH.get(cat) or ZH[cat], items={}))['items'][n] = it; print(f'{n:20s}{tri:7d} tris {size} {time.time() - t:.0f}s', flush=True)
+    json.dump(I, open(idx, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
