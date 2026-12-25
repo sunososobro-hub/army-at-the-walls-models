@@ -1163,11 +1163,11 @@
     "roll_cage": {
      "zh": "不鏽鋼籠車",
      "file": "furniture/service/roll_cage.glb",
-     "tris": 3344,
+     "tris": 3622,
      "size": [
-      1.2,
-      1.79,
-      0.8
+      1.21,
+      1.8,
+      0.83
      ],
      "parts": [
       "gate",
@@ -1178,11 +1178,11 @@
     "cargo_crates": {
      "zh": "貨箱堆",
      "file": "furniture/service/cargo_crates.glb",
-     "tris": 2288,
+     "tris": 3390,
      "size": [
-      1.48,
+      1.49,
       1.96,
-      1.24
+      1.25
      ],
      "parts": [],
      "note": "高 2 m"
@@ -1202,11 +1202,11 @@
     "luggage_pile": {
      "zh": "行李堆",
      "file": "furniture/service/luggage_pile.glb",
-     "tris": 1464,
+     "tris": 2194,
      "size": [
-      1.45,
-      1.25,
-      0.54
+      1.46,
+      1.27,
+      0.55
      ],
      "parts": [
       "pile_L",
@@ -1232,7 +1232,7 @@
     "air_duct": {
      "zh": "通風管",
      "file": "furniture/service/air_duct.glb",
-     "tris": 1416,
+     "tris": 1705,
      "size": [
       1.42,
       3.3,
