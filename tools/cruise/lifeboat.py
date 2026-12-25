@@ -46,9 +46,9 @@ def window(m, t, a, w, h, rows=((1.12, 1), (1.0, 1.024), (.84, 1.006)), inside=N
     """rounded pane in a raised frame; centre t, a; half sizes w (stations) and h (angle)"""
     ring = lambda q, k: [roof(t + w * x * q, a + h * y * (q if q <= 1 else 1.18), k) for x, y in ((-1, -.55), (-.72, -1), (.72, -1), (1, -.55), (1, .55), (.72, 1), (-.72, 1), (-1, .55))]
     o = A((-1 if a < pi / 2 else 1, .4, 0)); loft(m, 'White|.96,.96,.96', [ring(*r) for r in rows], (0, 0), out=o, ang=30); pane(m, ring(*rows[-1]), o)
-    if inside: pane(m, ring(1, inside), -o)
-def pane(m, P, out):
-    P = A(P); n = len(P); T = A([(P[0], P[i], P[i + 1]) for i in range(1, n - 1)]); T = T if (np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]) @ out).sum() > 0 else T[:, ::-1]; m.tris('Black', T, np.zeros((len(T), 3, 2)), 60)
+    if inside: pane(m, ring(1, inside), -o, 'White|.16,.19,.22')                          # dull from inside: glossy black mirrored the deck lamps
+def pane(m, P, out, mat='Black'):
+    P = A(P); n = len(P); T = A([(P[0], P[i], P[i + 1]) for i in range(1, n - 1)]); T = T if (np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]) @ out).sum() > 0 else T[:, ::-1]; m.tris(mat, T, np.zeros((len(T), 3, 2)), 60)
 
 def lifeboat(m):
     T = np.sign(lin(-1, 1, 13)) * np.abs(lin(-1, 1, 13)) ** .82
