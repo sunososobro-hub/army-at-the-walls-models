@@ -5,7 +5,7 @@ import json, os, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *; import planters
 from planters import ROOT, JOINT, sn, cs, pi, lin, unit, key, ivory
 ZC = .12                                                         # the box stands 12 cm in front of the origin
-SLAB = V(.745, .575, .264); MID = V(0, 1.19, ZC); RND = .12         # half sizes, middle and rounding of the clipped foliage
+SLAB = V(.745, .575, .28); MID = V(0, 1.19, ZC); RND = .12         # half sizes, middle and rounding of the clipped foliage
 
 def out_of_slab(P):
     """direction away from a rounded slab, for lighting the leaves as one clipped mass"""
@@ -70,7 +70,7 @@ def half(m, r, s):
             else: p = V(s * (-.03 if inner else W), MID[1] + Hh * (2 * v - 1), ZC + D * (2 * u - 1) * (.76 if inner else 1))
             d0 = nrm if inner else out_of_slab(p + nrm * .02); q = p - MID; c = np.clip(q, -(SLAB - RND), SLAB - RND)
             if not inner: p = MID + c + d0 * RND if np.linalg.norm(q - c) > 1e-6 else p     # follow the rounded edge
-            p = p - d0 * r.uniform(.0, .055); t = unit(np.cross(d0, r.normal(size=3)) + V(0, .45, 0)); d = unit(t + d0 * (r.uniform(.05, .3) if inner else r.uniform(.2, .7))); L = .152 * r.uniform(.8, 1.25)
+            p = p - d0 * r.uniform(.0, .055); t = unit(np.cross(d0, r.normal(size=3)) + V(0, .45, 0)); d = unit(t + d0 * (r.uniform(.05, .3) if inner else r.uniform(.2, .7))); L = .158 * r.uniform(.8, 1.25)
             low = np.clip((p[1] - .62) / .5, 0, 1); ivory(m, r, p - d * L * .35, d, d0, L, .084 * r.uniform(.85, 1.2), r.random(2), r.uniform(.6, 1.) * (.78 + .22 * low) * (.8 if inner else 1))
 
 def potted_palm_mid(m):
