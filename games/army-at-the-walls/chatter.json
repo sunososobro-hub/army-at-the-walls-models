@@ -1,0 +1,24 @@
+{
+  "set": {"r": 45, "vol": 0.9, "max": 1, "calm": 0.017, "war": 0.017, "arrows": 0, "climb": 0, "manCd": 60, "fileCd": 60, "steadyK": 0.3, "foeK": 0.5, "leadK": 0.15, "duck": 0.35, "duckS": 1.8, "pitchLo": 0.93, "pitchHi": 1.08},
+  "lead": {
+    "man_captain": ["base/voice/man_captain/hold_on.mp3"]
+  },
+  "scared": {
+    "man_young": ["base/voice/man_young/help.mp3", "base/voice/man_young/dont_want_to_die.mp3"],
+    "man_old": ["base/voice/man_old/hide.mp3"],
+    "man_threatened": ["base/voice/man_threatened/let_me_go.mp3"]
+  },
+  "fight": {
+    "man_young": ["base/voice/man_young/stay_back.mp3", "base/voice/man_young/help.mp3"],
+    "man_old": ["base/voice/man_charge/effort_a.mp3", "base/voice/man_charge/effort_b.mp3"],
+    "man_threatened": ["base/voice/man_threatened/stay_back.mp3"]
+  },
+  "run": {
+    "man_young": ["base/voice/man_young/run.mp3"],
+    "man_old": ["base/voice/man_old/go.mp3"],
+    "man_captain": ["base/voice/man_captain/fall_back.mp3"]
+  },
+  "foe": {
+    "man_charge": ["base/voice/man_charge/charge.mp3", "base/voice/man_charge/go.mp3", "base/voice/man_charge/effort_a.mp3", "base/voice/man_charge/effort_b.mp3"]
+  }
+}
