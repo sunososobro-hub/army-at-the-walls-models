@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-"""Air duct and roll cage (+ light copy) of the crew deck (#184).
-=======
-"""Air duct, cargo crates and luggage pile of the crew deck, and the bare roll cage (#184).
->>>>>>> origin/main
+"""Air duct and the bare roll cage of the crew deck (#184).
 python3 tools/cruise/service.py [name ...]
 Same origin, outer size, node names, pivots and material names as the first set in hides.py / ship.py.
 A material may be written `Name|r,g,b`: the same material, painted with vertex colour (planks of different age, stencils, stickers), so it costs no extra draw call."""
