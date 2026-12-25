@@ -299,15 +299,7 @@ def garment(m, x, y, z, mat, kind, seed, L):
         if not kind: m.torus('Gold', x + .015, y - .06 - sl, z + s * .22, .038, .006, 12, 5, 'y')
     if kind: g = G[-1]; m.grid('Linen', [np.stack([x + (p[:, 0] - x) * 1.1, p[:, 1] + d, z + (p[:, 2] - z) * 1.05], 1) for p, d in ((g, -.035), (g, .03))], True, ang=75)
     m.tube('Steel', [(x, y - .035, z - .17), (x, y + .03, z), (x, y - .035, z + .17)], .005, 6); m.tube('Steel', [(x, y + .03, z)] + [(x, y + .07 + .022 * sn(t), z + .022 * cs(t)) for t in lin(-1.2, 3.2, 9)], .003, 5)
-@shape('furniture', '戲服架', '衣服是獨立零件 costumes')
-def costume_rack(m):
-    W, H = 1.45, 1.85
-    for s in (-1, 1):
-        x = s * W / 2; m.cyl('Iron', x, H / 2 + .08, 0, .017, H - .16, 12); m.tube('Iron', [(x, .32, 0), (x, .13, .24)], .012); m.tube('Iron', [(x, .32, 0), (x, .13, -.24)], .012); m.cyl('Iron', x, .12, 0, .017, .56, 12, 'z'); m.cyl('Brass', x, 1.2, 0, .024, .05, 12); m.ball('Iron', x, H + .01, 0, .026, 12)
-        for z in (-1, 1): m.cyl('Iron', x, .095, z * .26, .012, .05, 8); m.cyl('Black', x, .045, z * .26, .045, .026, 16, 'x', .008); [m.box('Iron', x + q * .018, .06, z * .26, .004, .06, .03, .001) for q in (-1, 1)]
-    m.cyl('Iron', 0, H - .02, 0, .017, W, 12, 'x'); m.cyl('Iron', 0, .16, 0, .014, W, 12, 'x')
-    with m.part('costumes', (0, H - .02, 0)): [garment(m, -.6 + i * .11, H - .105, 0, f'Costume{(i * 3) % 7}', i % 5 in (0, 1, 3), i, (1.22, 1.3, .92, 1.16, .84)[i % 5]) for i in range(12)]
-    for s, mt in ((-1, 'Costume5'), (1, 'Dark')): m.lathe(mt, [(0, .002), (.15, .0), (.155, .005), (.09, .012), (.085, .09), (.06, .115), (0, .11)], 24, s * (W / 2 + .05), H - .06, .03, rot('z', -s * 58), ang=60)
+# costume_rack is made by leisure.py
 @shape('furniture', '衣櫃裡的衣服', '掛進 wardrobe 裡（同原點、同方向），中間空出一個人的位置')
 def wardrobe_clothes(m):
     for i, (x, l) in enumerate(((-.58, 1.16), (-.50, .95), (-.42, 1.24), (-.33, 1.02), (.36, 1.2), (.45, .9), (.54, 1.1))): garment(m, x, 1.86, 0, f'Costume{(i * 3 + 1) % 7}', i % 3 == 0, i + 20, l)
