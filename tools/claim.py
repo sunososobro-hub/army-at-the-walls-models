@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Take a 精修 ticket so that nobody else can. Run inside a clone of meshmoor. Needs `gh`.
-  python3 tools/claim.py        take the oldest free ticket
+  python3 tools/claim.py        take the oldest free ticket (titles with 優先 go first)
   python3 tools/claim.py 106    take this one
 Prints `GOT <n>` (exit 0), `TAKEN <n> <why>` or `NONE` (exit 1: do not touch that ticket).
 The lock is the branch claim/<n>-<k>: GitHub accepts one push that creates it, every other push is refused. A ticket is free again when its worker
@@ -25,8 +25,8 @@ def stamp(s):
     return datetime.fromisoformat(s.replace('Z', '+00:00')).timestamp()
 
 def tickets():
-    q = '.[]|select(.pull_request|not)|select(.title|startswith("精修"))|{n:.number,b:(.body//""),l:[.labels[].name]}'
-    return sorted((t for t in rows('issues?state=open&per_page=100', q) if 'needs-owner' not in t['l']), key=lambda t: t['n'])
+    q = '.[]|select(.pull_request|not)|select(.title|startswith("精修"))|{n:.number,h:.title,b:(.body//""),l:[.labels[].name]}'
+    return sorted((t for t in rows('issues?state=open&per_page=100', q) if 'needs-owner' not in t['l']), key=lambda t: ('優先' not in t['h'], t['n']))
 
 def parts(t):
     m = re.search(r'^parts:(.*)$', t['b'], re.M)
