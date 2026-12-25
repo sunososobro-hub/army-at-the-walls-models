@@ -65,21 +65,8 @@ def service_stair(m):
 def column(m): m.box('GreenMarble', 0, .12, 0, .56, .24, .56, .02); m.lathe('Marble', [(.25, .24), (.25, .3), (.2, .36), (.19, 1.8), (.175, 3.0)], 20); m.lathe('Brass', [(.175, 3.0), (.2, 3.03), (.19, 3.08), (.27, 3.25), (.27, 3.3)], 20); m.box('Brass', 0, 3.35, 0, .58, .1, .58, .015)
 
 # ---------- fittings, machines, lamps
-@shape('fittings', '水密門', '門片是獨立零件 leaf，軸心在左邊', floor=False)
-def watertight_door(m):
-    r = lambda w, h, k=.28: [(x * (w / 2 - k) + k * cs(a + b), h / 2 + .12 + y * (h / 2 - k) + k * sn(a + b)) for x, y, b in ((1, 1, 0), (-1, 1, pi / 2), (-1, -1, pi), (1, -1, 3 * pi / 2)) for a in lin(0, pi / 2, 6)]
-    m.tube('Navy', [(x, y, .0) for x, y in r(1.2, 2.2)], .06, 6, True)
-    for sx in (-1, 1): m.box('CrewWhite', sx * .71, 1.7, 0, .18, 3.4, .14, .01)
-    m.box('CrewWhite', 0, 2.88, 0, 1.6, 1.04, .14, .01); m.box('Plate', 0, .06, 0, 1.25, .12, .16, .01)
-    with m.part('leaf', (-.56, 0, 0)):
-        L = r(1.12, 2.1, .24); c = len(L); fr = [(x, y, .05) for x, y in L]; bk = [(x, y, -.05) for x, y in L]; m.grid('WTDoor', [bk, fr], True, ang=50); q = (0, 1.17)
-        for P, z in ((fr, .05), (bk[::-1], -.05)): m.tris('WTDoor', [[(0, 1.17, z), P[i], P[(i + 1) % c]] for i in range(c)], [[(0, 0)] * 3] * c)
-        for z, s in ((.09, 1), (-.09, -1)):
-            m.torus('Steel', .0, 1.15, z + s * .03, .19, .016, 20, 6); m.cyl('Steel', 0, 1.15, z, .035, .1, 10, 'z'); [m.tube('Steel', [(-.19 * cs(a), 1.15 - .19 * sn(a), z + s * .03), (.19 * cs(a), 1.15 + .19 * sn(a), z + s * .03)], .01, 5) for a in (.3, 1.35, 2.4)]
-            for y in (.45, 1.85):
-                for x in (-.38, .38): m.box('Steel', x, y, z - s * .02, .2, .035, .03, .006)
-@shape('fittings', '消防箱', '掛牆，背面在 z=0', floor=False)
-def fire_box(m): m.box('RedEnamel', 0, 1.35, .11, .5, .66, .2, .012); m.panel('RedEnamel', 0, 1.35, .215, .42, .58, .012, .02); m.box('Steel', .16, 1.35, .225, .03, .1, .02, .004); m.torus('Canvas', 0, .72, .1, .17, .035, 20, 7); m.torus('Canvas', 0, .72, .16, .13, .035, 20, 7); m.lathe('Alarm', [(0, 0), (.06, 0), (.06, .09), (0, .13)], 12, 0, 1.7, .1); m.tube('RedEnamel', [(.3, 0, .06), (.3, 3.4, .06)], .03, 8); m.torus('RedEnamel', .3, 1.1, .13, .07, .01, 12, 5)
+# watertight_door is made by alarms.py
+# fire_box is made by alarms.py
 # elevator_door is made by doors.py
 @shape('lighting', '日光燈管', '頂在 y=0', floor=False)
 def tube_lamp(m): m.box('Steel', 0, -.12, 0, 1.3, .07, .2, .01); m.box('Tube', 0, -.175, 0, 1.24, .05, .13, .015); [m.cyl('Iron', x, -.05, 0, .01, .1, 6) for x in (-.5, .5)]
@@ -100,24 +87,8 @@ def engine_block(m):
 @shape('machines', '洗衣機', '工業用')
 def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Iron', 0, .04, 0, 1.24, .08, .9); m.torus('Steel', 0, .95, .49, .42, .05, 28, 8); m.lathe('Dark', [(0, 0), (.4, 0), (.38, .04), (0, .1)], 24, 0, .95, .48, rot('x', 90)); m.lathe('Glass', [(0, .12), (.2, .1), (.37, .04)], 24, 0, .95, .48, rot('x', 90)); m.box('Dark', 0, 1.75, .48, 1.1, .2, .02, .004); [m.cyl('Lamp' if i < 2 else 'Alarm', -.4 + i * .16, 1.75, .5, .025, .02, 8, 'z') for i in range(3)]; m.box('Steel', .47, .95, .54, .05, .2, .05, .01)
 # ---------- furniture
-@shape('furniture', '不鏽鋼籠車', '裡面堆紙箱和床單，躲得下人；網門是獨立零件 gate（軸心在 -x），床單是 sheets')
-def roll_cage(m):
-    m.box('Steel', 0, .2, 0, 1.2, .04, .8, .006)
-    for x in (-.58, .58):
-        for z in (-.38, .38): m.cyl('Steel', x, 1.0, z, .016, 1.6, 7); m.cyl('Black', x * .9, .08, z * .85, .07, .05, 10, 'x')
-        for y in lin(.35, 1.75, 6): m.cyl('Steel', x, y, 0, .007, .76, 5, 'z')
-        for z in lin(-.3, .3, 6): m.cyl('Steel', x, 1.05, z, .005, 1.4, 4)
-    for z, n in ((-.38, 'body'), (.38, 'gate')):
-        with m.part(n, (0 if z < 0 else -.58, 0, 0 if z < 0 else .38)): [m.cyl('Steel', 0, y, z, .007, 1.16, 5, 'x') for y in lin(.35, 1.75, 6)]; [m.cyl('Steel', x, 1.05, z, .005, 1.4, 4) for x in lin(-.5, .5, 9)]
-    for x, y, z, w, h, d in ((-.28, .4, -.05, .5, .36, .55), (.3, .37, 0, .5, .3, .6), (-.25, .75, -.05, .55, .3, .5)): m.box('Trunk', x, y, z, w, h, d, .01); m.box('Canvas', x, y + h / 2, z, w, .006, .06, .001)
-    with m.part('sheets', (0, 0, 0)): sheet(m, 'Linen', .95, .65, .98, .2, 3, 0, 0, 4, 14, 12)
-@shape('furniture', '貨箱堆', '高 2 m')
-def cargo_crates(m):
-    for x, y, z, w, h, d, a in ((-.02, .45, 0, 1.4, .9, 1.2, 0), (-.25, 1.25, 0, .8, .7, .9, 8), (.42, 1.15, .1, .5, .5, .6, -12), (-.2, 1.78, 0, .55, .36, .6, 20)):
-        with m.at(x, y, z, rot('y', a)):
-            m.box('Wood', 0, 0, 0, w - .05, h - .05, d - .05, .004)
-            for sz in (-1, 1): [m.box('Wood', 0, q * (h / 2 - .05), sz * d / 2, w, .1, .03, .004) for q in (-1, 1)]; [m.box('Wood', q * (w / 2 - .05), 0, sz * d / 2, .1, h, .035, .004) for q in (-1, 1)]
-            for sx in (-1, 1): [m.box('Wood', sx * w / 2, q * (h / 2 - .05), 0, .03, .1, d, .004) for q in (-1, 1)]
+# roll_cage is made by service.py
+# cargo_crates is made by service.py
 # sun_lounger is made by parlour.py
 @shape('furniture', '吧台', '寬 1.6 m，可以左右接；客人在 +z')
 def bar_counter(m):
@@ -134,15 +105,8 @@ def bookcase(m):
     for j in range(6):
         y = .18 + j * .385; m.box('Mahogany', 0, y, 0, 1.5, .03, .44, .004); x = -.73
         while x < .68: w = .05 + r.random() * .07; h = .22 + r.random() * .1; m.box(['Trunk', 'Costume0', 'Costume6', 'Costume2', 'Gold', 'Costume4'][r.integers(6)], x + w / 2, y + .015 + h / 2, .05, w - .006, h, .26, .006); x += w + (.12 if r.random() < .06 else 0)
-@shape('furniture', '毛巾車', '堆滿毛巾，後面躲得下人')
-def towel_cart(m):
-    m.box('Teak', 0, .5, 0, 1.3, .8, .7, .02); m.box('Teak', 0, .92, 0, 1.4, .05, .8, .012); [m.cyl('Black', x, .08, z, .08, .05, 12, 'x') for x in (-.5, .5) for z in (-.25, .25)]
-    for x in (-.45, 0, .45): [m.box('Linen', x + (j % 2) * .02, 1.0 + j * .075, 0, .38, .07, .5, .03) for j in range(4)]
-    m.tube('Brass', [(-.68, .8, .3), (-.82, .95, .3), (-.82, .95, -.3), (-.68, .8, -.3)], .018, 7)
-@shape('props', '散落的行李', '兩個皮箱，一個翻倒')
-def dropped_luggage(m):
-    for x, z, a, t, w, h, d in ((-.25, 0, 20, 0, .62, .42, .2), (.38, .12, -35, 90, .55, .38, .19)):
-        with m.at(x, (h if t == 0 else d) / 2, z, rot('y', a) @ rot('x', t)): m.box('Trunk', 0, 0, 0, w, h, d, .025); [m.box('Dark', q * w * .3, 0, 0, .035, h + .008, d + .008, .004) for q in (-1, 1)]; m.tube('Dark', [(-.08, h / 2, 0), (-.06, h / 2 + .04, 0), (.06, h / 2 + .04, 0), (.08, h / 2, 0)], .012, 6); [m.box('Brass', q * w * .3, h / 2 - .06, d / 2 + .004, .03, .04, .012, .003) for q in (-1, 1)]
+# towel_cart is made by carts.py
+# dropped_luggage is made by luggage.py
 # planter_tree and round_planter are made by planters.py
 # ---------- top deck
 @shape('interiors', '泳池', '11.2 x 11.2 m，池邊高 0.5 m，水會發光', reach=1.)

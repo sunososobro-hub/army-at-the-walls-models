@@ -256,10 +256,10 @@
     "emergency_phone": {
      "zh": "求救電話",
      "file": "fittings/emergency_phone.glb",
-     "tris": 3612,
+     "tris": 5401,
      "size": [
       0.57,
-      0.63,
+      0.62,
       0.17
      ],
      "parts": [
@@ -306,7 +306,7 @@
     "watertight_door": {
      "zh": "水密門",
      "file": "fittings/watertight_door.glb",
-     "tris": 1672,
+     "tris": 2498,
      "size": [
       1.6,
       3.4,
@@ -320,11 +320,11 @@
     "fire_box": {
      "zh": "消防箱",
      "file": "fittings/fire_box.glb",
-     "tris": 1024,
+     "tris": 1464,
      "size": [
       0.63,
       3.4,
-      0.22
+      0.23
      ],
      "parts": [],
      "note": "掛牆，背面在 z=0"
@@ -431,14 +431,14 @@
     "dropped_luggage": {
      "zh": "散落的行李",
      "file": "props/dropped_luggage.glb",
-     "tris": 536,
+     "tris": 798,
      "size": [
-      1.27,
+      1.3,
       0.48,
-      0.61
+      0.63
      ],
      "parts": [],
-     "note": "兩個皮箱，一個翻倒"
+     "note": "兩個皮箱：一個立著，一個摔開、衣服掉出來"
     },
     "crate_tool": {
      "zh": "工具箱",
@@ -1163,11 +1163,11 @@
     "roll_cage": {
      "zh": "不鏽鋼籠車",
      "file": "furniture/service/roll_cage.glb",
-     "tris": 3344,
+     "tris": 3622,
      "size": [
-      1.2,
-      1.79,
-      0.8
+      1.21,
+      1.8,
+      0.83
      ],
      "parts": [
       "gate",
@@ -1178,11 +1178,11 @@
     "cargo_crates": {
      "zh": "貨箱堆",
      "file": "furniture/service/cargo_crates.glb",
-     "tris": 2288,
+     "tris": 3390,
      "size": [
-      1.48,
+      1.49,
       1.96,
-      1.24
+      1.25
      ],
      "parts": [],
      "note": "高 2 m"
@@ -1190,7 +1190,7 @@
     "towel_cart": {
      "zh": "毛巾車",
      "file": "furniture/service/towel_cart.glb",
-     "tris": 1056,
+     "tris": 1976,
      "size": [
       1.54,
       1.26,
@@ -1202,11 +1202,11 @@
     "luggage_pile": {
      "zh": "行李堆",
      "file": "furniture/service/luggage_pile.glb",
-     "tris": 1464,
+     "tris": 2194,
      "size": [
-      1.45,
-      1.25,
-      0.54
+      1.46,
+      1.27,
+      0.55
      ],
      "parts": [
       "pile_L",
@@ -1217,11 +1217,11 @@
     "trash_cart": {
      "zh": "大垃圾車",
      "file": "furniture/service/trash_cart.glb",
-     "tris": 2032,
+     "tris": 2916,
      "size": [
-      1.26,
+      1.25,
       1.11,
-      1.0
+      1.02
      ],
      "parts": [
       "lid",
@@ -1232,7 +1232,7 @@
     "air_duct": {
      "zh": "通風管",
      "file": "furniture/service/air_duct.glb",
-     "tris": 1416,
+     "tris": 1705,
      "size": [
       1.42,
       3.3,

@@ -374,12 +374,8 @@
     "column": {
      "zh": "紅柱",
      "file": "temple/column.glb",
-     "tris": 1420,
-     "size": [
-      0.8,
-      5,
-      0.8
-     ],
+     "tris": 1422,
+     "size": [0.82, 5, 0.82],
      "mid": "temple/column_mid.glb",
      "far": "temple/column_far.glb"
     },
@@ -396,22 +392,14 @@
     "gold_ingot": {
      "zh": "元寶",
      "file": "temple/gold_ingot.glb",
-     "tris": 156,
-     "size": [
-      0.47,
-      0.16,
-      0.16
-     ]
+     "tris": 222,
+     "size": [0.47, 0.16, 0.16]
     },
     "incense_burner_bronze": {
      "zh": "三足香爐",
      "file": "temple/incense_burner_bronze.glb",
-     "tris": 596,
-     "size": [
-      0.73,
-      1.21,
-      0.64
-     ]
+     "tris": 888,
+     "size": [0.73, 1.21, 0.66]
     },
     "jinlu_furnace": {
      "zh": "金爐",
@@ -426,22 +414,14 @@
     "lighthouse": {
      "zh": "燈塔",
      "file": "temple/lighthouse.glb",
-     "tris": 1076,
-     "size": [
-      3.4,
-      10.86,
-      3.4
-     ]
+     "tris": 1596,
+     "size": [3.4, 10.86, 3.4]
     },
     "lotus_lamp": {
      "zh": "蓮花燈",
      "file": "temple/lotus_lamp.glb",
-     "tris": 626,
-     "size": [
-      0.48,
-      0.43,
-      0.48
-     ]
+     "tris": 800,
+     "size": [0.47, 0.43, 0.49]
     },
     "offering_table_red": {
      "zh": "供桌",
@@ -700,7 +680,7 @@
     "xmas_tree_big": {
      "zh": "大聖誕樹",
      "file": "festival/xmas_tree_big.glb",
-     "tris": 1796,
+     "tris": 1642,
      "size": [
       11.19,
       16.09,
@@ -712,7 +692,7 @@
     "xmas_tree_small": {
      "zh": "小聖誕樹",
      "file": "festival/xmas_tree_small.glb",
-     "tris": 1248,
+     "tris": 1455,
      "size": [
       3.0,
       5.49,
@@ -866,7 +846,7 @@
     "boat_festive": {
      "zh": "聖誕船",
      "file": "vehicles/boat_festive.glb",
-     "tris": 352,
+     "tris": 524,
      "size": [
       1.96,
       2.87,
@@ -876,7 +856,7 @@
     "cablecar_cabin": {
      "zh": "纜車車廂",
      "file": "vehicles/cablecar_cabin.glb",
-     "tris": 216,
+     "tris": 324,
      "size": [
       2.14,
       3.5,
@@ -896,7 +876,7 @@
     "hang_glider": {
      "zh": "滑翔翼",
      "file": "vehicles/hang_glider.glb",
-     "tris": 82,
+     "tris": 236,
      "size": [
       10.4,
       2.06,
@@ -906,7 +886,7 @@
     "helicopter_on_pad": {
      "zh": "直升機與停機坪",
      "file": "vehicles/helicopter_on_pad.glb",
-     "tris": 540,
+     "tris": 792,
      "size": [
       11.0,
       3.15,
@@ -916,7 +896,7 @@
     "paraglider_canopy": {
      "zh": "降落傘",
      "file": "vehicles/paraglider_canopy.glb",
-     "tris": 32,
+     "tris": 224,
      "size": [
       6.83,
       3.7,
