@@ -928,7 +928,7 @@
     "bicycle": {
      "zh": "腳踏車",
      "file": "vehicles/bicycle.glb",
-     "tris": 766,
+     "tris": 1097,
      "size": [
       0.52,
       0.97,
@@ -948,7 +948,7 @@
     "cablecar_cabin": {
      "zh": "纜車車廂",
      "file": "vehicles/cablecar_cabin.glb",
-     "tris": 324,
+     "tris": 482,
      "size": [
       2.14,
       3.5,
@@ -988,7 +988,7 @@
     "paraglider_canopy": {
      "zh": "降落傘",
      "file": "vehicles/paraglider_canopy.glb",
-     "tris": 224,
+     "tris": 316,
      "size": [
       6.83,
       3.7,
