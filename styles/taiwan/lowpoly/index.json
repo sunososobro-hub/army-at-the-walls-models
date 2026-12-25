@@ -154,11 +154,11 @@
     "tetrapod": {
      "zh": "消波塊",
      "file": "nature/tetrapod.glb",
-     "tris": 32,
+     "tris": 192,
      "size": [
-      1.44,
-      1.44,
-      1.44
+      1.42,
+      1.4,
+      1.42
      ]
     },
     "tree_round": {
@@ -856,11 +856,11 @@
     "bicycle": {
      "zh": "腳踏車",
      "file": "vehicles/bicycle.glb",
-     "tris": 232,
+     "tris": 766,
      "size": [
-      0.5,
+      0.52,
       0.97,
-      1.66
+      1.68
      ]
     },
     "boat_festive": {
@@ -886,11 +886,11 @@
     "ferry_small": {
      "zh": "小渡船",
      "file": "vehicles/ferry_small.glb",
-     "tris": 144,
+     "tris": 758,
      "size": [
       1.9,
       2.5,
-      4.85
+      5.04
      ]
     },
     "hang_glider": {
@@ -926,11 +926,11 @@
     "scooter": {
      "zh": "機車",
      "file": "vehicles/scooter.glb",
-     "tris": 280,
+     "tris": 786,
      "size": [
-      0.62,
-      1.02,
-      1.72
+      0.63,
+      1.05,
+      1.73
      ]
     },
     "surfboard": {
