@@ -253,7 +253,7 @@
     "cabin_snowy": {
      "zh": "雪地木屋",
      "file": "buildings/cabin_snowy.glb",
-     "tris": 426,
+     "tris": 635,
      "size": [
       7.45,
       5.99,
@@ -275,21 +275,21 @@
     "house_tin": {
      "zh": "鐵皮屋",
      "file": "buildings/house_tin.glb",
-     "tris": 436,
+     "tris": 652,
      "size": [
       5.5,
       4.55,
-      4.62
+      4.79
      ]
     },
     "hut": {
      "zh": "小屋",
      "file": "buildings/hut.glb",
-     "tris": 106,
+     "tris": 397,
      "size": [
       4.2,
-      5.34,
-      3.85
+      5.42,
+      4.04
      ]
     },
     "market_stall": {
