@@ -896,7 +896,7 @@
     "bar_counter": {
      "zh": "吧台",
      "file": "furniture/dining/bar_counter.glb",
-     "tris": 1793,
+     "tris": 2640,
      "size": [
       1.6,
       1.43,
@@ -908,7 +908,7 @@
     "bar_shelf": {
      "zh": "酒櫃",
      "file": "furniture/dining/bar_shelf.glb",
-     "tris": 3968,
+     "tris": 5899,
      "size": [
       1.64,
       2.55,
