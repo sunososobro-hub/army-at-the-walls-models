@@ -1,4 +1,4 @@
-"""Air duct, cargo crates and luggage pile of the crew deck, and the bare roll cage (#184).
+"""Air duct and the bare roll cage of the crew deck (#184).
 python3 tools/cruise/service.py [name ...]
 Same origin, outer size, node names, pivots and material names as the first set in hides.py / ship.py.
 A material may be written `Name|r,g,b`: the same material, painted with vertex colour (planks of different age, stencils, stickers), so it costs no extra draw call."""
@@ -115,7 +115,7 @@ def air_duct(m, lite=0):
             with m.at(s * .35, .155, z + .018): m.lathe('Steel|.62,.64,.66', [(.017, 0), (.015, .006), (0, .006)], 8, 0, 0, 0, rot('x', 90)); bar(m, 'Steel|.12,.12,.12', (-.010, -.004), (.010, .004), .004, .0068)
             rod(m, 'Steel|.62,.64,.66', [(s * .42 - .05, .926, z + .014), (s * .42 + .05, .926, z + .014)], .010, 6, (1, 1), up=(0, 1, 0))
 
-# ---------- cargo crates: every board is its own piece
+# ---------- sawn boards cut out of the teak picture (used by carts.py)
 PL = [(i / 8 + .008, (i + 1) / 8 - .008) for i in (0, 1, 2, 3, 5, 6)]                              # clean planks of the teak picture (u from, u to), butt joints left out below
 SEAM = [.03, .87, .885, .89, .13, .19]
 def board(m, x, y, z, w, h, t, a=0, ends=True, tone=None, ch=.004):
@@ -130,114 +130,7 @@ def board(m, x, y, z, w, h, t, a=0, ends=True, tone=None, ch=.004):
         if e and not ends: continue
         n = (i + 1) % 4; Q += [[E[i], E[n], F[n], F[i]], [K[i], K[n], E[n], E[i]]]; U += [[uv(p, 0) for p in Q[-2]], [uv(E[i], 0), uv(E[n], 0), uv(E[n], .02), uv(E[i], .02)]]
     with m.at(x, y, z, rot('z', a) if a else None): m.quads(mat, Q, U, 25)
-INK = 'Plank|.13,.10,.09'
-def mark_up(m, x, y, z, s):
-    """this side up: two arrows on a line"""
-    for q in (-1, 1): flat(m, INK, [(x + (q * .5 - .11) * s, y + .12 * s), (x + (q * .5 + .11) * s, y + .12 * s), (x + (q * .5 + .11) * s, y + .7 * s), (x + (q * .5 - .11) * s, y + .7 * s)], z); flat(m, INK, [(x + (q * .5 - .32) * s, y + .7 * s), (x + (q * .5 + .32) * s, y + .7 * s), (x + q * .5 * s, y + 1.15 * s)], z)
-    flat(m, INK, [(x - .9 * s, y - .06 * s), (x + .9 * s, y - .06 * s), (x + .9 * s, y + .04 * s), (x - .9 * s, y + .04 * s)], z)
-def mark_glass(m, x, y, z, s):
-    """fragile: a wine glass"""
-    flat(m, INK, [(x - .36 * s, y + 1.15 * s), (x - .30 * s, y + .75 * s), (x - .08 * s, y + .52 * s), (x + .08 * s, y + .52 * s), (x + .30 * s, y + .75 * s), (x + .36 * s, y + 1.15 * s)], z); flat(m, INK, [(x - .045 * s, y + .06 * s), (x + .045 * s, y + .06 * s), (x + .045 * s, y + .55 * s), (x - .045 * s, y + .55 * s)], z); flat(m, INK, [(x - .3 * s, y - .04 * s), (x + .3 * s, y - .04 * s), (x + .3 * s, y + .06 * s), (x - .3 * s, y + .06 * s)], z)
-SEG = {'0': 'abcdef', '1': 'bc', '2': 'abged', '4': 'fgbc', '7': 'abc', '8': 'abcdefg', '3': 'abgcd', '5': 'afgcd', '6': 'afgedc', '9': 'abfgcd', 'H': 'fegbc', 'L': 'fed', 'C': 'afed', 'A': 'efabcg', 'P': 'efabg'}
-def digits(m, txt, x, y, z, h):
-    """stencil letters: the strokes do not touch"""
-    w = h * .5; t = h * .17; g = t * .2; P = {'a': ((g, h), (w - g, h)), 'b': ((w, h - g), (w, h / 2 + g)), 'c': ((w, h / 2 - g), (w, g)), 'd': ((g, 0), (w - g, 0)), 'e': ((0, h / 2 - g), (0, g)), 'f': ((0, h - g), (0, h / 2 + g)), 'g': ((g, h / 2), (w - g, h / 2))}
-    for i, c in enumerate(txt):
-        for k in SEG.get(c, ''): a, b = P[k]; o = x + (i - len(txt) / 2) * h * .82 + .16 * h; bar(m, INK, (o + a[0], y + a[1]), (o + b[0], y + b[1]), t, z)
-def corner(m, w, h, d, s=.085, t=.004):
-    """folded steel over the four upper corners"""
-    for a in (0, 90, 180, 270):
-        W_, D_ = (w, d) if a % 180 == 0 else (d, w)
-        with m.at(0, h / 2, 0, rot('y', a)):
-            x, z = W_ / 2 + t, D_ / 2 + t; flat(m, 'Iron', [(x - s, .004), (x - s, -s * .45), (x - s * .45, -s), (x, -s), (x, .004)], z); put(m, 'Iron', [[(x, -s, z), (x, -s, z - s * .45), (x, -s * .45, z - s), (x, -s * .45, z - s)], [(x, -s, z), (x, -s * .45, z - s), (x, .004, z - s), (x, .004, z)], [(x - s, .004, z), (x, .004, z), (x, .004, z - s), (x - s * .4, .004, z - s * .4)]], ang=10)
-            nail(m, 'Iron|.5,.5,.5', x - s * .62, -s * .25, z + .0005, .007); nail(m, 'Iron|.5,.5,.5', x - s * .22, -s * .72, z + .0005, .007)
-def crate(m, w, h, d, style, rows, tone, foot=True):
-    """dark core, planks on it, battens on the planks; w x h x d is the outer size, origin in the middle"""
-    t, b = .02, .022; bx(m, 'Plank|.10,.08,.07', 0, 0, 0, w - 2 * (t + b) + .01, h - .05, d - 2 * (t + b) + .01, 'y')
-    for a in (0, 90, 180, 270):
-        W_, D_ = (w, d) if a % 180 == 0 else (d, w); z = D_ / 2 - t - b; iw = W_ - 2 * b; front = a == 0
-        with turn(m, 0, 0, 0, a):
-            if style == 'V':
-                n = max(3, round(iw / .125)); g = iw / n; [board(m, -iw / 2 + (i + .5) * g, 0, z, g - .006, h - .012, t, tone=tone) for i in range(n)]
-                for s in (-1, 1):
-                    y = s * (h / 2 - .075); board(m, 0, y, z + t, W_ - (.0 if a % 180 == 0 else 2 * b), .10, b, tone=tone * .95); [nail(m, 'Iron|.6,.6,.6', -iw / 2 + (i + .5) * g, y + (.02 if i % 2 else -.02), z + t + b, .007) for i in range(n)]
-            else:
-                g = h / rows; [board(m, 0, -h / 2 + (i + .5) * g, z, iw, g - (.007 if style != 'S' else .034), t, a=m.rng.uniform(-.25, .25), tone=tone) for i in range(rows)]
-                c = .10 if w > 1 else .075
-                for s in (-1, 1):
-                    x = s * ((W_ - (0 if a % 180 == 0 else 2 * b)) / 2 - c / 2); board(m, x, 0, z + t, c, h, b, tone=tone * .95); [nail(m, 'Iron|.6,.6,.6', x + (.018 if i % 2 else -.018), -h / 2 + (i + .5) * g, z + t + b, .007) for i in range(rows) if a != 180]
-                if style == 'X':
-                    L = W_ - 2 * c - (0 if a % 180 == 0 else 2 * b) - .004
-                    for s in (-1, 1): board(m, 0, s * (h / 2 - .05), z + t, L, .10, b, tone=tone * .95)
-                    if a in (90, 270, 180): hh = h - .2; an = np.degrees(np.arctan2(hh - .07, L - .06)); board(m, 0, 0, z + t, np.hypot(L, hh) - .13, .085, b - .003, a=an, tone=tone * .9)
-    with m.at(0, h / 2 - t - .004, 0, rot('x', -90)):
-        n = max(3, round(d / .15)); g = d / n; [board(m, 0, -d / 2 + (i + .5) * g, 0, w - .012, g - .006, t, a=m.rng.uniform(-.3, .3), tone=tone) for i in range(n)]
-@shape()
-def cargo_crates(m, lite=0):
-    IR = 'Iron'
-    with m.at(-.02, .4475, 0):
-        crate(m, 1.43, .875, 1.235, 'X', 5, .98); z = .6175 - .022 + .003; corner(m, 1.43, .875, 1.235, .11)
-        mark_glass(m, -.42, -.10, z, .20); mark_up(m, .42, -.10, z, .20); digits(m, 'H7 204', 0, .08, z, .105); [flat(m, INK, [(x0, y), (x1, y), (x1, y + .018), (x0, y + .018)], z) for x0, x1, y in ((-.19, .19, .02), (-.19, .10, -.03))]
-        for a in (0, 90, 180, 270):                                                              # skids
-            if a % 180 == 0:
-                for x in (-.5, 0, .5):
-                    with turn(m, 0, -.4375, 0, a): bx(m, 'Wood', x, -.005, .56, .12, .01, .1, 'yYz')
-    with turn(m, -.25, 1.25, 0, 8):
-        crate(m, .81, .70, .90, 'V', 0, .84); mark_up(m, .02, -.12, .45 - .022 + .003, .17)
-        for s in (-1, 1):                                                                       # rope handles
-            with turn(m, 0, 0, 0, 90 * s): rod(m, 'Plank|.95,.9,.8', [(-.13, .10, .385), (-.12, .05, .42), (0, .005, .428), (.12, .05, .42), (.13, .10, .385)], .011, 5, (0, 0), up=(0, 0, 1))
-    with turn(m, .42, 1.15, .1, -12): crate(m, .52, .5, .615, 'H', 4, 1.0); corner(m, .52, .5, .615, .07); digits(m, 'C 18', 0, -.045, .3075 - .022 + .003, .09)
-    with turn(m, -.2, 1.78, 0, 20): crate(m, .56, .36, .61, 'S', 3, .92); mark_glass(m, 0, -.055, .305 - .022 + .003, .085)
-
-# ---------- luggage
-def case(m, w, h, d, mat, seam=.62, strap='Trunk', caps='Dark', studs=0, r=.035, n=2):
-    """a suitcase standing on its bottom: y from 0; lid above the seam, piping, straps with buckles, corner pieces, handle, two catches"""
-    ys = h * seam; g = .004; ring = lambda i, y, rr=r: [(a, y, b) for a, b in rloop(w / 2 - i, d / 2 - i, rr, n)]
-    loft(m, mat, [ring(.012, 0), ring(0, .014), ring(0, ys - .012), ring(-.002, ys - .012), ring(-.002, h - .02), ring(.014, h - .002)], (0, 1), ang=50, k=.4)
-    loft(m, 'Dark', [ring(-.001, ys - .021), ring(-.0065, ys - .0125), ring(-.001, ys - .004)], (0, 0), ang=50)
-    if caps:
-        for a, b in ((1, 1), (-1, 1), (1, -1), (-1, -1)):                                      # corner leathers
-            for low in (0, 1):
-                if low and b < 0: continue
-                i, o, q, c = .014 if not low else .012, .0035, .07, r; yt, y1, yb, ye = (h - .002 + o, h - .02, h - .07, h - .045) if not low else (0, .014, .07, .045); X, Z = w / 2 + .002 + o, d / 2 + .002 + o
-                L = lambda e, *y: [(a * u, t, b * v) for (u, v), t in zip(((X - q, Z - e), (X - e - c, Z - e), (X - e, Z - e - c), (X - e, Z - q)), y)]; K = [L(0, ye, yb, yb, ye), L(0, *[y1] * 4)] + ([] if low else [L(i, *[yt] * 4)])
-                F = [[p[j], p[j + 1], u[j + 1], u[j]] for p, u in zip(K, K[1:]) for j in range(3)] + ([] if low else [K[2]]); F = A(F); nn = np.cross(F[:, 2] - F[:, 0], F[:, 3] - F[:, 1]); t = (nn * (F.mean(1) - A([0, h / 2, 0]))).sum(1) < 0; F[t] = F[t][:, ::-1]; put(m, caps, F, ang=50)
-    for s in (-1, 1):
-        x = s * w * .29; b = .021; e = .007; Z = d / 2 + e; Y = h + e - .002; path = [(-Z, 0), (-Z, h - .022), (-Z + .02, Y), (Z - .02, Y), (Z, h - .022), (Z, 0)]
-        if strap:
-            Q = []
-            for (z0, y0), (z1, y1) in zip(path, path[1:]):
-                Q.append([(x + b, y0, z0), (x - b, y0, z0), (x - b, y1, z1), (x + b, y1, z1)])
-                for q in ((-1, 1) if max(z0, z1) > 0 else ()): dy, dz = (0, -np.sign(z0) * .010) if abs(z1 - z0) < .03 and y0 != y1 else (-.010, 0); f = [(x + q * b, y0, z0), (x + q * b, y0 + dy, z0 + dz), (x + q * b, y1 + dy, z1 + dz), (x + q * b, y1, z1)]; Q.append(f if q > 0 else f[::-1])
-            put(m, strap, Q, ang=35, k=.3)
-            yb = ys - .06; frame(m, 'Brass', x, yb, Z - .001, .066, .052, [(0, 0), (.002, .007), (.012, .006)]); flat(m, 'Brass', [(x - .003, yb - .018), (x + .003, yb - .018), (x + .003, yb + .02), (x - .003, yb + .02)], Z + .006); bx(m, strap, x, yb - .05, Z + .003, .046, .012, .008, 'zxX')
-        else: frame(m, 'Brass', x, ys + .004, d / 2, .05, .075, [(0, 0), (.003, .010), (.012, .012)], 'Brass'); bx(m, 'Brass', x, ys - .004, d / 2 + .015, .018, .036, .008, 'z')
-    f = d / 2; yh = ys - .085 if ys > .17 else ys - .065; L = 'Dark'                                                        # handle hangs from two brass loops
-    rod(m, L, [(-.072, yh, f + .012), (-.055, yh - .012, f + .030), (0, yh - .017, f + .034), (.055, yh - .012, f + .030), (.072, yh, f + .012)], [.007, .010, .012, .010, .007], 4, (0, 0), up=(0, 0, 1)); [bx(m, 'Brass', s * .072, yh, f + .006, .028, .034, .014, 'zyY') for s in (-1, 1)]
-    bx(m, 'Brass', 0, ys, f + .006, .05, .034, .012, 'zy'); flat(m, 'Dark', [(-.004, ys - .010), (.004, ys - .010), (.004, ys + .002), (-.004, ys + .002)], f + .0135)
-def sticker(m, x, y, z, w, h, a, c1, c2, kind=0):
-    """old hotel labels, all invented"""
-    with m.at(x, y, z, rot('z', a)):
-        if kind == 0: flat(m, f'Linen|{c1}', [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]); flat(m, f'Linen|{c2}', [(-w * .44, -h * .4), (w * .44, -h * .4), (w * .44, -h * .1), (-w * .44, -h * .1)], .0012); flat(m, f'Linen|{c2}', [(-w * .2, h * .0), (w * .25, 0), (w * .05, h * .36)], .0012)
-        else: q = lambda k: [(w / 2 * k * cs(t), h / 2 * k * sn(t)) for t in np.arange(8) * pi / 4 + .39]; flat(m, f'Linen|{c1}', q(1)); flat(m, f'Linen|{c2}', q(.8), .0012); flat(m, f'Linen|{c1}', [(-w * .3, -h * .08), (w * .3, -h * .08), (w * .3, h * .08), (-w * .3, h * .08)], .0024)
-CR, RED, NAVY, GRN, GOLD = '1,.95,.82', '.62,.10,.08', '.08,.14,.30', '.08,.30,.20', '.85,.58,.16'
-@shape()
-def luggage_pile(m, lite=0):
-    T = lambda s, y, t: turn(m, s * .36, y, .12, t)
-    with m.part('pile_L', (0, 0, 0)):
-        with T(-1, 0, 2): case(m, .72, .418, .46, 'Leather', strap='Dark', caps='Dark'); sticker(m, .285, .16, .2312, .10, .075, 9, CR, NAVY); sticker(m, 0, .09, .2312, .10, .085, -6, RED, CR, 1)
-        with T(-1, .42, -5): case(m, .66, .358, .42, 'Costume6', strap='Trunk', caps='Leather'); sticker(m, -.27, .13, .2112, .085, .085, 0, GOLD, NAVY, 1)
-        with T(-1, .78, 8): case(m, .5, .255, .36, 'Costume0', .6, strap=None, caps='Leather')
-    with m.part('pile_R', (0, 0, 0)):
-        with T(1, 0, -3): case(m, .70, .458, .48, 'Costume4', strap='Trunk', caps='Leather'); sticker(m, .02, .11, .2412, .13, .09, 5, CR, RED); sticker(m, -.285, .19, .2412, .075, .10, -8, GRN, CR, 0)
-        with T(1, .46, 6): case(m, .6, .318, .42, 'Leather', strap=None, caps='Dark'); sticker(m, .225, .09, .2112, .09, .09, 12, NAVY, GOLD, 1); sticker(m, -.235, .10, .2112, .11, .075, -5, GOLD, RED)
-        with T(1, .78, -7): case(m, .55, .295, .34, 'Costume3', strap='Dark', caps='Dark')
-        with m.at(.36, 1.075, .12):                                                               # hat box: lid, ribbon round and over it, a bow
-            c = 'Costume2'; m.lathe(c, [(.158, 0), (.158, .118), (.170, .118), (.170, .162), (0, .170)], 14, ang=35); m.lathe('Linen|.72,.20,.20', [(.1585, .044), (.162, .045), (.162, .075)], 14, ang=35)
-            for a in (20,):
-                with turn(m, 0, 0, 0, a): put(m, 'Linen|.72,.20,.20', [[(-.014, .169, .163), (.014, .169, .163), (.014, .1725, 0), (-.014, .1725, 0)], [(-.014, .1725, 0), (.014, .1725, 0), (.014, .169, -.163), (-.014, .169, -.163)], [(-.014, .118, .1725), (.014, .118, .1725), (.014, .169, .1645), (-.014, .169, .1645)], [(.014, .118, -.1725), (-.014, .118, -.1725), (-.014, .169, -.1645), (.014, .169, -.1645)]], k=.3)
-            with turn(m, 0, .1725, 0, 35):
-                for s in (-1, 1): loft(m, 'Linen|.80,.24,.23', [[(s * x, y, z) for y, z in ((e0, -q), (e0, q), (e1, q), (e1, -q))] for x, e0, e1, q in ((0, .002, .007, .006), (.038, .002, .024, .020), (.062, .004, .012, .016))], (0, 1), ang=60)
+# cargo_crates and luggage_pile are made by freight.py
 
 # ---------- roll cage
 def carton(m, x, y, z, w, h, d, a=0, ink=True, tape=True):

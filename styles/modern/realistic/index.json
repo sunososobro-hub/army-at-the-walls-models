@@ -352,11 +352,11 @@
     "ceiling_lamp": {
      "zh": "圓形吸頂燈",
      "file": "lighting/ceiling_lamp.glb",
-     "tris": 2972,
+     "tris": 4425,
      "size": [
       0.54,
       0.17,
-      0.53
+      0.54
      ],
      "parts": [],
      "note": "掛天花板用，頂面在 y=0，燈往下；燈罩材質叫 Lamp，會自發光"
@@ -1178,7 +1178,7 @@
     "cargo_crates": {
      "zh": "貨箱堆",
      "file": "furniture/service/cargo_crates.glb",
-     "tris": 3390,
+     "tris": 4451,
      "size": [
       1.49,
       1.96,
@@ -1202,7 +1202,7 @@
     "luggage_pile": {
      "zh": "行李堆",
      "file": "furniture/service/luggage_pile.glb",
-     "tris": 2194,
+     "tris": 3280,
      "size": [
       1.46,
       1.27,
