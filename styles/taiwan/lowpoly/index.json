@@ -1400,7 +1400,7 @@
     "arcade": {
      "zh": "騎樓",
      "file": "house_parts/ground_floor/arcade.glb",
-     "tris": 532,
+     "tris": 596,
      "size": [
       4.5,
       3.6,
@@ -1434,7 +1434,7 @@
     "room": {
      "zh": "一樓空屋",
      "file": "house_parts/ground_floor/room.glb",
-     "tris": 502,
+     "tris": 466,
      "size": [
       4.5,
       3.6,
@@ -1454,7 +1454,7 @@
     "shutter": {
      "zh": "鐵捲門",
      "file": "house_parts/ground_floor/shutter.glb",
-     "tris": 744,
+     "tris": 850,
      "size": [
       3.8,
       2.75,
@@ -1464,7 +1464,7 @@
     "shutter_half": {
      "zh": "鐵捲門（半開）",
      "file": "house_parts/ground_floor/shutter_half.glb",
-     "tris": 552,
+     "tris": 588,
      "size": [
       3.8,
       2.75,
@@ -1474,11 +1474,11 @@
     "shutter_dented": {
      "zh": "鐵捲門（撞凹）",
      "file": "house_parts/ground_floor/shutter_dented.glb",
-     "tris": 1920,
+     "tris": 1534,
      "size": [
       3.8,
       2.75,
-      0.31
+      0.3
      ]
     },
     "shell": {
