@@ -96,12 +96,7 @@ def watertight_door(m):
                 for x in (-.38, .38): m.box('Steel', x, y, z - s * .02, .2, .035, .03, .006)
 @shape('fittings', '消防箱', '掛牆，背面在 z=0', floor=False)
 def fire_box(m): m.box('RedEnamel', 0, 1.35, .11, .5, .66, .2, .012); m.panel('RedEnamel', 0, 1.35, .215, .42, .58, .012, .02); m.box('Steel', .16, 1.35, .225, .03, .1, .02, .004); m.torus('Canvas', 0, .72, .1, .17, .035, 20, 7); m.torus('Canvas', 0, .72, .16, .13, .035, 20, 7); m.lathe('Alarm', [(0, 0), (.06, 0), (.06, .09), (0, .13)], 12, 0, 1.7, .1); m.tube('RedEnamel', [(.3, 0, .06), (.3, 3.4, .06)], .03, 8); m.torus('RedEnamel', .3, 1.1, .13, .07, .01, 12, 5)
-@shape('fittings', '電梯門', '門片是獨立零件 leaf_L、leaf_R', floor=False)
-def elevator_door(m):
-    for x in (-1, 1): m.box('Mahogany', x * .7, 1.7, .05, .2, 3.4, .12, .012); m.panel('Brass', x * .7, 1.5, .112, .1, 2.3, .006, .008)
-    m.box('Mahogany', 0, 2.95, .05, 1.2, .9, .12, .012); P = [(.42 * cs(a), 2.55 + .42 * sn(a), .12) for a in lin(0, pi, 15)]; m.tube('Brass', P, .02, 6); m.tube('Brass', [(0, 2.56, .13), (.25, 2.84, .13)], .012, 5); m.box('Brass', 0, 2.53, .12, .9, .03, .03, .006)
-    for x in (-1, 1):
-        with m.part('leaf_L' if x < 0 else 'leaf_R', (x * .6, 0, 0)): m.box('Brass', x * .3, 1.24, .02, .59, 2.48, .04, .006); [m.box('Brass', x * (.12 + .12 * i), 1.24, .045, .02, 2.3, .012, .003) for i in range(4)]; m.panel('Mahogany', x * .3, 1.24, .046, .5, 2.36, .012, .03)
+# elevator_door is made by doors.py
 @shape('lighting', '日光燈管', '頂在 y=0', floor=False)
 def tube_lamp(m): m.box('Steel', 0, -.12, 0, 1.3, .07, .2, .01); m.box('Tube', 0, -.175, 0, 1.24, .05, .13, .015); [m.cyl('Iron', x, -.05, 0, .01, .1, 6) for x in (-.5, .5)]
 @shape('lighting', '枝形吊燈', '頂在 y=0，往下 1.1 m', floor=False)
