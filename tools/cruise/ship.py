@@ -139,12 +139,7 @@ def cargo_crates(m):
             m.box('Wood', 0, 0, 0, w - .05, h - .05, d - .05, .004)
             for sz in (-1, 1): [m.box('Wood', 0, q * (h / 2 - .05), sz * d / 2, w, .1, .03, .004) for q in (-1, 1)]; [m.box('Wood', q * (w / 2 - .05), 0, sz * d / 2, .1, h, .035, .004) for q in (-1, 1)]
             for sx in (-1, 1): [m.box('Wood', sx * w / 2, q * (h / 2 - .05), 0, .03, .1, d, .004) for q in (-1, 1)]
-@shape('furniture', '日光浴椅', '椅面高 0.38 m，底下躲得下人；頭朝 -z')
-def sun_lounger(m):
-    for x in (-.33, .33): m.box('Teak', x, .3, .15, .06, .07, 1.5, .008); [m.box('Teak', x, .15, z, .06, .3, .06, .006) for z in (-.5, .8)]
-    for i in range(9): m.box('Teak', 0, .345, -.42 + i * .16, .7, .022, .11, .004)
-    with m.at(0, .35, -.52, rot('x', 38)): [m.box('Teak', x, 0, -.4, .05, .04, .85, .006) for x in (-.3, .3)]; [m.box('Teak', 0, .02, -.08 - i * .15, .66, .02, .1, .004) for i in range(5)]; m.box('Canvas', 0, .07, -.4, .64, .09, .82, .04); m.box('Linen', 0, .13, -.66, .46, .09, .22, .04)
-    m.box('Canvas', 0, .4, .18, .64, .09, 1.36, .04); [m.cyl('Black', x, .09, .8, .09, .04, 12, 'x') for x in (-.4, .4)]; sheet(m, 'Linen', .5, .4, .45, .05, 4, .05, .5, 8, 10, 10)
+# sun_lounger is made by parlour.py
 @shape('furniture', '吧台', '寬 1.6 m，可以左右接；客人在 +z')
 def bar_counter(m):
     m.box('Mahogany', 0, .54, 0, W, 1.0, .62, .006); m.box('GreenMarble', 0, 1.08, .04, W, .06, .84, .015); m.box('Brass', 0, 1.035, .45, W, .02, .02, .004); m.box('GreenMarble', 0, .06, .02, W, .12, .64, .008); m.tube('Brass', [(-W / 2, .2, .48), (W / 2, .2, .48)], .022, 8); m.tube('Brass', [(0, .2, .32), (0, .2, .48)], .014, 5)
