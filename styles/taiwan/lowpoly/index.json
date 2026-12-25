@@ -729,7 +729,7 @@
     "arhat_sit_banana_leaf": {
      "zh": "羅漢：芭蕉",
      "file": "figures/arhat_sit_banana_leaf.glb",
-     "tris": 656,
+     "tris": 2180,
      "size": [
       1.77,
       1.8,
@@ -739,7 +739,7 @@
     "arhat_sit_chin_hand": {
      "zh": "羅漢：托腮",
      "file": "figures/arhat_sit_chin_hand.glb",
-     "tris": 600,
+     "tris": 2242,
      "size": [
       1.26,
       1.37,
@@ -749,7 +749,7 @@
     "arhat_sit_lotus_open_hands": {
      "zh": "羅漢：開掌",
      "file": "figures/arhat_sit_lotus_open_hands.glb",
-     "tris": 624,
+     "tris": 2056,
      "size": [
       1.26,
       1.37,
@@ -759,7 +759,7 @@
     "arhat_sit_side_earpick": {
      "zh": "羅漢：挖耳",
      "file": "figures/arhat_sit_side_earpick.glb",
-     "tris": 612,
+     "tris": 2020,
      "size": [
       1.26,
       1.37,
@@ -769,7 +769,7 @@
     "arhat_sit_tiger_head": {
      "zh": "羅漢：伏虎",
      "file": "figures/arhat_sit_tiger_head.glb",
-     "tris": 896,
+     "tris": 2468,
      "size": [
       1.77,
       1.37,
@@ -779,7 +779,7 @@
     "arhat_stand_bowl_up": {
      "zh": "羅漢：舉缽",
      "file": "figures/arhat_stand_bowl_up.glb",
-     "tris": 676,
+     "tris": 2283,
      "size": [
       1.05,
       2.22,
@@ -789,7 +789,7 @@
     "arhat_stand_pagoda": {
      "zh": "羅漢：托塔",
      "file": "figures/arhat_stand_pagoda.glb",
-     "tris": 676,
+     "tris": 2448,
      "size": [
       1.03,
       2.46,
@@ -799,7 +799,7 @@
     "arhat_stand_raft": {
      "zh": "羅漢：渡筏",
      "file": "figures/arhat_stand_raft.glb",
-     "tris": 640,
+     "tris": 2172,
      "size": [
       1.67,
       2.22,
@@ -809,7 +809,7 @@
     "arhat_stand_staff_broom": {
      "zh": "羅漢：持杖掃帚",
      "file": "figures/arhat_stand_staff_broom.glb",
-     "tris": 756,
+     "tris": 2471,
      "size": [
       1.37,
       2.51,
@@ -819,7 +819,7 @@
     "kaizhang_king": {
      "zh": "開漳聖王",
      "file": "figures/kaizhang_king.glb",
-     "tris": 522,
+     "tris": 2498,
      "size": [
       1.3,
       2.12,
