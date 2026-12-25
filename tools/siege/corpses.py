@@ -11,10 +11,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 ROBE = ['#4d678c', '#8a3a2c', '#cdbf9c']                       # Wei, Shu (same as the living, build_army.py); civilians: undyed hemp
 GAME_BOX = {0: ((-.322, 0, -.143), (.332, 1.778, .233)), 1: ((-.165, .02, -.311), (.426, 1.778, .354)), 2: ((-.503, .01, -.188), (.456, 1.778, .144)),
             3: ((-.444, 0, -.199), (.356, 2.013, .38)), 4: ((-.356, 0, -.199), (.444, 2.013, .38))} # outer boxes of the shapes the game draws itself
-BUD = dict(face=78, torso=58, arm=46, hand=20, leg=32, shoe=18); BUD_CIV = dict(helmet=70, face=94, torso=140, arm=52, hand=24, leg=40, shoe=20)
 hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
-unit3 = lambda v: v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)
+unit3 = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 def rot(axis, deg):
     a, t = unit(axis), np.radians(deg); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]); return np.eye(3) + np.sin(t) * K + (1 - np.cos(t)) * K @ K
 def aim(a, b):
@@ -131,27 +130,91 @@ def tube(P, C, out, close=True, nrm=None):
     if s < 0: F, N = F[:, ::-1], -N
     C = np.asarray(C, float); return dict(V=V, F=F, N=N, C=np.repeat(C, n, 0) if C.ndim == 2 else C.reshape(-1, 3))
 
+def limb(path, rows, cols, z=(0, 0, 1)):
+    """rings round a bent limb; path: joints; rows: (place along the path: 0 = first joint, 1 = second ..., radius). At a joint the ring leans halfway, so the bend stays round"""
+    p = np.array(path, float); d = unit3(np.diff(p, axis=0)); O, P, a = [], [], np.arange(cols) * 2 * np.pi / cols
+    for t, r in rows:
+        k = min(int(t), len(d) - 1); f = t - k; o = p[k] + (p[k + 1] - p[k]) * f; w = d[k]
+        if k and f < .25: w = d[k - 1] * (.5 - 2 * f) + d[k] * (.5 + 2 * f)
+        if k + 1 < len(d) and f > .75: w = d[k] * (2.5 - 2 * f) + d[k + 1] * (2 * f - 1.5)
+        w = unit(w); u = np.array(z, float); u = unit(u - (u @ w) * w + 1e-6); v = np.cross(w, u); O.append(o); P.append(o + r * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v))
+    return np.array(P), np.array(O)
+def plates(P, out, C, seed, edge=(.75, 1.18), side=.11, vary=.09):
+    """a row of plates out of two rings: every quad has its own four corners, dark where it goes under the row above, light at the free edge, so plates read as plates (kept soft: the game shows vertex colours with more contrast than a viewer does) with no extra triangle"""
+    n = P.shape[1]; q = np.random.default_rng(seed).uniform(1 - vary, 1 + vary, n); V, F, K = [], [], []; i = np.arange(n); j = (i + 1) % n
+    V = np.stack([P[0][i], P[0][j], P[1][i], P[1][j]], 1).reshape(-1, 3); f = np.stack([i * 4, i * 4 + 2, i * 4 + 3, i * 4, i * 4 + 3, i * 4 + 1], 1).reshape(-1, 3)
+    c = np.outer(q, [edge[0] * (1 - side), edge[0] * (1 + side), edge[1] * (1 - side), edge[1] * (1 + side)]).reshape(-1)[:, None] * C
+    t = tube(P, np.ones((2, 3)), out); N = t['N'].reshape(2, n, 3); w = unit(out[1] - out[0]); N = unit3(N - (N @ w)[..., None] * w * .75); N = np.stack([N[0][i], N[0][j], N[1][i], N[1][j]], 1); m = unit3(N.mean(1))[:, None]; N = unit3(N * .5 + m * .5).reshape(-1, 3)
+    fn = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]]); f = f if (fn * N[f[:, 0]]).sum() > 0 else f[:, ::-1]; return dict(V=V, F=f, N=N, C=c)
+def cap(R, tip, up, C):
+    """close a ring with a fan"""
+    n = len(R); V = np.r_[R, [tip]]; f = np.array([[i, (i + 1) % n, n] for i in range(n)]); fn = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]]).sum(0); f = f if fn @ up > 0 else f[:, ::-1]
+    return dict(V=V, F=f, N=unit3(np.r_[unit3(R - R.mean(0)) + up, [up]]), C=np.tile(C, (n + 1, 1)))
+
+DYE = dict(shoe=(.33, .27, .21)); TROU = np.array([.52, .455, .35])          # the source comes nearly white, to be dyed: boots, trousers
+def seen(V, F, most=700, rays=160):
+    """keep the triangles that show from above the ground, more than a sliver of them; only fronts hide what is behind them, as in the game"""
+    k = np.arange(rays) + .5; z = 1 - k / rays * .95; a = k * 2.399963; D = np.stack([np.sqrt(1 - z * z) * np.cos(a), np.sqrt(1 - z * z) * np.sin(a), z], 1)
+    T = V[F]; e1, e2 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]; n = np.cross(e1, e2); B = np.array([[1, 1, 1], [8, 1, 1], [1, 8, 1], [1, 1, 8], [5, 5, 1], [1, 5, 5], [5, 1, 5]], float); B /= B.sum(1, keepdims=True)
+    S = np.einsum('bk,fkc->fbc', B, T); ok = np.zeros(len(F), int); nu = unit3(n)
+    for d in D:
+        i = np.where((ok < 90) & (nu @ d > .18))[0]; h = np.where(n @ d > 1e-9)[0]
+        if not len(i): continue
+        det = n[h] @ d; q = S[i].reshape(-1, 1, 3) - T[h, 0]; t = -(q * n[h]).sum(-1) / det; c = np.cross(q, d); u = -(c * e2[h]).sum(-1) / det; v = (c * e1[h]).sum(-1) / det
+        ok[i] += (~((t > 1e-4) & (u > -1e-6) & (v > -1e-6) & (u + v < 1 + 1e-6)).any(1).reshape(len(i), -1)).sum(1)
+    return F[ok >= max(8, np.sort(ok)[::-1][min(most, len(F)) - 1] + (len(F) > most))]
 def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
-    robe, civ, parts, pts = hexc(ROBE[team]), man.civ, [], man.parts; bud = BUD_CIV if civ else BUD
-    full = {k: np.concatenate([pts[q][k] for q in pts]) for k in 'VW'}; tree = cKDTree(full['V']); body = [q for q in pts if q not in ('armL', 'armR', 'handL', 'handR')]; bt = {k: np.concatenate([pts[q][k] for q in body]) for k in 'VW'}; btree = cKDTree(bt['V'])
+    robe, civ, parts, pts = hexc(ROBE[team]), man.civ, [], man.parts; Pj, Rj = pose.P, pose.R; bud = dict(face=80, shoe=24) if civ else dict(face=66, shoe=20)
+    body = [q for q in pts if q not in ('armL', 'armR', 'handL', 'handR')]; bt = {k: np.concatenate([pts[q][k] for q in body]) for k in 'VW'}; btree = cKDTree(bt['V'])
     def wts(V): dd, j = btree.query(V, 6); w = 1 / (dd + .01); w /= w.sum(1, keepdims=True); return (bt['W'][j] * w[..., None]).sum(1)
     for k, n in bud.items():
         for q in ([k] if k in pts else [k + 'L', k + 'R']):
             M = pts[q]; F = M['F']
-            if k == 'torso' and not civ: F = F[M['V'][F][:, :, 1].max(1) > 1.30]                 # below that the plates hide it
-            if k == 'leg': F = F[M['V'][F][:, :, 1].max(1) < .55]
             if k == 'face': F = F[M['V'][F][:, :, 1].min(1) < 1.655]                             # the scalp is under the helmet or the hair
-            i, r = np.unique(F, return_inverse=True); V, N = pose(M['V'][i], M['W'][i], M['N'][i]); C = M['C'][i].copy(); C[M['cloth'][i]] *= robe
+            i, r = np.unique(F, return_inverse=True); V, N = pose(M['V'][i], M['W'][i], M['N'][i]); C = M['C'][i].copy()
+            if k in DYE: C = np.array(DYE[k]) * np.clip(C.mean(1) / np.median(C), .6, 1.5)[:, None] ** .5
             parts.append(dec(dict(V=settle(V, g), F=r.reshape(-1, 3), N=N, C=C), n))
-    I0, BELT = np.array([.285, .28, .275]), hexc('#5b3b26')
-    def rings(rows, cols, C, arc=None):
+    I0, BELT = np.array([.285, .28, .275]) * 1.12, hexc('#5b3b26'); SKIN = np.median(pts['face']['C'], 0); clean = lambda P: settle(P.reshape(-1, 3), g).reshape(P.shape)
+    dye = .74 if civ else .82; sleeve = robe * dye * 1.05
+    def rings(rows, cols, C, arc=None, turn=0.):
         """rows of (parts, height, extra radius, middle z) measured on the standing man, then posed"""
-        a = np.arange(cols) * 2 * np.pi / cols if arc is None else np.radians(np.linspace(*arc, cols)); P = np.array([man.ring(k, y, a, o, z) for k, y, o, z in rows]); mid = np.array([[0, y, z] for _, y, _, z in rows])
+        a = np.arange(cols) * 2 * np.pi / cols + turn if arc is None else np.radians(np.linspace(*arc, cols)); P = np.array([man.ring(k, y, a, o, z) for k, y, o, z in rows]); mid = np.array([[0, y, z] for _, y, _, z in rows])
         q = P.reshape(-1, 3); V = settle(pose(q, wts(q)), g).reshape(P.shape); t = tube(V, C, settle(pose(mid, wts(mid)), g)); return t if arc is None else dict(t, F=t['F'][np.ptp(t['F'] % cols, axis=1) <= 1])
-    if not civ:
-        h, up = ['helmet'], pose.R['Head'] @ [0, 1, 0]; t = rings([(h, 1.634, .009, .04), (h, 1.695, .003, .04), (h, 1.733, -.004, .045)], 9, [I0 * .8, I0 * 1.12, I0 * 1.2]); k = len(t['V']); q = np.array([[0, 1.744, .045]]); T = np.r_[t['V'], settle(pose(q, wts(q)), g)]
-        f = np.array([[k - 9 + i, k - 9 + (i + 1) % 9, k] for i in range(9)]); f = f if np.cross(T[f[0, 1]] - T[f[0, 0]], T[f[0, 2]] - T[f[0, 0]]) @ up > 0 else f[:, ::-1]; parts.append(dict(V=T, F=np.r_[t['F'], f], N=np.r_[t['N'], [up]], C=np.r_[t['C'], [I0 * 1.25]]))
-        parts.append(rings([(h, 1.655, -.002, .02), (h, 1.575, .004, .01), (h, 1.505, .012, 0)], 7, [I0 * .75, I0 * 1.1, I0 * .85], (72, 288)))
+    # arms and legs: rings round the bones, so sleeve ends and trouser legs have clean edges
+    for i, sd in enumerate('LR'):
+        A, B, C = [Pj[b + sd] for b in ('Thigh.', 'Shin.', 'Foot.')]; p = [A, B, C]
+        P, O = limb(p, [(.62, .070), (.98, .064), (1.13, .063)], 6); parts.append(tube(clean(P), np.array([TROU * 1.08, TROU * 1.12, TROU * .8]), O))
+        w = [(1.10, .064), (1.36, .066), (1.64, .056), (1.98, .043)]                              # leg wraps: three turns; only the shade changes, no gap to see through
+        for k in range(3): P, O = limb(p, [w[k], w[k + 1]], 6); parts.append(tube(clean(P), np.array([TROU * .84, TROU * 1.10]), O))
+        A, B, C = [Pj[b + sd] for b in ('UpperArm.', 'Forearm.', 'Grip.')]; p = [A, B, C]; dn = unit(C - B)
+        P, O = limb(p, [(-.06, .050), (.30, .063), (.98, .053), (1.93, .058)], 6); P = clean(P); parts.append(tube(P, np.array([sleeve, sleeve * 1.05, sleeve, sleeve * .95]), O))
+        parts.append(cap(P[-1], P[-1].mean(0) - dn * .025, dn, sleeve * .35))                      # the dark inside of the sleeve
+        if not civ:
+            for k, (u, v) in enumerate((((-.20, .026), (.24, .077)), ((.20, .071), (.52, .076)))): P, O = limb(p, [u, v], 6); parts.append(plates(clean(P), O, I0, 40 + i * 2 + k))
+        # the hand: open, limp, back of the hand up
+        h = unit(dn * .6 + unit(Rj['Grip.' + sd] @ man.J['Grip.' + sd] - Rj['Grip.' + sd] @ man.J['Forearm.' + sd]) * .4); up = np.array([0, 0, 1.]); up = unit(up - (up @ h) * h); e = np.cross(h, up); o = C - dn * .040; a = np.radians([0, 60, 120, 180, 240, 300])
+        lay = lambda x, wd, th, dz: o + h * x + up * dz + np.cos(a)[:, None] * e * wd + np.sin(a)[:, None] * up * th
+        P = clean(np.array([lay(0, .027, .021, 0), lay(.108, .043, .017, .004), lay(.196, .027, .010, -.016)])); parts.append(tube(P, np.array([SKIN * .8, SKIN * 1.05, SKIN * .92]), P.mean(1))); parts.append(cap(P[-1], P[-1].mean(0) + h * .012, h, SKIN * .85))
+        t = e * (1 if (e @ (Pj['Chest'] - C)) > 0 else -1); T = clean(np.array([o + h * .042 + t * .026, o + h * .090 + t * .040, o + h * .118 + t * .071 - up * .010, o + h * .075 + t * .034 + up * .014])); f = np.array([[0, 2, 3], [3, 2, 1], [0, 1, 2]]); m = T.mean(0)
+        fn = np.cross(T[f[:, 1]] - T[f[:, 0]], T[f[:, 2]] - T[f[:, 0]]); f = np.where(((fn * (T[f].mean(1) - m)).sum(1) > 0)[:, None], f, f[:, ::-1]); parts.append(dict(V=T, F=f, N=unit3(T - m + up * .02), C=np.tile(SKIN * .95, (4, 1))))
+    # shoulders of the robe up to the collar
+    b = robe * dye
+    parts.append(rings([(['torso'], y, .004, z) for y, z in ((1.345, .0), (1.41, -.005), (1.45, .0))], 10, [b * .9, b * 1.08, b * .95]))
+    k = parts[-1]; q = k['V'][-10:]; up = unit(q.mean(0) - k['V'][:10].mean(0)); parts.append(cap(q, q.mean(0) + up * .012, up, b * .6))     # no hole round the neck
+    h, hup = ['helmet', 'face'] if civ else ['helmet'], Rj['Head'] @ [0, 1, 0]; sh = lambda P: settle(pose(P.reshape(-1, 3), wts(P.reshape(-1, 3))), g).reshape(P.shape); n = 10
+    if civ:                                                                                       # headcloth tied round the brow, knot of hair under it at the back, hair down to the nape
+        a = np.arange(n) * 2 * np.pi / n + np.pi / n; HC, HAIR = np.array([.40, .33, .25]), np.array([.17, .13, .10]); R = sh(np.array([man.ring(h, 1.635, a, .008, .035), man.ring(h, 1.665, a, .008, .035), man.ring(h, 1.712, a, .004, .035)])); M = R.mean(1); tip = sh(np.array([[0, 1.750, .035]]))[0]
+        parts.append(tube(R[:2], np.array([HC * .62, HC * .72]), M[:2])); parts.append(tube(R[1:], np.array([HC * .95, HC * 1.12]), M[1:])); parts.append(cap(R[2], tip, hup, HC * 1.15))
+        a = np.radians(np.linspace(80, 280, 7)); q = sh(np.array([man.ring(h, 1.642, a, .002, .02), man.ring(h, 1.545, a, .001, .01)])); t = tube(q, np.array([HAIR, HAIR * 1.2]), sh(np.array([[0, 1.64, .02], [0, 1.545, .01]]))); parts.append(dict(t, F=t['F'][np.ptp(t['F'] % 7, axis=1) <= 1]))
+        a = np.arange(6) * np.pi / 3; k = np.stack([.030 * np.cos(a), 1.700 + .030 * np.sin(a), 0 * a - .050], 1); kn = np.array([k, k * [.9, 1, 1] + [0, .012, -.045]]); q = sh(kn); parts.append(tube(q, np.array([HC * .7, HC]), q.mean(1))); parts.append(cap(q[1], q[1].mean(0) + Rj['Head'] @ [0, .004, -.014], Rj['Head'] @ [0, 0, -1], HC * 1.1))
+    else:
+        a = np.arange(n) * 2 * np.pi / n + np.pi / n
+        R = sh(np.array([man.ring(h, 1.632, a, .014, .04), man.ring(h, 1.652, a, .009, .04), man.ring(h, 1.705, a, .003, .04)])); M = R.mean(1); tip = sh(np.array([[0, 1.752, .042]]))[0]
+        parts.append(tube(R[:2], np.array([I0 * .95, I0 * 1.35]), M[:2])); parts.append(plates(np.array([R[2], R[1]]), M[[2, 1]], I0, 7, (1.10, .88), .10)); k = cap(R[2], tip, hup, I0 * 1.25); parts.append(k)
+        a = np.radians(np.linspace(78, 282, 7)); lo = man.ring(h, 1.575, a, .004, .01); lw = man.ring(h, 1.505, a, .012, 0)
+        for k, (u, v) in enumerate(((man.ring(h, 1.640, a, .002, .02), lo), (lo * [.97, 1, .97] + [0, .008, 0], lw))): # neck guard: two rows of plates
+            q = sh(np.array([u, v])); t = plates(q, sh(np.array([[0, 1.64, .02], [0, 1.54, .01]])), I0, 20 + k); parts.append(dict(t, F=t['F'][:-2]))
+    P, O = limb([Pj['Chest'] + Rj['Chest'] @ (man.J['Head'] - man.J['Chest'] - [0, .05, 0]), Pj['Head'], Pj['Head'] + Rj['Head'] @ [0, .09, .005]], [(0, .056), (1, .054), (1.98, .050)], 6); parts.append(tube(clean(P), np.array([SKIN * .7, SKIN * .8, SKIN * .8]), O)) # neck
     # features of the face: brows, shut eyes, moustache, small beard
     H = pts['face']; hv = H['V'][H['V'][:, 1] > 1.44]; DK = np.array([.15, .105, .08])
     def patch(x0, x1, y0, y1, c, bow=0, cols=2):
@@ -162,36 +225,44 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
     for x in (-.0335, .0335): patch(x - .016, x + .016, 1.614, 1.620, DK * 1.3); patch(x - .013, x + .013, 1.594, 1.598, DK * 1.6)
     patch(-.027, .027, 1.543, 1.550, DK * 1.7, .25, 3)
     # skirt: one cloth surface; the scale skirt is the same surface a little further out
-    n = 24; th = np.arange(n) * 2 * np.pi / n; ys = np.linspace(.985, .50, 11); keys = ['skirt']; P0 = np.array([man.ring(keys, y, th) for y in np.r_[ys[:-1], .505]]); P0[:, :, 1] = ys[:, None]
+    n = 24; th = np.arange(n) * 2 * np.pi / n; ys = np.linspace(.985, .50, 11); keys = ['skirt']; P0 = np.array([man.ring(keys, y, th) for y in np.maximum(ys, pts['skirt']['V'][:, 1].min() + .006)]); P0[:, :, 1] = ys[:, None]
     X = pose(P0.reshape(-1, 3), wts(P0.reshape(-1, 3))); X[:, 2] = np.maximum(X[:, 2], g + .004); q = pose.P; mid = (q['Thigh.L'] + q['Thigh.R']) / 2
-    up = (q['Chest'] - mid) * .5 + mid; caps = [(q['Thigh.' + s], q['Shin.' + s], .108, .088) for s in 'LR'] + [(q['Shin.' + s], q['Foot.' + s], .078, .060) for s in 'LR'] + [(q['Thigh.L'] * .9 + mid * .1, q['Thigh.R'] * .9 + mid * .1, .105, .105), (mid, up, .11, .11), (mid + [0, 0, .012], (q['Shin.L'] + q['Shin.R']) / 2 * .8 + mid * .2 + [0, 0, .008 if abs(q['Shin.L'][2] - q['Shin.R'][2]) < .08 else -.04], .118, .085)] # the last: cloth hangs across between the legs instead of sinking in
+    up = (q['Chest'] - mid) * .5 + mid; caps = [(q['Thigh.' + s], q['Shin.' + s], .108, .092) for s in 'LR'] + [(q['Shin.' + s], q['Foot.' + s], .084, .060) for s in 'LR'] + [(q['Thigh.L'] * .9 + mid * .1, q['Thigh.R'] * .9 + mid * .1, .105, .105), (mid, up, .11, .11), (mid + [0, 0, .012], (q['Shin.L'] + q['Shin.R']) / 2 * .8 + mid * .2 + [0, 0, .008 if abs(q['Shin.L'][2] - q['Shin.R'][2]) < .08 else -.04], .118, .085)] # the last: cloth hangs across between the legs instead of sinking in
     X = drape(P0, X.reshape(P0.shape), caps, g, wind); ins = X.mean(1); full_ = tube(X, np.ones((len(X), 3)), ins); NX = full_['N'].reshape(X.shape)
-    c = np.arange(0, n, 2); S = pts['skirt']; base = np.median(S['C'], 0) * robe
+    c = np.arange(0, n, 2); base = robe * dye
     fold = np.clip(1 + 7 * ((X - (np.roll(X, 1, 1) + np.roll(X, -1, 1)) / 2) * NX).sum(-1) / .05 * .5, .62, 1.22)          # valleys darker, ridges lighter
     def lay(P): Q = P.copy(); Q[..., 2] = np.maximum(Q[..., 2], g + .001); return Q
-    at = lambda y, off: (lambda k, f: (X[k] * (1 - f) + X[k + 1] * f) + (NX[k] * (1 - f) + NX[k + 1] * f) * off)(*(lambda t: (min(max(int(t), 0), 9), max(t, 0) - min(max(int(t), 0), 9)))((.985 - y) / .0485))
-    rows = [0, 4, 7, 10] if civ else [5, 7, 10]; C = base * (fold[rows][:, c][..., None]) * (.80 if civ else 1.15); P = X[rows][:, c]
-    if not civ:                                                                                   # rows of scales, top to bottom; each starts on the inside of the row above, so no gap shows
-        a, k = np.arange(12) * 2 * np.pi / 12, ['cuirass']; trunk = np.concatenate([pts[q]['W'] for q in ('cuirass', 'belt')]); tt = cKDTree(np.concatenate([pts[q]['V'] for q in ('cuirass', 'belt')])); put = lambda y, o, k: (lambda q: settle(pose(q, trunk[tt.query(q, 5)[1]].mean(1)), g))(man.ring(k, y, a, o)); tuck = lambda A, B, f=.86: A * (1 - f) + B * f + unit3(A.mean(0) - A) * .001
-        def band(A, B, u, v): m = np.array([A.mean(0), B.mean(0)]); parts.append(tube(lay(np.array([A, B])), [u, v], m)); return A, B
-        L = band(put(1.355, .000, k), put(1.285, .014, k), I0 * .75, I0 * 1.25)
-        for y in (1.205, 1.125, 1.040): L = band(tuck(*L), put(y, .012, k), I0 * .72, I0 * 1.25)
-        B = put(.985, .016, ['belt']); m = B.mean(0); B[0] = m + (B[0] - m) * .86                    # the knot would stand up like a spike
-        L = band(tuck(*L, .90) + unit3(L[1] - L[1].mean(0)) * .002, B, BELT, BELT * .9)
-        for y, o in ((.905, .028), (.825, .038), (.745, .048)): L = band(tuck(*L), at(y, o)[c], I0 * .72, I0 * 1.2)
-        P[0] = tuck(*L); C[0] *= .5                                                                # the robe comes out from under the scale skirt, in its shade
-    parts.append(tube(lay(P), C, ins[rows])); Q = lay(X[10][c] * .8 + X[9][c] * .2); q = len(Q); Q = np.r_[Q, [Q.mean(0)]]; f = np.array([[i, (i + 1) % q, q] for i in range(q)])
-    down = unit(ins[10] - ins[8]); f = f if np.cross(Q[f[:, 1]] - Q[f[:, 0]], Q[f[:, 2]] - Q[f[:, 0]]).sum(0) @ down > 0 else f[:, ::-1]; parts.append(dict(V=Q, F=f, N=np.tile(down, (q + 1, 1)), C=np.tile(base * .30, (q + 1, 1)))) # dark inside of the skirt
-    if civ: parts.append(rings([(['belt'], 1.03, .012, .02), (['belt'], .985, .024, .02)], 11, [np.median(pts['belt']['C'], 0)] * 2))
+    at = lambda y, off, c: (lambda k, f: (X[k] * (1 - f) + X[k + 1] * f) + (NX[k] * (1 - f) + NX[k + 1] * f) * off)(*(lambda t: (min(max(int(t), 0), 9), max(t, 0) - min(max(int(t), 0), 9)))((.985 - y) / .0485))[c]
+    trim = base * .72; tuck = lambda A, f=.93: A.mean(0) + (A - A.mean(0)) * f
+    if civ:
+        t = [(['torso'], 1.355, .004, .0), (['torso'], 1.27, .004, .01), (['torso'], 1.14, .006, .01), (['torso'], 1.02, .010, .01)]; parts.append(rings(t, 11, [b * .92, b * 1.08, b, b * .85]))
+        parts.append(rings([(['torso'], 1.050, .016, .02), (['torso'], .992, .010, .02)], 11, [BELT * 1.1, BELT * .8]))
+        xs = [(.050, 1.445), (.012, 1.33), (-.045, 1.20), (-.085, 1.08)]; tv = pts['torso']['V']; Q = []                  # the crossed collar: a dark band from the neck to the waist, his left over his right
+        for x, y in xs:
+            for dx in (-.019, .019): r = tv[(abs(tv[:, 0] - x - dx) < .03) & (abs(tv[:, 1] - y) < .03)]; Q.append([x + dx, y, (r[:, 2].max() if len(r) else .12) + .016])
+        Q = np.array(Q); f = np.array([t for k in range(3) for t in ((2 * k, 2 * k + 2, 2 * k + 3), (2 * k, 2 * k + 3, 2 * k + 1))]); V = settle(pose(Q, wts(Q)), g); parts.append(dict(V=V, F=f, N=np.tile(unit(Rj['Chest'] @ [0, .1, 1]), (8, 1)), C=np.tile(b * .5, (8, 1))))
+        rows = [0, 4, 7, 9]; k0 = .88
+    else:                                                                                         # rows of plates, top to bottom; each row starts inside the one above and sits half a plate further round
+        k, rows, k0 = ['cuirass'], [3, 7, 9], 1.05; trunk = np.concatenate([pts[q]['W'] for q in ('cuirass', 'belt')]); tt = cKDTree(np.concatenate([pts[q]['V'] for q in ('cuirass', 'belt')])); n = 11
+        put = lambda y, o, k, a: (lambda q: settle(pose(q, trunk[tt.query(q, 5)[1]].mean(1)), g))(man.ring(k, y, a, o)); Y = [1.392, 1.305, 1.215, 1.125, 1.030]
+        for i in range(4): a = np.arange(n) * 2 * np.pi / n + (i % 2) * np.pi / n; A, B = put(Y[i] + .010, .014 if i == 0 else .007, k, a), put(Y[i + 1], .015, k, a); A = tuck(A, .96 if i == 0 else 1.); parts.append(plates(lay(np.array([A, B])), np.array([A.mean(0), B.mean(0)]), I0, i))
+        a = np.arange(n) * 2 * np.pi / n; A, B = put(1.036, .018, k, a), put(.985, .018, ['belt'], a); B = tuck(np.minimum(B, B.mean(0) + (B - B.mean(0)) * 1.0), .95); L = tuck(A, .86) + unit(B.mean(0) - A.mean(0)) * .004; Q = np.array([L, A, B]); parts.append(tube(lay(Q), np.array([BELT * .8, BELT * 1.25, BELT * .85]), Q.mean(1) * [1, 1, 1] + np.array([1, 0, 0])[:, None] * (B.mean(0) - A.mean(0))))    # with its upper edge, so nothing shows through from the head side
+        for i, (u, v, o) in enumerate(((.990, .885, .022), (.892, .775, .029))): q = c + i % 2; A, B = at(u, .015 + i * .005, q), at(v, o, q); A = A if i else tuck(A, .90) + unit(A.mean(0) - B.mean(0)) * .012; parts.append(plates(lay(np.array([A, B])), np.array([A.mean(0), B.mean(0)]), I0, 10 + i))
+    if civ: lift = unit(X[0].mean(0) - X[2].mean(0)); X[0] = tuck(X[0], .97) + lift * .035          # up under the belt
+    P = X[rows][:, c]; C = base * fold[rows][:, c][..., None] * k0
+    if not civ: C[0] *= .55; P[0] = tuck(P[0], .95)                                                                        # the robe comes out from under the scale skirt, in its shade
+    parts.append(tube(lay(P), C, ins[rows])); parts.append(tube(lay(X[[9, 10]][:, c]), np.array([trim, trim * 1.15]), ins[[9, 10]]))                    # woven border along the hem
+    down = unit(ins[10] - ins[8]); Q = lay(X[10][c]); parts.append(cap(Q, lay(X[8]).mean(0), down, base * .28))     # dark inside of the skirt
     o, F = 0, []
     for x in parts: F.append(x['F'] + o); o += len(x['V'])
-    M = {k: np.concatenate([x[k] for x in parts]) for k in 'VNC'}; M['F'] = np.concatenate(F)
+    M = {k: np.concatenate([x[k] for x in parts]) for k in 'VNC'}; F = np.concatenate(F)
+    M['F'] = seen(M['V'], F)                                                                       # triangles nobody can see go to the rest of him
     h = np.clip((M['V'][:, 2] - g) / .10, 0, 1); M['C'] = M['C'] * (.62 + .38 * h)[:, None]; mud = hexc('#6b5a44') * .75; k = dirt * (1 - h)[:, None]; M['C'] = M['C'] * (1 - k) + mud * k  # dirt and shade where he touches the ground
     return M
 
 def fit(M, box):
     """small stretch so the outer box is the one the game knows"""
-    lo, hi = np.array(box[0]), np.array(box[1]); a, b = M['V'].min(0), M['V'].max(0); s = (hi - lo) / (b - a); s = np.where(s > 1, np.maximum(1, s * .962), np.minimum(1, s * 1.038)); M['V'] = (M['V'] - (a + b) / 2) * s + (lo + hi) / 2; M['V'][:, 2] += lo[2] - M['V'][:, 2].min(); n = M['N'] / s; M['N'] = n / np.linalg.norm(n, axis=1, keepdims=True); return s
+    lo, hi = np.array(box[0]), np.array(box[1]); a, b = M['V'].min(0), M['V'].max(0); s = (hi - lo) / (b - a); s = np.where(s > 1, np.maximum(1, s * .962), np.minimum(1, s * 1.012)); M['V'] = (M['V'] - (a + b) / 2) * s + (lo + hi) / 2; M['V'][:, 2] += lo[2] - M['V'][:, 2].min(); n = M['N'] / s; M['N'] = n / np.linalg.norm(n, axis=1, keepdims=True); return s
 
 def save(path, name, M):
     F = M['F']; a = np.linalg.norm(np.cross(M['V'][F[:, 1]] - M['V'][F[:, 0]], M['V'][F[:, 2]] - M['V'][F[:, 0]]), axis=1); F = F[a > 1e-8]; u, inv = np.unique(F, return_inverse=True); F = inv.reshape(-1, 3)

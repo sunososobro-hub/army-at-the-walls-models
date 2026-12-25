@@ -18,32 +18,32 @@
    "name_zh": "三國低模",
    "look": "stylised low-poly, 3rd century China",
    "path": "styles/three-kingdoms/lowpoly",
-   "ref": "202bd5c3c7c1655f6fc572b6a64d6bc4592ecbf6",
+   "ref": "9a003866f2fe05db3f4b73404f73bda06f0e0d5e",
    "license": "CC0 1.0",
    "credit": "",
    "list": "manifest.json",
-   "size_mb": 27.4,
+   "size_mb": 27.5,
    "models": 114
   },
   "three-kingdoms-realistic": {
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms/realistic",
-   "ref": "1b5100400d660380dde65fb854e46d3cd0d1d85d",
+   "ref": "b348456428830ce533f368a3db76c30b017c9f7f",
    "license": "CC0 1.0",
    "credit": "",
-   "size_mb": 26.5,
+   "size_mb": 25.8,
    "models": 54
   },
   "taiwan-lowpoly": {
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "21e90670178078d56e5106f6e35d298c0832797a",
+   "ref": "4aa964c3b95e580d21fec7f4eabcc6e8d1439b1b",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 14.9,
+   "size_mb": 14.8,
    "models": 212
   },
   "taiwan-realistic": {
@@ -72,14 +72,14 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "7c8bebf53df81e0d6f610d18edc2a5078d5aa792",
+   "ref": "c8a600476f4fc745dfb6306e16c3ac93073cf405",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 64.7,
+   "size_mb": 64.8,
    "models": 205
   }
  }
