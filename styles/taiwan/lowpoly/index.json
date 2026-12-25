@@ -172,6 +172,78 @@
      ],
      "mid": "nature/tree_round_mid.glb",
      "far": "nature/tree_round_far.glb"
+    },
+    "betel_palm": {
+     "zh": "檳榔樹",
+     "file": "nature/betel_palm.glb",
+     "tris": 1224,
+     "size": [
+      4.05,
+      9.85,
+      3.98
+     ],
+     "mid": "nature/betel_palm_mid.glb",
+     "far": "nature/betel_palm_far.glb"
+    },
+    "banana": {
+     "zh": "香蕉",
+     "file": "nature/banana.glb",
+     "tris": 1312,
+     "size": [
+      3.26,
+      3.24,
+      2.99
+     ],
+     "mid": "nature/banana_mid.glb",
+     "far": "nature/banana_far.glb"
+    },
+    "giant_taro": {
+     "zh": "姑婆芋",
+     "file": "nature/giant_taro.glb",
+     "tris": 880,
+     "size": [
+      2.53,
+      1.68,
+      2.1
+     ],
+     "mid": "nature/giant_taro_mid.glb",
+     "far": "nature/giant_taro_far.glb"
+    },
+    "rice_patch": {
+     "zh": "水稻田塊",
+     "file": "nature/rice_patch.glb",
+     "tris": 1152,
+     "size": [
+      2.19,
+      0.65,
+      2.28
+     ],
+     "mid": "nature/rice_patch_mid.glb",
+     "far": "nature/rice_patch_far.glb"
+    },
+    "acacia": {
+     "zh": "相思樹",
+     "file": "nature/acacia.glb",
+     "tris": 2112,
+     "size": [
+      5.45,
+      7.37,
+      5.13
+     ],
+     "mid": "nature/acacia_mid.glb",
+     "far": "nature/acacia_far.glb"
+    },
+    "river_rocks": {
+     "zh": "河床卵石",
+     "file": "nature/river_rocks.glb",
+     "tris": 1200,
+     "size": [
+      3.57,
+      0.9,
+      2.95
+     ],
+     "mid": "nature/river_rocks_mid.glb",
+     "far": "nature/river_rocks_far.glb"
     }
    }
   },
