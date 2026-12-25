@@ -48,19 +48,7 @@ def bed_skirt(m):
     for s, n in ((-1, 'cloth_L'), (1, 'cloth_R')):
         with m.part(n, (0, 0, 0)): drape(m, 'Linen', [(s * x, z) for z in (lin(z0, z1, 9) if s < 0 else lin(z1, z0, 9))], .012, y1, .016, 13, 8, .02, seed=5 + s, close=False, hem=('Damask', .05))
     drape(m, 'Linen', [(q, z1 + .01) for q in lin(-x + .03, x - .03, 7)], .012, y1, .014, 9, 5, .015, seed=9, close=False, hem=('Damask', .05))
-@shape('furniture', '淋浴間', '浴簾是獨立零件 curtain')
-def shower_stall(m):
-    W, H = 1.3, 2.25; h = W / 2; m.box('Cream', 0, .05, 0, W, .1, W, .015); m.box('Cream', 0, .12, h - .05, W, .08, .1, .015); m.box('Cream', h - .05, .12, 0, .1, .08, W, .015)
-    m.box('Tile', 0, .105, 0, W - .12, .012, W - .12, .001); m.box('Tile', -h + .03, H / 2 + .05, 0, .06, H - .1, W, .004); m.box('Tile', 0, H / 2 + .05, -h + .03, W, H - .1, .06, .004)
-    m.box('Cream', -h + .03, H + .01, 0, .075, .04, W + .01); m.box('Cream', 0, H + .01, -h + .03, W, .04, .075); m.cyl('Brass', .1, .113, .1, .05, .006, 20)
-    r = .28; y = 2.08; path = [(-h + .06, y, h - .05), (h - r - .05, y, h - .05)] + [(h - r - .05 + r * sn(a), y, h - r - .05 + r * cs(a)) for a in lin(.2, pi / 2, 7)] + [(h - .05, y, -h + .06)]; m.tube('Brass', path, .013)
-    zb = -h + .075; m.tube('Brass', [(0, .95, zb), (0, 1.85, zb)] + [(0, 1.85 + .1 * sn(a), zb + .1 - .1 * cs(a)) for a in lin(.3, pi / 2, 5)] + [(0, 1.95, zb + .24), (0, 1.9, zb + .28)], .011); m.lathe('Brass', [(0, 0), (.085, 0), (.09, .012), (.05, .035), (.014, .05)], 20, 0, 1.85, zb + .285)
-    m.cyl('Brass', 0, 1.02, zb, .035, .05, 16, 'z'); m.box('Brass', 0, 1.02, zb + .02, .2, .03, .03, .012)
-    for x in (-1, 1): m.cyl('Brass', x * .12, 1.02, zb + .035, .03, .03, 12, 'z'); [m.box('Brass', x * .12, 1.02, zb + .055, *s, .004) for s in ((.075, .014, .014), (.014, .075, .014))]
-    with m.part('curtain', (0, 2.08, h - .05)):
-        def cur(P, y0, seed, n): drape(m, 'Canvas', P, y0, 2.05, .035, n, 8, 0, seed=seed, close=False)
-        cur([(-h + .09, h - .05), (.12, h - .05)], .17, 1, 9); cur([(h - .05, h - .4), (h - .05, h - .72)], .17, 4, 4)
-        for i in range(10): m.torus('Brass', -h + .13 + i * .065, 2.068, h - .05, .02, .003, 12, 5, 'x')
+# shower_stall is made by closet.py
 @shape('furniture', '員工置物櫃', '三片門是獨立零件 door_0 到 door_2')
 def staff_locker(m):
     W, H, D = 1.35, 2.05, .52; z = D / 2
@@ -225,10 +213,7 @@ def garment(m, x, y, z, mat, kind, seed, L):
     if kind: g = G[-1]; m.grid('Linen', [np.stack([x + (p[:, 0] - x) * 1.1, p[:, 1] + d, z + (p[:, 2] - z) * 1.05], 1) for p, d in ((g, -.035), (g, .03))], True, ang=75)
     m.tube('Steel', [(x, y - .035, z - .17), (x, y + .03, z), (x, y - .035, z + .17)], .005, 6); m.tube('Steel', [(x, y + .03, z)] + [(x, y + .07 + .022 * sn(t), z + .022 * cs(t)) for t in lin(-1.2, 3.2, 9)], .003, 5)
 # costume_rack is made by leisure.py
-@shape('furniture', '衣櫃裡的衣服', '掛進 wardrobe 裡（同原點、同方向），中間空出一個人的位置')
-def wardrobe_clothes(m):
-    for i, (x, l) in enumerate(((-.58, 1.16), (-.50, .95), (-.42, 1.24), (-.33, 1.02), (.36, 1.2), (.45, .9), (.54, 1.1))): garment(m, x, 1.86, 0, f'Costume{(i * 3 + 1) % 7}', i % 3 == 0, i + 20, l)
-    for x, z in ((-.47, .02), (.47, .04)): m.box('Trunk', x, .25, z, .3, .16, .4, .02); m.box('Brass', x, .25, z + .2, .05, .05, .01, .003)
+# wardrobe_clothes is made by closet.py
 # prop_trunk is made by hiding.py
 # stage_flat is made by parlour.py
 
