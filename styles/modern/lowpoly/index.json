@@ -1,0 +1,292 @@
+{
+ "units": "metres",
+ "front": "+z",
+ "categories": {
+  "sports_gear": {
+   "zh": "球具",
+   "items": {
+    "bat": {
+     "zh": "球棒",
+     "file": "sports_gear/bat.glb",
+     "tris": 192,
+     "size": [
+      0.068,
+      0.855,
+      0.068
+     ],
+     "parts": [
+      "bat"
+     ]
+    },
+    "glove": {
+     "zh": "手套",
+     "file": "sports_gear/glove.glb",
+     "tris": 932,
+     "size": [
+      0.063,
+      0.244,
+      0.172
+     ],
+     "parts": [
+      "leather",
+      "web"
+     ]
+    },
+    "ball": {
+     "zh": "球",
+     "file": "sports_gear/ball.glb",
+     "tris": 252,
+     "size": [
+      0.084,
+      0.084,
+      0.082
+     ],
+     "parts": [
+      "ball"
+     ]
+    },
+    "mask": {
+     "zh": "捕手與主審面罩",
+     "file": "sports_gear/mask.glb",
+     "tris": 120,
+     "size": [
+      0.24,
+      0.19,
+      0.083
+     ],
+     "parts": [
+      "bars",
+      "pads"
+     ]
+    }
+   }
+  },
+  "ballpark/simple": {
+   "zh": "球場（一般）",
+   "items": {
+    "foulpole": {
+     "zh": "全壘打標竿",
+     "file": "ballpark/simple/foulpole.glb",
+     "tris": 32,
+     "size": [
+      0.36,
+      18,
+      0.36
+     ],
+     "parts": [
+      "pole"
+     ]
+    },
+    "tower": {
+     "zh": "燈塔",
+     "file": "ballpark/simple/tower.glb",
+     "tris": 44,
+     "size": [
+      9,
+      46,
+      1.6
+     ],
+     "parts": [
+      "mast",
+      "lamp"
+     ]
+    },
+    "scoreboard": {
+     "zh": "記分板外殼",
+     "file": "ballpark/simple/scoreboard.glb",
+     "tris": 24,
+     "size": [
+      27,
+      13,
+      1
+     ],
+     "parts": [
+      "housing",
+      "leg"
+     ]
+    },
+    "dugout_home": {
+     "zh": "主隊休息區",
+     "file": "ballpark/simple/dugout_home.glb",
+     "tris": 893,
+     "size": [
+      14.34,
+      2.45,
+      2.07
+     ],
+     "parts": [
+      "shell"
+     ]
+    },
+    "dugout_road": {
+     "zh": "客隊休息區",
+     "file": "ballpark/simple/dugout_road.glb",
+     "tris": 893,
+     "size": [
+      14.34,
+      2.45,
+      2.07
+     ],
+     "parts": [
+      "shell"
+     ]
+    },
+    "ondeck": {
+     "zh": "打擊準備區",
+     "file": "ballpark/simple/ondeck.glb",
+     "tris": 190,
+     "size": [
+      1.524,
+      0.018,
+      1.524
+     ],
+     "parts": [
+      "mat",
+      "ring"
+     ]
+    },
+    "batterseye": {
+     "zh": "中外野黑幕",
+     "file": "ballpark/simple/batterseye.glb",
+     "tris": 48,
+     "size": [
+      32.005,
+      19.5,
+      1.049
+     ],
+     "parts": [
+      "screen"
+     ]
+    },
+    "mound": {
+     "zh": "投手丘",
+     "file": "ballpark/simple/mound.glb",
+     "tris": 850,
+     "size": [
+      5.475,
+      0.261,
+      5.475
+     ],
+     "parts": [
+      "mound"
+     ]
+    }
+   }
+  },
+  "ballpark/detailed": {
+   "zh": "球場（最高畫質）",
+   "items": {
+    "homeDugout": {
+     "zh": "主隊休息區",
+     "file": "ballpark/detailed/homeDugout.glb",
+     "tris": 2796,
+     "size": [
+      14.34,
+      5.78,
+      2.05
+     ],
+     "parts": "g0 to g109"
+    },
+    "roadDugout": {
+     "zh": "客隊休息區",
+     "file": "ballpark/detailed/roadDugout.glb",
+     "tris": 3452,
+     "size": [
+      14.34,
+      5.78,
+      2.05
+     ],
+     "parts": "g0 to g126"
+    },
+    "bases": {
+     "zh": "壘包、本壘板、投手板",
+     "file": "ballpark/detailed/bases.glb",
+     "tris": 33052,
+     "size": [
+      39.848,
+      0.682,
+      39.804
+     ],
+     "parts": "g0 to g12"
+    },
+    "homeBullpen": {
+     "zh": "主隊牛棚",
+     "file": "ballpark/detailed/homeBullpen.glb",
+     "tris": 33674,
+     "size": [
+      89.7,
+      7.4,
+      18.5
+     ],
+     "parts": "g0 to g54"
+    },
+    "roadBullpen": {
+     "zh": "客隊牛棚",
+     "file": "ballpark/detailed/roadBullpen.glb",
+     "tris": 33674,
+     "size": [
+      89.7,
+      7.4,
+      18.5
+     ],
+     "parts": "g0 to g54"
+    },
+    "homeWell": {
+     "zh": "主隊側攝影坑",
+     "file": "ballpark/detailed/homeWell.glb",
+     "tris": 5820,
+     "size": [
+      2.57,
+      2.4,
+      1.62
+     ],
+     "parts": "g0 to g106"
+    },
+    "roadWell": {
+     "zh": "客隊側攝影坑",
+     "file": "ballpark/detailed/roadWell.glb",
+     "tris": 5820,
+     "size": [
+      2.57,
+      2.4,
+      1.62
+     ],
+     "parts": "g0 to g106"
+    },
+    "homeOnDeck": {
+     "zh": "主隊打擊準備區",
+     "file": "ballpark/detailed/homeOnDeck.glb",
+     "tris": 3860,
+     "size": [
+      2.6,
+      0.19,
+      2.6
+     ],
+     "parts": "g0 to g18"
+    },
+    "roadOnDeck": {
+     "zh": "客隊打擊準備區",
+     "file": "ballpark/detailed/roadOnDeck.glb",
+     "tris": 4340,
+     "size": [
+      2.6,
+      0.19,
+      2.6
+     ],
+     "parts": "g0 to g19"
+    },
+    "batterseye": {
+     "zh": "中外野黑幕",
+     "file": "ballpark/detailed/batterseye.glb",
+     "tris": 2656,
+     "size": [
+      32.047,
+      29.25,
+      123.36
+     ],
+     "parts": "g0 to g9"
+    }
+   }
+  }
+ }
+}
