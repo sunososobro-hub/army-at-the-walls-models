@@ -40,7 +40,7 @@ KIND = {
 INK = {'amber': (.33, .11, .015), 'rust': (.22, .055, .015), 'green': (.035, .11, .035), 'clear': (.42, .48, .45), 'blue': (.03, .08, .20), 'dark': (.045, .03, .02), 'gold': (.62, .34, .05), 'red': (.24, .015, .015)}
 CAPS = [(.03, .03, .03), (.25, .03, .02), (.50, .33, .10), (.16, .08, .035)]; LABEL = [(.80, .70, .50), (.03, .03, .035), (.84, .78, .66), (.28, .03, .025), (.62, .46, .20)]
 pc = lambda c, k=1: P + '|' + ','.join(f'{min(1, v * k):.2f}' for v in c)
-def bottle(m, x, y, z, r, h, kind, ink, cap=0, lab=0, seg=9, half=False, lit=0, far=0):
+def bottle(m, x, y, z, r, h, kind, ink, cap=0, lab=0, seg=8, half=False, lit=0, far=0):
     """far: seen only from above behind the counter, so fewer sides. lit: how much light comes through the glass from behind (the cabinet), stronger low down where the glass is thick"""
     prof, tag = KIND[kind]; a = lin(-1.75, 1.75, 5 if far else 7) if half else np.arange(seg) / seg * 2 * pi
     ring = lambda q, v: [(x + r * q * sn(t), y + h * v, z + r * q * cs(t)) for t in a]; g = lambda mat, L, ang=60: m.grid(mat, [ring(*q) for q in L], not half, ang=ang)
@@ -106,9 +106,9 @@ def bar_counter(m, lite=0):
         flat(m, B, [(x - .009, t + .280), (x, t + .268), (x + .009, t + .280), (x, t + .292)], tz + .0555)
     with m.at(tx, t, tz + .115): tower(m, B, [(.150, .054, 0), (.150, .054, .010), (.138, .043, .010)], .012, 1, caps=(0, 0), ang=30); put(m, pc((.05, .04, .035)), [[(-.138, .0085, .043), (.138, .0085, .043), (.138, .0085, -.043), (-.138, .0085, -.043)]]); put(m, B, [[(-.134, .0105, q + .003), (.134, .0105, q + .003), (.134, .0105, q - .003), (-.134, .0105, q - .003)] for q in lin(-.028, .028, 3)])
     # two glasses on coasters
-    for x, z, d in ((.02, .14, 1), (.145, .165, 0)): m.lathe(pc((.70, .45, .12)), [(.050, 0), (.050, .004), (.045, .004)], 8, x, t, z, ang=40); m.lathe(pc((.16, .015, .02)), [(.045, .004), (0, .004)], 8, x, t, z); tumbler(m, x, t + .004, z, d)
+    for x, z, d in ((.02, .14, 1), (.145, .165, 0)): m.lathe(pc((.70, .45, .12)), [(.050, 0), (.050, .004), (.045, .004)], 7, x, t, z, ang=40); m.lathe(pc((.16, .015, .02)), [(.045, .004), (0, .004)], 7, x, t, z); tumbler(m, x, t + .004, z, d)
     # shaker
-    m.lathe(B, [(.033, 0), (.043, .125), (.0455, .130), (.026, .174), (.025, .200), (0, .212)], 8, -.375, t, -.135, ang=35)
+    m.lathe(B, [(.033, 0), (.043, .125), (.0455, .130), (.026, .174), (.025, .200), (0, .212)], 7, -.375, t, -.135, ang=35)
     m.lathe(B, [(.034, 0), (.026, .010), (.060, .030), (.078, .058), (.070, .054), (0, .036)], 8, -.20, t, -.10, ang=50)                                          # lemons, limes
     for i, (a, c) in enumerate(((0, 'Food|1,1,.35'), (2.1, 'Greens|1,1,1'), (4.2, 'Food|1,1,.35'))): m.lathe(c, [(0, -.027), (.022, -.010), (.021, .013), (0, .028)], 6, -.20 + .036 * cs(a), t + .062, -.10 + .036 * sn(a), rot('z', 70) @ rot('x', 40 * i), ang=80)
 
@@ -141,7 +141,7 @@ def bar_shelf(m, lite=0):
     wreath(m, 0, 2.390, .1565, .022, 5)
     # lit photo: its four lower-middle rows line up with the real shelves
     v = lambda px: 1 - px / 512; m.quads('Window1', [[(-.72, y0, -.17), (.72, y0, -.17), (.72, y1, -.17), (-.72, y1, -.17)]], [[(0, v(412)), (1, v(412)), (1, v(96)), (0, v(96))]])
-    for y in (y0 + (y1 - y0) / 4 - .018, y0 + (y1 - y0) / 2 - .018, y0 + (y1 - y0) * .75 - .018, y1): put(m, 'Lamp', [[(-.70, y - .001, .070), (.70, y - .001, .070), (.70, y - .012, .083), (-.70, y - .012, .083)], [(-.70, y - .012, .083), (.70, y - .012, .083), (.70, y - .001, .096), (-.70, y - .001, .096)]], ang=80)    # light strip under every shelf
+    for i in (1, 2, 3): y = y0 + (y1 - y0) * i / 4 - .0185; put(m, 'Lamp', [[(-.70, y, .080), (.70, y, .080), (.70, y - .005, .086), (-.70, y - .005, .086)], [(-.70, y - .005, .086), (.70, y - .005, .086), (.70, y, .092), (-.70, y, .092)]], ang=80)    # thin light strip under every shelf
     r = np.random.default_rng(7); K = [('jug', 'amber'), ('slim', 'clear'), ('slim', 'gold'), ('whisky', 'amber'), ('whisky', 'rust'), ('wine', 'green'), ('gin', 'clear'), ('whisky', 'gold'), ('round', 'amber'), ('wine', 'dark'), ('gin', 'blue'), ('round', 'red'), ('whisky', 'amber')]; dy = (y1 - y0) / 4
     for j in range(4):
         y = y0 + j * dy

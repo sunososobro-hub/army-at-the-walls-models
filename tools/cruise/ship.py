@@ -85,7 +85,7 @@ def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Ir
 # cargo_crates is made by service.py
 # sun_lounger is made by parlour.py
 # bar_counter and bar_shelf are made by bar.py
-# display_case is made by leisure.py
+# display_case is made by showcase.py
 # bookcase is made by cabin.py
 # towel_cart is made by carts.py
 # dropped_luggage is made by luggage.py

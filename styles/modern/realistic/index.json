@@ -896,7 +896,7 @@
     "bar_counter": {
      "zh": "吧台",
      "file": "furniture/dining/bar_counter.glb",
-     "tris": 2640,
+     "tris": 2576,
      "size": [
       1.6,
       1.43,
@@ -908,7 +908,7 @@
     "bar_shelf": {
      "zh": "酒櫃",
      "file": "furniture/dining/bar_shelf.glb",
-     "tris": 5899,
+     "tris": 5895,
      "size": [
       1.64,
       2.55,
@@ -1005,9 +1005,9 @@
     "costume_rack": {
      "zh": "戲服架",
      "file": "furniture/leisure/costume_rack.glb",
-     "tris": 17408,
+     "tris": 25706,
      "size": [
-      1.83,
+      1.84,
       1.92,
       0.61
      ],
@@ -1033,11 +1033,11 @@
     "display_case": {
      "zh": "玻璃展示櫃",
      "file": "furniture/leisure/display_case.glb",
-     "tris": 2112,
+     "tris": 2683,
      "size": [
       1.3,
       1.07,
-      0.66
+      0.67
      ],
      "parts": [],
      "note": "寬 1.3 m"
