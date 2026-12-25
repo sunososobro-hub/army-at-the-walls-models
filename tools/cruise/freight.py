@@ -11,7 +11,7 @@ def shape(d, mid=False, **kw):
     def g(f): S[f.__name__] = (d, f, mid, kw); return f
     return g
 class Freight(Svc):
-    LIFT = dict(Marks=.45, CaseSkin=.12, Straw=.25)
+    LIFT = dict(Marks=.45, CaseSkin=0)
     def bake(s, **kw):
         out = super().bake(**kw); q = 0
         for mats in out.values():
@@ -105,14 +105,14 @@ def cargo_crates(m, lite=0):
     with turn(m, -.2, 1.78, 0, 20):
         crate(m, .56, .36, .61, 'S', 3, .95, FRESH, core=False); z = .305 - .022 + .003; mark(m, 'dry', .06, -.125, z, .24)
         r = np.random.default_rng(4); n = 14; a = np.arange(n) / n * 2 * pi; ST = 'Straw|.80,.76,.66'                       # straw packing
-        sq = lambda e: np.sign(e) * np.abs(e) ** .45; R = [[(.225 * sq(cs(q)) * k + r.uniform(-.010, .010), y + r.uniform(-.012, .012), .215 * sq(sn(q)) * k + r.uniform(-.010, .010)) for q in a] for y, k in ((-.15, 1), (-.08, .97), (0, 1), (.07, .96), (.125, .9))]; loft(m, 'Straw|.34,.29,.21', R, (0, 0), ang=20, k=.12)
+        sq = lambda e: np.sign(e) * np.abs(e) ** .45; R = [[(.225 * sq(cs(q)) * k + r.uniform(-.010, .010), y + r.uniform(-.012, .012), .215 * sq(sn(q)) * k + r.uniform(-.010, .010)) for q in a] for y, k in ((-.15, 1), (-.08, .97), (0, 1), (.07, .96), (.125, .9))]; loft(m, 'Straw|.42,.36,.27', R, (0, 0), ang=20, k=.12)
         for i in range(120):
             f = r.random() < .74; u = r.uniform(-.20, .22); y = r.choice((-.065, .06, 0.0 if f else .055)) + r.uniform(-.03, .03); L = r.uniform(.05, .12); t = r.uniform(-1, 1); g = r.uniform(.75, 1); w = .0028; p = A([u, y, .212 if f else .235]); e = p + A([L * sn(t * 2.2), L * .35 * cs(t * 5), r.uniform(.010, .036)])
             with turn(m, 0, 0, 0, 0 if f else 90 * r.choice((-1, 1))):
                 if not f: p[2] -= .02; e[2] -= .02
                 m.tris(f'Straw|{g:.2f},{g * .95:.2f},{g * .8:.2f}', [(p + [0, -w, 0], e, p + [0, w, 0]), (p + [w, 0, 0], e, p + [-w, 0, 0])], np.full((2, 3, 2), .3), 1)
-        for x, y, c in ((.035, .012, '.10,.16,.06'), (.115, -.010, '.10,.16,.06'), (.185, .016, '.16,.09,.04')):                                     # bottle necks
-            m.lathe(f'Straw|{c}', [(.038, .19), (.038, .222), (.032, .236), (.016, .254), (.0145, .264)], 8, x, y, 0, rot('x', 90), ang=60); m.lathe('Straw|.42,.03,.02', [(.0155, .258), (.0165, .264), (.0160, .288), (0, .289)], 8, x, y, 0, rot('x', 90), ang=50)
+        for x, y, c in ((.035, .012, '.045,.075,.03'), (.115, -.010, '.045,.075,.03'), (.185, .016, '.085,.035,.015')):                                     # bottle necks
+            m.lathe(f'Straw|{c}', [(.038, .19), (.038, .222), (.032, .236), (.016, .254), (.0145, .264)], 8, x, y, 0, rot('x', 90), ang=60); m.lathe('Straw|.30,.03,.03', [(.0155, .258), (.0165, .264), (.0160, .284), (.0148, .289), (0, .289)], 8, x, y, 0, rot('x', 90), ang=50)
 
 # ---------- luggage
 def uvr(k, f=(0, 0, 1, 1)): x0, y0, x1, y1 = SKIN[k]; x0, y0, x1, y1 = x0 + 2, y0 + 2, x1 - 2, y1 - 2; g = lambda a, b: ((x0 + a * (x1 - x0)) / SHEET, 1 - (y1 - b * (y1 - y0)) / SHEET); return [g(f[0], f[1]), g(f[2], f[1]), g(f[2], f[3]), g(f[0], f[3])]
