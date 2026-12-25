@@ -89,13 +89,13 @@ def sheets():
     q = np.hypot((u - .5) * ww, (v - .5) * hh); a = np.arctan2((v - .5) * hh, (u - .5) * ww); pr = 78 * (.80 + .20 * np.abs(np.cos(4 * a))); h = np.where(q < pr, 17 * np.sqrt(np.clip(1 - (q / pr) ** 2, 0, 1)) + 5 * np.abs(np.cos(4 * a)), h); h = np.maximum(h, 17 * np.sqrt(np.clip(1 - (q / 26) ** 2, 0, 1)) + 7 * (q < 26))
     h = np.where(e < 26, 12 * sm(26, 18, e) * sm(0, 6, e), h); H[s] = h
     N = normal(blur(H, 1), .62); cav = np.clip((H - blur(H, 9)) / 6, -1, 1); n = noise(M, M, 150, rng) * .5 + noise(M, M, 40, rng) * .35 + noise(M, M, 9, rng) * .2
-    k = np.clip(.90 + .26 * cav + .16 * n, .15, 1); worn = np.clip(-cav * 1.2 + n * .5, 0, 1)[..., None]
+    k = np.clip(1.0 + .34 * cav + .12 * n, .15, 1); worn = np.clip(-cav * 1.2 + n * .25, 0, 1)[..., None]
     tone = lambda *c: np.array(c, float); C = k[..., None] * ((1 - worn * .6) * tone(255, 200, 126) + worn * .6 * tone(150, 82, 40)); return C, N * 127.5 + 127.5
 
 # ---- shape ----
-GOLD, BRONZE = np.array([.967, 1, .472]), np.array([.44, .43, .41])
+GOLD, BRONZE = np.array([1, 1, .472]), np.array([.52, .50, .47])
 def bez(p, t): a, b, c, d = map(np.array, p); t = np.asarray(t, float)[:, None]; return (1 - t) ** 3 * a + 3 * t * (1 - t) ** 2 * b + 3 * t * t * (1 - t) * c + t ** 3 * d
-def petal(m, ang, spine, w, cup, col, nt, nu, back=0, full=.52, dark=.5):
+def petal(m, ang, spine, w, cup, col, nt, nu, back=0, full=.52, dark=.62):
     """spine: four (radius, height) from foot to tip; w half width; cup: how far the edges fall back; back: rows of the inside that show"""
     t = 1 - np.linspace(1, 0, nt + 1) ** 1.25; S = bez(spine, t); D = np.gradient(S, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; O = np.c_[D[:, 1], -D[:, 0]]    # outward
     O *= 1 if O[len(O) // 2, 0] > 0 or O[len(O) // 2, 1] > 0 else -1
