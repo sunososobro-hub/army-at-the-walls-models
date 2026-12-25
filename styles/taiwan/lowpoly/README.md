@@ -16,7 +16,7 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 | `animals/` | 動物 | dolphin, hawk, tiger deity |
 | `outdoor/` | 戶外家具 | bench, railing, tables, tent, telescope, basketball hoop |
 | `handheld/` | 手持小物 | broom, umbrella, camera, helmet, street snacks |
-| `street/`, `machines/` | 路邊設施、機具 | utility pole, wires, bus stop, cranes; `tools/street/build.py` |
+| `street/`, `machines/` | 路邊設施、機具 | utility pole, wires, bus stop, cranes, wind turbine; `tools/street/build.py`, `tools/street/machines.py` |
 | `house_parts/` | 房屋零件 | townhouse (透天厝) in pieces: arcade, shutters, walls, windows, air conditioners, tin roofs, water tanks; `tools/house/build.py` |
 
 ## 房屋零件怎麼拼
