@@ -81,13 +81,13 @@ def engine_block(m):
 @shape('machines', '洗衣機', '工業用')
 def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Iron', 0, .04, 0, 1.24, .08, .9); m.torus('Steel', 0, .95, .49, .42, .05, 28, 8); m.lathe('Dark', [(0, 0), (.4, 0), (.38, .04), (0, .1)], 24, 0, .95, .48, rot('x', 90)); m.lathe('Glass', [(0, .12), (.2, .1), (.37, .04)], 24, 0, .95, .48, rot('x', 90)); m.box('Dark', 0, 1.75, .48, 1.1, .2, .02, .004); [m.cyl('Lamp' if i < 2 else 'Alarm', -.4 + i * .16, 1.75, .5, .025, .02, 8, 'z') for i in range(3)]; m.box('Steel', .47, .95, .54, .05, .2, .05, .01)
 # ---------- furniture
-# roll_cage is made by service.py
-# cargo_crates is made by service.py
+# roll_cage is made by backstage.py
+# cargo_crates is made by freight.py
 # sun_lounger is made by parlour.py
 # bar_counter and bar_shelf are made by bar.py
 # display_case is made by showcase.py
 # bookcase is made by cabin.py
-# towel_cart is made by carts.py
+# towel_cart is made by backstage.py
 # dropped_luggage is made by luggage.py
 # planter_tree and round_planter are made by planters.py
 # ---------- top deck
