@@ -87,6 +87,7 @@ manager.setURLModifier(u => {
 | cloudball | 改好（cloudball PR #1860，合進 dev）。用真檔案的假 R2 驗過；現在庫裡的檔跟它內建的一樣，所以還沒有從真 R2 下載過。正式站還沒上，等 owner 同意 |
 | yunlian-temple | 正式站已上（2026-12-25，eddf8b0）。用真顯卡的 Chrome 在正式站驗過：廟埕 83 個模型全部來自 R2，退回內建 0 個。**注意：推它的 `lead/pv-map-v4` 幾分鐘後會自動上正式站** |
 | zero-passenger | 還沒接。現在沒有模型檔，全部用程式畫 |
+| ludeng（路燈） | 接好（2026-12-25），模型全部走 R2，抓不到用內建。還沒有自己的網址 |
 | spell-poc | 還沒接。現在是 2D，先問 owner 要不要改 3D |
 
 剩下的工作和順序看 [issue #10](https://github.com/sunososobro-hub/meshmoor/issues/10)。
