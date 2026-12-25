@@ -8,7 +8,7 @@
     "bamboo": {
      "zh": "竹子",
      "file": "nature/bamboo.glb",
-     "tris": 1092,
+     "tris": 1091,
      "size": [
       1.02,
       4.15,
@@ -675,7 +675,7 @@
     "stone_lantern": {
      "zh": "石燈籠",
      "file": "lighting/stone_lantern.glb",
-     "tris": 836,
+     "tris": 1220,
      "size": [
       1.4,
       2.38,

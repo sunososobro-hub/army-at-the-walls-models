@@ -352,11 +352,11 @@
     "ceiling_lamp": {
      "zh": "圓形吸頂燈",
      "file": "lighting/ceiling_lamp.glb",
-     "tris": 2972,
+     "tris": 4425,
      "size": [
       0.54,
       0.17,
-      0.53
+      0.54
      ],
      "parts": [],
      "note": "掛天花板用，頂面在 y=0，燈往下；燈罩材質叫 Lamp，會自發光"
@@ -756,7 +756,7 @@
     "double_bed": {
      "zh": "雙人床",
      "file": "furniture/cabin/double_bed.glb",
-     "tris": 9704,
+     "tris": 13104,
      "size": [
       1.67,
       1.16,
@@ -768,7 +768,7 @@
     "wardrobe": {
      "zh": "衣櫃",
      "file": "furniture/cabin/wardrobe.glb",
-     "tris": 5139,
+     "tris": 5335,
      "size": [
       1.59,
       2.21,
@@ -783,7 +783,7 @@
     "shower_stall": {
      "zh": "淋浴間",
      "file": "furniture/cabin/shower_stall.glb",
-     "tris": 5362,
+     "tris": 5926,
      "size": [
       1.31,
       2.28,
@@ -797,7 +797,7 @@
     "bookcase": {
      "zh": "書櫃",
      "file": "furniture/cabin/bookcase.glb",
-     "tris": 6891,
+     "tris": 9080,
      "size": [
       1.64,
       2.55,
@@ -824,11 +824,11 @@
     "wardrobe_clothes": {
      "zh": "衣櫃裡的衣服",
      "file": "furniture/cabin/wardrobe_clothes.glb",
-     "tris": 8899,
+     "tris": 11037,
      "size": [
       1.31,
       1.79,
-      0.62
+      0.63
      ],
      "parts": [],
      "note": "掛進 wardrobe 裡（同原點、同方向），中間空出一個人的位置"
@@ -841,7 +841,7 @@
     "buffet_table": {
      "zh": "自助餐台",
      "file": "furniture/dining/buffet_table.glb",
-     "tris": 12217,
+     "tris": 16709,
      "size": [
       1.6,
       1.42,
@@ -855,7 +855,7 @@
     "round_table": {
      "zh": "圓餐桌",
      "file": "furniture/dining/round_table.glb",
-     "tris": 12178,
+     "tris": 17179,
      "size": [
       1.61,
       1.24,
@@ -869,7 +869,7 @@
     "kitchen_counter": {
      "zh": "料理台",
      "file": "furniture/dining/kitchen_counter.glb",
-     "tris": 5552,
+     "tris": 7524,
      "size": [
       1.6,
       1.22,
@@ -881,7 +881,7 @@
     "kitchen_cupboard": {
      "zh": "高櫥櫃",
      "file": "furniture/dining/kitchen_cupboard.glb",
-     "tris": 6273,
+     "tris": 7868,
      "size": [
       1.38,
       2.2,
@@ -896,7 +896,7 @@
     "bar_counter": {
      "zh": "吧台",
      "file": "furniture/dining/bar_counter.glb",
-     "tris": 1793,
+     "tris": 2576,
      "size": [
       1.6,
       1.43,
@@ -908,7 +908,7 @@
     "bar_shelf": {
      "zh": "酒櫃",
      "file": "furniture/dining/bar_shelf.glb",
-     "tris": 3968,
+     "tris": 5895,
      "size": [
       1.64,
       2.55,
@@ -925,7 +925,7 @@
     "folding_screen": {
      "zh": "黃銅屏風",
      "file": "furniture/leisure/folding_screen.glb",
-     "tris": 14712,
+     "tris": 20752,
      "size": [
       1.61,
       1.96,
@@ -965,11 +965,11 @@
     "theatre_seat": {
      "zh": "劇院座椅",
      "file": "furniture/leisure/theatre_seat.glb",
-     "tris": 4026,
+     "tris": 5737,
      "size": [
       0.66,
       1.05,
-      0.64
+      0.65
      ],
      "parts": [
       "seat"
@@ -1005,9 +1005,9 @@
     "costume_rack": {
      "zh": "戲服架",
      "file": "furniture/leisure/costume_rack.glb",
-     "tris": 17408,
+     "tris": 25706,
      "size": [
-      1.83,
+      1.84,
       1.92,
       0.61
      ],
@@ -1019,11 +1019,11 @@
     "prop_trunk": {
      "zh": "道具箱",
      "file": "furniture/leisure/prop_trunk.glb",
-     "tris": 4392,
+     "tris": 6310,
      "size": [
-      1.37,
+      1.36,
       0.83,
-      0.78
+      0.77
      ],
      "parts": [
       "lid"
@@ -1033,11 +1033,11 @@
     "display_case": {
      "zh": "玻璃展示櫃",
      "file": "furniture/leisure/display_case.glb",
-     "tris": 2112,
+     "tris": 2683,
      "size": [
       1.3,
       1.07,
-      0.66
+      0.67
      ],
      "parts": [],
      "note": "寬 1.3 m"
@@ -1085,7 +1085,7 @@
     "grand_piano": {
      "zh": "平台鋼琴",
      "file": "furniture/leisure/grand_piano.glb",
-     "tris": 5960,
+     "tris": 8188,
      "size": [
       1.5,
       1.89,
@@ -1133,11 +1133,11 @@
     "staff_locker": {
      "zh": "員工置物櫃",
      "file": "furniture/service/staff_locker.glb",
-     "tris": 5020,
+     "tris": 2686,
      "size": [
       1.35,
       2.05,
-      0.54
+      0.55
      ],
      "parts": [
       "door_0",
@@ -1149,11 +1149,11 @@
     "laundry_cart": {
      "zh": "洗衣推車",
      "file": "furniture/service/laundry_cart.glb",
-     "tris": 8888,
+     "tris": 11386,
      "size": [
       1.22,
       1.05,
-      0.81
+      0.82
      ],
      "parts": [
       "sheets"
@@ -1163,7 +1163,7 @@
     "roll_cage": {
      "zh": "不鏽鋼籠車",
      "file": "furniture/service/roll_cage.glb",
-     "tris": 3622,
+     "tris": 5420,
      "size": [
       1.21,
       1.8,
@@ -1178,7 +1178,7 @@
     "cargo_crates": {
      "zh": "貨箱堆",
      "file": "furniture/service/cargo_crates.glb",
-     "tris": 3390,
+     "tris": 4451,
      "size": [
       1.49,
       1.96,
@@ -1190,10 +1190,10 @@
     "towel_cart": {
      "zh": "毛巾車",
      "file": "furniture/service/towel_cart.glb",
-     "tris": 1976,
+     "tris": 2963,
      "size": [
       1.54,
-      1.26,
+      1.28,
       0.8
      ],
      "parts": [],
@@ -1202,7 +1202,7 @@
     "luggage_pile": {
      "zh": "行李堆",
      "file": "furniture/service/luggage_pile.glb",
-     "tris": 2194,
+     "tris": 3280,
      "size": [
       1.46,
       1.27,

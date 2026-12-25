@@ -1,4 +1,4 @@
-"""Slot machine, stage curtain, painted flat, sun lounger, theatre seat (#151): the near model and its light copy (`_mid`) are both built here, never thinned by a machine.
+"""Slot machine, stage curtain, painted flat, sun lounger (#151): the near model and its light copy (`_mid`) are both built here, never thinned by a machine.
 python3 tools/cruise/parlour.py [name ...]      python3 tools/cruise/parlour.py textures   (repaints seascape_c and reels_c)
 Same origin, outer size, node names and materials as the first set in shapes.py / ship.py. The lounger has no light copy, so it is a light model itself."""
 import sys, os
@@ -63,46 +63,7 @@ def rod(m, mat, pts, r, seg=6, caps=(1, 1), sq=(1, 1), up=(1, 0, 0), k=None, gra
 def seat_back(k, n):
     """outline of the back, `k` inside the rim: up the left side, over the arch, down the right"""
     a = lin(0, pi, n); return [(-(.268 - k), k - .02), (-(.282 - k), .2)] + [(-(.288 - k) * cs(t), .40 + (.185 - k) * sn(t) ** .8) for t in a] + [(.282 - k, .2), (.268 - k, k - .02)]
-@shape()
-def theatre_seat(m, lite):
-    n = 11 if lite else 21
-    for s in (-1, 1):
-        x = s * .3; e = [(.10, .185), (.165, .25), (.2, .36), (.232, .50), (.228, .56), (-.2, .56), (-.205, .44), (-.19, .30), (-.14, .185)]; c = A(e).mean(0)
-        ring = lambda q, dx: [(x + s * dx, c[1] + (y - c[1]) * q, c[0] + (z - c[0]) * q) for z, y in e]
-        loft(m, 'Mahogany', [ring(1, -.018), ring(1, .012), ring(.96, .018), ring(.84, .018), ring(.80, .011)], (1, 1), ang=30)
-        with m.at(s * .311, .37, .015, rot('y', 90 * s)): dome(m, 'Brass', 0, 0, 0, .03, .013, 8 if lite else 14, rows=((1, 0), (.95, .5), (.55, .55), (0, 1)), k=2)
-        # cast iron: two spread feet joined by an arch
-        P = [(.205, .02), (.165, .055), (.125, .125), (.06, .182), (-.05, .182), (-.13, .125), (-.185, .055), (-.235, .02)]; P = P if lite else [tuple(q) for q in np.stack([np.interp(lin(0, 7, 15), range(8), A(P)[:, i]) for i in (0, 1)], 1)]
-        rod(m, 'Iron', [(x, y, z) for z, y in P], .024, 4, sq=(.8, 1.1), turn=pi / 4, ang=40)
-        for z in (.195, -.21): m.box('Iron', x, .012, z, .06, .024, .085, .006) if not lite else bx(m, 'Iron', x, .012, z, .06, .024, .085, 'y')
-        # arm: a rounded rail that rolls down at the front, with a velvet pad
-        q = [(-.215, .578, .8), (-.12, .588, 1), (.08, .592, 1.08), (.18, .588, 1.1), (.235, .572, 1.02), (.258, .545, .7)]; rod(m, 'Mahogany', [(x - s * .002, y, z) for z, y, _ in q], [.0275 * w for *_, w in q], 8 if lite else 12, sq=(.85, 1), grain='z')
-        q = [(-.16, .606, .55), (-.13, .61, .9), (0, .614, 1), (.13, .612, .95), (.175, .604, .5)]; rod(m, 'Velvet', [(x - s * .002, y, z) for z, y, _ in q], [.022 * w for *_, w in q], 6 if lite else 10, sq=(.8, 1), k=1.2, ang=85)
-    with m.at(0, .42, -.2, rot('x', -13)):
-        ring = lambda k, z: [(a, b, z) for a, b in seat_back(k, n)]
-        loft(m, 'Mahogany', [ring(.05, -.022), ring(.006, -.026), ring(0, -.018), ring(0, .02), ring(.01, .034), ring(.034, .036), ring(.046, .02)], (0, 0), out=None, ang=38)
-        put(m, 'Mahogany', [[(-.24, .02, -.021), (-.24, .47, -.021), (.24, .47, -.021), (.24, .02, -.021)]]); loft(m, 'Mahogany', [ring(.045, -.0205)], (0, (0, .3, -.034)), out=(0, 0, -1), ang=80)
-        # buttoned velvet: a button on every second crossing of the lattice, the cloth swells between them
-        st = 2 if lite else 4; NX, NY = 6, 7; a, b = lin(0, NX, NX * st + 1), lin(0, NY, NY * st + 1); G = []
-        for q in b:
-            v = q / NY; row = []
-            for p in a:
-                u = 2 * p / NX - 1; top = .40 + .162 * max(1 - abs(u) ** 2.6, 0) ** .5; edge = max((1 - abs(u) ** 5) * (1 - abs(2 * v - 1) ** 7), 0) ** .6; puff = abs(sn(pi * (p + q) / 2) * sn(pi * (p - q) / 2)) ** .6
-                row.append((u * .262, .012 + v * (top - .012), .010 + edge * (.032 + (.038 if lite else .032) * puff)))
-            G.append(row)
-        loft(m, 'Velvet', G, (0, 0), False, ax=2, k=1.2, ang=85, out=(0, 0, 1))
-        for i in range(1, NX):
-            for j in range(1, NY):
-                if (i + j) % 2 == 0: g = G[j * st][i * st]; dome(m, 'Velvet', g[0], g[1], g[2] - .002, .013 if lite else .0095, .009, 5 if lite else 7, k=1.2, rows=((1, 0), (0, 1)) if lite else ((1, 0), (.75, .66), (0, 1)))
-        # carved shell on the crown
-        k = 11 if lite else 21; t = lin(-.12, pi + .12, k); w = np.where(np.arange(k) % 2, 1, .84); R = lambda f, z, h: [(f * .062 * cs(q) * g, .575 + f * .07 * sn(q) * g, z + h * (g > .9)) for q, g in zip(t, w)]
-        for sg in (1, -1): loft(m, 'Mahogany', [R(1, 0, 0), R(.94, sg * .016, sg * .008), R(.3, sg * .026, 0), R(.02, sg * .034, 0)], (0, 0), False, out=(0, 0, sg), ang=35)
-        for s in (-1, 1): rod(m, 'Mahogany', [(s * .05, .588, .02), (s * .1, .583, .026), (s * .15, .555, .028), (s * .185, .52, .028)], [.012, .012, .009, .004], 5 if lite else 8, up=(0, 0, 1), caps=(0, 1))
-    with m.part('seat', (0, .4, -.14)):
-        m.box('Mahogany', 0, .385, .04, .55, .035, .42, .012); c = 3 if lite else 6; loop = lambda i, y: [(a, y, b + .045) for a, b in rloop(.2725 - i, .205 - i, .045 - min(i, .02), c)]
-        loft(m, 'Velvet', [loop(.012, .40), loop(0, .415), loop(0, .455), loop(.012, .474), loop(.05, .486), loop(.12, .492)], (0, (0, .494, .045)), k=1.2, ang=80)
-        L = loop(-.001, .455); L = L[-c:] + L[:c] if False else [q for q in L if q[2] > .05]; L = sorted(L, key=lambda q: q[0]); rod(m, 'Gold', L, .005, 4, up=(0, 1, 0), caps=(0, 0))
-        tuft = [(-.13, .06), (0, .06), (.13, .06)]; [dome_up(m, 'Velvet', a, .4905, b, .011, .006, 5 if lite else 8) for a, b in tuft]
+# theatre_seat is made by salon.py
 def dome_up(m, mat, x, y, z, r, h, seg):
     with m.at(x, y, z, rot('x', -90)): dome(m, mat, 0, 0, 0, r, h, seg, k=1.2)
 

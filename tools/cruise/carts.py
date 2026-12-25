@@ -1,4 +1,4 @@
-"""Towel cart and trash cart of the crew deck (#200): two things a player hides behind or inside.
+"""Trash cart of the crew deck and the cabinet of the towel cart (#200): two things a player hides behind or inside.
 python3 tools/cruise/carts.py [name ...]
 Same origin, outer size, node names, pivots and material names as the first set in ship.py / hides.py; `Name|r,g,b` paints with vertex colour, see service.py."""
 import sys, os
@@ -32,19 +32,8 @@ def castor(m, x, z, r, top, side=1, brake=False, n=12, low=False, w=.034, metal=
         if brake:
             with m.at(0, r * .62, side * -(r + .004), rot('x', side * -32)): bx(m, dk(.45), 0, 0, 0, .044, .008, .05)
 
-# ---------- towel cart: teak frame and panels, two doors, brass gallery, folded towels
-def towel(m, x, y, z, w, t, d, a, tint, stripe, r):
-    """a towel folded in three, the round folds to the front; stripe woven near one end, middle a little sunk"""
-    f = d / 2; P = [(-f, .10), (f - .016, 0), (f, .24 + .04 * r.random()), (f - .012, .50), (f - .001, .74), (f - .018, 1.0), (-f + .012, .97)]
-    c, n, s = cs(np.radians(a)), sn(np.radians(a)), r.choice((-1, 1)); X = [-w / 2, *sorted((s * w * .24, s * w * .34)), w / 2]; sag = [.10, 0, 0, .10]; R = []
-    for xx, g in zip(X, sag): R.append([(x + xx * c + q * n, y + v * t * (1 - g) + g * .02, z - xx * n + q * c) for q, v in P])
-    for i in range(3):
-        k = f'Linen|{stripe if i == 1 else tint}'; Q = [[R[i][j], R[i + 1][j], R[i + 1][(j + 1) % 7], R[i][(j + 1) % 7]] for j in range(1, 7)]
-        put(m, k, Q, 'x', ang=95)
-    dk = 'Linen|' + ','.join(f'{float(v) * .80:.2f}' for v in tint.split(','))
-    for e, sg in ((R[0], -1), (R[3], 1)): q = [[e[0], e[1], e[2], e[3]], [e[0], e[3], e[3], e[6]], [e[6], e[3], e[4], e[5]]]; put(m, dk, q if sg < 0 else [p[::-1] for p in q], 'x', ang=10)
-@shape()
-def towel_cart(m, lite=0):
+# ---------- towel cart: teak frame and panels, two doors, brass gallery; the brass trim and the towels on it are in backstage.py (#282)
+def towel_cart_cabinet(m):
     W, D, y0, y1 = 1.30, .70, .135, .895; h = y1 - y0; yc = (y0 + y1) / 2; b = .016; DK = 'Teak|.34,.25,.18'
     bx(m, DK, 0, yc, 0, W - 2 * b - .02, h - .01, D - 2 * b - .02, 'Y')                             # dark core: what shows between the boards
     for a in (0, 180, 90, 270):
@@ -84,9 +73,6 @@ def towel_cart(m, lite=0):
         with m.at(-.65, .80, s * .30, rot('y', -90)): dome(m, 'Brass', 0, 0, 0, .030, .007, 8, rows=((1, 0), (.85, 1), (0, 1)), ang=30)
     for x in (-1, 1):
         for z in (-1, 1): castor(m, x * .5, z * .25, .062, .135, 1, n=11, low=True, w=.036, metal='Brass')
-    r = np.random.default_rng(21); y = [.945] * 3; WH, CRM, BL, GD = '1,1,.98', '.96,.90,.78', '.16,.30,.42', '.72,.50,.22'
-    for i, x in enumerate((-.45, .005, .45)):
-        for j in range(4): t = (.0785, .080, .076, .079)[j] * (1 - .012 * (i == 1)); towel(m, x + r.uniform(-.008, .008), y[i], r.uniform(-.012, .012), .37, t, .485, r.uniform(-2.2, 2.2), CRM if i == 1 else WH, GD if i == 1 else BL, r); y[i] += t - .0005
 
 # ---------- trash cart: moulded tub on a steel frame, domed lid, tied bags
 def tub_ring(w, d, y, rib=0, r=.05, front=(-.47, -.30, .30, .47), side=(-.17, .17), back=(-.27, .27)):
