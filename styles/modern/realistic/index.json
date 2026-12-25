@@ -204,6 +204,21 @@
       2.8
      ],
      "parts": []
+    },
+    "hedge_box": {
+     "zh": "樹籬花箱",
+     "file": "nature/hedge_box.glb",
+     "tris": 1320,
+     "size": [
+      1.66,
+      1.86,
+      0.73
+     ],
+     "parts": [
+      "leaf_L",
+      "leaf_R"
+     ],
+     "note": "長 1.5 m、高約 1.8 m，後面躲得下人；左右兩邊的葉子是獨立零件 leaf_L、leaf_R，往兩邊撥"
     }
    }
   },
@@ -546,14 +561,16 @@
     "lifeboat": {
      "zh": "救生艇",
      "file": "vehicles/lifeboat.glb",
-     "tris": 1196,
+     "tris": 1620,
      "size": [
       1.64,
       3.07,
       4.64
      ],
-     "parts": [],
-     "note": "長 1.6 x 8 m 掛在吊架上，艇在離地 1.2 m；人躲在帆布下"
+     "parts": [
+      "cover"
+     ],
+     "note": "長 1.6 x 8 m 掛在吊架上，艇在離地 1.2 m；人躲在帆布下；上蓋是獨立零件 cover，軸心在 +x 側"
     },
     "ocean_liner": {
      "zh": "超大型郵輪",
@@ -788,6 +805,33 @@
      ],
      "parts": [],
      "note": "高 2.5 m"
+    },
+    "bed_skirt": {
+     "zh": "床裙",
+     "file": "furniture/cabin/bed_skirt.glb",
+     "tris": 2994,
+     "size": [
+      1.57,
+      0.34,
+      2.01
+     ],
+     "parts": [
+      "cloth_L",
+      "cloth_R"
+     ],
+     "note": "掛在雙人床底下，把床底遮起來；跟 double_bed 同原點、同方向直接疊上去。兩側是獨立零件 cloth_L（-x）、cloth_R（+x），從 y=0.35 垂到地"
+    },
+    "wardrobe_clothes": {
+     "zh": "衣櫃裡的衣服",
+     "file": "furniture/cabin/wardrobe_clothes.glb",
+     "tris": 6112,
+     "size": [
+      1.28,
+      1.78,
+      0.61
+     ],
+     "parts": [],
+     "note": "掛進 wardrobe 裡（同原點、同方向），中間空出一個人的位置"
     }
    }
   },
@@ -803,20 +847,24 @@
       1.42,
       1.14
      ],
-     "parts": [],
-     "note": "寬 1.6 m，可以左右一直接下去；桌巾垂到地"
+     "parts": [
+      "cloth"
+     ],
+     "note": "寬 1.6 m，可以左右一直接下去；桌巾垂到地，正面（+z）那片是獨立零件 cloth"
     },
     "round_table": {
      "zh": "圓餐桌",
      "file": "furniture/dining/round_table.glb",
-     "tris": 7828,
+     "tris": 8556,
      "size": [
       1.6,
-      1.22,
+      1.23,
       1.61
      ],
-     "parts": [],
-     "note": "桌巾垂到地，桌底躲得下人"
+     "parts": [
+      "cloth"
+     ],
+     "note": "桌巾垂到地，桌底躲得下人；桌巾垂下來的部分是獨立零件 cloth，掀開看得到四支桌腳"
     },
     "kitchen_counter": {
      "zh": "料理台",
@@ -937,8 +985,10 @@
       2.99,
       0.26
      ],
-     "parts": [],
-     "note": "寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上"
+     "parts": [
+      "drape"
+     ],
+     "note": "寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上；後面那片是獨立零件 drape"
     },
     "stage_flat": {
      "zh": "舞台佈景板",
@@ -969,7 +1019,7 @@
     "prop_trunk": {
      "zh": "道具箱",
      "file": "furniture/leisure/prop_trunk.glb",
-     "tris": 5688,
+     "tris": 6392,
      "size": [
       1.37,
       0.83,
@@ -978,7 +1028,7 @@
      "parts": [
       "lid"
      ],
-     "note": "蓋子是獨立零件 lid，軸心在後緣"
+     "note": "蓋子是獨立零件 lid，軸心在後緣；裡面是空的"
     },
     "display_case": {
      "zh": "玻璃展示櫃",
@@ -1003,6 +1053,77 @@
      ],
      "parts": [],
      "note": "椅面高 0.38 m，底下躲得下人；頭朝 -z"
+    },
+    "roulette_skirt": {
+     "zh": "賭桌布",
+     "file": "furniture/leisure/roulette_skirt.glb",
+     "tris": 3284,
+     "size": [
+      1.55,
+      0.73,
+      1.01
+     ],
+     "parts": [
+      "cloth"
+     ],
+     "note": "圍在 roulette_table 底下，同原點、同方向直接疊上去；正面（+z）是獨立零件 cloth，從 y=0.74 垂到地"
+    },
+    "lounger_towel": {
+     "zh": "躺椅大毛巾",
+     "file": "furniture/leisure/lounger_towel.glb",
+     "tris": 2392,
+     "size": [
+      0.9,
+      0.46,
+      1.37
+     ],
+     "parts": [
+      "cloth"
+     ],
+     "note": "蓋在 sun_lounger 腳那頭，同原點、同方向直接疊上去；正面（+z）是獨立零件 cloth，從 y=0.46 垂到地"
+    },
+    "grand_piano": {
+     "zh": "平台鋼琴",
+     "file": "furniture/leisure/grand_piano.glb",
+     "tris": 5618,
+     "size": [
+      1.51,
+      1.86,
+      1.53
+     ],
+     "parts": [
+      "cloth"
+     ],
+     "note": "底下圍布，正面（+z）是獨立零件 cloth，從 y=0.64 垂到地；琴蓋撐開"
+    },
+    "beach_cabin": {
+     "zh": "泳池更衣間",
+     "file": "furniture/leisure/beach_cabin.glb",
+     "tris": 2424,
+     "size": [
+      1.48,
+      2.63,
+      1.5
+     ],
+     "parts": [
+      "door_L",
+      "door_R"
+     ],
+     "note": "藍白木板小屋，寬 1.4 m、高 2.5 m；兩片門是獨立零件 door_L、door_R，軸心在外側"
+    },
+    "ad_board": {
+     "zh": "立式看板",
+     "file": "furniture/leisure/ad_board.glb",
+     "tris": 902,
+     "size": [
+      1.33,
+      2.17,
+      0.6
+     ],
+     "parts": [
+      "board"
+     ],
+     "note": "寬 1.3 m、高 2.1 m，後面躲得下人；看板是獨立零件 board，軸心在 -x 側"
     }
    }
   },
@@ -1042,14 +1163,17 @@
     "roll_cage": {
      "zh": "不鏽鋼籠車",
      "file": "furniture/service/roll_cage.glb",
-     "tris": 2816,
+     "tris": 3344,
      "size": [
       1.2,
       1.79,
       0.8
      ],
-     "parts": [],
-     "note": "裡面堆紙箱和床單，躲得下人"
+     "parts": [
+      "gate",
+      "sheets"
+     ],
+     "note": "裡面堆紙箱和床單，躲得下人；網門是獨立零件 gate（軸心在 -x），床單是 sheets"
     },
     "cargo_crates": {
      "zh": "貨箱堆",
@@ -1074,6 +1198,50 @@
      ],
      "parts": [],
      "note": "堆滿毛巾，後面躲得下人"
+    },
+    "luggage_pile": {
+     "zh": "行李堆",
+     "file": "furniture/service/luggage_pile.glb",
+     "tris": 1464,
+     "size": [
+      1.45,
+      1.25,
+      0.54
+     ],
+     "parts": [
+      "pile_L",
+      "pile_R"
+     ],
+     "note": "高約 1.2 m，後面躲得下人；左右兩疊是獨立零件 pile_L、pile_R，往兩邊推"
+    },
+    "trash_cart": {
+     "zh": "大垃圾車",
+     "file": "furniture/service/trash_cart.glb",
+     "tris": 2032,
+     "size": [
+      1.26,
+      1.11,
+      1.0
+     ],
+     "parts": [
+      "lid",
+      "bags"
+     ],
+     "note": "蓋子是獨立零件 lid，軸心在後緣；黑垃圾袋是 bags"
+    },
+    "air_duct": {
+     "zh": "通風管",
+     "file": "furniture/service/air_duct.glb",
+     "tris": 1416,
+     "size": [
+      1.42,
+      3.3,
+      1.02
+     ],
+     "parts": [
+      "grille"
+     ],
+     "note": "從天花板接下來的大風管，靠牆；網罩是獨立零件 grille，軸心在上緣"
     }
    }
   },

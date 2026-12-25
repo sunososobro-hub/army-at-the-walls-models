@@ -133,17 +133,17 @@ def engine_block(m):
 @shape('machines', '洗衣機', '工業用')
 def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Iron', 0, .04, 0, 1.24, .08, .9); m.torus('Steel', 0, .95, .49, .42, .05, 28, 8); m.lathe('Dark', [(0, 0), (.4, 0), (.38, .04), (0, .1)], 24, 0, .95, .48, rot('x', 90)); m.lathe('Glass', [(0, .12), (.2, .1), (.37, .04)], 24, 0, .95, .48, rot('x', 90)); m.box('Dark', 0, 1.75, .48, 1.1, .2, .02, .004); [m.cyl('Lamp' if i < 2 else 'Alarm', -.4 + i * .16, 1.75, .5, .025, .02, 8, 'z') for i in range(3)]; m.box('Steel', .47, .95, .54, .05, .2, .05, .01)
 # ---------- furniture
-@shape('furniture', '不鏽鋼籠車', '裡面堆紙箱和床單，躲得下人')
+@shape('furniture', '不鏽鋼籠車', '裡面堆紙箱和床單，躲得下人；網門是獨立零件 gate（軸心在 -x），床單是 sheets')
 def roll_cage(m):
     m.box('Steel', 0, .2, 0, 1.2, .04, .8, .006)
     for x in (-.58, .58):
         for z in (-.38, .38): m.cyl('Steel', x, 1.0, z, .016, 1.6, 7); m.cyl('Black', x * .9, .08, z * .85, .07, .05, 10, 'x')
         for y in lin(.35, 1.75, 6): m.cyl('Steel', x, y, 0, .007, .76, 5, 'z')
         for z in lin(-.3, .3, 6): m.cyl('Steel', x, 1.05, z, .005, 1.4, 4)
-    for y in lin(.35, 1.75, 6): m.cyl('Steel', 0, y, -.38, .007, 1.16, 5, 'x')
-    for x in lin(-.5, .5, 9): m.cyl('Steel', x, 1.05, -.38, .005, 1.4, 4)
+    for z, n in ((-.38, 'body'), (.38, 'gate')):
+        with m.part(n, (0 if z < 0 else -.58, 0, 0 if z < 0 else .38)): [m.cyl('Steel', 0, y, z, .007, 1.16, 5, 'x') for y in lin(.35, 1.75, 6)]; [m.cyl('Steel', x, 1.05, z, .005, 1.4, 4) for x in lin(-.5, .5, 9)]
     for x, y, z, w, h, d in ((-.28, .4, -.05, .5, .36, .55), (.3, .37, 0, .5, .3, .6), (-.25, .75, -.05, .55, .3, .5)): m.box('Trunk', x, y, z, w, h, d, .01); m.box('Canvas', x, y + h / 2, z, w, .006, .06, .001)
-    sheet(m, 'Linen', .95, .65, .98, .2, 3, 0, 0, 4, 14, 12)
+    with m.part('sheets', (0, 0, 0)): sheet(m, 'Linen', .95, .65, .98, .2, 3, 0, 0, 4, 14, 12)
 @shape('furniture', '貨箱堆', '高 2 m')
 def cargo_crates(m):
     for x, y, z, w, h, d, a in ((-.02, .45, 0, 1.4, .9, 1.2, 0), (-.25, 1.25, 0, .8, .7, .9, 8), (.42, 1.15, .1, .5, .5, .6, -12), (-.2, 1.78, 0, .55, .36, .6, 20)):
@@ -193,12 +193,17 @@ def swimming_pool(m):
         s = np.sign(z); [m.tube('Steel', [(x + q, .5, z), (x + q, 1.25, z - s * .1), (x + q, 1.35, z - s * .35), (x + q, 1.2, z - s * .55), (x + q, .2, z - s * .62)], .022, 7) for q in (-.28, .28)]
 @shape('interiors', '按摩池', '直徑 3 m，池邊高 0.7 m', reach=1.)
 def hot_tub(m): m.lathe('Teak', [(1.5, 0), (1.5, .64), (1.46, .7), (1.15, .7)], 32); m.lathe('Tile', [(1.15, .52), (1.15, .7)], 32, ang=20); m.lathe('Pool', [(1.16, .55), (0, .56)], 32); m.lathe('Brass', [(1.505, .05), (1.52, .08), (1.505, .11)], 32); [m.box('Teak', 0, .12 + .2 * i, 1.75 - .25 * i, 1.0, .24, .3, .012) for i in range(2)]
-@shape('vehicles', '救生艇', '長 1.6 x 8 m 掛在吊架上，艇在離地 1.2 m；人躲在帆布下')
+@shape('vehicles', '救生艇', '長 1.6 x 8 m 掛在吊架上，艇在離地 1.2 m；人躲在帆布下；上蓋是獨立零件 cover，軸心在 +x 側')
 def lifeboat(m):
     n = 15; T = lin(-1, 1, n); b = np.maximum(1 - np.abs(T) ** 2.6, 0) ** .6 * .72 + .02
     row = lambda k, y: [(b[i] * k, y + .22 * T[i] ** 2 * (1 if y < 1.9 else .3), T[i] * 2.3) for i in range(n)]
-    R = [row(0, 1.0), row(.62, 1.1), row(.95, 1.45), row(1, 1.85)]; m.grid('Orange', R, flip=True); m.grid('Orange', [[(-x, y, z) for x, y, z in q] for q in R]); Q = [row(1, 1.85), row(.92, 2.15), row(.6, 2.4), row(0, 2.48)]; m.grid('White', Q, flip=True); m.grid('White', [[(-x, y, z) for x, y, z in q] for q in Q])
-    for s in (-1, 1): m.tube('Black', [(s * (x + .02), y, z) for x, y, z in R[3]], .03, 5); [m.box('Black', s * b[i] * .97, 2.03, T[i] * 2.3, .03, .16, .32, .01) for i in (4, 6, 8, 10)]
+    R = [row(0, 1.0), row(.62, 1.1), row(.95, 1.45), row(1, 1.85)]; m.grid('Orange', R, flip=True); m.grid('Orange', [[(-x, y, z) for x, y, z in q] for q in R]); Q = [row(1, 1.85), row(.92, 2.15), row(.6, 2.4), row(0, 2.48)]; 
+    I = [[(x * .95, y + .04, z * .97) for x, y, z in q] for q in R]; m.grid('White', I); m.grid('White', [[(-x, y, z) for x, y, z in q] for q in I], flip=True); [m.box('Teak', 0, 1.5, z, 1.2, .04, .26, .008) for z in (-1.25, 1.25)]
+    with m.part('cover', (.7, 1.9, 0)):
+        m.grid('White', Q, flip=True); m.grid('White', [[(-x, y, z) for x, y, z in q] for q in Q]); Q = [[(x * .98, y - .03, z * .98) for x, y, z in q] for q in Q]; m.grid('White', Q); m.grid('White', [[(-x, y, z) for x, y, z in q] for q in Q], flip=True)
+    for s in (-1, 1):
+        m.tube('Black', [(s * (x + .02), y, z) for x, y, z in R[3]], .03, 5)
+        with m.part('cover', (.7, 1.9, 0)): [m.box('Black', s * b[i] * .97, 2.03, T[i] * 2.3, .03, .16, .32, .01) for i in (4, 6, 8, 10)]
     for z in (-1.7, 1.7): m.tube('White', [(.78, 0, z), (.78, 2.6, z), (.6, 2.95, z), (.1, 3.0, z)], .07, 8); m.cyl('Iron', .02, 2.7, z, .012, .55, 5)
 @shape('interiors', '煙囪', '奶油色加黃銅環，橢圓，高 13 m', reach=3.)
 def funnel(m):
