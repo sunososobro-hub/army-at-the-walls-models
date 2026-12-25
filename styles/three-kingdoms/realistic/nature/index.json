@@ -9,12 +9,12 @@
    "file": "dry_grass_tall.glb",
    "mid": "dry_grass_tall_mid.glb",
    "far": "dry_grass_tall_far.glb",
-   "tris": 358,
-   "tris_mid": 72,
+   "tris": 370,
+   "tris_mid": 67,
    "tris_far": 6,
    "size": [
     1.27,
-    0.85,
+    0.89,
     1.11
    ]
   },
@@ -23,7 +23,7 @@
    "file": "dry_grass_tuft.glb",
    "mid": "dry_grass_tuft_mid.glb",
    "far": "dry_grass_tuft_far.glb",
-   "tris": 376,
+   "tris": 384,
    "tris_mid": 72,
    "tris_far": 6,
    "size": [
@@ -37,7 +37,7 @@
    "file": "dry_grass_short.glb",
    "mid": "dry_grass_short_mid.glb",
    "far": "dry_grass_short_far.glb",
-   "tris": 260,
+   "tris": 384,
    "tris_mid": 72,
    "tris_far": 6,
    "size": [
@@ -51,7 +51,7 @@
    "file": "dry_grass_bent.glb",
    "mid": "dry_grass_bent_mid.glb",
    "far": "dry_grass_bent_far.glb",
-   "tris": 352,
+   "tris": 372,
    "tris_mid": 72,
    "tris_far": 6,
    "size": [
@@ -65,12 +65,12 @@
    "file": "dry_grass_stalks.glb",
    "mid": "dry_grass_stalks_mid.glb",
    "far": "dry_grass_stalks_far.glb",
-   "tris": 218,
-   "tris_mid": 72,
+   "tris": 211,
+   "tris_mid": 69,
    "tris_far": 6,
    "size": [
     0.85,
-    0.98,
+    1.03,
     0.58
    ]
   },
