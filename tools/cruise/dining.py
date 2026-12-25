@@ -13,7 +13,7 @@ def disc(m, mat, prof, seg, x=0, y=0, z=0, ang=40, **kw): m.lathe(mat, prof, seg
 def plate(m, x, y, z, r, seg, lite=0, rim=RIM):
     """rounded well, wide rim with a painted band"""
     if lite: disc(m, WHITE, [(r * .6, 0), (r * .90, .010)], seg, x, y, z, 60); disc(m, rim, [(r * .90, .010), (r, .013), (r * .86, .0115)], seg, x, y, z, 60); disc(m, WHITE, [(r * .86, .0115), (r * .62, .005), (0, .005)], seg, x, y, z, 60); return
-    disc(m, WHITE, [(r * .55, 0), (r * .62, .003), (r * .94, .012), (r, .0145), (r * .985, .0165)], seg, x, y, z, 60); disc(m, rim, [(r * .985, .0165), (r * .90, .0150)], seg, x, y, z, 60); disc(m, WHITE, [(r * .90, .0150), (r * .68, .0095), (r * .60, .006), (0, .0055)], seg, x, y, z, 60)
+    disc(m, WHITE, [(r * .58, 0), (r * .94, .012), (r, .0155)], seg, x, y, z, 80); disc(m, rim, [(r, .0155), (r * .90, .0150)], seg, x, y, z, 60); disc(m, WHITE, [(r * .90, .0150), (r * .68, .0095), (r * .60, .006), (0, .0055)], seg, x, y, z, 60)
 def leaf(m, x, y, z, a, l, w, up=.3, col=V):
     d = A([sn(a), up, cs(a)]) * l; n = A([cs(a), 0, -sn(a)]) * w; p = A([x, y, z]); m.quads(col, [[p, p + d * .5 + n - [0, w * .3, 0], p + d, p + d * .5 - n - [0, w * .3, 0]]], [[(0, 0), (.1, 0), (.1, .1), (0, .1)]], 30)
 def rose(m, x, y, z, r, col, lite, R=None):
@@ -35,7 +35,7 @@ class Din(Svc):
 def goblet(m, x, z, h, r, ink, lite):
     n = 5 if lite else 9
     if lite: disc(m, W, [(r * .85, .002), (.004, .008), (.004, h * .45), (r, h * .68), (r * .85, h)], n, x, 0, z, 70)
-    else: disc(m, W, [(r * .92, 0), (r * .92, .002), (.006, .008), (.0042, h * .2), (.0045, h * .42), (r * .7, h * .52), (r, h * .68), (r * .96, h * .84), (r * .80, h)], n, x, 0, z, 70)
+    else: disc(m, W, [(r * .92, 0), (r * .92, .002), (.006, .008), (.0042, h * .2), (.0045, h * .42), (r * .7, h * .52), (r, h * .68), (r * .80, h)], n, x, 0, z, 70)
     disc(m, ink, [(0, h * .47), (r * .62, h * .525), (r * .93, h * .68), (0, h * .68)], n, x, 0, z, 50)
 def cutlery(m, x, z, kind, lite):
     """lies along z, handle towards the guest (+z)"""
@@ -47,7 +47,7 @@ def cutlery(m, x, z, kind, lite):
         up(q([(-.004, .02), (.004, .02), (.011, -.04), (.010, -.10), (-.010, -.10), (-.011, -.04)])) if kind != 'knife' else up(q([(-.005, .02), (.006, .02), (.010, -.06), (-.004, -.11)])); return
     if kind == 'knife': rod(m, s, [(x, y + .001, z + .095), (x, y + .001, z + .05), (x, y + .001, z + .008)], [.0065, .0055, .0045], 6, (1, 1), (1, .7)); loft(m, s, [[(x - .005, y - .002, z + .01), (x + .006, y - .002, z + .01), (x + .006, y + .001, z + .01), (x - .005, y + .002, z + .01)], [(x - .005, y - .002, z - .07), (x + .011, y - .002, z - .07), (x + .011, y - .001, z - .07), (x - .005, y + .002, z - .07)], [(x - .005, y - .002, z - .115), (x - .004, y - .002, z - .115), (x - .004, y - .001, z - .115), (x - .005, y, z - .115)]], (0, 0), ang=30); return
     rod(m, s, [(x, y, z + .10), (x, y + .001, z + .085), (x, y + .003, z + .03), (x, y + .003, z - .03)], [.0055, .0075, .0035, .0035], 5, (1, 0), (1, .55))
-    if kind == 'spoon': m.lathe(s, [(1, .2), (.9, 0), (0, -.25)][::-1] if 0 else [(0, .0), (.8, .25), (1, .7), (.93, .75), (.6, .35), (0, .2)], 9, x, y - .002, z - .058, np.diag([.0165, .010, .029]), 60)
+    if kind == 'spoon': m.lathe(s, [(0, .0), (.8, .25), (1, .7), (.93, .75), (.6, .35), (0, .2)], 9, x, y - .002, z - .058, np.diag([.0165, .010, .029]), 60)
     else:
         up(q([(-.004, -.028), (.004, -.028), (.0115, -.042), (.0115, -.066), (-.0115, -.066), (-.0115, -.042)]))
         for i in range(4): a = -.0098 + i * .00653; up(q([(a - .0017, -.066), (a + .0017, -.066), (a + .0010, -.112), (a - .0010, -.112)]))
@@ -86,15 +86,15 @@ def round_table(m, lite):
         m.grid(L, ov(0, 1, 0, 3 if lite else 6), True, ang=80); m.grid(D, ov(.66, .90, .0035, 2 if lite else 3), True, ang=80); m.grid(G, ov(.93, 1.0, .0035, 2), True, ang=80)
         if not lite: m.grid(G, ov(.60, .63, .0035, 2), True, ang=80)
         for i in range(4):                                                                         # a tassel on each corner
-            b = i * pi / 2; R = r + .020 + .043 + .010; disc(m, G, [(.002, -.052), (.012, -.050), (.007, -.014), (.009, -.006), (0, .004)][:: 1], 5 if lite else 8, R * sn(b), H - .006 - .34, R * cs(b), 40)
-    e = 36 if lite else 52; disc(m, L, [(r + .021, H - .010), (r + .014, H + .003), (r * .55, H + .004), (0, H + .004)] if lite else [(r + .021, H - .010), (r + .020, H - .002), (r + .012, H + .003), (r * .8, H + .004), (r * .45, H + .004), (0, H + .004)], e, ang=70)
+            b = i * pi / 2; R = r + .020 + .043 + .010; disc(m, G, [(.002, -.052), (.012, -.050), (.007, -.014), (.009, -.006), (0, .004)], 5 if lite else 8, R * sn(b), H - .006 - .34, R * cs(b), 40)
+    e = 32 if lite else 48; disc(m, L, [(r + .021, H - .010), (r + .014, H + .003), (r * .55, H + .004), (0, H + .004)] if lite else [(r + .021, H - .010), (r + .020, H - .002), (r + .012, H + .003), (r * .8, H + .004), (r * .45, H + .004), (0, H + .004)], e, ang=70)
     if not lite:
         disc(m, 'Mahogany', [(0, H - .05), (r - .03, H - .05), (r - .02, H - .02)], 32); disc(m, 'Mahogany', [(r - .11, H - .05), (r - .11, H - .12), (r - .08, H - .12), (r - .08, H - .05)], 32)
         for i in range(4): b = i * pi / 2 + pi / 4; disc(m, 'Mahogany', [(0, 0), (.020, 0), (.028, .02), (.028, .04), (.018, .06), (.020, .09), (.032, .30), (.034, .48), (.024, .52), (.038, .54), (.038, H - .05)], 10, .56 * sn(b), 0, .56 * cs(b))
     y = H + .004
     for i in range(4):
         with m.at(0, y, 0, rot('y', 45 + 90 * i)):
-            z = .495; q = 10 if lite else 18
+            z = .495; q = 10 if lite else 17
             disc(m, B, [(.146, .001), (.150, .006), (.118, .004), (.08, .004)] if not lite else [(.150, .001), (.146, .006), (.09, .004)], q, 0, 0, z, 60); plate(m, 0, .005, z, .118, q, lite)
             if not lite: plate(m, 0, .019, z, .082, 14, 0, c(P, .75, .52, .16))
             with m.at(0, .012 if lite else .026, z): fan(m, 0, 0, 0, .105, lite, c(L, *WINE))
@@ -102,7 +102,7 @@ def round_table(m, lite):
             if not lite: cutlery(m, -.210, z + .004, 'fork', lite)
             goblet(m, .165, .315, .155, .034, c(F, .42, .02, .10), lite); goblet(m, .245, .350, .130, .030, c(P, .72, .70, .44), lite)
     candelabra(m, y, lite)
-    k = 8 if lite else 12
+    k = 7 if lite else 11
     for i in range(k):                                                                             # roses round the foot
         b = i / k * 2 * pi + .1; R = .108 + .014 * (-1) ** i; col = (c(P, .60, .03, .04), c(P, 1, .86, .74), c(P, .85, .28, .26))[i % 3]
         rose(m, R * sn(b), y + .010, R * cs(b), .029 + .004 * (i % 2), col, lite, rot('y', np.degrees(b)) @ rot('x', 28)); [leaf(m, R * sn(b), y + .008, R * cs(b), b + s, .066, .016, .10 + .2 * (s > 0), c(V, .9, .8, .9)) for s in ((.35,) if lite else (-.5, .45))]
@@ -113,23 +113,23 @@ def oyster(m, x, y, z, a, s, lite):
     n = 6 if lite else 8; t = np.arange(n) / n * 2 * pi; o = lambda q, h, j=0: [(q * s * (.72 + .16 * cs(b)) * sn(b) * 1.0, h * s + j * s * .06 * (-1) ** i, q * s * (1.0 + .18 * cs(b)) * cs(b)) for i, b in enumerate(t)]
     with m.at(x, y, z, rot('y', a) @ rot('x', 10)):
         if lite: loft(m, c(P, .30, .27, .22), [o(.6, 0), o(1, .42, 1)], (0, 0), ang=20); m.grid(c(P, .95, .95, .92), [o(1, .42, 1), o(.62, .28)], True, ang=60); m.grid(c(P, .62, .58, .47), [o(.62, .28), o(0, .40)], True, ang=70); return
-        loft(m, c(P, .30, .27, .22), [o(.55, 0), o(.86, .20, 1), o(1, .42, 1)], (0, 0), ang=20); m.grid(c(P, .97, .97, .95), [o(1, .42, 1), o(.90, .42, 1), o(.68, .20)], True, ang=60); m.grid(c(P, .30, .28, .25), [o(.70, .22), o(.62, .34)], True, ang=50); m.grid(c(P, .74, .69, .55), [o(.62, .34), o(.30, .42), o(0, .40)], True, ang=70)
+        loft(m, c(P, .30, .27, .22), [o(.55, 0), o(.86, .20, 1), o(1, .42, 1)], (0, 0), ang=75); m.grid(c(P, .97, .97, .95), [o(1, .42, 1), o(.90, .42, 1), o(.68, .20)], True, ang=75); m.grid(c(P, .30, .28, .25), [o(.70, .22), o(.62, .34)], True, ang=75); m.grid(c(P, .74, .69, .55), [o(.62, .34), o(.30, .42), o(0, .40)], True, ang=70)
 def wedge(m, x, y, z, a, r, lite=0):
     """slice of lemon, cut side up"""
     with m.at(x, y, z, rot('y', a) @ rot('x', 20)):
         q = lin(0, pi, 4 if lite else 6); A0 = [(r * cs(t), 0, 0) for t in q]; lo = [(r * cs(t), -r * sn(t) * .75, 0) for t in q]; e = [(r * cs(t) * .9, 0, r * .42 * sn(t)) for t in q]; f = [(r * cs(t) * .9, 0, -r * .42 * sn(t)) for t in q]
         m.grid(c(P, 1, .72, .12), [lo, e], ang=60, flip=True); m.grid(c(P, 1, .72, .12), [lo, f], ang=60); m.grid(c(P, 1, .88, .40), [f, e], ang=60, flip=True)
 def sweet(m, kind, y, r, lite):
-    n = 5 if lite else 7
+    n = 5 if lite else 6
     if kind == 0:                                                                                  # cup cake
         if lite: m.lathe(c(P, .50, .10, .10), [(r * .6, 0), (r * .85, r * .8)], n, 0, y, 0); m.lathe(CREAM, [(r, r * .8), (0, r * 1.9)], n, 0, y, 0, None, 80); return
-        m.lathe(c(P, .50, .10, .10), [(r * .62, 0), (r * .86, r * .8)], n, 0, y, 0, None, 10); m.lathe(CREAM, [(r * .86, r * .8), (r, r * .98), (r * .70, r * 1.28), (r * .5, r * 1.6), (0, r * 1.9)], n, 0, y, 0, None, 50); blob(m, c(P, .62, .02, .03), 0, y + r * 1.95, 0, r * .26, 5, 2)
+        m.lathe(c(P, .50, .10, .10), [(r * .62, 0), (r * .86, r * .8)], n, 0, y, 0, None, 88); m.lathe(CREAM, [(r * .86, r * .8), (r, r * .98), (r * .70, r * 1.28), (r * .5, r * 1.6), (0, r * 1.9)], n, 0, y, 0, None, 88); blob(m, c(P, .62, .02, .03), 0, y + r * 1.95, 0, r * .26, 5, 2)
     elif kind == 1:                                                                                # berry tart
-        m.lathe(CRUST, [(r * .72, 0), (r, r * .5), (r * .82, r * .46)] if not lite else [(r * .72, 0), (r, r * .5)], n, 0, y, 0, None, 30); m.lathe(c(P, .62, .03, .05), [(r * (1 if lite else .82), r * .46), (r * .5, r * .78), (0, r * .9)], n, 0, y, 0, None, 80)
+        m.lathe(CRUST, [(r * .72, 0), (r, r * .5), (r * .82, r * .46)] if not lite else [(r * .72, 0), (r, r * .5)], n, 0, y, 0, None, 88); m.lathe(c(P, .62, .03, .05), [(r * (1 if lite else .82), r * .46), (r * .5, r * .78), (0, r * .9)], n, 0, y, 0, None, 80)
         if not lite: [blob(m, c(P, .75, .05, .07), r * .42 * sn(b), y + r * .82, r * .42 * cs(b), r * .27, 5, 2) for b in (0, 2.1, 4.2)]; blob(m, CREAM, 0, y + r * 1.0, 0, r * .28, 5, 2)
     else:                                                                                          # macaron
         col = (c(P, .62, .78, .42), c(P, 1, .62, .62), c(P, .95, .74, .36))[kind - 2]; h = r * .9
-        m.lathe(col, [(r * .85, 0), (r, h * .34), (r * .86, h * .5), (r, h * .66), (0, h * 1.12)] if not lite else [(r * .85, 0), (r, h * .7), (0, h * 1.1)], n, 0, y, 0, None, 50)
+        m.lathe(col, [(r * .85, 0), (r, h * .34), (r * .86, h * .5), (r, h * .66), (0, h * 1.12)] if not lite else [(r * .85, 0), (r, h * .7), (0, h * 1.1)], n, 0, y, 0, None, 88)
 def chafing(m, lite):
     """roll-top dish, lid rolled half open over a tray of roast potatoes and sausages"""
     n = 1 if lite else 3
@@ -149,9 +149,9 @@ def chafing(m, lite):
         blob(m, c(F, 1, 1, .9) if i % 3 else c(F, 1, .75, .6), x, .168, z, .027 if not lite else .034, 5 if lite else 6, 2 if lite else 3, .8, 1.25, 1, rot('y', 60 * i))
     for i in range(4 if lite else 6): x = .035 + i * (.055 if lite else .034); rod(m, c(F, .62, .30, .35) if i % 2 else c(F, .75, .36, .4), [(x, .164, -.05), (x + .006, .176, -.03), (x + .008, .178, .07), (x + .002, .164, .115)] if not lite else [(x, .165, -.04), (x + .004, .178, .03), (x, .165, .11)], [.010, .0155, .0155, .009] if not lite else [.012, .022, .012], 4 if lite else 7, (1, 1))
     [leaf(m, -.10 + .05 * i, .192, .03 + .03 * (i % 2), i * 2.1, .045, .014, .25) for i in range(3 if lite else 6)]
-def urn(m, x, z, ink, fruit, lite):
+def urn(m, x, y, z, ink, fruit, lite):
     n = 7 if lite else 13
-    with m.at(x, 0, z):
+    with m.at(x, y, z):
         disc(m, B, [(.086, 0), (.030, .030), (.030, .062), (.086, .084), (.086, .100), (0, .100)] if lite else [(.088, .003), (.080, .020), (.034, .032), (.030, .056), (.082, .078), (.088, .098), (0, .101)], n, ang=35)
         disc(m, ink, [(.072, .101), (.074, .262), (0, .262)], n, ang=50); disc(m, W, [(.079, .100), (.081, .322)] if lite else [(.079, .100), (.081, .322)], n, ang=70)
         disc(m, B, [(.085, .318), (.085, .332), (.030, .368), (.010, .378), (.016, .396), (0, .410)] if lite else [(.087, .317), (.087, .332), (.074, .340), (.026, .368), (.010, .376), (.017, .392), (0, .410)], n, ang=40)
@@ -181,16 +181,14 @@ def buffet_table(m, lite):
     bx(m, G, 0, H - .020, .511, 1.6, .016, .010, 'xXz') if lite else rod(m, G, [(-.8, H - .020, .511), (.8, H - .020, .511)], .009, 7, (0, 0), up=(0, 1, 0))
     with m.at(0, 0, -Dp / 2, rot('y', 180)): skirt(D, Wd, nf, per, [0, .3, 1], .012, H - .012, .025, amp, 5); skirt(G, Wd, nf, per, [0, 1], .012, H - .012, .025, amp, 5, .004, .925, 1.0)
     for s in (-1, 1):                                                                              # the sides fold inwards only
-        with m.at(s * .775, 0, 0, rot('y', 90 * s)): skirt(D, 1.05, 7, per, [0, .3, 1], .012, H - .012, .004, .014, 6 + s); skirt(G, 1.05, 7, per, [0, 1], .012, H - .012, .004, .014, 6 + s, .003, .925, 1.0)
+        with m.at(s * .782, 0, 0, rot('y', 90 * s)): skirt(D, 1.064, 7, per, [0, .3, 1], .012, H - .012, .004, .014, 6 + s); skirt(G, 1.064, 7, per, [0, 1], .012, H - .012, .004, .014, 6 + s, .003, .925, 1.0)
     y = H + .003
     with m.at(-.48, y, -.14): chafing(m, lite)
     # tiered stand
     with m.at(.02, y, -.22):
         n = 10 if lite else 18; rod(m, B, [(0, .04, 0), (0, .49, 0)], .007, 4 if lite else 8, (0, 0)); m.torus(B, 0, .505, 0, .023, .0055, 8 if lite else 16, 4 if lite else 6); disc(m, B, [(.075, 0), (.060, .012), (.012, .024), (.010, .05)], n, ang=40)
         for ti, (yy, r, k, sr) in enumerate(((.05, .170, 11, .026), (.215, .135, 8, .025), (.365, .098, 5, .024))):
-            disc(m, B, [(.02, 0), (r * .8, .001), (r, .016), (r * .8, .008), (0, .008)] if lite else [(.015, -.012), (.02, 0), (r * .78, .001), (r * .95, .010), (r, .018), (r * .97, .019), (r * .92, .013), (r * .76, .008), (0, .008)], n, y=yy, ang=40)
-            if not lite: [blob(m, B, r * sn(b), yy + .018, r * cs(b), .0045, 4, 2) for b in np.arange(0) / 12 * 2 * pi]
-            for i in range(k): b = i / k * 2 * pi + ti; kind = ((2 + (i % 3)), i % 2, 0)[ti] if ti != 1 else 1 if i % 2 else 4; sweet(m, kind, 0, 0, 1) if 0 else None; q = r * .66; 
+            disc(m, B, [(.02, 0), (r * .8, .001), (r, .016), (r * .8, .008), (0, .008)] if lite else [(.015, -.012), (.02, 0), (r * .78, .001), (r * .95, .010), (r, .018), (r * .97, .019), (r * .92, .013), (r * .76, .008), (0, .008)], n, y=yy, ang=60)
             for i in range(k):
                 b = i / k * 2 * pi + ti; kind = 2 + i % 3 if ti == 0 else 1 if ti == 1 else 0
                 with m.at(r * .67 * sn(b), yy + .008, r * .67 * cs(b), rot('y', 40 * i)): sweet(m, kind, 0, sr, lite)
@@ -227,19 +225,23 @@ def buffet_table(m, lite):
         for i, (x, z, a) in enumerate(((-.10, .080, 20), (.00, .090, -8), (.10, .075, -30))):            # croissants
             with m.at(x, .066, z, rot('y', a)):
                 k = lin(-1.25, 1.25, 5 if lite else 10); rod(m, CRUST, [(.050 * sn(t), .006 * cs(t), .038 * cs(t) - .02) for t in k], [.024 * cs(t) ** .7 * (1 if lite else 1 + .11 * (-1) ** j) + .003 for j, t in enumerate(k)], 5 if lite else 6, (1, 1), up=(0, 1, 0), ang=35)
-    urn(m, .42, -.21, c(P, 1, .45, .04), c(P, 1, .62, .10), lite); urn(m, .64, -.21, c(P, .62, .035, .06), c(P, 1, .80, .20), lite)
+    urn(m, .42, y, -.21, c(P, 1, .45, .04), c(P, 1, .62, .10), lite); urn(m, .64, y, -.21, c(P, .62, .035, .06), c(P, 1, .80, .20), lite)
     # plates, napkins, name cards
-    for j in range(3 if lite else 6): h = .0 + j * (.016 if lite else .008); disc(m, WHITE, [(.055, h), (.092, h + .012), (.088, h + .0135)], 10 if lite else 18, -.62, y, .29, 50)
-    disc(m, RIM, [(.092, .053 if not lite else .045), (.080, .051 if not lite else .043)], 10 if lite else 18, -.62, y, .29); disc(m, WHITE, [(.080, .051 if not lite else .043), (.055, .044 if not lite else .038), (0, .044 if not lite else .038)], 10 if lite else 18, -.62, y, .29)
+    for j in range(3 if lite else 5): h = .0 + j * (.016 if lite else .008); disc(m, WHITE, [(.055, h), (.092, h + .012), (.088, h + .0135)], 10 if lite else 18, -.62, y, .29, 50)
+    disc(m, RIM, [(.092, .045 if not lite else .045), (.080, .043 if not lite else .043)], 10 if lite else 18, -.62, y, .29); disc(m, WHITE, [(.080, .043 if not lite else .043), (.055, .038 if not lite else .038), (0, .038 if not lite else .038)], 10 if lite else 18, -.62, y, .29)
     for j in range(1 if lite else 3): h = .030 if lite else .010; bx(m, L + '|1,1,1', -.735, y + h * (j + .5), .37, .10, h * .85, .10, 'y')
     for x, z in ((-.27, .466), (.12, .440), (.53, .430)): m.quads(WHITE, [[(x - .032, y, z + .010), (x + .032, y, z + .010), (x + .032, y + .042, z - .004), (x - .032, y + .042, z - .004)], [(x + .032, y, z - .018), (x - .032, y, z - .018), (x - .032, y + .042, z - .004), (x + .032, y + .042, z - .004)]], np.zeros((2, 4, 2)), 10); bx(m, c(P, .35, .22, .10), x, y + .021, z + .0045, .040, .004, .001, 'xXyYz')
 
 # ---------- kitchen
 S0, S1, S2 = T, T + '|.86,.88,.90', T + '|.60,.62,.65'; KS = 1.7                                # steel: sheet, trim, shade; KS spreads the brushed picture so that it reads as a sheet, not as stripes
 def sb(m, x, y, z, w, h, d, skip='', mat=S0, ch=.005, grain=None): (m.box(mat, x, y, z, w, h, d, ch, grain) if not skip else bx(m, mat, x, y, z, w, h, d, skip, grain, KS))
+def steel(m, x, y, z, w, h, steps, field=1, mat=S0):
+    """frame() with upright brushing"""
+    frame(m, mat, x, y, z, w, h, steps, None, k=KS, grain='x'); i, dz = steps[-1]; a, b = w / 2 - i, h / 2 - i
+    if field: put(m, mat, [[(x - a, y - b, z + dz), (x + a, y - b, z + dz), (x + a, y + b, z + dz), (x - a, y + b, z + dz)]], 'x', KS)
 def pressed(m, x, y, z, w, h, mat=S0, d=.014, seg=0):
     """door skin with folded edges and a sunk field, facing +z"""
-    frame(m, mat, x, y, z, w, h, [(0, -d), (.002, -.001), (.004, 0), (.034, 0), (.042, -.006)], mat, k=KS, ck=KS)
+    steel(m, x, y, z, w, h, [(0, -d), (.002, -.001), (.004, 0), (.034, 0), (.042, -.006)], 1, mat)
 def bow(m, x, y, z, l, horiz=1, r=.0065, o=.034, mat=S1, seg=6):
     q = [(-l / 2, 0), (-l / 2, o * .7), (-l / 2 + .010, o), (l / 2 - .010, o), (l / 2, o * .7), (l / 2, 0)]; rod(m, mat, [(x + a, y, z + b) if horiz else (x, y + a, z + b) for a, b in q], r, seg, (0, 0), up=(0, 1, 0) if horiz else (1, 0, 0))
     for a in (-l / 2, l / 2): dome(m, mat, x + a * horiz, y + a * (1 - horiz), z, r * 1.9, .004, seg, rows=((1, 0), (0, 1)), ang=30)
@@ -259,16 +261,16 @@ def kitchen_counter(m, lite=0):
     Wd, Dp, H = 1.6, .8, .9; h = Wd / 2; d = Dp / 2; zf = d - .030
     # top: a sheet folded down all round, with a hole for the sink
     x0, x1, z0, z1 = .275, .725, -.185, .235; ye = H - .045
-    q = lambda a, b, e, f: [(a, H, f), (b, H, f), (b, H, e), (a, H, e)]; put(m, S0, [q(-h + .006, x0, -d + .03, d - .006), q(x1, h - .006, -d + .03, d - .006), q(x0, x1, z1, d - .006), q(x0, x1, -d + .03, z0)], 'x', KS)
-    lip = [(d - .02, ye - .001), (d - .001, ye), (d, ye + .004), (d, H - .006), (d - .002, H - .0015), (d - .006, H)]; loft(m, S0, [[(x, y, z) for z, y in lip] for x in (-h, h)], (0, 0), close=False, ang=70, out=(0, 0, 1), grain='x', k=KS)
+    q = lambda a, b, e, f: [(a, H, f), (b, H, f), (b, H, e), (a, H, e)]; put(m, S0, [q(-h + .006, x0, -d + .03, d - .006), q(x1, h - .006, -d + .03, d - .006), q(x0, x1, z1, d - .006), q(x0, x1, -d + .03, z0)], 'z', KS)
+    lip = [(d - .02, ye - .001), (d - .001, ye), (d, ye + .004), (d, H - .006), (d - .002, H - .0015), (d - .006, H)]; loft(m, S0, [[(x, y, z) for z, y in lip] for x in (-h, h)], (0, 0), close=False, ang=70, out=(0, 0, 1), grain='y', k=KS)
     for s in (-1, 1): put(m, S0, [[(s * h, ye, d), (s * h, ye, -d), (s * h, H - .004, -d), (s * h, H - .004, d)][::s], [(s * h, H - .004, d), (s * h, H - .004, -d), (s * (h - .006), H, -d), (s * (h - .006), H, d)][::s]], 'z', KS)
-    sp = [(-d + .034, H), (-d + .026, H + .004), (-d + .022, H + .014), (-d + .020, H + .128), (-d + .016, H + .136), (-d + .002, H + .140), (-d, H + .134), (-d, ye)]; loft(m, S0, [[(x, y, z) for z, y in sp] for x in (-h, h)], (0, 0), close=False, ang=50, out=(0, .3, 1), grain='x', k=KS)
+    sp = [(-d + .034, H), (-d + .026, H + .004), (-d + .022, H + .014), (-d + .020, H + .128), (-d + .016, H + .136), (-d + .002, H + .140), (-d, H + .134), (-d, ye)]; loft(m, S0, [[(x, y, z) for z, y in sp] for x in (-h, h)], (0, 0), close=False, ang=50, out=(0, 1, 0), grain='y', k=KS)
     for s in (-1, 1): flat_ = [(s * h, y, z) for z, y in sp]; cc = (s * h, H + .05, -d + .010); m.tris(S0, [[cc, flat_[i], flat_[i + 1]][::-s] for i in range(len(sp) - 1)], np.full((len(sp) - 1, 3, 2), .3), 10)
     # sink
     cx, cz, w, e = (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2
     R = [[(cx + a, y, cz + b) for a, b in rloop(w + o, e + o, max(.05 + o, .012), 5)] for o, y in ((.014, H + .0005), (.012, H + .003), (.002, H + .003), (-.004, H - .004), (-.010, H - .170), (-.030, H - .195), (-.16, H - .203))]
-    m.grid(S1, R[:4], True, ang=50); m.grid(S0, R[3:], True, ang=60, uv=None); C0 = [[(cx + a, H, cz + b) for a, b in rloop(w + .014, e + .014, .064, 5)], [(cx + np.sign(a) * w, H, cz + np.sign(b) * e) if 0 else (cx + a * .0 + np.clip(a, -w, w), H, cz + np.clip(b, -e, e)) for a, b in rloop(w + .014, e + .014, .064, 5)]]
-    flo = [[p for p in R[-1]]]; ce = A(flo[0]).mean(0); m.tris(S0, [[flo[0][i], flo[0][(i + 1) % 20], ce] for i in range(20)], np.full((20, 3, 2), .4), 60)
+    m.grid(S1, R[:4], True, ang=50); m.grid(S0, R[3:], True, ang=60, uv=None)
+    flo = [R[-1]]; ce = A(flo[0]).mean(0); m.tris(S0, [[flo[0][i], flo[0][(i + 1) % 20], ce] for i in range(20)], np.full((20, 3, 2), .4), 60)
     disc(m, S1, [(.040, 0), (.034, .004), (.026, .001)], 14, cx, H - .203, cz - .05); disc(m, 'Black', [(.026, .0005), (0, .0005)], 10, cx, H - .203, cz - .05)
     # tap: deck plate, two levers, swan neck
     tz = -.290; tower(m, S1, [(.110, .024, H), (.110, .024, H + .010), (.104, .018, H + .014)], .018, 4, cx, tz, ang=40)
@@ -277,19 +279,17 @@ def kitchen_counter(m, lite=0):
     # frame, feet, back, sides
     for x in (-1, 1):
         for z in (-1, 1): X, Z = x * (h - .036), z * (d - .055); tower(m, S1, [(.0215, .0215, .085), (.0215, .0215, ye)], .006, 2, X, Z, (0, 0), k=KS); disc(m, 'Black', [(.024, 0), (.026, .012), (.014, .022)], 10, X, 0, Z); disc(m, S1, [(.011, .020), (.011, .062), (.020, .064), (.020, .088)], 8, X, 0, Z, 30)
-        sb(m, x * (h - .020), .505, 0, .010, .69, .64, 'yYzZ', S0)
-    sb(m, 0, .505, -d + .060, 1.54, .69, .010, 'xXyY', S0); [sb(m, 0, y, -d + .052, 1.52, .026, .010, 'xXz' if 0 else 'xXZ', S1) for y in (.30, .62)]
+        sb(m, x * (h - .020), .505, 0, .010, .69, .64, 'yYzZ', S0, grain='z')
+    sb(m, 0, .515, -d + .046, 1.54, .72, .010, 'xXyY', S0, grain='x'); [sb(m, 0, y, -d + .038, 1.52, .026, .010, 'xXZ', S1) for y in (.30, .62)]
     # shelves with a turned-down lip
     def shelf(xa, xb, y): sb(m, (xa + xb) / 2, y, -.010, xb - xa, .012, .64, 'xXzZ', S0); loft(m, S1, [[(x, y + a, .310 + b) for b, a in ((-.004, .006), (.006, .005), (.008, -.022), (0, -.026))] for x in (xa, xb)], (0, 0), close=False, out=(0, 0, 1), grain='x', k=KS)
     shelf(-.755, .285, .17); shelf(-.755, .285, .455); sb(m, .53, .165, 0, .47, .012, .66, 'xXzZ', S0); sb(m, .290, .50, 0, .014, .68, .68, 'yYz', S1); sb(m, .758, .5, zf - .012, .020, .69, .026, 'xyYz', S1); sb(m, .53, .845, zf - .012, .47, .022, .026, 'yYz', S1); sb(m, .53, .178, zf - .012, .47, .022, .026, 'yYz', S1)
     # drawers and door
-    sb(m, -.235, .695, .305, 1.04, .014, .06, 'xXz', S1); sb(m, -.235, .775, .02, 1.04, .010, .60, 'xXzZy' if 0 else 'xXzZY', S2)
+    sb(m, -.235, .695, .305, 1.04, .014, .06, 'xXz', S1); sb(m, -.235, .775, .02, 1.04, .010, .60, 'xXzZY', S2)
     for x in (-.4975, .0275): pressed(m, x, .775, zf + .006, .510, .140); bow(m, x, .772, zf + .006, .17); frame(m, S1, x - .185, .812, zf + .006, .070, .026, [(0, 0), (.001, .004), (.005, .004), (.006, .001)], WHITE)
     pressed(m, .525, .510, zf + .006, .445, .640); bow(m, .335, .60, zf + .006, .16, 0)
-    for y in (.27, .75): m.cyl(S1, .752, y, zf + .010, .0075, .070, 8); sb(m, .732, y, zf + .007, .030, .052, .004, 'xXyYz' if 0 else 'z', S1)
+    for y in (.27, .75): m.cyl(S1, .752, y, zf + .010, .0075, .070, 8); sb(m, .732, y, zf + .007, .030, .052, .004, 'z', S1)
     for i in range(6): y = .255 + i * .020; loft(m, S2, [[(x, y - .006, zf + .0005), (x, y - .003, zf + .008), (x, y + .008, zf + .0005)] for x in (.42, .63)], (1, 1), close=False, out=(0, 0, 1), k=KS)      # louvres
-    # tea towel over the door handle
-    tw = lambda v, o: [(.300 + .078 * u + .004 * sn(u * 9 + v * 3), .690 - .300 * v * (1 - .04 * sn(u * 7)), zf + .043 + o + .010 * sn(u * 10) * (.3 + .7 * v) - .012 * v) for u in lin(0, 1, 8)]
     # pots below
     pot(m, -.56, .176, .02, .150, .195, 14, 1, 1, S0, 20); pot(m, -.20, .176, .04, .120, .140, 12, 1, 1, S1, -15); [disc(m, S0, [(.095, .0), (.120, .028), (.118, .029)], 14, .10, .176 + .012 * i, .03) for i in range(4)]; bowl(m, .10, .222, .03, .112, 14)
     for i in range(4): sb(m, -.52, .470 + i * .016, .02, .42, .004, .30, 'y', S1 if i % 2 else S0); loft(m, S1, [[(-.52 + a * .5, .470 + i * .016 + dy, .02 + b * .5) for a, b in ((-w_, -d_), (w_, -d_), (w_, d_), (-w_, d_))] for w_, d_, dy in ((.42, .30, .001), (.436, .316, .013))], (0, 0), ang=20, k=KS)      # baking trays
@@ -300,7 +300,7 @@ def kitchen_counter(m, lite=0):
     yb = H + .031; carrot(m, -.58, yb + .016, .055, 12); carrot(m, -.56, yb + .016, .100, -6); [disc(m, c(P, .95, .30, .04), [(.0135, 0), (.0135, .005), (0, .0055)], 8, -.42 + .021 * i, yb, .08 + .012 * (i % 2)) for i in range(5)]
     tomato(m, -.60, yb + .024, .200); tomato(m, -.535, yb + .024, .225, .028); disc(m, c(P, .68, .045, .02), [(.020, 0), (.028, .012), (.027, .017)], 10, -.47, yb, .205); disc(m, c(P, .90, .20, .09), [(.027, .017), (0, .017)], 10, -.47, yb, .205)
     # cook's knife
-    k = yb + .001; loft(m, S1, [[(-.42, k, .165), (-.42, k + .003, .165), (-.42, k + .0015, .205), (-.42, k, .205)], [(-.50 + .20, k, .165)] * 2 + [(-.30, k + .001, .200), (-.30, k, .200)], [(-.24, k, .165)] * 2 + [(-.24, k, .167)] * 2] if 0 else [[(x, k, .165), (x, k + .003, .165), (x, k + .001, z), (x, k, z)] for x, z in ((-.40, .208), (-.32, .206), (-.26, .190), (-.225, .168))], (1, 0), ang=20); rod(m, 'Black', [(-.40, k + .008, .176), (-.45, k + .009, .177), (-.505, k + .008, .181)], [.0095, .0085, .0105], 6, (1, 1), (1, .8), up=(0, 1, 0)); [disc(m, S1, [(.003, .0), (0, .001)], 5, x, k + .0165, .177) for x in (-.425, -.46)]
+    k = yb + .001; loft(m, S1, [[(x, k, .165), (x, k + .003, .165), (x, k + .001, z), (x, k, z)] for x, z in ((-.40, .208), (-.32, .206), (-.26, .190), (-.225, .168))], (1, 0), ang=20); rod(m, 'Black', [(-.40, k + .008, .176), (-.45, k + .009, .177), (-.505, k + .008, .181)], [.0095, .0085, .0105], 6, (1, 1), (1, .8), up=(0, 1, 0)); [disc(m, S1, [(.003, .0), (0, .001)], 5, x, k + .0165, .177) for x in (-.425, -.46)]
     bowl(m, .060, H, -.14, .140); [blob(m, c(V, 1, 1, .9) if i % 2 else c(P, .52, .70, .22), .060 + .055 * sn(b), H + .070, -.14 + .055 * cs(b), .055, 7, 3, .75, 1, 1, rot('z', 20 * sn(b))) for i, b in enumerate(np.arange(5) / 5 * 2 * pi)]      # lettuce
     r = np.random.default_rng(5); [leaf(m, .060 + .03 * sn(b), H + .085, -.14 + .03 * cs(b), b, .085, .040, .45, c(P, .40, .62, .16) if i % 2 else c(V, 1, 1, .8)) for i, b in enumerate(np.arange(9) / 9 * 2 * pi)]
     bowl(m, .045, H, .185, .085, 16)
@@ -317,8 +317,8 @@ def saucer_stack(m, x, y, z, r, k, seg=11, step=.009):
     h = (k - 1) * step; disc(m, RIM, [(r * .96, h + .0135), (r * .84, h + .011)], seg, x, y, z); disc(m, WHITE, [(r * .84, h + .011), (r * .55, h + .005), (0, h + .005)], seg, x, y, z)
 def cup(m, x, y, z, r, h, seg=8, a=0, up=1):
     prof = [(r * .62, 0), (r * .92, h * .35), (r, h), (r * .93, h)]
-    if up: disc(m, WHITE, prof[:3], seg, x, y, z, 60); disc(m, RIM, [(r, h), (r * .93, h), (r * .92, h * .9)], seg, x, y, z, 50); disc(m, c(P, .8, .8, .8), [(r * .92, h * .9), (r * .8, h * .3), (0, h * .15)], seg, x, y, z, 60)
-    else: disc(m, RIM, [(r, 0), (r * .99, h * .12)], seg, x, y, z, 60); disc(m, WHITE, [(r * .99, h * .12), (r * .92, h * .65), (r * .62, h), (r * .55, h * .97), (0, h * .97)], seg, x, y, z, 45)
+    if up: disc(m, WHITE, prof[:3], seg, x, y, z, 60); disc(m, RIM, [(r, h), (r * .92, h * .9)], seg, x, y, z, 50); disc(m, c(P, .8, .8, .8), [(r * .92, h * .9), (r * .8, h * .3), (0, h * .15)], seg, x, y, z, 60)
+    else: disc(m, RIM, [(r, 0), (r * .99, h * .12)], seg, x, y, z, 60); disc(m, WHITE, [(r * .99, h * .12), (r * .92, h * .65), (r * .62, h), (0, h * .97)], seg, x, y, z, 45)
     with m.at(x, y, z, rot('y', a)): rod(m, WHITE, [(r * .93, h * .80, 0), (r * 1.45, h * .78, 0), (r * 1.45, h * .40, 0), (r * .88, h * .30, 0)] if up else [(r * .93, h * .25, 0), (r * 1.45, h * .28, 0), (r * 1.42, h * .62, 0), (r * .86, h * .70, 0)], r * .11, 4, (0, 0), up=(0, 0, 1))
 def bowls(m, x, y, z, r, k, seg=10):
     for j in range(k): q = y + j * r * .24; disc(m, WHITE, [(r * .45, 0), (r * .85, r * .30), (r, r * .58), (r * .96, r * .59)], seg, x, q, z, 60)
@@ -328,20 +328,21 @@ def kitchen_cupboard(m, lite=0):
     Wd, Dp, H = 1.35, .66, 2.2; h = Wd / 2; z = Dp / 2; zu = z - .105                               # zu = front of the upper part
     # carcase: sides, back, floor, tops
     for s in (-1, 1):
-        sb(m, s * (h - .012), .55, -.010, .024, .80, Dp - .03, 'yYz', S0, grain='y'); sb(m, s * (h - .012), 1.565, -.055, .024, 1.20, Dp - .135, 'yYz', S0, grain='y'); sb(m, s * (h - .017), 1.565, zu - .012, .034, 1.20, .026, 'yYz', S1, grain='y')
+        sb(m, s * (h - .012), .55, -.010, .024, .80, Dp - .03, 'yYz', S0, grain='z'); sb(m, s * (h - .012), 1.565, -.055, .024, 1.20, Dp - .135, 'yYz', S0, grain='z'); sb(m, s * (h - .017), 1.565, zu - .012, .034, 1.20, .026, 'yYz', S1, grain='y')
         with m.at(s * h, 0, 0, rot('y', 90 * s)): frame(m, S1, s * .005, .56, .0005, .50, .60, [(0, 0), (.004, .005), (.016, .005), (.022, 0)], None, k=KS); frame(m, S1, s * .055, 1.60, .0005, .40, .92, [(0, 0), (.004, .005), (.016, .005), (.022, 0)], None, k=KS)
         for q in (-1, 1): X, Z = s * (h - .055), q * (z - .070); disc(m, 'Black', [(.026, 0), (.028, .014), (.016, .024)], 10, X, 0, Z); disc(m, S1, [(.013, .022), (.013, .070), (.024, .072), (.024, .125)], 10, X, 0, Z, 30)
-    sb(m, 0, 1.13, -z + .015, 1.34, 2.04, .012, 'xXyY', S0, grain='y'); sb(m, 0, .140, 0, 1.36, .034, Dp - .006, '', S1, .006)
+    sb(m, 0, 1.13, -z + .015, 1.34, 2.04, .012, 'xXyY', S0, grain='x'); sb(m, 0, .140, 0, 1.36, .034, Dp - .006, '', S1, .006)
     # worktop with a rolled front, thin cornice on top
     tower(m, S0, [(h + .012, z + .004, .930), (h + .016, z + .010, .938), (h + .016, z + .010, .956), (h + .012, z + .006, .964), (h - .004, z - .006, .966)], .012, 3, caps=(0, 1), ang=60, k=KS)
     tower(m, S1, [(h - .004, z - .085, 2.140), (h + .006, z - .075, 2.150), (h + .010, z - .070, 2.176), (h + .016, z - .064, 2.184), (h + .016, z - .064, 2.196), (h + .010, z - .070, 2.200)], .010, 2, 0, -.034, (0, 1), ang=35, k=KS)
+    sb(m, 0, .925, 0, 1.345, .012, Dp - .012, 'Y', S1)
     for y in (.900, .178): sb(m, 0, y, z - .028, 1.31, .022, .054, 'xXz', S1)                         # door rails
     # sliding doors: node, side, plane
     for i in range(2):
         s = (-1, 1)[i]; X = s * .3305; zz = z - .008 - i * .022
         with m.part(f'door_{i}', (0, 0, 0)):
-            frame(m, S0, X, .55, zz, .663, .738, [(0, -.014), (.002, -.001), (.005, 0), (.050, 0), (.058, -.007), (.066, -.007), (.080, -.002)], S0, k=KS, ck=KS); put(m, S2, [[(X + .3315, .181, zz - .014), (X - .3315, .181, zz - .014), (X - .3315, .919, zz - .014), (X + .3315, .919, zz - .014)]], 'y', KS)
-            hx = s * .568; frame(m, S1, hx, .60, zz - .0015, .046, .180, [(0, 0), (.003, .0045), (.008, .0045), (.011, -.002)], 'Black')
+            steel(m, X, .55, zz, .663, .738, [(0, -.014), (.002, -.001), (.005, 0), (.050, 0), (.058, -.007), (.066, -.007), (.080, -.002)]); put(m, S2, [[(X + .3315, .181, zz - .014), (X - .3315, .181, zz - .014), (X - .3315, .919, zz - .014), (X + .3315, .919, zz - .014)]], 'y', KS)
+            hx = s * .568; frame(m, S1, hx, .60, zz - .002, .046, .180, [(0, 0), (.003, .0045), (.008, .0045), (.011, .0008)], 'Black')
             [bolt(m, S1, X + a * .306, .55 + b * .343, zz, .006, .003) for a in (-1, 1) for b in (-1, 1)]
     # plate rack: round bars, plates standing in it
     yr = 1.250; sb(m, 0, yr - .010, -.050, 1.30, .012, .50, 'xXz', S0); sb(m, 0, yr - .022, zu - .020, 1.302, .040, .012, 'xXz', S1)
@@ -356,13 +357,13 @@ def kitchen_cupboard(m, lite=0):
     sb(m, 0, 1.615, -.055, 1.302, .024, Dp - .135, 'xXz', S0); sb(m, 0, 1.885, -.080, 1.302, .012, Dp - .20, 'xXz', S1); sb(m, 0, 2.128, zu - .014, 1.302, .030, .026, 'xXyYz', S1); sb(m, 0, 1.88, zu - .016, .018, .48, .020, 'yYz', S1)
     for s in (-1, 1):
         X = s * .3205; w, hh = .630, .480; y = 1.872
-        frame(m, S0, X, y, zu + .012, w, hh, [(0, -.016), (.002, -.001), (.005, 0), (.046, 0), (.052, -.004), (.052, -.012)], None, k=KS); m.quads(W, [[(X - w / 2 + .05, y - hh / 2 + .05, zu + .003), (X + w / 2 - .05, y - hh / 2 + .05, zu + .003), (X + w / 2 - .05, y + hh / 2 - .05, zu + .003), (X - w / 2 + .05, y + hh / 2 - .05, zu + .003)]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
+        steel(m, X, y, zu + .012, w, hh, [(0, -.016), (.002, -.001), (.005, 0), (.046, 0), (.052, -.004), (.052, -.012)], 0); m.quads(W, [[(X - w / 2 + .05, y - hh / 2 + .05, zu + .003), (X + w / 2 - .05, y - hh / 2 + .05, zu + .003), (X + w / 2 - .05, y + hh / 2 - .05, zu + .003), (X - w / 2 + .05, y + hh / 2 - .05, zu + .003)]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
         bow(m, s * .029, 1.800, zu + .012, .130, 0, .006, .030)
         for yy in (1.70, 2.05): m.cyl(S1, s * .640, yy, zu + .016, .0075, .060, 8); sb(m, s * .612, yy, zu + .013, .048, .034, .004, 'z', S1)
     yy = 1.628; zz = .035
     saucer_stack(m, -.50, yy, zz, .100, 5); bowls(m, -.27, yy, zz, .078, 3); [cup(m, x, yy, zz + .04, .040, .070, 7, a) for x, a in ((-.115, 200), (.115, -30))]; bowls(m, .30, yy, zz, .085, 4); saucer_stack(m, .51, yy, zz, .092, 4)
     yy = 1.892; [cup(m, -.545 + i * .115, yy, zz + .05, .038, .068, 8, -60 + 20 * i, i % 2) for i in range(4)]
-    for i in range(5): disc(m, W, [(.026, 0), (.033, .10), (.031, .10), (.025, .008), (0, .008)], 8, .10 + i * .098, yy, zz + .04, 60)
+    for i in range(5): disc(m, W, [(.026, 0), (.033, .10), (.026, .008), (0, .008)], 7, .10 + i * .098, yy, zz + .04, 60)
     # on the worktop: tureen, cups upside down on a tray, a folded cloth
     yy = .966; Z = .03
     with m.at(-.38, yy, Z):
