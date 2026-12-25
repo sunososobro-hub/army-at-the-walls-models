@@ -951,7 +951,7 @@
     "dolphin": {
      "zh": "海豚",
      "file": "animals/dolphin.glb",
-     "tris": 165,
+     "tris": 606,
      "size": [
       1.15,
       1.04,
@@ -961,7 +961,7 @@
     "hawk": {
      "zh": "老鷹",
      "file": "animals/hawk.glb",
-     "tris": 136,
+     "tris": 579,
      "size": [
       4.2,
       0.26,
@@ -971,7 +971,7 @@
     "tiger_deity": {
      "zh": "虎爺",
      "file": "animals/tiger_deity.glb",
-     "tris": 1176,
+     "tris": 1729,
      "size": [
       0.48,
       0.66,
