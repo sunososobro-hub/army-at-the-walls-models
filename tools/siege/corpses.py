@@ -139,8 +139,8 @@ def limb(path, rows, cols, z=(0, 0, 1)):
         if k + 1 < len(d) and f > .75: w = d[k] * (2.5 - 2 * f) + d[k + 1] * (2 * f - 1.5)
         w = unit(w); u = np.array(z, float); u = unit(u - (u @ w) * w + 1e-6); v = np.cross(w, u); O.append(o); P.append(o + r * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v))
     return np.array(P), np.array(O)
-def plates(P, out, C, seed, edge=(.62, 1.22), side=.16, vary=.10):
-    """a row of plates out of two rings: every quad has its own four corners, dark where it goes under the row above, light at the free edge, so plates read as plates with no extra triangle"""
+def plates(P, out, C, seed, edge=(.82, 1.14), side=.08, vary=.07):
+    """a row of plates out of two rings: every quad has its own four corners, dark where it goes under the row above, light at the free edge, so plates read as plates (kept soft: the game shows vertex colours with more contrast than a viewer does) with no extra triangle"""
     n = P.shape[1]; q = np.random.default_rng(seed).uniform(1 - vary, 1 + vary, n); V, F, K = [], [], []; i = np.arange(n); j = (i + 1) % n
     V = np.stack([P[0][i], P[0][j], P[1][i], P[1][j]], 1).reshape(-1, 3); f = np.stack([i * 4, i * 4 + 2, i * 4 + 3, i * 4, i * 4 + 3, i * 4 + 1], 1).reshape(-1, 3)
     c = np.outer(q, [edge[0] * (1 - side), edge[0] * (1 + side), edge[1] * (1 - side), edge[1] * (1 + side)]).reshape(-1)[:, None] * C
@@ -185,7 +185,7 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
         A, B, C = [Pj[b + sd] for b in ('Thigh.', 'Shin.', 'Foot.')]; p = [A, B, C]
         P, O = limb(p, [(.62, .070), (.98, .064), (1.13, .063)], 6); parts.append(tube(clean(P), np.array([TROU * 1.08, TROU * 1.12, TROU * .8]), O))
         w = [(1.10, .064), (1.36, .066), (1.64, .056), (1.98, .043)]                              # leg wraps: three turns; only the shade changes, no gap to see through
-        for k in range(3): P, O = limb(p, [w[k], w[k + 1]], 6); parts.append(tube(clean(P), np.array([TROU * .74, TROU * 1.16]), O))
+        for k in range(3): P, O = limb(p, [w[k], w[k + 1]], 6); parts.append(tube(clean(P), np.array([TROU * .84, TROU * 1.10]), O))
         A, B, C = [Pj[b + sd] for b in ('UpperArm.', 'Forearm.', 'Grip.')]; p = [A, B, C]; dn = unit(C - B)
         P, O = limb(p, [(-.06, .050), (.30, .063), (.98, .053), (1.93, .058)], 6); P = clean(P); parts.append(tube(P, np.array([sleeve, sleeve * 1.05, sleeve, sleeve * .95]), O))
         parts.append(cap(P[-1], P[-1].mean(0) - dn * .025, dn, sleeve * .35))                      # the dark inside of the sleeve
@@ -210,7 +210,7 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
     else:
         a = np.arange(n) * 2 * np.pi / n + np.pi / n
         R = sh(np.array([man.ring(h, 1.632, a, .014, .04), man.ring(h, 1.652, a, .009, .04), man.ring(h, 1.705, a, .003, .04)])); M = R.mean(1); tip = sh(np.array([[0, 1.752, .042]]))[0]
-        parts.append(tube(R[:2], np.array([I0 * .95, I0 * 1.35]), M[:2])); parts.append(plates(np.array([R[2], R[1]]), M[[2, 1]], I0, 7, (1.12, .82), .20)); k = cap(R[2], tip, hup, I0 * 1.25); parts.append(k)
+        parts.append(tube(R[:2], np.array([I0 * .95, I0 * 1.35]), M[:2])); parts.append(plates(np.array([R[2], R[1]]), M[[2, 1]], I0, 7, (1.10, .88), .10)); k = cap(R[2], tip, hup, I0 * 1.25); parts.append(k)
         a = np.radians(np.linspace(78, 282, 7)); lo = man.ring(h, 1.575, a, .004, .01); lw = man.ring(h, 1.505, a, .012, 0)
         for k, (u, v) in enumerate(((man.ring(h, 1.640, a, .002, .02), lo), (lo * [.97, 1, .97] + [0, .008, 0], lw))): # neck guard: two rows of plates
             q = sh(np.array([u, v])); t = plates(q, sh(np.array([[0, 1.64, .02], [0, 1.54, .01]])), I0, 20 + k); parts.append(dict(t, F=t['F'][:-2]))
@@ -233,7 +233,7 @@ def fallen(man, team, pose, g, wind=(0, 0, 0), dirt=.25):
     fold = np.clip(1 + 7 * ((X - (np.roll(X, 1, 1) + np.roll(X, -1, 1)) / 2) * NX).sum(-1) / .05 * .5, .62, 1.22)          # valleys darker, ridges lighter
     def lay(P): Q = P.copy(); Q[..., 2] = np.maximum(Q[..., 2], g + .001); return Q
     at = lambda y, off, c: (lambda k, f: (X[k] * (1 - f) + X[k + 1] * f) + (NX[k] * (1 - f) + NX[k + 1] * f) * off)(*(lambda t: (min(max(int(t), 0), 9), max(t, 0) - min(max(int(t), 0), 9)))((.985 - y) / .0485))[c]
-    trim = base * .55; tuck = lambda A, f=.93: A.mean(0) + (A - A.mean(0)) * f
+    trim = base * .72; tuck = lambda A, f=.93: A.mean(0) + (A - A.mean(0)) * f
     if civ:
         t = [(['torso'], 1.355, .004, .0), (['torso'], 1.27, .004, .01), (['torso'], 1.14, .006, .01), (['torso'], 1.02, .010, .01)]; parts.append(rings(t, 11, [b * .92, b * 1.08, b, b * .85]))
         parts.append(rings([(['torso'], 1.050, .016, .02), (['torso'], .992, .010, .02)], 11, [BELT * 1.1, BELT * .8]))
