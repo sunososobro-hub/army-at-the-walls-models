@@ -567,7 +567,7 @@
     "hex_lantern_post": {
      "zh": "六角宮燈",
      "file": "lighting/hex_lantern_post.glb",
-     "tris": 1692,
+     "tris": 2426,
      "size": [
       0.92,
       2.23,
@@ -579,11 +579,11 @@
     "lamp_post_harbor": {
      "zh": "港口路燈",
      "file": "lighting/lamp_post_harbor.glb",
-     "tris": 916,
+     "tris": 1340,
      "size": [
-      0.4,
+      0.41,
       2.4,
-      0.4
+      0.42
      ],
      "mid": "lighting/lamp_post_harbor_mid.glb",
      "far": "lighting/lamp_post_harbor_far.glb"
@@ -591,10 +591,10 @@
     "lamp_post_xmas": {
      "zh": "聖誕路燈",
      "file": "lighting/lamp_post_xmas.glb",
-     "tris": 1870,
+     "tris": 2802,
      "size": [
       0.55,
-      3.69,
+      3.82,
       0.55
      ],
      "mid": "lighting/lamp_post_xmas_mid.glb",
