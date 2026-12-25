@@ -1,0 +1,69 @@
+# modern/realistic
+
+## People
+
+`athlete_normal.glb`, `athlete_slim.glb`, `athlete_power.glb`, `athlete_heavy.glb`: one man in four builds, plain shirt, knee-length sports trousers and socks. No logo, no hair on top (made to wear a cap), no animation.
+
+- About 27,100 triangles, 1.86 m, metres, +Y up, facing +Z, 24 bones with identity rest rotation. All four share the same topology and bones.
+- Recolour by material: `Shirt`, `Pants`, `Leather` (belt and feet), `Socks`, `Hair`, `Skin`, `EyeWhite`, `Iris`.
+- The skin texture is not embedded: it loads from `../../base/textures/skin/`. Keep the folder layout or set your own map.
+- The rig is not the 15-bone Three Kingdoms rig; those clips do not play on it without retargeting.
+
+CC0 1.0: derived from the MakeHuman base mesh and targets (CC0) through cloudball `assets/players.b64.txt`. Rebuild with `base/tools/pack_to_glb.py`.
+
+## Cruise-ship furniture and fittings (26)
+
+An ageing luxury liner: mahogany, brass, red velvet, cream paint. `index.json` lists every model with Chinese name, size, triangle count, and its movable parts.
+
+- Metres, base at y = 0, front faces +z. Things that hang on a wall have their back at z = 0; the ceiling lamp has its top at y = 0.
+- Movable parts (doors, trunk lid, slot lever, roulette wheel, shower curtain, seat) are separate nodes with the origin on the hinge or axle: just rotate the node.
+- `buffet_table`, `kitchen_counter` and `balcony_railing` are 1.6 m wide and can be placed end to end.
+- Textures are shared in `tex/`, not embedded: keep the folder layout. Soft shadows are baked into vertex colours (`COLOR_0`).
+- All geometry and textures are made by code: `tools/cruise/textures.py` and `tools/cruise/shapes.py` (`pip install bpy opencv-python-headless`). Change a shape there and run `python3 tools/cruise/shapes.py <name>`. `display_case`, `beach_cabin`, `ad_board` and `costume_rack` (with its `_mid`) come from `tools/cruise/leisure.py`. `grand_piano`, `roulette_table`, and `roulette_skirt`, `lounger_towel`, `prop_trunk` (each with its `_mid`) come from `tools/cruise/hiding.py`.
+- Reference sheets: `docs/refs/cruise/`.
+- People in `characters/`: 8 passengers and crew, each with a `_zombie` on the same body, first person hands, and `people_clips.glb` with every motion. Made by `tools/cruise/people.py` (needs the MakeHuman data, see its top); 15-bone rig shared with the `civ_*` villagers. The two crew members then get their uniform from `tools/cruise/crew.py`: running `people.py` for them brings the old torn shirt back.
+
+CC0 1.0, original work: designed with the owner's own AI-generated reference images.
+
+## The liner and its decks
+
+`vehicles/ocean_liner.glb` is the whole ship from outside: 330 m, bow towards +z, waterline at y = 0. The other parts build four walkable decks (crew passage, indoor street, cabins, top deck).
+
+- Wall pieces (`interiors/walls/`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
+- `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/cruise/lod.mjs`.
+- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`. The two planters (`planter_tree`, `round_planter`): `python3 tools/cruise/planters.py`.
+
+All original, CC0. Layout follows how large liners are arranged in general; no real ship, name or logo is copied.
+
+## Off-road trucks and river valley (20)
+
+An old off-road truck and a grey slate valley in the rain. `index.json` lists sizes, triangle counts, movable parts and their pivots. Most have `_mid` and `_far` copies. Pictures are inside the files, except the leaves and bark in `nature/tex/`.
+
+**Truck** (`vehicles/offroad_*`), our own design: no real make, badge or plate.
+- `offroad_body` comes without wheels. Recolour with the colour of material `Paint` (default yellow). Moves: `door_l`, `door_r` (about y), `tailgate` (hinge at its foot, about x), `hood`. The mud on the paint is a thin see-through layer of its own (material `Mud`, webp picture), so it stays mud-coloured when `Paint` changes.
+- `offroad_wheel` turns about x, outside towards +x; turn it 180 degrees about y for the right side. Places: x = +-0.80, y = 0.44, z = 1.20 (front) and -1.15 (rear).
+- `offroad_roof_rack` goes at (0, 1.846, -0.68).
+- `offroad_cockpit` is the inside seen by the driver, same origin as the body. Hide the body's `cabin` and `windshield` when it is in. Eye about (0.36, 1.50, -0.12) looking to +z. Moves: `wiper_l`, `wiper_r` (about the glass normal), `steering_wheel`, `mirror`.
+
+**Pickup** (`vehicles/pickup_body`), double cab, also our own design; made to be flooded, with a full `cabin` behind the glass.
+- Uses `offroad_wheel` at x = +-0.85, y = 0.44, z = 1.62 (front) and -1.68 (rear). Recolour with `Paint` (default dark grey).
+- Moves: `door_fl`, `door_rl` (left, about y, open = -1.0 rad), `door_fr`, `door_rr` (right, +1.0), `tailgate` (about x, open = -1.4), `hood`. `bed_rack` (rack, boards, water cans) can be hidden.
+- 56,000 triangles: use `_mid` beyond about 15 m.
+
+**Props**: `crate_tool` (moves: `lid`), `duffel_bag`, `radio_mobile` (loose part `mic`), `tow_rope`.
+
+**Valley** (`nature/`)
+- `slate_bank` is a 6 x 4 m patch with sunken edges: overlap them. `slate_cliff` (14 x 9 m) and `forest_slope` (90 x 62 m, for 40 m away or more) have a front only; put trees in front of the slope.
+- Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms/realistic/nature`.
+- Water, spray, drops on the glass and mist belong to the game.
+
+CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`). Body, wheel and roof rack now come from `truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
+
+## The drowned, a truck driver and a rescue rope (11)
+
+- `apparitions/drowned_1` to `drowned_9`: nine different people, men and women, standing still, faces turned into a spiral. Turn the picture of material `SpiralFace` (centre 0.5, 0.5) to make the face move; share it with the emissive map. Meant for murky water, 3.5 m or more away. Feet at y = 0.
+- `characters/driver_man`: a man seated with his hands out to a wheel, same 24 bones as `athletes/`. Turn bone `head`. In `vehicles/pickup_body` he sits at (0.40, 0.02, 0.13).
+- `props/rescue_rope`: hangs down, origin at the top of its `loop`. Flat tow strap with a sewn eye; made by `tools/drowned/rope.py` (run it again after `build.mjs`, which still writes the old round one).
+- All made by `tools/drowned/build.mjs`: change a line in `PEOPLE` and run it again. The driver's clothes, boots, cap and hair come from `tools/drowned/driver.py`: run it after, on the file `build.mjs` made.
+
+CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
