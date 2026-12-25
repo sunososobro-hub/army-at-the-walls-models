@@ -1376,7 +1376,7 @@
     "gallery_edge": {
      "zh": "迴廊邊",
      "file": "interiors/structure/gallery_edge.glb",
-     "tris": 948,
+     "tris": 1208,
      "size": [
       1.6,
       1.7,
@@ -1388,10 +1388,10 @@
     "skylight": {
      "zh": "彩繪玻璃天窗",
      "file": "interiors/structure/skylight.glb",
-     "tris": 512,
+     "tris": 726,
      "size": [
       8.3,
-      1.37,
+      1.36,
       4.9
      ],
      "parts": [],
@@ -1400,11 +1400,11 @@
     "pipe_rack": {
      "zh": "天花板管線",
      "file": "interiors/structure/pipe_rack.glb",
-     "tris": 1126,
+     "tris": 1572,
      "size": [
       1.6,
-      0.23,
-      2.7
+      0.29,
+      2.71
      ],
      "parts": [],
      "note": "員工層，1.6 m 一段沿 x 接；頂在 y=0"
@@ -1412,9 +1412,9 @@
     "grand_stair": {
      "zh": "大樓梯",
      "file": "interiors/structure/grand_stair.glb",
-     "tris": 5748,
+     "tris": 8612,
      "size": [
-      5.28,
+      5.29,
       5.04,
       6.56
      ],
@@ -1424,11 +1424,11 @@
     "service_stair": {
      "zh": "員工樓梯",
      "file": "interiors/structure/service_stair.glb",
-     "tris": 2312,
+     "tris": 2222,
      "size": [
       1.56,
-      4.97,
-      6.43
+      4.89,
+      6.42
      ],
      "parts": [],
      "note": "寬 1.6 m、高 4 m、進深 6.4 m；從 +z 走上 -z"
