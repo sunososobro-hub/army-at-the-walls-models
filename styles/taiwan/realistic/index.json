@@ -127,6 +127,41 @@
      "mid": "temple/stone_lion_small_mid.glb"
     }
    }
+  },
+  "weapons": {
+   "zh": "兵器",
+   "items": {
+    "rifle_single_shot": {
+     "zh": "單發步槍",
+     "file": "weapons/rifle_single_shot.glb",
+     "tris": 1944,
+     "size": [
+      0.09,
+      0.24,
+      1.43
+     ]
+    },
+    "fort_gun_12cm": {
+     "zh": "要塞砲（12 公分）",
+     "file": "weapons/fort_gun_12cm.glb",
+     "tris": 4308,
+     "size": [
+      4.8,
+      2.37,
+      5.65
+     ]
+    },
+    "mountain_gun": {
+     "zh": "山砲",
+     "file": "weapons/mountain_gun.glb",
+     "tris": 740,
+     "size": [
+      0.91,
+      1.08,
+      2.52
+     ]
+    }
+   }
   }
  }
 }

@@ -89,6 +89,7 @@ manager.setURLModifier(u => {
 | zero-passenger | 還沒接。現在沒有模型檔，全部用程式畫 |
 | ludeng（路燈） | 接好（2026-12-25），模型全部走 R2，抓不到用內建。還沒有自己的網址 |
 | tiecuo（鐵皮台灣，3D 地圖） | 接好（2026-12-25），路邊設施、機具、樹的平面圖都走 R2，抓不到用內建。只吃沒貼圖的模型（用材質色和頂點色） |
+| bagua（八卦山之役） | 接好（2026-12-25），貼圖、士兵、武器、音效、標題圖 21 個檔都走 R2，抓不到用內建。網站還沒上 |
 | spell-poc | 還沒接。現在是 2D，先問 owner 要不要改 3D |
 
 剩下的工作和順序看 [issue #10](https://github.com/sunososobro-hub/meshmoor/issues/10)。
