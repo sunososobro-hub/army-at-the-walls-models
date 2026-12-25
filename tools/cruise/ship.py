@@ -21,46 +21,7 @@ def slab(m, mat, x0, y0, x1, y1, z): k = MATS[mat].get('m', 1); m.quads(mat, [[(
 
 # ---------- walls
 # wall_cream, wall_cream_rail and the four shop windows: tools/cruise/shopfronts.py; the other four walls: tools/cruise/bulkheads.py
-@shape('interiors', '迴廊邊', '黃銅欄杆加大理石樓板邊，地板面在 y=0，樓板厚 0.6 m 往下', floor=False)
-def gallery_edge(m):
-    m.box('Marble', 0, -.3, .0, W, .6, .16, .01); m.box('Marble', 0, -.04, .06, W, .1, .2, .03); m.box('Marble', 0, -.57, .05, W, .08, .18, .03); m.box('Brass', 0, .05, 0, W, .03, .05, .006); m.box('Mahogany', 0, 1.06, 0, W, .055, .085, .02); m.box('Brass', 0, .93, 0, W, .025, .03, .005)
-    m.box('Brass', -W / 2 + .03, .53, 0, .055, 1.0, .055, .01)
-    for i in range(1, 11): x = -W / 2 + i * W / 11 + .02; m.cyl('Brass', x, .49, 0, .009, .88, 6)
-    m.torus('Brass', 0, .72, 0, .12, .008, 16, 5)
-@shape('interiors', '彩繪玻璃天窗', '長 4.8 m、寬 8 m 一段，拱形，會發光；邊緣在 y=0', floor=False)
-def skylight(m):
-    a = lin(0, 1, 13); X = -4 + 8 * a; Yy = 1.1 * sn(pi * a) ** .7
-    for sgn in (1, ): m.grid('Skylight', [[(x, y, z) for x, y in zip(X, Yy)] for z in (2.4, -2.4)], uv=np.dstack(np.meshgrid(a * 1.67, [0, 1])), ang=80)
-    for z in (-2.4, 2.4): m.tube('Brass', [(x, y + .03, z) for x, y in zip(X, Yy)], .05, 6)
-    for x in (-4, 4): m.box('Cream', x, -.05, 0, .3, .3, 4.8, .06); m.box('Brass', x * .97, .06, 0, .04, .05, 4.8, .01)
-@shape('interiors', '天花板管線', '員工層，1.6 m 一段沿 x 接；頂在 y=0', floor=False)
-def pipe_rack(m):
-    for z, y, r, k in ((-1.2, -.18, .07, 'CrewWhite'), (-.95, -.16, .045, 'CrewWhite'), (-.76, -.2, .035, 'Steel'), (1.15, -.2, .08, 'CrewWhite'), (.93, -.15, .04, 'RedEnamel')): m.tube(k, [(-W / 2, y, z), (W / 2, y, z)], r, 9); m.torus('Iron', .3, y, z, r + .008, .012, 10, 4, 'x')
-    for z in (.15, .7): m.box('Iron', 0, -.14, z, W, .07, .015, .003)
-    for i in range(6): m.box('Iron', -W / 2 + .13 + i * .267, -.165, .425, .03, .015, .55, .003)
-    for i in range(5): m.tube('Black', [(-W / 2, -.14, .24 + i * .09), (0, -.13, .25 + i * .09), (W / 2, -.14, .24 + i * .09)], .016, 5)
-    m.box('Iron', -.5, -.1, 0, .05, .05, 2.7, .006)
-def steps(m, w, tread, carpet, n=20, rise=4., run=6.4):
-    h, d = rise / n, run / n
-    for i in range(n): m.box(tread, 0, h * (i + .5), run / 2 - d * (i + .5), w, h, d + .02, .008)
-    if carpet:
-        P = [];
-        for i in range(n): z = run / 2 - d * i + .012; P += [(h * i, z), (h * (i + 1) + .012, z)]
-        P.append((rise + .012, -run / 2)); m.grid('Velvet', [[(-carpet / 2, y, z), (carpet / 2, y, z)] for y, z in P], ang=30); [m.cyl('Brass', 0, h * i + .02, run / 2 - d * i + .02, .009, carpet + .08, 6, 'x') for i in range(1, n)]
-    return h, d
-@shape('interiors', '大樓梯', '寬 4.8 m、高 4 m、進深 6.4 m；從 +z 走上 -z', reach=1.2)
-def grand_stair(m):
-    steps(m, 4.8, 'Marble', 2.6)
-    for x in (-2.3, 2.3):
-        f = lambda t: (x * (1 + .09 * (1 - t) ** 4), 4 * t + 1.0, 3.2 - 6.4 * t); m.tube('Mahogany', [f(t) for t in lin(0, 1, 14)], .05, 8); m.tube('Brass', [(a, b - .12, c) for a, b, c in map(f, lin(0, 1, 14))], .015, 5)
-        for t in lin(.03, .97, 25): a, b, c = f(t); m.cyl('Brass', a, b - .5, c, .012, .98, 6)
-        a, b, c = f(0); m.box('Mahogany', a, .6, c, .24, 1.2, .24, .03); m.lathe('Brass', [(0, 0), (.13, 0), (.1, .05), (.04, .1), (.13, .24), (.1, .36), (0, .42)], 16, a, 1.2, c); m.ball('Lamp', a, 1.72, c, .14, 14)
-        s = np.sign(x); m.quads('Marble', [[(x + s * .1, 0, 3.2), (x + s * .1, 0, -3.2), (x + s * .1, 4, -3.2), (x + s * .1, .02, 3.2)]][::1] if s > 0 else [[(x + s * .1, .02, 3.2), (x + s * .1, 4, -3.2), (x + s * .1, 0, -3.2), (x + s * .1, 0, 3.2)]], [[(0, 0), (4, 0), (4, 2.5), (0, 0)]])
-@shape('interiors', '員工樓梯', '寬 1.6 m、高 4 m、進深 6.4 m；從 +z 走上 -z', reach=1.)
-def service_stair(m):
-    steps(m, 1.56, 'Plate', 0, 18)
-    for x in (-.74, .74): m.tube('Yellow', [(x, .95, 3.2), (x, 4.95, -3.2)], .025, 7); [m.cyl('Iron', x, 4 * t + .48, 3.2 - 6.4 * t, .015, .95, 6) for t in lin(.02, .98, 7)]
-    for i in range(18): m.box('Yellow', 0, 4 / 18 * (i + 1) + .003, 3.2 - 6.4 / 18 * i - .02, 1.5, .006, .04, .002)
+# gallery_edge, skylight, pipe_rack, grand_stair and service_stair are made by stairs.py
 @shape('interiors', '大理石圓柱', '高 3.4 m')
 def column(m): m.box('GreenMarble', 0, .12, 0, .56, .24, .56, .02); m.lathe('Marble', [(.25, .24), (.25, .3), (.2, .36), (.19, 1.8), (.175, 3.0)], 20); m.lathe('Brass', [(.175, 3.0), (.2, 3.03), (.19, 3.08), (.27, 3.25), (.27, 3.3)], 20); m.box('Brass', 0, 3.35, 0, .58, .1, .58, .015)
 

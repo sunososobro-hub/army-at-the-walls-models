@@ -73,13 +73,12 @@ def grand_stair(m, lite=0):
         sweep(m, M, [f(t, 1.0) for t in ts], RAIL, grain='z')
         for y, r in ((.875, .011), (.315, .011)): sweep(m, 'Brass', [f(t, y) for t in ts], [(-.016, -r), (.016, -r), (.016, r), (-.016, r)], caps=(0, 0))
         q = curl(.155, .44, 6, 1)
-        for i in range(1, n):
+        for i in range(1, n - 1):
             t = (i + .5) / n; x, y, z = f(t); y0 = h * (i + 1); y1 = H * t + .95
             rod(m, 'Brass', [(x, y0, z), (x, y1, z)], .0105, 4, (0, 0), up=(1, 0, 0), turn=pi / 4)
             m.lathe('Brass', [(.010, -.045), (.025, 0), (.010, .045)], 5, x, (H * t + .595), z, ang=80)
-            if i < n - 1:
-                e = lambda a, b: (lambda tt: f(tt, .595 + b * .515))(t + .5 / n + a * .50 / L)
-                rod(m, 'Brass', [e(-a, b) for a, b in q], np.r_[.012, np.full(len(q) - 2, .009), .012], 4, up=(1, 0, 0), sq=(1, 1.25))
+            e = lambda a, b: (lambda tt: f(tt, .595 + b * .515))(t + .5 / n + a * .50 / L)
+            rod(m, 'Brass', [e(-a, b) for a, b in q], np.r_[.012, np.full(len(q) - 2, .009), .012], 4, up=(1, 0, 0), sq=(1, 1.25))
         # foot newel: plinth, sunk panels, cap; urn and globe
         x, _, z = f(0); x = s * 2.507
         with m.at(x, 0, z):
@@ -100,8 +99,8 @@ def service_stair(m, lite=0):
         z = L / 2 - d * i; y = h * i; P += [(y, z - .045), (y + h - .045, z - .022), (y + h - .042, z + .010), (y + h, z + .010)]
     P.append((H, -L / 2 - .010)); m.grid('Plate', [[(-w, y, z), (w, y, z)] for y, z in P], ang=20)
     for i in range(n):                                                                 # painted edge, worn off where people walk
-        z = L / 2 - d * i; y = h * (i + 1) + .003; xs = [-w, -.36, -.12, .2, .42, w]; c = ['1,1,1', '.8,.74,.62', '.5,.45,.4', '.72,.66,.56', '1,1,1']
-        for a, b, q in zip(xs, xs[1:], c): put(m, 'Yellow|' + q, [[(a, y, z + .012), (b, y, z + .012), (b, y, z - .040), (a, y, z - .040)], [(a, y - .030, z + .0125), (b, y - .030, z + .0125), (b, y, z + .012), (a, y, z + .012)]], 'x')
+        z = L / 2 - d * i; y = h * (i + 1) + .003; xs = [-w, -.36, -.12, .2, .42, w]; c = ['.86,.84,.8', '.68,.62,.54', '.42,.39,.36', '.62,.57,.5', '.86,.84,.8']
+        for a, b, q in zip(xs, xs[1:], c): put(m, 'Yellow|' + q, [[(a, y, z + .012), (b, y, z + .012), (b, y, z - .040), (a, y, z - .040)], [(a, y - .018, z + .0125), (b, y - .018, z + .0125), (b, y, z + .012), (a, y, z + .012)]], 'x')
     for s in (-1, 1):
         sec = [(.0, .10), (.066, .10), (.066, .085), (.012, .085), (.012, -.225), (.066, -.225), (.066, -.24), (.0, -.24)]; f = lambda z, a, b: (s * (w + a), max(0, (L / 2 - z) * H / L + h + b), z)
         zz = [L / 2 + .0, L / 2 - .10, L / 2 - .40, -L / 2]; loft(m, 'Steel|.50,.53,.55', [[f(z, a, b) for a, b in sec] for z in zz], (0, 0), ang=20, grain='z')
