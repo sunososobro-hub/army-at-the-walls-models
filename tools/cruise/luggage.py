@@ -30,6 +30,9 @@ def skin(m, mat, G, out=None, ang=40, k=None, flip=False):
     G = A(G); Q = np.stack([G[:-1, :-1], G[:-1, 1:], G[1:, 1:], G[1:, :-1]], 2).reshape(-1, 4, 3); n = np.cross(Q[:, 2] - Q[:, 0], Q[:, 3] - Q[:, 1])
     if out is not None: flip = (n @ A(out)).sum() < 0
     put(m, mat, Q[:, ::-1] if flip else Q, 'x', k, ang)
+def inside(m, mat, P, Q):
+    """wall between two loops, facing the middle"""
+    c = A(P).mean(0); F = A([[P[i - 1], P[i], Q[i], Q[i - 1]] for i in range(len(P))]); n = np.cross(F[:, 2] - F[:, 0], F[:, 3] - F[:, 1]); w = (n * (c - F.mean(1))).sum(1) < 0; F[w] = F[w][:, ::-1]; put(m, mat, F, 'x', None, 30)
 def strap(m, x, w, t, path, mat='Dark#strap'):
     """belt with two edges lying on a path [(y, z, ny, nz) ...]; n = away from the case"""
     G = [[(x + a, y + ny * h, z + nz * h) for a, h in ((-w / 2, 0), (-w / 2, t), (w / 2, t), (w / 2, 0))] for y, z, ny, nz in path]; c = np.mean([p[:2] for p in path], 0)
@@ -51,7 +54,7 @@ def standing(m, w=.62, h=.42, d=.20):
     e = .003; F = .088                                                                      # sewn corner pieces, wrapped from the front over the edge to the back
     for sx in (-1, 1):
         for sy in (-1, 1):
-            t = lin(0, pi / 2, 3); out = [(a + e, b - F)] + [(a - R + (R + e) * cs(q), b - R + (R + e) * sn(q)) for q in t] + [(a - F, b + e)]
+            t = lin(0, pi / 2, 3); out = [(a + .001, b - F)] + [(a - R + (R + e) * cs(q), b - R + (R + e) * sn(q)) for q in t] + [(a - F, b + .001)]
             inn = [(a - .012, b - F), (a - .030, b - F * .80), (a - F * .62, b - F * .62), (a - F * .80, b - .030), (a - F, b - .012)]
             G = [[(sx * x, sy * y, z) for x, y in P] for P, z in ((inn, c + .0045), (out, c), (out, -c), (inn, -c - .0045))]
             skin(m, 'Trunk#cap', G, out=None, ang=50, k=SMOOTH, flip=sx * sy > 0)
@@ -64,13 +67,13 @@ def standing(m, w=.62, h=.42, d=.20):
 
 def burst(m, w=.525, d=.325):
     a, c = w / 2, d / 2; H = .10; R = .035; N = 2; ring = lambda i, y: [(x, y, z) for x, z in rloop(a - i, c - i, R - i, N)]
-    loft(m, 'Trunk#ox', [ring(.004, 0), ring(0, H)], (0, 0), ang=30, k=SMOOTH); loft(m, 'Trunk#edge', [ring(0, H), ring(.012, H)], (0, 0), out=(0, 1, 0), k=SMOOTH); loft(m, 'Linen#lining', [ring(.012, H)[::-1], ring(.014, .035)[::-1]], (0, 0), ang=30); 
+    loft(m, 'Trunk#ox', [ring(.004, 0), ring(0, H)], (0, 0), ang=30, k=SMOOTH); loft(m, 'Trunk#edge', [ring(0, H), ring(.012, H)], (0, 0), out=(0, 1, 0), k=SMOOTH); inside(m, 'Linen#lining', ring(.012, H), ring(.014, .035))
     # lid: hangs open on the back edge, leaning away
     D = .068
     with m.at(0, H, -c, rot('x', -99)):                                                    # in here +z runs from the hinge to the front edge of the lid, +y is its outside
         lr = lambda i, y: [(x, y, z + c) for x, z in rloop(a - i, c - i, R - i, N)]
         loft(m, 'Trunk#ox', [lr(0, 0), lr(0, D - .010), lr(.010, D)], (0, 1), ang=30, k=SMOOTH); loft(m, 'Trunk#edge', [lr(0, 0), lr(.012, 0)], (0, 0), out=(0, -1, 0), k=SMOOTH)
-        P = lr(.014, D - .014); loft(m, 'Linen#lining', [lr(.012, 0), P], (0, 0), out=None, ang=30); n = len(P)
+        P = lr(.014, D - .014); inside(m, 'Linen#lining', lr(.012, 0), P); n = len(P)
         put(m, 'Linen#lining', [[P[7], P[4], P[3], P[0]], [P[7], P[6], P[5], P[4]], [P[0], P[3], P[2], P[1]]])
         g = lin(-a + .02, a - .02, 8); y0 = D - .016; skin(m, 'Linen#pocket', [[(x, y0, .045) for x in g], [(x, y0 - .024 - .008 * (i % 2), .10) for i, x in enumerate(g)], [(x, y0 - .012 - .010 * (i % 2), .172) for i, x in enumerate(g)]], out=(0, -1, 0), ang=70)      # gathered pocket
         for s in (-1, 1): strap(m, s * .17, .030, .005, [(D * .2, 2 * c, 0, 1), (D, 2 * c, .8, .8), (D, .0, .8, -.8)])
@@ -83,7 +86,7 @@ def burst(m, w=.525, d=.325):
         for j, z in enumerate(lin(-c + .016, c - .016, nz)):
             row = []
             for i, x in enumerate(lin(x0, x1, nx)):
-                e = (i in (0, nx - 1)) + (j in (0, nz - 1)); y = top + tilt * (x - x0) + r.uniform(-.016, .016) + .016 * sn(j * 2.1 + i); y = y if e == 0 else H - .022 - .02 * (e > 1); row.append((x + (0 if e else r.uniform(-.012, .012)), y, z))
+                e = (i in (0, nx - 1)) + (j in (0, nz - 1)); y = top + tilt * (x - x0) + r.uniform(-.016, .016) + .016 * sn(j * 2.1 + i); y = y if e == 0 else H - .022 - .02 * (e > 1); row.append((x + (0 if e else r.uniform(-.012, .012)) - np.sign(x) * .022 * (e > 1 and abs(x) > .1), y, z - np.sign(z) * .010 * (e > 1)))
             G.append(row)
         skin(m, mat, G, out=(0, 1, 0), ang=50, k=.5)
     heap('Linen#shirt', -a + .016, .06, H + .032, 5, 5, 3); heap('Linen#green', -.01, a - .016, H + .040, 5, 5, 11)
