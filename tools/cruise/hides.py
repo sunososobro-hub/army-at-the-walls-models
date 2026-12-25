@@ -30,14 +30,7 @@ def trash_cart(m):
     m.box('Porcelain', 0, .72, D / 2 + .024, .3, .2, .006, .002); m.tube('Steel', [(-.4, .86, -D / 2 - .02), (-.38, .96, -D / 2 - .12), (.38, .96, -D / 2 - .12), (.4, .86, -D / 2 - .02)], .016, 8)
     with m.part('lid', (0, H + .03, -D / 2)): m.box('Bin', 0, H + .05, 0, W + .05, .04, D + .05, .015); m.box('Bin', 0, H + .08, 0, W - .2, .03, D - .2, .012); m.tube('Steel', [(-.12, H + .07, D / 2), (-.1, H + .1, D / 2 + .04), (.1, H + .1, D / 2 + .04), (.12, H + .07, D / 2)], .01, 6)
     with m.part('bags', (0, 0, 0)): [m.ball('Black', x, .82, z, r, 14, .75) or m.lathe('Black', [(.02, 0), (.05, .07), (.0, .06)], 8, x, .82 + r * .72, z) for x, z, r in ((-.4, .16, .2), (.38, .2, .19), (.42, -.18, .2), (-.38, -.2, .19))]
-@shape('nature', '樹籬花箱', '長 1.5 m、高約 1.8 m，後面躲得下人；左右兩邊的葉子是獨立零件 leaf_L、leaf_R，往兩邊撥')
-def hedge_box(m):
-    m.box('Teak', 0, .25, .12, 1.5, .5, .5, .015); m.box('Teak', 0, .51, .12, 1.56, .05, .56, .012); m.box('Dark', 0, .52, .12, 1.4, .05, .42); r = np.random.default_rng(3)
-    for s, n in ((-1, 'leaf_L'), (1, 'leaf_R')):
-        with m.part(n, (s * .4, .5, .12)):
-            [m.tube('Wood', [(s * x, .52, .12), (s * (x + .02), 1.0, .13), (s * x, 1.6, .12)], .016, 5) for x in (.16, .38, .6)]; m.box('Leaf', s * .38, 1.12, .12, .58, 1.0, .2, .08)
-            for _ in range(230):
-                p = np.array([s * (.02 + .72 * r.random()), .56 + 1.2 * r.random(), .12 + (.16 + .1 * r.random()) * r.choice([-1, 1])]); v = r.normal(size=3) * [.6, .6, .3] + [0, .5, np.sign(p[2] - .12)]; v /= np.linalg.norm(v); u = np.cross(v, r.normal(size=3)); u /= np.linalg.norm(u); w = np.cross(v, u); q = .062; m.quads('Leaf', [[p - u * q - w * q, p + u * q - w * q, p + u * q + w * q + v * q, p - u * q + w * q + v * q]], [[(0, 0), (.4, 0), (.4, .4), (0, .4)]], 80)
+# hedge_box is made by hedge.py
 # beach_cabin is made by leisure.py
 @shape('furniture', '通風管', '從天花板接下來的大風管，靠牆；網罩是獨立零件 grille，軸心在上緣')
 def air_duct(m):

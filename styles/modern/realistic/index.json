@@ -208,11 +208,11 @@
     "hedge_box": {
      "zh": "樹籬花箱",
      "file": "nature/hedge_box.glb",
-     "tris": 1320,
+     "tris": 1964,
      "size": [
-      1.66,
+      1.63,
       1.86,
-      0.73
+      0.71
      ],
      "parts": [
       "leaf_L",
