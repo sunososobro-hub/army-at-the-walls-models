@@ -45,9 +45,9 @@
      "file": "nature/slate_boulder.glb",
      "mid": "nature/slate_boulder_mid.glb",
      "far": "nature/slate_boulder_far.glb",
-     "tris": 1100,
-     "tris_mid": 274,
-     "tris_far": 76,
+     "tris": 1634,
+     "tris_mid": 690,
+     "tris_far": 106,
      "size": [
       1.65,
       0.9,
@@ -60,9 +60,9 @@
      "file": "nature/slate_slab.glb",
      "mid": "nature/slate_slab_mid.glb",
      "far": "nature/slate_slab_far.glb",
-     "tris": 700,
-     "tris_mid": 174,
-     "tris_far": 48,
+     "tris": 1038,
+     "tris_mid": 494,
+     "tris_far": 68,
      "size": [
       1.32,
       0.31,
@@ -75,9 +75,9 @@
      "file": "nature/slate_shard.glb",
      "mid": "nature/slate_shard_mid.glb",
      "far": "nature/slate_shard_far.glb",
-     "tris": 260,
-     "tris_mid": 64,
-     "tris_far": 18,
+     "tris": 386,
+     "tris_mid": 196,
+     "tris_far": 24,
      "size": [
       0.43,
       0.13,
@@ -120,9 +120,9 @@
      "file": "nature/driftwood.glb",
      "mid": "nature/driftwood_mid.glb",
      "far": "nature/driftwood_far.glb",
-     "tris": 1740,
-     "tris_mid": 434,
-     "tris_far": 120,
+     "tris": 2588,
+     "tris_mid": 696,
+     "tris_far": 176,
      "size": [
       3.27,
       0.86,
@@ -150,12 +150,12 @@
      "file": "nature/tree_broadleaf_tall.glb",
      "mid": "nature/tree_broadleaf_tall_mid.glb",
      "far": "nature/tree_broadleaf_tall_far.glb",
-     "tris": 3866,
-     "tris_mid": 1580,
-     "tris_far": 564,
+     "tris": 4540,
+     "tris_mid": 2226,
+     "tris_far": 724,
      "size": [
       5.92,
-      9.51,
+      9.47,
       5.66
      ],
      "parts": []
@@ -165,12 +165,12 @@
      "file": "nature/tree_broadleaf_wide.glb",
      "mid": "nature/tree_broadleaf_wide_mid.glb",
      "far": "nature/tree_broadleaf_wide_far.glb",
-     "tris": 3866,
-     "tris_mid": 1524,
-     "tris_far": 496,
+     "tris": 4556,
+     "tris_mid": 2242,
+     "tris_far": 744,
      "size": [
       8.1,
-      8.52,
+      8.46,
       7.93
      ],
      "parts": []
@@ -180,13 +180,13 @@
      "file": "nature/shrub_broadleaf.glb",
      "mid": "nature/shrub_broadleaf_mid.glb",
      "far": "nature/shrub_broadleaf_far.glb",
-     "tris": 824,
-     "tris_mid": 424,
-     "tris_far": 260,
+     "tris": 1008,
+     "tris_mid": 636,
+     "tris_far": 188,
      "size": [
-      2.56,
+      2.55,
       1.63,
-      2.3
+      2.28
      ],
      "parts": []
     },
@@ -195,9 +195,9 @@
      "file": "nature/silvergrass.glb",
      "mid": "nature/silvergrass_mid.glb",
      "far": "nature/silvergrass_far.glb",
-     "tris": 3114,
-     "tris_mid": 420,
-     "tris_far": 58,
+     "tris": 4318,
+     "tris_mid": 593,
+     "tris_far": 61,
      "size": [
       2.79,
       2.35,
@@ -479,8 +479,8 @@
      "zh": "車用無線電",
      "file": "props/radio_mobile.glb",
      "mid": "props/radio_mobile_mid.glb",
-     "tris": 3124,
-     "tris_mid": 780,
+     "tris": 3424,
+     "tris_mid": 1138,
      "size": [
       0.29,
       0.06,
@@ -513,16 +513,16 @@
     "rescue_rope": {
      "zh": "垂下來的救命繩",
      "file": "props/rescue_rope.glb",
-     "tris": 1560,
+     "tris": 2808,
      "size": [
-      0.28,
-      5.81,
-      0.1
+      0.19,
+      5.82,
+      0.17
      ],
      "parts": [
       "loop"
      ],
-     "note": "原點在繩圈上緣，繩子往上 5.5 m；微微自發光，水裡看得到"
+     "note": "扁織帶拖車繩，尾端縫成細長環；原點在環的上緣，繩子往上 5.5 m；環斜 38 度，沿 +z 看得到開口和帶面；微微自發光，水裡看得到"
     }
    }
   },
@@ -659,9 +659,9 @@
     "offroad_cockpit": {
      "zh": "越野車駕駛艙",
      "file": "vehicles/offroad_cockpit.glb",
-     "tris": 10004,
+     "tris": 14902,
      "size": [
-      1.51,
+      1.49,
       1.02,
       1.19
      ],

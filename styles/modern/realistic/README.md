@@ -63,7 +63,7 @@ CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pick
 
 - `apparitions/drowned_1` to `drowned_9`: nine different people, men and women, standing still, faces turned into a spiral. Turn the picture of material `SpiralFace` (centre 0.5, 0.5) to make the face move; share it with the emissive map. Meant for murky water, 3.5 m or more away. Feet at y = 0.
 - `characters/driver_man`: a man seated with his hands out to a wheel, same 24 bones as `athletes/`. Turn bone `head`. In `vehicles/pickup_body` he sits at (0.40, 0.02, 0.13).
-- `props/rescue_rope`: hangs down, origin at the top of its `loop`.
+- `props/rescue_rope`: hangs down, origin at the top of its `loop`. Flat tow strap with a sewn eye; made by `tools/drowned/rope.py` (run it again after `build.mjs`, which still writes the old round one).
 - All made by `tools/drowned/build.mjs`: change a line in `PEOPLE` and run it again. The driver's clothes, boots, cap and hair come from `tools/drowned/driver.py`: run it after, on the file `build.mjs` made.
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
