@@ -375,7 +375,11 @@
      "zh": "紅柱",
      "file": "temple/column.glb",
      "tris": 1422,
-     "size": [0.82, 5, 0.82],
+     "size": [
+      0.82,
+      5,
+      0.82
+     ],
      "mid": "temple/column_mid.glb",
      "far": "temple/column_far.glb"
     },
@@ -393,13 +397,21 @@
      "zh": "元寶",
      "file": "temple/gold_ingot.glb",
      "tris": 222,
-     "size": [0.47, 0.16, 0.16]
+     "size": [
+      0.47,
+      0.16,
+      0.16
+     ]
     },
     "incense_burner_bronze": {
      "zh": "三足香爐",
      "file": "temple/incense_burner_bronze.glb",
      "tris": 888,
-     "size": [0.73, 1.21, 0.66]
+     "size": [
+      0.73,
+      1.21,
+      0.66
+     ]
     },
     "jinlu_furnace": {
      "zh": "金爐",
@@ -415,13 +427,21 @@
      "zh": "燈塔",
      "file": "temple/lighthouse.glb",
      "tris": 1596,
-     "size": [3.4, 10.86, 3.4]
+     "size": [
+      3.4,
+      10.86,
+      3.4
+     ]
     },
     "lotus_lamp": {
      "zh": "蓮花燈",
      "file": "temple/lotus_lamp.glb",
      "tris": 800,
-     "size": [0.47, 0.43, 0.49]
+     "size": [
+      0.47,
+      0.43,
+      0.49
+     ]
     },
     "offering_table_red": {
      "zh": "供桌",
@@ -967,7 +987,11 @@
      "zh": "籃球架",
      "file": "outdoor/basketball_hoop.glb",
      "tris": 474,
-     "size": [1.8, 3.83, 1.68]
+     "size": [
+      1.8,
+      3.83,
+      1.68
+     ]
     },
     "bench_stone": {
      "zh": "石腳長椅",
@@ -984,19 +1008,31 @@
      "zh": "椅子",
      "file": "outdoor/folding_chair.glb",
      "tris": 337,
-     "size": [0.37, 0.74, 0.38]
+     "size": [
+      0.37,
+      0.74,
+      0.38
+     ]
     },
     "gift_box": {
      "zh": "禮物盒",
      "file": "outdoor/gift_box.glb",
      "tris": 238,
-     "size": [1.02, 1.19, 1.02]
+     "size": [
+      1.02,
+      1.19,
+      1.02
+     ]
     },
     "picnic_table": {
      "zh": "野餐桌",
      "file": "outdoor/picnic_table.glb",
      "tris": 328,
-     "size": [1.8, 0.78, 1.54]
+     "size": [
+      1.8,
+      0.78,
+      1.54
+     ]
     },
     "railing": {
      "zh": "石欄杆",
@@ -1599,7 +1635,7 @@
     "window_wide": {
      "zh": "鋁窗（四片）",
      "file": "house_parts/windows/window_wide.glb",
-     "tris": 136,
+     "tris": 288,
      "size": [
       2.4,
       1.4,
@@ -1609,7 +1645,7 @@
     "window_half": {
      "zh": "鋁窗（兩片）",
      "file": "house_parts/windows/window_half.glb",
-     "tris": 84,
+     "tris": 176,
      "size": [
       1.2,
       1.4,
@@ -1619,7 +1655,7 @@
     "window_bath": {
      "zh": "浴室氣窗",
      "file": "house_parts/windows/window_bath.glb",
-     "tris": 84,
+     "tris": 176,
      "size": [
       0.7,
       0.6,
@@ -1629,7 +1665,7 @@
     "door_balcony": {
      "zh": "陽台落地門",
      "file": "house_parts/windows/door_balcony.glb",
-     "tris": 128,
+     "tris": 240,
      "size": [
       2.4,
       2.2,
@@ -1639,7 +1675,7 @@
     "grille_wide": {
      "zh": "鐵窗（大）",
      "file": "house_parts/windows/grille_wide.glb",
-     "tris": 1188,
+     "tris": 1398,
      "size": [
       2.76,
       2.05,
@@ -1649,7 +1685,7 @@
     "grille_half": {
      "zh": "鐵窗（小）",
      "file": "house_parts/windows/grille_half.glb",
-     "tris": 812,
+     "tris": 858,
      "size": [
       1.56,
       2.05,
