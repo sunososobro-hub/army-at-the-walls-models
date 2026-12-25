@@ -756,9 +756,9 @@
     "double_bed": {
      "zh": "雙人床",
      "file": "furniture/cabin/double_bed.glb",
-     "tris": 6954,
+     "tris": 9704,
      "size": [
-      1.61,
+      1.67,
       1.16,
       2.14
      ],
@@ -797,7 +797,7 @@
     "bookcase": {
      "zh": "書櫃",
      "file": "furniture/cabin/bookcase.glb",
-     "tris": 4664,
+     "tris": 6891,
      "size": [
       1.64,
       2.55,
