@@ -446,7 +446,7 @@
     "offering_table_red": {
      "zh": "供桌",
      "file": "temple/offering_table_red.glb",
-     "tris": 1172,
+     "tris": 1749,
      "size": [
       1.46,
       1.04,
@@ -456,7 +456,7 @@
     "pagoda_roof_ornament": {
      "zh": "屋頂寶塔",
      "file": "temple/pagoda_roof_ornament.glb",
-     "tris": 614,
+     "tris": 896,
      "size": [
       1.28,
       4.49,
