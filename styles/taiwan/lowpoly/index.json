@@ -176,7 +176,7 @@
     "betel_palm": {
      "zh": "檳榔樹",
      "file": "nature/betel_palm.glb",
-     "tris": 1224,
+     "tris": 1832,
      "size": [
       4.05,
       9.85,
@@ -200,7 +200,7 @@
     "giant_taro": {
      "zh": "姑婆芋",
      "file": "nature/giant_taro.glb",
-     "tris": 880,
+     "tris": 1211,
      "size": [
       2.53,
       1.68,
@@ -212,7 +212,7 @@
     "rice_patch": {
      "zh": "水稻田塊",
      "file": "nature/rice_patch.glb",
-     "tris": 1152,
+     "tris": 1728,
      "size": [
       2.19,
       0.65,
@@ -236,7 +236,7 @@
     "river_rocks": {
      "zh": "河床卵石",
      "file": "nature/river_rocks.glb",
-     "tris": 1200,
+     "tris": 1314,
      "size": [
       3.57,
       0.9,
@@ -253,7 +253,7 @@
     "cabin_snowy": {
      "zh": "雪地木屋",
      "file": "buildings/cabin_snowy.glb",
-     "tris": 426,
+     "tris": 635,
      "size": [
       7.45,
       5.99,
@@ -275,21 +275,21 @@
     "house_tin": {
      "zh": "鐵皮屋",
      "file": "buildings/house_tin.glb",
-     "tris": 436,
+     "tris": 652,
      "size": [
       5.5,
       4.55,
-      4.62
+      4.79
      ]
     },
     "hut": {
      "zh": "小屋",
      "file": "buildings/hut.glb",
-     "tris": 106,
+     "tris": 397,
      "size": [
       4.2,
-      5.34,
-      3.85
+      5.42,
+      4.04
      ]
     },
     "market_stall": {
@@ -317,7 +317,7 @@
     "shop_bimo": {
      "zh": "筆墨鋪",
      "file": "buildings/shop_bimo.glb",
-     "tris": 2913,
+     "tris": 4571,
      "size": [
       4.4,
       4.7,
@@ -347,7 +347,7 @@
     "shop_generic": {
      "zh": "雜貨行",
      "file": "buildings/shop_generic.glb",
-     "tris": 2427,
+     "tris": 3927,
      "size": [
       4.6,
       4.78,
@@ -387,7 +387,7 @@
     "shop_sign_tea": {
      "zh": "茶字招牌",
      "file": "buildings/shop_sign_tea.glb",
-     "tris": 266,
+     "tris": 389,
      "size": [
       1.04,
       0.84,
@@ -399,7 +399,7 @@
     "shop_sweet": {
      "zh": "甜點餅鋪",
      "file": "buildings/shop_sweet.glb",
-     "tris": 1626,
+     "tris": 3862,
      "size": [
       4.6,
       4.76,
@@ -409,7 +409,7 @@
     "shop_tea": {
      "zh": "珍珠茶坊",
      "file": "buildings/shop_tea.glb",
-     "tris": 1662,
+     "tris": 3798,
      "size": [
       4.6,
       4.78,
@@ -1472,7 +1472,7 @@
     "arcade": {
      "zh": "騎樓",
      "file": "house_parts/ground_floor/arcade.glb",
-     "tris": 596,
+     "tris": 886,
      "size": [
       4.5,
       3.6,
@@ -1506,7 +1506,7 @@
     "room": {
      "zh": "一樓空屋",
      "file": "house_parts/ground_floor/room.glb",
-     "tris": 466,
+     "tris": 682,
      "size": [
       4.5,
       3.6,
@@ -1546,17 +1546,17 @@
     "shutter_dented": {
      "zh": "鐵捲門（撞凹）",
      "file": "house_parts/ground_floor/shutter_dented.glb",
-     "tris": 1534,
+     "tris": 1486,
      "size": [
       3.8,
       2.75,
-      0.3
+      0.31
      ]
     },
     "shell": {
      "zh": "樓層側牆和後牆",
      "file": "house_parts/walls/shell.glb",
-     "tris": 674,
+     "tris": 976,
      "size": [
       4.5,
       3.3,
@@ -1599,11 +1599,11 @@
     "front_wide": {
      "zh": "外牆：一扇大窗",
      "file": "house_parts/walls/front_wide.glb",
-     "tris": 394,
+     "tris": 548,
      "size": [
       4.5,
       3.3,
-      0.7
+      0.71
      ],
      "sockets": {
       "window_wide": [
@@ -1633,11 +1633,11 @@
     "front_two": {
      "zh": "外牆：兩扇窗",
      "file": "house_parts/walls/front_two.glb",
-     "tris": 474,
+     "tris": 648,
      "size": [
       4.5,
       3.3,
-      0.55
+      0.56
      ],
      "sockets": {
       "window_half": [
@@ -1672,7 +1672,7 @@
     "front_balcony": {
      "zh": "外牆：陽台",
      "file": "house_parts/walls/front_balcony.glb",
-     "tris": 632,
+     "tris": 910,
      "size": [
       4.5,
       3.3,
@@ -1787,7 +1787,7 @@
     "roof_flat": {
      "zh": "頂樓和女兒牆",
      "file": "house_parts/roofs/roof_flat.glb",
-     "tris": 1388,
+     "tris": 1786,
      "size": [
       4.5,
       1.06,
@@ -1833,10 +1833,10 @@
     "stair_house": {
      "zh": "樓梯間",
      "file": "house_parts/roofs/stair_house.glb",
-     "tris": 472,
+     "tris": 708,
      "size": [
-      3.16,
-      2.54,
+      3.22,
+      2.64,
       3.83
      ],
      "sockets": {
