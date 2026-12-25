@@ -1,5 +1,5 @@
 """Baseball gear (#223): fielder's glove, catcher's mask, bat, ball; low-poly. python3 tools/siege/sports_gear.py [name ...]
-Needs: pip install numpy scikit-image fast-simplification
+Needs: pip install numpy scipy scikit-image fast-simplification
 cloudball gives each part one material (glove leather: a leather picture through the UVs; web, bat, mask: the file's colour), so the shapes must read without colour.
 Vertex colours (red stitches, grip tape, worn pocket) are for other games and the photos: cloudball does not read them. All shapes are made here, CC0."""
 import json, os, struct, sys
@@ -125,7 +125,7 @@ def surface(y, z, side, off=0.):
     """the point where a line along x meets the glove from the front (+1) or the back (-1)"""
     x = side * np.linspace(.06, -.06, 1201); d = glove_sdf(np.c_[x, np.full(1201, y), np.full(1201, z)]); i = np.argmax(d < 0); p = V(x[i], y, z); n = grad(p[None])[0]; return p + n * off, n
 
-def glove(target=870):
+def glove(target=800):
     import fast_simplification as fs
     from skimage.measure import marching_cubes
     h = .002; lo, hi = V(-.05, -.25, -.085), V(.05, .02, .115); ax = [np.arange(a, b, h) for a, b in zip(lo, hi)]; G = np.stack(np.meshgrid(*ax, indexing='ij'), -1)
@@ -140,9 +140,11 @@ def glove(target=870):
     strap = lambda pts, a, b=.0024, up=(1, 0, 0), **k: W.tube(pts, a, b, up, sharp=True, **k)
     # web between thumb and first finger: top strap, bottom strap, two posts, cross lace
     T = lambda s: V(.006 - .016 * (1 - s), -.082 - .080 * s, .058 + .017 * s); I = lambda s: V(.000 - .012 * (1 - s), -.098 - .098 * s, .040 + .003 * s)   # along the thumb, along the finger
-    M = lambda s, u: T(s) * (1 - u) + I(s) * u + V(-.008 * np.sin(pi * u), 0, 0)
-    for s, a in ((.95, .0120), (.52, .0080), (.14, .0070)): strap([M(s, u) for u in (-.05, .25, .5, .75, 1.05)], a, caps=False)
-    for u, a in ((.27, .0058), (.73, .0058)): strap([M(s, u) + V(.0022, 0, 0) for s in (1.07, .53, .06)], a)
+    M = lambda s, u: T(s) * (1 - u) + I(s) * u + V(-.002 * np.sin(pi * u), 0, 0)
+    U = unit(np.cross(I(.5) - T(.5), M(1, .5) - M(0, .5))); U = U * np.sign(U[0])                                                 # out of the web
+    for s, a in ((.95, .0085), (.60, .0045), (.28, .0045)): strap([M(s, u) for u in (-.05, .25, .5, .75, 1.05)], a, .0034, U, caps=False)
+    for u, a in ((.27, .0038), (.73, .0038)): strap([M(s, u) for s in (1.07, .53, .06)], a, .0046, U)
+    strap([M(s, .5) for s in (.98, .53, .06)], (.0165, .0150, .0105), .0008, U, caps=False, c=(.45, .45, .45))                         # closed behind the straps, so nothing white shines through
     # lace through the finger tips, knotted at the little finger
     for (p, q) in zip(FINGERS[:-1], FINGERS[1:]):
         a, b = V(*p[2]), V(*q[2]); m = (a + b) / 2; W.tube([a + (0, .016, 0), m + V(.004, .014, 0), b + (0, .016, 0)], .0032, .0032, (1, 0, 0), n=4, caps=False)
@@ -150,7 +152,7 @@ def glove(target=870):
     for y, z in ((-.082, -.0600), (-.064, -.0610), (-.046, -.0565), (-.030, -.0480), (-.018, -.0350)):
         p, n = surface(y, z, 1, .0008); o = unit(V(0, -.066, -.004) - p); W.tube([p + o * .008, p + n * .0012, p - o * .0065 - V(.006, 0, 0)], .0026, .0016, n, n=3, turn=.25, caps=False)
     strap([surface(-.030, z, -1, o)[0] for z, o in ((-.056, -.004), (-.044, .0010), (-.014, .0014), (.014, .0014), (.046, .0010), (.058, -.004))], (.0065, .008, .0085, .0085, .008, .0065), .0022, caps=False)
-    write('glove', {'leather': K, 'web': W}, ['leather'])
+    write('glove', {'leather': K, 'web': W}, ['leather', 'web'])
 
 # ---------------------------------------------------------------- mask. +z out of the face
 def mask():
@@ -164,7 +166,7 @@ def mask():
     for s in (-1, 1): rod([on(s * x, y) for x, y in ((.030, -.064), (.024, -.153))], caps=False, up=(0, 0, 1)); rod([on(s * x, y) for x, y in ((.030, .022), (.031, -.004))], caps=False)
     def pad(path, w, t, up):                                       # cushion: flat back, round front, thinner ends
         m = len(path); k = np.r_[.62, np.ones(m - 2), .62]; D.tube(path, w * k, t * k, up, n=6, turn=0)
-    for s in (-1, 1): pad([V(s * x, y, z) for x, y, z in ((.076, .014, .084), (.100, -.030, .072), (.1015, -.085, .070), (.080, -.128, .084))], .0165, .0185, V(s, 0, 0))
+    for s in (-1, 1): pad([V(s * x, y, z) for x, y, z in ((.093, -.004, .073), (.1015, -.036, .070), (.1015, -.085, .071), (.080, -.128, .085))], .0215, .0185, V(s, 0, 0))
     pad([V(x, .012 - 1.6 * x * x, .099 - 3 * x * x) for x in (-.062, -.024, .024, .062)], .0125, .0095, (0, 0, 1))
     pad([V(x, -.133 + 2 * x * x, .098 - 3 * x * x) for x in (-.040, 0, .040)], .0125, .009, (0, 0, 1))
     write('mask', {'bars': B, 'pads': D}, [])
