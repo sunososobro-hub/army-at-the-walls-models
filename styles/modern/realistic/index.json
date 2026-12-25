@@ -951,7 +951,7 @@
     "slot_machine": {
      "zh": "吃角子老虎機",
      "file": "furniture/leisure/slot_machine.glb",
-     "tris": 5798,
+     "tris": 3588,
      "size": [
       0.7,
       1.93,
@@ -965,7 +965,7 @@
     "theatre_seat": {
      "zh": "劇院座椅",
      "file": "furniture/leisure/theatre_seat.glb",
-     "tris": 4390,
+     "tris": 4026,
      "size": [
       0.66,
       1.05,
@@ -979,7 +979,7 @@
     "stage_curtain": {
      "zh": "舞台布幕",
      "file": "furniture/leisure/stage_curtain.glb",
-     "tris": 8654,
+     "tris": 7458,
      "size": [
       1.6,
       2.99,
@@ -993,7 +993,7 @@
     "stage_flat": {
      "zh": "舞台佈景板",
      "file": "furniture/leisure/stage_flat.glb",
-     "tris": 5018,
+     "tris": 3980,
      "size": [
       1.52,
       2.6,
@@ -1045,11 +1045,11 @@
     "sun_lounger": {
      "zh": "日光浴椅",
      "file": "furniture/leisure/sun_lounger.glb",
-     "tris": 1616,
+     "tris": 1810,
      "size": [
       0.84,
-      0.95,
-      2.09
+      0.94,
+      2.11
      ],
      "parts": [],
      "note": "椅面高 0.38 m，底下躲得下人；頭朝 -z"
