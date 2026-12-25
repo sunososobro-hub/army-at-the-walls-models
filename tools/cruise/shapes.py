@@ -60,6 +60,12 @@ def wardrobe(m):
             m.box('Dark', cx, 1.86, zf + .024, .24, .12, .006); [m.box('Brass', cx, 1.815 + i * .0175, zf + .03, .24, .009, .012, .002) for i in range(6)]; m.panel('Brass', cx, 1.86, zf + .03, .27, .15, .012, .014)
             hx = x * .045; m.tube('Brass', [(hx, 1.02 + .16 * t, zf + .02 + .035 * sn(pi * t) ** .5) for t in lin(0, 1, 9)], .008); [m.ball('Brass', hx, y, zf + .022, .014, 10) for y in (1.02, 1.18)]
             [m.cyl('Brass', x * (w - .002), y, zf + .016, .009, .08, 10) for y in (.4, 1.13, 1.9)]
+@shape('furniture', '床裙', '掛在雙人床底下，把床底遮起來；跟 double_bed 同原點、同方向直接疊上去。兩側是獨立零件 cloth_L（-x）、cloth_R（+x），從 y=0.35 垂到地')
+def bed_skirt(m):
+    x, y1, z0, z1 = .742, .35, -.98, .98
+    for s, n in ((-1, 'cloth_L'), (1, 'cloth_R')):
+        with m.part(n, (0, 0, 0)): drape(m, 'Linen', [(s * x, z) for z in (lin(z0, z1, 9) if s < 0 else lin(z1, z0, 9))], .012, y1, .016, 13, 8, .02, seed=5 + s, close=False, hem=('Damask', .05))
+    drape(m, 'Linen', [(q, z1 + .01) for q in lin(-x + .03, x - .03, 7)], .012, y1, .014, 9, 5, .015, seed=9, close=False, hem=('Damask', .05))
 @shape('furniture', '淋浴間', '浴簾是獨立零件 curtain')
 def shower_stall(m):
     W, H = 1.3, 2.25; h = W / 2; m.box('Cream', 0, .05, 0, W, .1, W, .015); m.box('Cream', 0, .12, h - .05, W, .08, .1, .015); m.box('Cream', h - .05, .12, 0, .1, .08, W, .015)
@@ -116,10 +122,12 @@ def laundry_cart(m):
 # ---------- restaurant, kitchen
 def plate(m, x, y, z, r=.12): m.lathe('Porcelain', [(0, 0), (r * .6, 0), (r, .014), (r * .98, .018), (r * .62, .007), (0, .007)], 20, x, y, z, ang=60)
 def glass(m, x, y, z, s=1): m.lathe('Water', [(0, 0), (.03 * s, .002), (.004, .01), (.004, .07 * s), (.03 * s, .1 * s), (.034 * s, .15 * s)], 12, x, y, z, ang=80)
-@shape('furniture', '自助餐台', '寬 1.6 m，可以左右一直接下去；桌巾垂到地', )
+@shape('furniture', '自助餐台', '寬 1.6 m，可以左右一直接下去；桌巾垂到地，正面（+z）那片是獨立零件 cloth', )
 def buffet_table(m):
     W, D, H = 1.6, 1.0, .9; m.box('Damask', 0, H - .012, 0, W, .03, D, .012, 'x')
-    for s in (-1, 1): drape(m, 'Damask', [(-s * W / 2, s * D / 2), (s * W / 2, s * D / 2)], .012, H - .01, .028, 14, 9, .035, ('Gold', .07), 2 + s, False); m.box('Gold', 0, H - .035, s * (D / 2 + .012), W, .035, .012, .004)
+    for s in (-1, 1):
+        with m.part('cloth' if s > 0 else 'body', (0, 0, 0)): drape(m, 'Damask', [(-s * W / 2, s * D / 2), (s * W / 2, s * D / 2)], .012, H - .01, .028, 14, 9, .035, ('Gold', .07), 2 + s, False)
+        m.box('Gold', 0, H - .035, s * (D / 2 + .012), W, .035, .012, .004)
     for s in (-1, 1): G = [[(s * (W / 2 - .001), y, s * -z) for z in lin(-D / 2 - .03, D / 2 + .03, 6)] for y in lin(.012, H - .02, 4)]; m.grid('Damask', G)
     with m.at(-.48, H, .05):   # roll-top chafing dish
         for x in (-1, 1): [m.tube('Brass', [(x * .2, .0, z * .12), (x * .17, .06, z * .11), (x * .2, .12, z * .13)], .009) for z in (-1, 1)]
@@ -132,13 +140,16 @@ def buffet_table(m):
     for x, z, r, f in ((-.1, .28, .15, 'Food'), (.2, .22, .13, 'Greens'), (.52, .27, .16, 'Food')): plate(m, x, H + .004, z, r); rr = np.random.default_rng(int(r * 100)); [m.ball(f, x + (rr.random() - .5) * r, H + .025, z + (rr.random() - .5) * r, .026 + .014 * rr.random(), 8, .7) for _ in range(9)]
     for x in (.42, .64):       # drink urns
         with m.at(x, H, -.2): m.lathe('Brass', [(0, 0), (.085, 0), (.08, .02), (.03, .035), (.03, .06), (.085, .085), (.085, .1), (0, .1)], 20); m.lathe('Water', [(.075, .1), (.078, .32)], 20); m.lathe('Porcelain', [(0, .101), (.07, .101), (.07, .22), (0, .22)], 16); m.lathe('Brass', [(.084, .32), (.084, .335), (.05, .36), (.012, .375), (.014, .4), (0, .41)], 20); m.cyl('Brass', 0, .13, .095, .009, .05, 8, 'z'); m.box('Brass', 0, .145, .115, .008, .03, .012, .003)
-@shape('furniture', '圓餐桌', '桌巾垂到地，桌底躲得下人')
+@shape('furniture', '圓餐桌', '桌巾垂到地，桌底躲得下人；桌巾垂下來的部分是獨立零件 cloth，掀開看得到四支桌腳')
 def round_table(m):
-    r, H = .72, .78; c = [(r * sn(a), r * cs(a)) for a in np.arange(48) / 48 * 2 * pi]; m.lathe('Linen', [(r, H - .012), (r, H - .004), (r - .012, H), (0, H)], 48); drape(m, 'Linen', c, .01, H - .01, .045, 15, 9, .05, seed=3)
+    r, H = .72, .78; c = [(r * sn(a), r * cs(a)) for a in np.arange(48) / 48 * 2 * pi]; m.lathe('Linen', [(r, H - .012), (r, H - .004), (r - .012, H), (0, H)], 48)
     n = 96; a = np.arange(n) / n * 2 * pi; G = []       # square over-cloth: four points hang down, wine-red border
     drop = lambda t: .13 + .2 * np.abs(cs(2 * t)) ** 1.6
     def ov(v0, v1, out): return [[((r + out + .035 * v * drop(t) / .33 + .012 * sn(t * 15) * v) * sn(t), H - .006 - v * drop(t), (r + out + .035 * v * drop(t) / .33 + .012 * sn(t * 15) * v) * cs(t)) for t in a] for v in lin(v1, v0, 5)]
-    m.grid('Linen', ov(0, 1, .022), True, ang=80); m.grid('Damask', ov(.68, .9, .026), True, ang=80); m.lathe('Linen', [(r + .022, H - .008), (r + .014, H + .003), (0, H + .004)], 48, ang=70)
+    with m.part('cloth', (0, 0, 0)): drape(m, 'Linen', c, .01, H - .01, .045, 15, 9, .05, seed=3); m.grid('Linen', ov(0, 1, .022), True, ang=80); m.grid('Damask', ov(.68, .9, .026), True, ang=80)
+    m.lathe('Linen', [(r + .022, H - .008), (r + .014, H + .003), (0, H + .004)], 48, ang=70)
+    m.lathe('Mahogany', [(0, H - .05), (r - .03, H - .05), (r - .02, H - .02)], 32); m.lathe('Mahogany', [(r - .11, H - .05), (r - .11, H - .12), (r - .08, H - .12), (r - .08, H - .05)], 32)
+    for i in range(4): t = i * pi / 2 + pi / 4; m.lathe('Mahogany', [(0, 0), (.02, 0), (.026, .05), (.02, .1), (.03, H - .2), (.036, H - .12), (.036, H - .05)], 10, .56 * sn(t), 0, .56 * cs(t))
     y = H + .005
     for i in range(4):
         t = i * pi / 2 + pi / 4; x, z = .46 * sn(t), .46 * cs(t); plate(m, x, y, z, .13); plate(m, x, y + .014, z, .085); glass(m, .4 * sn(t + .42), y, .4 * cs(t + .42)); sheet(m, 'Linen', .07, .1, y + .035, .03, 2, x, z, i, 8, 8)
@@ -267,10 +278,10 @@ def theatre_seat(m):
         [m.ball('Velvet', x, y, .062, .012, 8) for x, y in ((-.12, .2), (.12, .2), (0, .32), (-.12, .43), (.12, .43))]
     with m.part('seat', (0, .4, -.14)):
         m.box('Mahogany', 0, .385, .04, W - .11, .035, .42, .012); sheet(m, 'Velvet', W - .115, .43, .41, .085, 9, 0, .045, 2, 22, 18); m.tube('Gold', [(x, .408, z) for x, z in [(-.27, .262), (.27, .262)]], .006)
-@shape('furniture', '舞台布幕', '寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上')
+@shape('furniture', '舞台布幕', '寬 1.5 m，高 3 m；沒有扶手架，掛在 y=3 的橫桿上；後面那片是獨立零件 drape')
 def stage_curtain(m):
     W, H = 1.5, 3.0; m.box('Brass', 0, H - .06, 0, W + .06, .12, .1, .01); m.box('Brass', 0, H - .005, 0, W + .1, .02, .14, .006); m.box('Brass', 0, H - .125, 0, W + .08, .018, .12, .006)
-    drape(m, 'Velvet', [(-W / 2, -.02), (W / 2, -.02)], .015, H - .12, .05, 15, 12, .0, ('Gold', .13), 3, False)
+    with m.part('drape', (0, 0, 0)): drape(m, 'Velvet', [(-W / 2, -.02), (W / 2, -.02)], .015, H - .12, .05, 15, 12, .0, ('Gold', .13), 3, False)
     G = []; tie = 1.12; n = 90      # left half drawn back to a tasselled cord
     for y in lin(.015, H - .12, 34):
         v = (y - tie) / (H - .12 - tie) if y > tie else (tie - y) / tie; right = -.52 + (W / 2 + .5) * v ** 1.7 * .75 if y > tie else -.52 + .3 * v ** .7; left = -W / 2; w = right - left; amp = .075 if v > .12 else .06
@@ -297,12 +308,20 @@ def costume_rack(m):
     m.cyl('Iron', 0, H - .02, 0, .017, W, 12, 'x'); m.cyl('Iron', 0, .16, 0, .014, W, 12, 'x')
     with m.part('costumes', (0, H - .02, 0)): [garment(m, -.6 + i * .11, H - .105, 0, f'Costume{(i * 3) % 7}', i % 5 in (0, 1, 3), i, (1.22, 1.3, .92, 1.16, .84)[i % 5]) for i in range(12)]
     for s, mt in ((-1, 'Costume5'), (1, 'Dark')): m.lathe(mt, [(0, .002), (.15, .0), (.155, .005), (.09, .012), (.085, .09), (.06, .115), (0, .11)], 24, s * (W / 2 + .05), H - .06, .03, rot('z', -s * 58), ang=60)
-@shape('furniture', '道具箱', '蓋子是獨立零件 lid，軸心在後緣')
+@shape('furniture', '衣櫃裡的衣服', '掛進 wardrobe 裡（同原點、同方向），中間空出一個人的位置')
+def wardrobe_clothes(m):
+    for i, (x, l) in enumerate(((-.58, 1.16), (-.50, .95), (-.42, 1.24), (-.33, 1.02), (.36, 1.2), (.45, .9), (.54, 1.1))): garment(m, x, 1.86, 0, f'Costume{(i * 3 + 1) % 7}', i % 3 == 0, i + 20, l)
+    for x, z in ((-.47, .02), (.47, .04)): m.box('Trunk', x, .25, z, .3, .16, .4, .02); m.box('Brass', x, .25, z + .2, .05, .05, .01, .003)
+@shape('furniture', '道具箱', '蓋子是獨立零件 lid，軸心在後緣；裡面是空的')
 def prop_trunk(m):
     W, D, H = 1.25, .74, .82; hy = .6
     def bands(y0, y1, lid):
         h = y1 - y0; c = (y0 + y1) / 2; n = 2 if lid else 5
-        for i in range(n): ph = h / n; m.box('Trunk', 0, y0 + ph * (i + .5), 0, W - .02, ph - .004, D - .02, .006, 'x')
+        for i in range(n):
+            ph = h / n; y = y0 + ph * (i + .5)
+            if lid: m.box('Trunk', 0, y, 0, W - .02, ph - .004, D - .02, .006, 'x')
+            else: [m.box('Trunk', 0, y, q * (D / 2 - .025), W - .02, ph - .004, .03, .006, 'x') or m.box('Trunk', q * (W / 2 - .025), y, 0, .03, ph - .004, D - .08, .006, 'z') for q in (-1, 1)]   # hollow: somebody hides in here
+        if not lid: m.box('Dark', 0, y0 + .02, 0, W - .06, .02, D - .06, .002)
         for s in (-1, 1):
             for x in (-W / 2 + .02, -.24, .24, W / 2 - .02): m.box('Iron', x, c, s * (D / 2 - .008), .05, h, .012, .003); [m.ball('Brass', x + q, y0 + h * k, s * (D / 2), .006, 6) for q in (-.014, .014) for k in (.15, .5, .85)]
             for z in (-D / 2 + .02, 0, D / 2 - .02): m.box('Iron', s * (W / 2 - .008), c, z, .012, h, .05, .003)
