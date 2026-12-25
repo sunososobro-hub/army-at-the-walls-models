@@ -1,6 +1,6 @@
 """Wei spearman (issue #39): new lamellar armour, helmet, belt, spear, side sword and cloth for wei_spear.glb, with one painted sheet.
   python3 tools/siege/spearman.py <folder that holds the OLD wei_spear.glb> <output folder>
-Old file: git show efd516e:styles/three-kingdoms-realistic/wei_spear.glb (the armour must still be the strip version; faces and beards may differ).
+Old file: git show b3ae599:styles/three-kingdoms-realistic/wei_spear.glb (the armour must still be the strip version; faces and beards may differ).
 Same method as the near sword soldier (issue #31): the old armour rows give the shape, the shading and the bone weights; every row is rebuilt as separate overlapping plates.
 Body cloth keeps its shape and folds and gets a new weave. Faces that the armour hides are dropped to pay for the plates. Skin, beards, bones and clips are copied as they are.
 Everything here is painted by this file (CC0). Plate size, cord colour, helmet band, shaft wrapping and the hook place are guesses (推測)."""
