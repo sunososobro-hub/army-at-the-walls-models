@@ -12,7 +12,7 @@ R0, H0 = 3.5, 9.5                                 # metres of an average tree in
 BOX = ((-.8412, -.0101, -.9811), (.9698, 1.0177, .8241))   # the outer box the game knows
 BARK = ((.1235, .6587), (.1216, .6597))           # two brown twig spots of the leaf picture foliage_c.jpg (the game gives one picture for the whole tree)
 LEAF = 1 / 4.6                                    # pictures per metre
-SEEN = 12                                         # rays (of about 700) that must get out, or the triangle goes
+SEEN = 2                                         # rays (of about 700) that must get out, or the triangle goes
 #        height, distance from the trunk, bearing, radius, height/width
 CLUMPS = [(8.05, .2, 40, 1.45, .95), (6.95, 1.2, 330, 1.55, .92), (6.6, 1.25, 165, 1.7, .9), (5.6, 1.75, 60, 1.7, .88), (5.0, 1.9, 118, 1.6, .85),
           (5.35, 1.8, 245, 1.75, .88), (4.75, 1.95, 305, 1.6, .85), (4.3, 1.6, 10, 1.7, .82), (4.05, 1.4, 195, 1.75, .8)]
@@ -57,7 +57,7 @@ def tree():
     Radius 1, height 1. 1400 of these stand on the plain, so it stays small."""
     m = Tree(); rnd = random.Random(5); mid = np.array([0, 5.2, 0]); C = []
     limb(m, [(.12, 0, .06), (.03, .5, .02), (-.1, 1.9, -.04), (.02, 4.9, 0)], [.4, .23, .18, .11], 5)
-    for y, d, b, r, q in CLUMPS: b = math.radians(b); C.append((np.array([d * math.sin(b), y, d * math.cos(b)]), r, q))
+    for y, d, b, r, q in CLUMPS: b = math.radians(b); d *= .9; C.append((np.array([d * math.sin(b), y, d * math.cos(b)]), r * 1.05, q))
     for k, h in ((3, 2.0), (8, 1.3), (6, 1.7)): c = C[k][0]; limb(m, [(-.09, h, -.04), (c[0] * .62, c[1] - .7, c[2] * .62)], [.12, .06], 3)
     for k, (c, r, q) in enumerate(C):
         o = c - mid; o[1] = max(o[1], 0) + 1.0; o /= np.linalg.norm(o); u = np.cross([0, 1, 0], o); u = u / np.linalg.norm(u) if np.linalg.norm(u) > .01 else np.array([1., 0, 0]); w = np.cross(u, o); at = (rnd.random(), rnd.random())
