@@ -375,7 +375,11 @@
      "zh": "紅柱",
      "file": "temple/column.glb",
      "tris": 1422,
-     "size": [0.82, 5, 0.82],
+     "size": [
+      0.82,
+      5,
+      0.82
+     ],
      "mid": "temple/column_mid.glb",
      "far": "temple/column_far.glb"
     },
@@ -393,13 +397,21 @@
      "zh": "元寶",
      "file": "temple/gold_ingot.glb",
      "tris": 222,
-     "size": [0.47, 0.16, 0.16]
+     "size": [
+      0.47,
+      0.16,
+      0.16
+     ]
     },
     "incense_burner_bronze": {
      "zh": "三足香爐",
      "file": "temple/incense_burner_bronze.glb",
      "tris": 888,
-     "size": [0.73, 1.21, 0.66]
+     "size": [
+      0.73,
+      1.21,
+      0.66
+     ]
     },
     "jinlu_furnace": {
      "zh": "金爐",
@@ -415,13 +427,21 @@
      "zh": "燈塔",
      "file": "temple/lighthouse.glb",
      "tris": 1596,
-     "size": [3.4, 10.86, 3.4]
+     "size": [
+      3.4,
+      10.86,
+      3.4
+     ]
     },
     "lotus_lamp": {
      "zh": "蓮花燈",
      "file": "temple/lotus_lamp.glb",
      "tris": 800,
-     "size": [0.47, 0.43, 0.49]
+     "size": [
+      0.47,
+      0.43,
+      0.49
+     ]
     },
     "offering_table_red": {
      "zh": "供桌",
@@ -931,7 +951,7 @@
     "dolphin": {
      "zh": "海豚",
      "file": "animals/dolphin.glb",
-     "tris": 165,
+     "tris": 606,
      "size": [
       1.15,
       1.04,
@@ -941,7 +961,7 @@
     "hawk": {
      "zh": "老鷹",
      "file": "animals/hawk.glb",
-     "tris": 136,
+     "tris": 579,
      "size": [
       4.2,
       0.26,
@@ -951,7 +971,7 @@
     "tiger_deity": {
      "zh": "虎爺",
      "file": "animals/tiger_deity.glb",
-     "tris": 1176,
+     "tris": 1729,
      "size": [
       0.48,
       0.66,
@@ -967,7 +987,11 @@
      "zh": "籃球架",
      "file": "outdoor/basketball_hoop.glb",
      "tris": 474,
-     "size": [1.8, 3.83, 1.68]
+     "size": [
+      1.8,
+      3.83,
+      1.68
+     ]
     },
     "bench_stone": {
      "zh": "石腳長椅",
@@ -984,19 +1008,31 @@
      "zh": "椅子",
      "file": "outdoor/folding_chair.glb",
      "tris": 337,
-     "size": [0.37, 0.74, 0.38]
+     "size": [
+      0.37,
+      0.74,
+      0.38
+     ]
     },
     "gift_box": {
      "zh": "禮物盒",
      "file": "outdoor/gift_box.glb",
      "tris": 238,
-     "size": [1.02, 1.19, 1.02]
+     "size": [
+      1.02,
+      1.19,
+      1.02
+     ]
     },
     "picnic_table": {
      "zh": "野餐桌",
      "file": "outdoor/picnic_table.glb",
      "tris": 328,
-     "size": [1.8, 0.78, 1.54]
+     "size": [
+      1.8,
+      0.78,
+      1.54
+     ]
     },
     "railing": {
      "zh": "石欄杆",
@@ -1364,7 +1400,7 @@
     "arcade": {
      "zh": "騎樓",
      "file": "house_parts/ground_floor/arcade.glb",
-     "tris": 532,
+     "tris": 596,
      "size": [
       4.5,
       3.6,
@@ -1398,7 +1434,7 @@
     "room": {
      "zh": "一樓空屋",
      "file": "house_parts/ground_floor/room.glb",
-     "tris": 502,
+     "tris": 466,
      "size": [
       4.5,
       3.6,
@@ -1418,7 +1454,7 @@
     "shutter": {
      "zh": "鐵捲門",
      "file": "house_parts/ground_floor/shutter.glb",
-     "tris": 744,
+     "tris": 850,
      "size": [
       3.8,
       2.75,
@@ -1428,7 +1464,7 @@
     "shutter_half": {
      "zh": "鐵捲門（半開）",
      "file": "house_parts/ground_floor/shutter_half.glb",
-     "tris": 552,
+     "tris": 588,
      "size": [
       3.8,
       2.75,
@@ -1438,21 +1474,21 @@
     "shutter_dented": {
      "zh": "鐵捲門（撞凹）",
      "file": "house_parts/ground_floor/shutter_dented.glb",
-     "tris": 1920,
+     "tris": 1534,
      "size": [
       3.8,
       2.75,
-      0.31
+      0.3
      ]
     },
     "shell": {
      "zh": "樓層側牆和後牆",
      "file": "house_parts/walls/shell.glb",
-     "tris": 882,
+     "tris": 674,
      "size": [
       4.5,
       3.3,
-      12.12
+      12.15
      ],
      "sockets": {
       "window_half": [
@@ -1491,7 +1527,7 @@
     "front_wide": {
      "zh": "外牆：一扇大窗",
      "file": "house_parts/walls/front_wide.glb",
-     "tris": 454,
+     "tris": 394,
      "size": [
       4.5,
       3.3,
@@ -1525,7 +1561,7 @@
     "front_two": {
      "zh": "外牆：兩扇窗",
      "file": "house_parts/walls/front_two.glb",
-     "tris": 500,
+     "tris": 474,
      "size": [
       4.5,
       3.3,
@@ -1564,7 +1600,7 @@
     "front_balcony": {
      "zh": "外牆：陽台",
      "file": "house_parts/walls/front_balcony.glb",
-     "tris": 506,
+     "tris": 632,
      "size": [
       4.5,
       3.3,
@@ -1659,27 +1695,27 @@
     "ac_split": {
      "zh": "分離式冷氣室外機",
      "file": "house_parts/utilities/ac_split.glb",
-     "tris": 1180,
+     "tris": 1352,
      "size": [
       0.93,
-      0.92,
+      0.91,
       0.5
      ]
     },
     "ac_window": {
      "zh": "窗型冷氣",
      "file": "house_parts/utilities/ac_window.glb",
-     "tris": 468,
+     "tris": 701,
      "size": [
       0.82,
       1.01,
-      0.56
+      0.57
      ]
     },
     "roof_flat": {
      "zh": "頂樓和女兒牆",
      "file": "house_parts/roofs/roof_flat.glb",
-     "tris": 1182,
+     "tris": 1388,
      "size": [
       4.5,
       1.06,
@@ -1725,7 +1761,7 @@
     "stair_house": {
      "zh": "樓梯間",
      "file": "house_parts/roofs/stair_house.glb",
-     "tris": 390,
+     "tris": 472,
      "size": [
       3.16,
       2.54,
@@ -1751,37 +1787,37 @@
     "roof_tin": {
      "zh": "鐵皮屋頂",
      "file": "house_parts/roofs/roof_tin.glb",
-     "tris": 3132,
+     "tris": 4668,
      "size": [
-      4.76,
-      3.44,
-      12.6
+      4.78,
+      3.47,
+      12.62
      ]
     },
     "tin_room": {
      "zh": "頂樓加蓋鐵皮屋",
      "file": "house_parts/roofs/tin_room.glb",
-     "tris": 2318,
+     "tris": 3242,
      "size": [
       4.6,
-      2.84,
-      5.9
+      2.85,
+      5.92
      ]
     },
     "water_tank": {
      "zh": "水塔（直立）",
      "file": "house_parts/utilities/water_tank.glb",
-     "tris": 1648,
+     "tris": 2227,
      "size": [
       1.14,
-      2.51,
-      1.17
+      2.5,
+      1.18
      ]
     },
     "water_tank_flat": {
      "zh": "水塔（橫躺）",
      "file": "house_parts/utilities/water_tank_flat.glb",
-     "tris": 1560,
+     "tris": 2327,
      "size": [
       2.1,
       1.55,

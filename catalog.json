@@ -39,11 +39,11 @@
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "1e552a66376f542ff8361b052dfb3960f34dc328",
+   "ref": "8e04ce7bc132e21f9ad255618204341c4ed6e8ac",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 15.2,
+   "size_mb": 15.5,
    "models": 212
   },
   "taiwan-realistic": {
@@ -61,7 +61,7 @@
    "name_zh": "現代低模",
    "look": "low-poly, baseball gear and ballpark",
    "path": "styles/modern/lowpoly",
-   "ref": "d9a6cfb8a05b6ee7a639c11e19ea1c9a0bab208b",
+   "ref": "eacc9a21f4b059ed13a81a592dde86d0ebb7246c",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -72,14 +72,14 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "106d965761717746d0a36898cdeb19d8db685095",
+   "ref": "5b456d2cccef1413be16852f389d256dac690637",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 66.4,
+   "size_mb": 66.8,
    "models": 205
   }
  }
