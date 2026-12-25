@@ -12,7 +12,7 @@ class Armoire(Closet):
         out = super().bake(**kw); q = iter(s.rgb); L = []
         for mats in out.values():
             for b in mats: c = next(q); L.append(.45 + .55 * c if b == 'Cream' else c)              # a field has few corners: a dark one must not smudge all of it
-        s.rgb = L; return out
+        s.rgb = finish(out, L); return out
 
 # ---------- joinery
 def cream(m, x, y, z, w, h, edge=.05):
@@ -26,20 +26,11 @@ def notch(w, h, r, n=5):
     return P
 def line(m, x, y, z, w, h, r=.045, t=.0055):
     """brass stringing let into the paint"""
-    a, b = notch(w, h, r), notch(w - 2 * t, h - 2 * t, r); f = lambda P: [(x + p, y + q, z) for p, q in P]; loft(m, 'Brass', [f(a), f(b)], (0, 0), out=(0, 0, 1), k=.5)
-def leaf(m, x, y, z, a, l, w, up=.004):
-    c, s = cs(a), sn(a); p = lambda u, v, q: (x + u * c - v * s, y + u * s + v * c, z + q); tip, b0, l_, r_, top = p(l, 0, 0), p(0, 0, 0), p(l * .45, w, 0), p(l * .45, -w, 0), p(l * .45, 0, up)
-    m.tris('Brass', [(b0, r_, top), (r_, tip, top), (tip, l_, top), (l_, b0, top)], np.full((4, 3, 2), .3) + A([(0, 0), (.02, 0), (.01, .02)]), 20)
-def wreath(m, x, y, z, R, n=9):
-    """laurel wreath, tied at the bottom, open at the top"""
-    for s in (-1, 1):
-        for i in range(n): t = -pi / 2 + s * (.16 + i * (pi - .42) / (n - 1)); [leaf(m, x + R * cs(t), y + R * sn(t), z, t + s * (pi / 2 - o), R * .50, R * .115) for o in ((.55, -.55) if i < n - 1 else (.1,))]
-        for a, l in ((-.45, .62), (-1.05, .80)): leaf(m, x, y - R, z, -pi / 2 + s * (pi / 2 + a), R * l, R * .10)
-    dome(m, 'Brass', x, y - R, z, R * .16, .007, 7, rows=((1, 0), (.7, .8), (0, 1)), ang=60)
+    a, b = notch(w, h, r), notch(w - 2 * t, h - 2 * t, r); f = lambda P: [(x + p, y + q, z) for p, q in P]; loft(m, GILT, [f(a), f(b)], (0, 0), out=(0, 0, 1), k=.5)
 def panelled(m, x, y, z, w, h, seen=None):
     """opening with an ogee moulding round it; cream field inside unless told otherwise"""
     frame(m, M, x, y, z, w, h, [(0, 0), (.003, .008), (.011, .010), (.019, .003), (.024, -.006)]); g = .024
-    frame(m, 'Brass', x, y, z - .006, w - 2 * g, h - 2 * g, [(0, .0045), (.004, .0045), (.0055, 0)]); g += .0055
+    frame(m, GILT, x, y, z - .006, w - 2 * g, h - 2 * g, [(0, .0045), (.004, .0045), (.0055, 0)]); g += .0055
     if seen is None: cream(m, x, y, z - .006, w - 2 * g, h - 2 * g, min(.05, h * .16))
 
 # ---------- wardrobe
@@ -82,7 +73,7 @@ def wardrobe(m, lite=0):
     for i in range(30): bx(m, M, -.724 + i * 1.448 / 29, y + .072, .353, .028, .020, .014, 'zY', 'x')
     for s in (-1, 1):
         for i in range(13): bx(m, M, s * .744, y + .072, .322 - i * .0545, .014, .020, .028, ('x' if s > 0 else 'X') + 'Y', 'z')
-    bl = lambda x0, x1: put(m, 'Brass', [[(x0, y + .033, .3442), (x1, y + .033, .3442), (x1, y + .038, .3442), (x0, y + .038, .3442)]], k=.5)
+    bl = lambda x0, x1: put(m, GILT, [[(x0, y + .033, .3442), (x1, y + .033, .3442), (x1, y + .038, .3442), (x0, y + .038, .3442)]], k=.5)
     bl(-.63, -.11); bl(.11, .63); wreath(m, 0, y + .040, .343, .017, 4)
     for s in (-1, 1): [leaf(m, s * (.030 + .024 * i), y + .036, .343, 0 if s > 0 else pi, .030, .008 - .0012 * i) for i in range(3)]; dome(m, 'Brass', s * .6865, y + .036, .343, .014, .006, 8, rows=((1, 0), (.7, .8), (0, 1)), ang=60)
     # rail in two rosettes, peg board, cork life jacket
@@ -118,6 +109,10 @@ def wardrobe(m, lite=0):
             for t in (-.070, .070): dome(m, 'Brass', hx, 1.10 + t, zf + .003, .0125, .007, 8, rows=((1, 0), (.75, .8), (0, 1)), ang=60)
             ky = .985; flat(m, 'Dark|.3,.3,.3', [(hx - .0022, ky - .008), (hx + .0022, ky - .008), (hx + .0035, ky + .006), (hx, ky + .010), (hx - .0035, ky + .006)], zf + .0052) if s < 0 else None
             if s > 0: rod(m, 'Brass', [(hx, ky, zf + .003), (hx, ky, zf + .026)], .0032, 5, (0, 0), up=(0, 1, 0)); m.torus('Brass', hx, ky, zf + .036, .0115, .0030, 10, 4, 'x')
+            if s > 0:                                                                            # silk cord and tassel on the key
+                tx, tz, W_ = hx, zf + .034, 'Linen|.42,.03,.05'; rod(m, 'Gold|1,.92,.62', [(tx + .003, ky - .011, tz + .002), (tx - .002, ky - .040, tz - .012), (tx, ky - .070, tz - .018)], .0022, 4, (0, 0), up=(1, 0, 0))
+                m.lathe('Gold|1,.92,.62', [(.003, .030), (.009, .024), (.0105, .017), (.008, .009), (.0065, .006), (.009, .002), (.009, -.004)][::-1], 9, tx, ky - .098, tz - .019, ang=60)
+                a_ = np.arange(18) / 18 * 2 * pi; m.grid(W_, [[(tx + r_ * (1 + .16 * (-1) ** i) * sn(b), ky - .098 + y_ + .003 * sn(i * 2.3) * (y_ < -.05), tz - .019 + r_ * .8 * (1 + .16 * (-1) ** i) * cs(b)) for i, b in enumerate(a_)] for r_, y_ in ((.016, -.078), (.0135, -.045), (.008, -.002))], True, ang=80)
             if s > 0: a_ = lin(0, pi, 6); loft(m, M, [[(-.001 - .013 * cs(t), yy, zf - .001 + .011 * sn(t)) for t in a_] for yy in (.202, 2.054)], (1, 1), ang=60, grain='y')   # bead over the joint
             for yy in (.40, 1.13, 1.90): m.lathe('Brass', [(0, -.056), (.006, -.050), (.0045, -.044), (.009, -.041), (.009, .041), (.0045, .044), (.006, .050), (0, .056)], 7, s * (w - .002), yy, zf - .001, ang=40)
 def inside(m, c, s):

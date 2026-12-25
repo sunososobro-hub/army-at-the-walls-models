@@ -5,12 +5,29 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *
 S.clear(); DIR = 'furniture/cabin'; M = 'Mahogany'
 
+# parts of the shared pictures without stains (u0, v0, size); cloth and paint stay inside them, the weave keeps its scale (#278)
+CLEAN = {'Linen': (.02, .08, .20), 'Velvet': (.02, .10, .24), 'Cream': (.32, .44, .26), 'Canvas': (.02, .02, .20)}
+def finish(out, rgb, fold=2.4):
+    """last touch on a baked model (#278): cloth and paint without stains, finer wood grain, folds that read as folds (hollows darker, ridges lighter)"""
+    q = iter(rgb); L = []
+    for mats in out.values():
+        for b, (U, idx, _) in mats.items():
+            c = next(q)
+            k_ = 'Linen' if b.startswith('Costume') else b                                                 # the costumes use the linen picture
+            if k_ in CLEAN: u0, v0, w = CLEAN[k_]; t = np.abs((U[:, 6:8] - [u0, v0]) % (2 * w) - w); U[:, 6:8] = np.array([u0, v0]) + w - t
+            if b == M: U[:, 6] *= 1.7                                                                 # the picture is a wide plank; furniture is veneered with a tighter figure
+            if b in ('Linen', 'Velvet', 'Canvas', 'Damask') or b.startswith('Costume'):
+                P, N = U[:, :3], U[:, 3:6]; key = np.unique(np.round(np.c_[P, N * .2], 3), axis=0, return_inverse=True)[1].ravel(); t = idx.reshape(-1, 3); i = np.concatenate([t[:, a] for a in (0, 1, 2, 0, 1, 2)]); j = np.concatenate([t[:, a] for a in (1, 2, 0, 2, 0, 1)])
+                d = P[j] - P[i]; l = np.linalg.norm(d, axis=1); h = (N[i] * d).sum(1) / np.maximum(l, 1e-6); k = key.max() + 1; cav = np.bincount(key[i], h, k) / np.maximum(np.bincount(key[i], minlength=k), 1)
+                c = c * (1 - np.clip(cav * (fold if b == 'Linen' else 1.5), -.12, .50))[key][:, None]
+            L.append(np.clip(c, 0, 1))
+    return L
 class Cabin(Svc):
     def bake(s, **kw):
         out = super().bake(**kw); q = iter(s.rgb); L = []
         for mats in out.values():
-            for b, (U, _, _) in mats.items(): c = next(q); f = (.22 + .33 * np.clip(-U[:, 4], 0, 1))[:, None]; L.append(f + (1 - f) * c if b == M else .42 * c / np.maximum(c.max(1, keepdims=True), 1e-6) + .58 * c if b == 'Linen' else c)     # polished wood never goes black under a shelf, white cloth not under a pillow
-        s.rgb = L; return out
+            for b, (U, _, _) in mats.items(): c = next(q); f = (.22 + .33 * np.clip(-U[:, 4], 0, 1))[:, None]; hi = c.max(1, keepdims=True); L.append(f + (1 - f) * c if b == M else np.where(c.min(1, keepdims=True) > hi * .6, .42 * c / np.maximum(hi, 1e-6) + .58 * c, c) if b == 'Linen' else c)     # polished wood never goes black under a shelf, white cloth not under a pillow
+        s.rgb = finish(out, L, 1.2); return out
 
 # ---------- joinery
 def raised(m, x, y, z, w, h, t=.012, rail=.012):
@@ -21,6 +38,16 @@ def mould(m, x, y, z, w, prof, side=None, ang=25):
     R = [[(x - w / 2 - o, y + v, side), (x - w / 2 - o, y + v, z + o), (x + w / 2 + o, y + v, z + o), (x + w / 2 + o, y + v, side)] for o, v in prof]
     loft(m, M, R, (0, 0), close=False, ang=ang, out=(0, 0, 1))
     for i in (0, -1): put(m, M, [R[i][::-1] if i == 0 else R[i]], 'x')
+
+def leaf(m, x, y, z, a, l, w, up=.004):
+    c, s = cs(a), sn(a); p = lambda u, v, q: (x + u * c - v * s, y + u * s + v * c, z + q); tip, b0, l_, r_, top = p(l, 0, 0), p(0, 0, 0), p(l * .45, w, 0), p(l * .45, -w, 0), p(l * .45, 0, up)
+    m.tris(GILT, [(b0, r_, top), (r_, tip, top), (tip, l_, top), (l_, b0, top)], np.full((4, 3, 2), .3) + A([(0, 0), (.02, 0), (.01, .02)]), 20)
+def wreath(m, x, y, z, R, n=9):
+    """laurel wreath, tied at the bottom, open at the top"""
+    for s in (-1, 1):
+        for i in range(n): t = -pi / 2 + s * (.16 + i * (pi - .42) / (n - 1)); [leaf(m, x + R * cs(t), y + R * sn(t), z, t + s * (pi / 2 - o), R * .50, R * .115) for o in ((.55, -.55) if i < n - 1 else (.1,))]
+        for a, l in ((-.45, .62), (-1.05, .80)): leaf(m, x, y - R, z, -pi / 2 + s * (pi / 2 + a), R * l, R * .10)
+    dome(m, 'Brass', x, y - R, z, R * .16, .007, 7, rows=((1, 0), (.7, .8), (0, 1)), ang=60)
 
 # ---------- bookcase
 def tint(c, k): return ','.join(f'{min(1, v * k):.2f}' for v in c)
@@ -46,16 +73,16 @@ def book(m, w, h, d, kind, r, gilt=True, top=True, sides=(1, 1)):
     else: [band(h * t, h * t + g, q, GILT) for t in (.05, .945)]; lab = None
     if lab:
         dark = r.random() < .5; band(h * lab[0], h * lab[1], q + .0004, 'Costume0|.55,.35,.35' if dark and base != 'Costume0' else 'Costume2|.35,.35,.40')
-        for i, t in enumerate((.68, .42)): y = h * (lab[0] + (lab[1] - lab[0]) * t); a = w * (.21, .14)[i]; zz = Z[1] + q + .0012; m.quads(GILT, [[(-a, y, zz), (a, y, zz), (a, y + .006, zz), (-a, y + .006, zz)]], [[(0, 0), (.1, 0), (.1, .1), (0, .1)]], 20)
+        for i, t in enumerate((.68, .42)): y = h * (lab[0] + (lab[1] - lab[0]) * t); a = w * (.21, .14)[i]; zz = Z[1] + q + .0012; nl = max(3, int(a / .0019)); rl = np.random.default_rng(int(w * 1e5) + i); e_ = np.linspace(-a, a, nl + 1); hh = (.0085, .005)[i]; m.quads(GILT, [[(p + .0004, y, zz), (q_ - .0008, y, zz), (q_ - .0008, y + hh * t_, zz), (p + .0004, y + hh * t_, zz)] for p, q_, t_ in zip(e_, e_[1:], 1 - .3 * (rl.random(nl) < .5) * (np.arange(nl) > 0))], [[(0, 0), (.1, 0), (.1, .1), (0, .1)]] * nl, 20)
     elif w > .06:
         zz = Z[1] + q; s = min(w * .20, .016); y = h * .62; m.quads(GILT, [[(0, y - s * 1.4, zz), (s, y, zz), (0, y + s * 1.4, zz), (-s, y, zz)]], [[(0, 0)] * 4], 20)
 def globe(m, x, y, z):
     m.lathe('Mahogany', [(.058, 0), (.058, .010), (.030, .020), (.010, .034), (.010, .066)], 10, x, y, z, ang=35)
-    m.lathe('Linen|.17,.31,.37', [(.082 * max(cs(t), 0) + 1e-4, .162 + .082 * sn(t)) for t in lin(-pi / 2, pi / 2, 7)], 12, x, y, z, ang=80)
+    m.lathe('Linen|.32,.54,.63', [(.082 * max(cs(t), 0) + 1e-4, .162 + .082 * sn(t)) for t in lin(-pi / 2, pi / 2, 7)], 12, x, y, z, ang=80)
     with m.at(x, y + .162, z, rot('z', -23) @ rot('y', 25)):
         rod(m, 'Brass', [(.094 * cs(t), .094 * sn(t), 0) for t in lin(-pi / 2, pi / 2, 8)], .0045, 4, (1, 1), up=(0, 0, 1))
         for th, ph, a, b in ((-.35, .38, .62, .34), (-.10, -.32, .26, .46), (1.25, .30, .40, .34), (-1.5, -.1, .34, .4)):   # land
-            P = [(th + a * cs(t) * (1 + .25 * sn(3 * t + th)), ph + b * sn(t) * (1 + .2 * cs(2 * t))) for t in np.arange(7) / 7 * 2 * pi]; f = lambda u, v: (.0848 * cs(v) * sn(u), .0848 * sn(v), .0848 * cs(v) * cs(u)); P = [[f(th + (u - th) * k, ph + (v - ph) * k) for u, v in P] for k in (.5, 1)]; m.tris('Linen|.56,.50,.27', [(f(th, ph), P[0][i], P[0][(i + 1) % 7]) for i in range(7)] + [q for i in range(7) for q in ((P[0][i], P[1][i], P[1][(i + 1) % 7]), (P[0][i], P[1][(i + 1) % 7], P[0][(i + 1) % 7]))], np.zeros((21, 3, 2)), 80)
+            P = [(th + a * cs(t) * (1 + .25 * sn(3 * t + th)), ph + b * sn(t) * (1 + .2 * cs(2 * t))) for t in np.arange(7) / 7 * 2 * pi]; f = lambda u, v: (.0848 * cs(v) * sn(u), .0848 * sn(v), .0848 * cs(v) * cs(u)); P = [[f(th + (u - th) * k, ph + (v - ph) * k) for u, v in P] for k in (.5, 1)]; m.tris('Linen|.80,.72,.42', [(f(th, ph), P[0][i], P[0][(i + 1) % 7]) for i in range(7)] + [q for i in range(7) for q in ((P[0][i], P[1][i], P[1][(i + 1) % 7]), (P[0][i], P[1][(i + 1) % 7], P[0][(i + 1) % 7]))], np.zeros((21, 3, 2)), 80)
 def clock(m, x, y, z):
     a = lin(0, pi, 9); o = [(-.095, 0), (-.095, .11)] + [(-.095 * cs(t), .11 + .085 * sn(t)) for t in a[1:-1]] + [(.095, .11), (.095, 0)]
     loft(m, 'Mahogany', [[(x + p * k, y + .014 + q * k, z + dz) for p, q in o] for k, dz in ((1, -.05), (1, .036), (.94, .044))], (0, 1), ang=35, out=None); bx(m, 'Mahogany', x, y + .007, z, .22, .014, .115)
@@ -83,11 +110,18 @@ def bookcase(m, lite=0):
     mould(m, 0, 2.33, .245, 1.55, [(0, 0), (0, .070), (.006, .076), (.006, .088), (.002, .094), (.012, .122), (.032, .150), (.034, .158), (.044, .160), (.044, .196), (.038, .204), (-.01, .220)], zb)
     n = 20                                                                                              # dentils under the cornice
     for i in range(n): bx(m, M, -.75 + i * 1.5 / (n - 1), 2.437, .256, .038, .026, .020, 'zy', 'x')
+    # gilt laurel on the frieze, as on the wardrobe
+    wreath(m, 0, 2.374, .2465, .024, 6)
+    for s in (-1, 1):
+        for i in range(9): k = 1 - i * .07; [leaf(m, s * (.042 + .034 * i), 2.366, .2465, (0 if s > 0 else pi) + s * o, .044 * k, .010 * k) for o in ((.42, -.42) if i < 8 else (0,))]
+        dome(m, 'Brass', s * .760, 2.366, .2465, .017, .007, 8, rows=((1, 0), (.7, .8), (0, 1)), ang=60)
     r = np.random.default_rng(11); x0, x1 = -.722, .722
     for j in range(6):
         y = .165 + j * .385; bx(m, M, 0, y + .0025, -.0, 1.52, .025, .43, 'xXz' , 'x'); y += .015
         mould_z = zf - .010; loft(m, M, [[(-.725, y - .030, mould_z), (.725, y - .030, mould_z)], [(-.725, y - .026, mould_z + .010), (.725, y - .026, mould_z + .010)], [(-.725, y - .006, mould_z + .010), (.725, y - .006, mould_z + .010)], [(-.725, y, mould_z), (.725, y, mould_z)]], (0, 0), close=False, ang=30, out=(0, 0, 1), grain='x')
         m.quads('Brass', [[(-.72, y - .0185, mould_z + .0112), (.72, y - .0185, mould_z + .0112), (.72, y - .0135, mould_z + .0112), (-.72, y - .0135, mould_z + .0112)]], [[(0, 0), (2.8, 0), (2.8, .01), (0, .01)]])
+        for x in (-.48, 0, .48):                                                                      # brass card holders on the shelf edge
+            frame(m, 'Brass', x, y - .016, mould_z + .0115, .062, .021, [(0, 0), (.0006, .0035), (.0035, .0035), (.0042, .001)], 'Linen|1,.95,.80'); m.quads('Linen|.20,.15,.12', [[(x - .020, y - .018, mould_z + .0131), (x + .016 - .004 * (j % 3), y - .018, mould_z + .0131), (x + .016 - .004 * (j % 3), y - .0145, mould_z + .0131), (x - .020, y - .0145, mould_z + .0131)]], [[(0, 0), (.1, 0), (.1, .01), (0, .01)]])
         plan = {0: ('stack', .30), 1: ('vase', -.40), 2: ('lean', .15), 3: ('clock', -.02), 4: ('lean', -.30), 5: ('globe', .42)}[j]; x = x0; done = False; run = 0
         while True:
             if not done and x > plan[1]:
@@ -120,7 +154,7 @@ def cover(s, z, a, r, y, t):
     u = (q - a) / R
     if u <= pi / 2: return (g * (a + R * sn(u)), y - r + R * cs(u), z)
     return (g * (a + R), y - r - (q - a - L), z)
-def pillow(m, w, d, h, seed, nx, ny, lean=0, lite=0):
+def pillow(m, w, d, h, seed, nx, ny, lean=0, lite=0, trim=0):
     """lies on y = 0 with its middle at the origin; flat border, dented middle, creases running in from the corners"""
     r = np.random.default_rng(seed); ph = r.random(4) * 6; f = .024; a = lin(-1, 1, nx); b = lin(-1, 1, ny); ex = np.sign(a) * np.abs(a) ** .8; ey = np.sign(b) * np.abs(b) ** .8
     def pt(X, Y, up):
@@ -132,6 +166,7 @@ def pillow(m, w, d, h, seed, nx, ny, lean=0, lite=0):
     E = np.concatenate([G[0], G[1:-1, -1], G[-1][::-1], G[1:-1, 0][::-1]]); k = len(E); n = E.copy(); n[:, 1] = 0; o = np.zeros_like(E)
     for i, p in enumerate(E): e = [abs(p[0]) > w * .465 * .985, abs(p[2]) > d * .455 * .985]; o[i] = (np.sign(p[0]) * f * e[0], .006 * sn(i * 1.7 + ph[3]), np.sign(p[2]) * f * e[1])
     F = E + o; m.grid('Linen|.97,.96,.95', [E, F], True, ang=60)
+    if trim: n = E - E.mean(0); n[:, 1] = 0; n /= np.linalg.norm(n, axis=1, keepdims=True); up = A([0, .003, 0]); m.grid('Linen|.36,.03,.045', [F - n * .004 + up, F + n * .003 + up * .4, F + n * .003 - up, F - n * .004 - up], True, ang=80)     # wine-red piping
 @shape(mid=True)
 def double_bed(m, lite=0):
     W, L = 1.56, 2.12; fr = lambda *a, **k: frame(m, *a, **k)
@@ -170,19 +205,19 @@ def double_bed(m, lite=0):
     for i in range(7): bx(m, 'Wood', 0, .385, -.85 + i * .28, W - .1, .02, .09, 'xX')
     # mattress in a fitted sheet
     q = 5 if not lite else 2; tower(m, 'Linen|.95,.94,.92', [(.715, .965, .400), (.728, .975, .425), (.728, .975, .560), (.715, .965, .590), (.66, .92, .604)], .07, 3 if not lite else 2, caps=(0, 0), ang=80)
-    nx, nz = (4, 3) if lite else (9, 7); X, Z = lin(-.66, .66, nx), lin(-.92, -.20, nz); m.grid('Linen|.95,.94,.92', [[(x, .604 + (0 if lite else .004 * sn(x * 9 + zz * 14)), zz) for x in X] for zz in Z[::-1]], ang=80)
+    nx, nz = (4, 3) if lite else (9, 7); X, Z = lin(-.675, .675, nx), lin(-.932, -.20, nz); m.grid('Linen|.95,.94,.92', [[(x, .604 + (0 if lite else .004 * sn(x * 9 + zz * 14)), zz) for x in X] for zz in Z[::-1]], ang=80)
     # duvet: one cloth from the foot to the head, rolled over there and laid back on itself, puffed between the creases
     a_, r_, y_ = .665, .070, .604; hang = .105; smax = a_ + (r_ + .06) * pi / 2 + hang; rr = np.random.default_rng(8); wv = [(rr.uniform(-7, 7), rr.uniform(3, 11), rr.random() * 6, rr.uniform(.4, 1)) for _ in range(6)]
-    ns = 21 if lite else 47; u = lin(-1, 1, ns); Sx = smax * np.sign(u) * np.abs(u) ** (.80 if not lite else .72)
+    ns = 25 if lite else 61; u = lin(-1, 1, ns); Sx = smax * np.sign(u) * np.abs(u) ** (.80 if not lite else .72)
     def puff(s, z):
         w = sum(d * (1 - abs(sn((a * s + b * z + c) / 2)) ** .7) for a, b, c, d in wv) / 6; c = .29; box = (abs(sn(pi * s / c)) * abs(sn(pi * (z + .06) / c))) ** .45     # creases, and the stitched squares of the filling
-        t = .036 + .026 * w * (.5 if lite else 1) + (.018 * box if not lite else .010); k = np.clip((abs(s) - a_) / .11, 0, 1); return t * (1 - k) + .053 * k
+        t = .036 + .026 * w * (.5 if lite else 1) + (.030 * box - .008 if not lite else .010); k = np.clip((abs(s) - a_) / .11, 0, 1); return t * (1 - k) + .053 * k
     flow = lambda s, z: np.clip((abs(s) - a_ - .10) / .16, 0, 1) * (.006 * (1 + sn(z * 21 + (2 if s > 0 else 0))) + .004 * (1 + sn(z * 37 + 1)))                               # soft folds of the part that hangs, always outwards
     def row(z, t):
         o = []
         for s in Sx: s2 = s * (1 + (.02 * sn(z * 9 + (1.3 if s > 0 else 0)) + .012 * sn(z * 23)) * (abs(s) > a_ + .15)); p = cover(s2, z, a_, r_, y_, t(s, z)); o.append((p[0] + np.sign(s) * flow(s, z), p[1], p[2]))
         return o
-    zh, zt = -.36, -.06; body = lin(.925, zh + .02, 9 if lite else 33); R = [row(.955, lambda s, z: -.055), row(.950, lambda s, z: .012)]
+    zh, zt = -.36, -.06; body = lin(.925, zh + .02, 12 if lite else 41); R = [row(.955, lambda s, z: -.055), row(.950, lambda s, z: .012)]
     R += [row(z, puff) for z in body]
     lip = lambda k, h: row(zh - k, lambda s, z, h=h: puff(s, zh) + h)
     m.grid('Linen', R, ang=80); R = [R[-1]] + ([lip(.012, .004), lip(.022, .020), lip(.012, .036)] if not lite else [lip(.020, .018)])
@@ -192,7 +227,7 @@ def double_bed(m, lite=0):
         for zz in (zt - .035, zt - .050): m.grid('Linen|.66,.62,.56', [row(zz, lambda s, z: puff(s, z) + .0365 + .006 * sn(s * 7 + z * 9)), row(zz - .004, lambda s, z: puff(s, z) + .0365 + .006 * sn(s * 7 + z * 9))], ang=80)
     # velvet throw across the foot
     n = 21 if lite else 45; u = lin(-1, 1, n); smax = a_ + (r_ + .075) * pi / 2 + .150; Sx = smax * np.sign(u) * np.abs(u) ** (.80 if not lite else .72); z0, z1 = .33, .80
-    vv = lin(0, 1, 5 if lite else 15)
+    vv = A([0, .055, .115, .30, .5, .70, .885, .945, 1]) if lite else lin(0, 1, 15)
     def th(v, lift=.010):
         def t(s, z): return puff(s, z) + lift + .008 * bool(lite) + (.006 if not lite else .004) * (sn(v * 19 + s * 2.5) + .6 * sn(v * 33 - s * 4 + 1)) * (.4 + .6 * min(1, abs(s)))
         return t
@@ -201,6 +236,18 @@ def double_bed(m, lite=0):
         for s in Sx: c = 1 - .10 * max(0, abs(s) - a_) / .3 ; zz = (z0 + z1) / 2 + (z - (z0 + z1) / 2) * c + .012 * sn(s * 4 + 1); p = cover(s, zz, a_, r_, y_, th(v, lift)(s, zz)); k = np.clip((abs(s) - a_ - .1) / .2, 0, 1); o.append((p[0] + np.sign(s) * (flow(s, zz) + k * .004 * (1 + sn(v * 26 + np.sign(s)))), p[1], p[2]))
         return o
     T = [trow(v) for v in vv]; T = [trow(0, .0)] + T + [trow(1, .0)]; T = np.array(T); m.grid('Velvet', T[::-1], ang=75)
+    # two woven gold lines along each edge, a gilt laurel in the middle
+    for a, b in (((.055, .115),) if lite else ((.050, .085), (.105, .120))):
+        for f_ in (0, 1): p, q = (a, b) if not f_ else (1 - b, 1 - a); m.grid('Gold|1,.92,.62', [trow(q, .010 + .0035), trow(p, .010 + .0035)], ang=75)
+    def on(s, v): z = z0 + (z1 - z0) * v + .012 * sn(s * 4 + 1); return cover(s, z, a_, r_, y_, th((z - z0) / (z1 - z0), .0155)(s, z))
+    vz = z1 - z0; R_ = .085; tl = []
+    def sprig(s, v, a, l, w): c, d = cs(a), sn(a); f_ = lambda p, q: on(s + p * c - q * d, v - (p * d + q * c) / vz); tl.extend([(f_(0, 0), f_(l * .45, -w), f_(l, 0)), (f_(0, 0), f_(l, 0), f_(l * .45, w))])
+    n_ = 6 if lite else 11
+    for s in (-1, 1):
+        for i in range(n_): t = -pi / 2 + s * (.14 + i * (pi - .40) / (n_ - 1)); [sprig(R_ * cs(t), .5 - R_ * sn(t) / vz, t + s * (pi / 2 - o), .046, .0085 if not lite else .012) for o in (.55, -.55)]
+        sprig(0, .5 + R_ / vz, -pi / 2 + s * 1.0, .06, .008); sprig(0, .5 + R_ / vz, -pi / 2 + s * .45, .06, .008)
+    for i in range(8): sprig(0, .5, i * pi / 4, .044 if i % 2 == 0 else .026, .009)                      # compass star
+    m.tris('Gold|1,.92,.62', tl, np.full((len(tl), 3, 2), .3) + A([(0, 0), (.02, 0), (.01, .02)]), 80)
     # gold braid near each end, then a fringe
     for side in (0, -1):
         E = T[:, side]; I = T[:, 1 if side == 0 else -2]; g = np.sign(E[0, 0]); up = A([g * .003, 0, 0]); d0 = A([0, .030, 0]); d1 = A([0, .016, 0]); m.grid('Gold|1,.92,.62', [E + up + d1, E + up + d0], ang=75, flip=g > 0)
@@ -211,7 +258,7 @@ def double_bed(m, lite=0):
     for s in (-1, 1):
         with m.at(s * .365, .640, -.800, rot('z', s * 1.5) @ rot('y', s * -2) @ rot('x', 58)):
             with m.at(0, -.02, -.21 + .02): pillow(m, .63, .42, .20, 5 + s, nx, ny, 1, lite)
-        with m.at(s * .355, .612, -.560, rot('y', s * 4) @ rot('x', 24)): pillow(m, .57, .37, .19, 11 + s, nx, ny, .5, lite)
+        with m.at(s * .355, .612, -.560, rot('y', s * 4) @ rot('x', 24)): pillow(m, .57, .37, .19, 11 + s, nx, ny, .5, lite, 1)
 
 if __name__ == '__main__':
     idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8'))
