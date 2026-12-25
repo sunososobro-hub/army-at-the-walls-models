@@ -103,50 +103,121 @@ def grime(ledges=(), low=0., foot=.25, top=None, s=0, rough=.1):
     return f
 
 # ---- ground floor
+def slabs(m, xs, zs, y, gap, cols, seam, up):
+    """a floor or ceiling of squares with a thin strip of another colour between them; nothing overlaps, so nothing flickers"""
+    n = (0, up, 0); q = lambda a, b, c, d, k: m.quad('body', (a, y, c), (b, y, c), (b, y, d), (a, y, d), k, n); g = gap / 2
+    for z in zs[1:-1]: q(xs[0], xs[-1], z - g, z + g, seam)
+    for j, (c, d) in enumerate(zip(zs, zs[1:])):
+        c, d = c + g * (j > 0), d - g * (j < len(zs) - 2)
+        for x in xs[1:-1]: q(x - g, x + g, c, d, seam)
+        for i, (a, b) in enumerate(zip(xs, xs[1:])): q(a + g * (i > 0), b - g * (i < len(xs) - 2), c, d, cols[(i + j) % len(cols)])
+
+def lamp(m, y, z, L=.62):               # fluorescent tube under a folded white reflector, hanging from the ceiling at y
+    P = [(-.085, -.05), (-.03, 0), (.03, 0), (.085, -.05)]; white = '#e8e8e2'; o = m.shade; m.shade = None
+    for (a, p), (b, q) in ((P[0], P[1]), (P[3], P[2])): m.quad('body', (-L, y + p, z + a), (L, y + p, z + a), (L, y + q, z + b), (-L, y + q, z + b), white, (0, .3, a))
+    m.quad('body', (-L, y - .05, z - .085), (L, y - .05, z - .085), (L, y - .05, z + .085), (-L, y - .05, z + .085), '#d2d3cc', (0, -1, 0))
+    for x in (-1, 1): m.quad('body', *[(x * L, y + p, z + a) for a, p in P], white, (x, 0, 0)); a, b = sorted((x * L, x * (L - .035))); m.box('body', a, y - .125, z - .022, b, y - .05, z + .022, '#c9cac2', 't')
+    m.rod('body', (-L + .035, y - .1, z), (L - .035, y - .1, z), .017, '#fdfdf6', k=6, caps=False); m.shade = o
+
 def arcade():                           # 騎樓: open at both sides so a row of houses makes one covered walk
-    m = Mesh(); o = 1.85; m.shade = grime(low=.15, foot=.3, top=G)
+    m = Mesh(); o = 1.85; c = W - .32; dirt = m.shade = grime([(-W, W, G - .1)], low=.15, foot=.3, top=G); STONE, IRON = '#6f6a63', '#a3a8a8'; s = .015; h = .4
     for x in (-1, 1):
-        a, b = sorted((x * W, x * (W - .32))); m.wall('tint', 'z+', 0, a, b, 0, 2.95, WHITE); m.wall('tint', 'z-', -.5, a, b, .15, 3.25, WHITE); m.wall('tint', 'x-' if x > 0 else 'x+', x * (W - .32), -.5, 0, .15, 3.25, WHITE); m.wall('tint', 'x+' if x > 0 else 'x-', x * W, -.5, 0, .15, 3.25, WHITE)
-        a, b = sorted((x * W, x * o)); m.wall('tint', 'z+', -A, a, b, .15, 3.25, WHITE)
-    m.wall('tint', 'z+', 0, -W, W, 2.95, G, WHITE); m.wall('tint', 'z-', -.3, -W + .32, W - .32, 2.95, 3.25, WHITE); m.quad('tint', (-W + .32, 2.95, 0), (W - .32, 2.95, 0), (W - .32, 2.95, -.3), (-W + .32, 2.95, -.3), WHITE, (0, -1, 0))
-    m.wall('tint', 'z+', -A, -o, o, 2.9, 3.25, WHITE); [m.quad('tint', (x * o, .15, -A), (x * o, .15, -A - .2), (x * o, 2.9, -A - .2), (x * o, 2.9, -A), WHITE, (-x, 0, 0)) for x in (-1, 1)]; m.quad('tint', (-o, 2.9, -A), (o, 2.9, -A), (o, 2.9, -A - .2), (-o, 2.9, -A - .2), WHITE, (0, -1, 0))
-    m.shade = lambda p, n: .8 + .2 * noise(p[0] * 3, p[2] * 3) - .12 * (abs(p[0]) > 2.2)
-    m.quad('body', (-W, 3.25, -.3), (W, 3.25, -.3), (W, 3.25, -A), (-W, 3.25, -A), '#d9d5ca', (0, -1, 0)); [m.quad('body', (x * W, 3.25, -A), (x * W, G, -A), (x * W, G, 0), (x * W, 3.25, 0), CEMENT, (x, 0, 0)) for x in (-1, 1)]
-    n = 6                               # terrazzo floor squares, two close shades
-    for i in range(n):
-        for j in range(4): x0, x1 = -W + 2 * W * i / n, -W + 2 * W * (i + 1) / n; z0, z1 = -A - .2 + (A + .1) * j / 4, -A - .2 + (A + .1) * (j + 1) / 4; m.quad('body', (x0, .15, z0), (x1, .15, z0), (x1, .15, z1), (x0, .15, z1), ('#a39d90', '#948e82')[(i + j) % 2], (0, 1, 0))
-    m.shade = grime(foot=.35); m.quad('body', (-W, .15, -.1), (W, .15, -.1), (W, .15, .12), (-W, .15, .12), SLAB, (0, 1, 0)); m.quad('body', (-W, 0, .12), (W, 0, .12), (W, .15, .12), (-W, .15, .12), SLAB, (0, 0, 1)); [m.quad('body', (x * W, 0, -A), (x * W, 0, .12), (x * W, .15, .12), (x * W, .15, -A), CEMENT, (x, 0, 0)) for x in (-1, 1)]
-    m.quad('body', (-.95, .151, .1), (.95, .151, .1), (.95, 0, .5), (-.95, 0, .5), CEMENT, (0, 1, .3)); [m.quad('body', (x * .95, .15, .1), (x * .95, 0, .1), (x * .95, 0, .5), (x * .95, 0, .5), CEMENT, (x, 0, 0)) for x in (-1, 1)]
-    m.shade = None; m.box('body', -.62, 3.17, -1.72, .62, 3.25, -1.58, '#e8e8e2', 't'); m.rod('body', (-.58, 3.14, -1.65), (.58, 3.14, -1.65), .018, '#fbfbf4', k=6)
-    m.box('body', 1.98, 1.35, -A, 2.18, 1.75, -A + .1, ALU, 'k'); m.box('body', 1.99, 1.0, -A, 2.17, 1.27, -A + .11, '#7f9a4a', 'k')      # meter and letter box
+        a, b = sorted((x * W, x * c)); side, inner = ('x+', 'x-') if x > 0 else ('x-', 'x+')
+        m.wall('tint', 'z+', 0, a, b, h, 2.95, WHITE, up=.45); m.wall('tint', 'z-', -.5, a, b, h, 3.25, WHITE, up=.5); m.wall('tint', inner, x * c, -.5, 0, h, 3.25, WHITE, up=.5); m.wall('tint', side, x * W, -.5, 0, h, 3.25, WHITE, step=.6)
+        a, b = sorted((x * W, x * o)); m.wall('tint', 'z+', -A, a, b, h, 3.25, WHITE, up=.45)
+    m.wall('tint', 'z+', 0, -W, W, 2.95, G - .1, WHITE, step=.45); m.wall('tint', 'z-', -.3, -c, c, 2.95, 3.25, WHITE, step=.7); m.quad('tint', (-c, 2.95, 0), (c, 2.95, 0), (c, 2.95, -.3), (-c, 2.95, -.3), WHITE, (0, -1, 0)); m.wall('tint', 'z+', -A, -o, o, 2.9, 3.25, WHITE, step=.62)
+    for x in (-1, 1): m.quad('tint', (x * o, .15, -A), (x * o, .15, -A - .2), (x * o, 2.9, -A - .2), (x * o, 2.9, -A), WHITE, (-x, 0, 0))
+    m.quad('tint', (-o, 2.9, -A), (o, 2.9, -A), (o, 2.9, -A - .2), (-o, 2.9, -A - .2), WHITE, (0, -1, 0))
+    m.shade = lambda p, n: (.92 - .15 * noise(p[0] * 5, p[2] * 5 + p[1] * 3)) * (1 if p[1] > .3 else .72)                                           # stone foot around the posts
+    for x in (-1, 1):
+        a, b = sorted((x * W, x * (c - s))); m.box('body', a, .15 if x else 0, -.5 - s, b, h, s, STONE, 'b'); a, b = sorted((x * W, x * o)); m.box('body', a, .15, -A, b, h, -A + s, STONE, 'bk')
+    m.shade = grime(foot=0, rough=.25); m.box('body', -W, G - .1, 0, W, G, .04, '#bdb9ae', 'klr')                                                     # concrete edge of the floor above
+    m.shade = lambda p, n: .86 + .14 * noise(p[0] * 2, p[2] * 2) - .2 * math.exp(-min(abs(p[2] + A), abs(p[2] + .3)) / .25) - .1 * (abs(p[0]) > 2.2)
+    slabs(m, [-W, -W / 3, W / 3, W], [-A, -2.23, -1.27, -.3], 3.25, .025, ['#d9d5ca', '#d3cfc2'], '#8b877c', -1)
+    for x in (-1, 1): m.quad('body', (x * W, 3.25, -A), (x * W, G, -A), (x * W, G, 0), (x * W, 3.25, 0), CEMENT, (x, 0, 0))
+    m.shade = lambda p, n: .8 + .26 * noise(p[0] * 2.3, p[2] * 2.3) + .1 * math.exp(-((p[2] + 1.5) / .7) ** 2) - .22 * math.exp(-(p[2] + A) / .2)      # terrazzo with brass strips, worn pale where people walk
+    q = lambda a, b, k: m.quad('body', (-W, .15, a), (W, .15, a), (W, .15, b), (-W, .15, b), k, (0, 1, 0)); f0, f1 = -A + .16, -.3; q(-A - .2, f0 - .02, '#7a4f43'); q(f0 - .02, f0, '#b59a5c'); q(f1, f1 + .02, '#b59a5c'); q(f1 + .02, -.1, '#7a4f43')
+    slabs(m, list(np.linspace(-W, W, 6)), list(np.linspace(f0, f1, 5)), .15, .018, ['#b3ab9b', '#9d9484'], '#b59a5c', 1)
+    m.shade = grime(foot=.35); q(-.1, .1, '#a29f96'); m.quad('body', (-W, .15, .1), (W, .15, .1), (W, .125, .12), (-W, .125, .12), '#b4b1a7', (0, 1, 1)); m.quad('body', (-W, 0, .12), (W, 0, .12), (W, .125, .12), (-W, .125, .12), SLAB, (0, 0, 1))
+    for x in (-1, 1): m.quad('body', (x * W, 0, -A), (x * W, 0, .12), (x * W, .15, .1), (x * W, .15, -A), CEMENT, (x, 0, 0)); m.quad('body', (x * .95, .15, .1), (x * .95, 0, .1), (x * .95, 0, .5), (x * .95, 0, .5), CEMENT, (x, 0, 0))
+    K = np.linspace(0, 1, 12); r = lambda t: (.151 * (1 - t), .1 + .4 * t)                                                                            # ramp for scooters, with grip lines
+    for i, (a, b) in enumerate(zip(K, K[1:])): (y0, z0), (y1, z1) = r(a), r(b); m.quad('body', (-.95, y0, z0), (.95, y0, z0), (.95, y1, z1), (-.95, y1, z1), ('#a9a69d', '#77746c')[i % 2], (0, 1, .3))
+    m.shade = None; lamp(m, 3.25, -1.75)
+    x, z = -c + .06, -.5 - .055; m.shade = lambda p, n: .95 - .2 * noise(p[1] * 3, 0); m.rod('body', (x, .15, z), (x, 3.25, z), .038, '#b9b4a4', k=6, caps=False); [m.box('body', x - .05, y, z - .045, x + .05, y + .03, z + .055, '#8d8a80', 'k') for y in (.75, 2.5)]    # rain pipe behind the left post
+    z = -A; m.shade = None; m.box('body', 1.98, 1.35, z, 2.18, 1.75, z + .07, IRON, 'k'); m.box('body', 2.0, 1.37, z + .07, 2.16, 1.46, z + .085, '#7d8284', 'k')                                                            # electricity meter: base, terminal cover, dial under glass
+    m.rod('body', (2.08, 1.6, z + .07), (2.08, 1.6, z + .1), .075, '#4a5052', k=8); m.quad('body', *[(2.08 + a * .05, 1.6 + b * .04, z + .1015) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], '#eceae0', (0, 0, 1)); m.quad('body', *[(2.08 + a * .034, 1.612 + b * .011, z + .1025) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], '#22282a', (0, 0, 1)); m.box('body', 2.065, 1.75, z, 2.095, 3.25, z + .03, '#c4c0b3', 'kbt')
+    g = '#4c7d52'; m.box('body', 1.99, 1.0, z, 2.17, 1.22, z + .09, g, 'kt'); m.quad('body', (1.98, 1.21, z + .11), (2.18, 1.21, z + .11), (2.18, 1.28, z), (1.98, 1.28, z), '#5d9263', (0, 1, 1)); m.quad('body', (1.98, 1.21, z + .11), (2.18, 1.21, z + .11), (2.18, 1.21, z), (1.98, 1.21, z), '#2f5236', (0, -1, 0))   # letter box with a sloping lid
+    m.quad('body', (2.015, 1.155, z + .0915), (2.145, 1.155, z + .0915), (2.145, 1.175, z + .0915), (2.015, 1.175, z + .0915), '#18221b', (0, 0, 1)); m.quad('body', (2.02, 1.03, z + .0915), (2.14, 1.03, z + .0915), (2.14, 1.12, z + .0915), (2.02, 1.12, z + .0915), '#6da373', (0, 0, 1))
     m.sockets = {'shutter': [[0, .15, -A]], 'room': [[0, 0, 0]], 'up': [[0, G, 0]]}; return m
 
 def room():                             # behind the shutter: outer walls and one empty room, so a half open shutter shows something and the player can walk in
-    m = Mesh(); z = -A - .2; back = [(-1.95, .15, -1.05, 2.2), (.5, 1., 1.7, 2.4)]; m.shade = grime(low=0, foot=.35, s=2)
-    m.wall('body', 'x+', W, -D, -A, 0, G, CEMENT, step=.8); m.wall('body', 'x-', -W, -D, -A, 0, G, CEMENT, step=.8); m.wall('body', 'z-', -D, -W, W, 0, G, CEMENT, back, .5, .1)
-    m.shade = lambda p, n: (.75 - .1 * noise(p[0] + p[2], p[1])) * (1 - .45 * min(1, max(0, (-A - p[2]) / 7)))
-    for x in (-1, 1): m.wall('body', 'x-' if x > 0 else 'x+', x * (W - .1), -D + .12, z, .15, 3.25, '#d5d2c4', step=1.4)
-    m.wall('body', 'z+', -D + .12, -W + .1, W - .1, .15, 3.25, '#d5d2c4', back, .8); m.wall('body', 'z-', z, -W + .1, W - .1, .15, 3.25, '#d5d2c4', [(-1.85, .15, 1.85, 2.9)], .8)
-    for i in range(6): a, b = -D + (D + z) * i / 6, -D + (D + z) * (i + 1) / 6; m.quad('body', (-W, .15, a), (W, .15, a), (W, .15, b), (-W, .15, b), '#8c867a', (0, 1, 0)); m.quad('body', (-W, 3.25, a), (W, 3.25, a), (W, 3.25, b), (-W, 3.25, b), '#c9c6ba', (0, -1, 0))
-    m.shade = None; m.box('metal', -1.95, .15, -D + .03, -1.05, 2.2, -D + .08, '#8e9497'); m.rod('metal', (-1.15, 1.1, -D - .02), (-1.15, 1.1, -D + .12), .03, STEEL, k=6)
+    m = Mesh(); z = -A - .2; b = -D + .12; i = W - .1; back = [(-1.95, .15, -1.05, 2.2), (.5, 1., 1.7, 2.4)]; m.shade = grime([(.4, 1.8, 1.), (-2.1, -.9, .15)], low=0, foot=.35, s=2)
+    m.wall('body', 'x+', W, -D, -A, 0, G, CEMENT, step=1.5, up=1.2); m.wall('body', 'x-', -W, -D, -A, 0, G, CEMENT, step=1.5, up=1.2); m.wall('body', 'z-', -D, -W, W, 0, G, CEMENT, back, .62, .12, '#c9c6ba')
+    glow = lambda p: .3 * math.exp(-((p[0] - 1.1) / .8) ** 2 - ((p[2] - b - .9) / 1.1) ** 2) if p[1] < .2 else .16 * math.exp(-((p[0] - 1.1) ** 2 + (p[2] - b) ** 2) / 1.2)       # daylight from the back window
+    m.shade = lambda p, n: (.92 - .14 * noise(p[0] + p[2], p[1]) - .14 * math.exp(-(3.25 - p[1]) / .2) * (n[1] == 0)) * (1 - .3 * min(1, max(0, (-A - p[2]) / 7))) + glow(p)
+    for lo, hi, col in ((.15, .27, '#6b4c3f'), (.27, 1.2, '#8fae98'), (1.2, 1.235, '#5f8069'), (1.235, 3.25, '#dcd8c8')):                              # skirting, oil paint, line, whitewash
+        for n, x in (('x-', i), ('x+', -i)): m.wall('body', n, x, b, z, lo, hi, col, step=1.75, up=2.1)
+        cut = [(h[0], max(lo, h[1]), h[2], min(hi, h[3])) for h in back if h[1] < hi and h[3] > lo]; m.wall('body', 'z+', b, -i, i, lo, hi, col, cut, 1.5, up=2.1)
+        if lo < 1.3: [m.quad('body', (x * 1.85, lo, z), (x * i, lo, z), (x * i, hi, z), (x * 1.85, hi, z), col, (0, 0, -1)) for x in (-1, 1)]
+        else: m.wall('body', 'z-', z, -i, i, lo, hi, col, [(-1.85, lo, 1.85, 2.9)], 2., up=2.1)
+    slabs(m, list(np.linspace(-i, i, 5)), list(np.linspace(b, z, 6)), .15, .02, ['#a59c8b', '#978d7d'], '#6f6656', 1)
+    m.quad('body', (-i, .15, z), (i, .15, z), (i, .15, z + .01), (-i, .15, z + .01), '#6f6656', (0, 1, 0)); B = (-6.1, -9.); Z = [z, *[q for c in B for q in (c + .13, c - .13)], b]
+    for p, q in zip(Z[::2], Z[1::2]): m.quad('body', (-i, 3.25, p), (i, 3.25, p), (i, 3.25, q), (-i, 3.25, q), '#d0cdc0', (0, -1, 0))
+    for c in B: m.quad('body', (-i, 3., c - .13), (i, 3., c - .13), (i, 3., c + .13), (-i, 3., c + .13), '#c4c0b2', (0, -1, 0)); [m.quad('body', (-i, 3., c + k * .13), (i, 3., c + k * .13), (i, 3.25, c + k * .13), (-i, 3.25, c + k * .13), '#d0cdc0', (0, 0, k)) for k in (-1, 1)]
+    m.shade = None; [lamp(m, 3.25, c) for c in (-4.7, -7.55)]
+    x = i; m.box('body', x - .07, 1.45, -4.55, x, 1.9, -4.2, '#b9bdb8', 'r'); m.box('body', x - .08, 1.5, -4.51, x - .07, 1.85, -4.24, '#8f9a94', 'r'); m.box('body', x - .025, 1.9, -4.39, x, 3.25, -4.36, '#c4c0b3', 'rtb')                                 # fuse box and its pipe
+    for x, c in ((-1, -5.2), (1, -8.2), (-1, -10.3)): a, e = sorted((x * i, x * (i - .012))); m.box('body', a, .45, c, e, .53, c + .13, '#efece0', 'r' if x > 0 else 'l')
+    m.box('body', -i, 1.35, -3.62, -i + .012, 1.47, -3.54, '#efece0', 'l')
+    m.shade = grime(foot=.1, rough=.2); m.box('body', .42, .93, -D - .06, 1.78, 1., -D, SLAB, 'f'); m.box('body', -2.1, 2.24, -D - .3, -.9, 2.31, -D, SLAB, 'f'); m.box('body', -2.05, 0, -D - .22, -.95, .13, -D, SLAB, 'fb'); m.shade = None      # sill, porch slab and step outside
+    zd = -D + .055; m.box('metal', -1.89, .15, zd - .02, -1.11, 2.14, zd + .02, '#7f9a96', 'bt'); [m.box('metal', a, .15, zd - .035, e, 2.2, zd + .035, '#a8aeb0', 'bt') for a, e in ((-1.95, -1.89), (-1.11, -1.05))]; m.box('metal', -1.95, 2.14, zd - .035, -1.05, 2.2, zd + .035, '#a8aeb0', 'lr')                    # steel back door: frame, two pressed panels, handle
+    for k in (-1, 1): [m.quad('metal', (-1.78, a, zd + k * .0215), (-1.22, a, zd + k * .0215), (-1.22, e, zd + k * .0215), (-1.78, e, zd + k * .0215), '#65807c', (0, 0, k)) for a, e in ((.32, 1.0), (1.2, 1.98))]; m.bar('metal', (-1.17, 1.1, zd + k * .05), (-1.29, 1.1, zd + k * .05), .025, STEEL)
     m.sockets = {'window_half': [[1.1, 1., -D, 180]]}; return m
 
 def shutter(gap=0., bent=False):
-    m = Mesh(); w, H, n = 1.85, 2.75, 28; sl = (H - .12) / n; r = np.random.default_rng(5)
-    def dent(x, y): return -.16 * math.exp(-((x - .35) / .5) ** 2 - ((y - .75) / .42) ** 2) - .07 * math.exp(-((x + .9) / .3) ** 2 - ((y - 1.3) / .3) ** 2) if bent else 0.
-    m.shade = lambda p, n: 1 - .1 * noise(p[0] * 2, p[1]) - .28 * math.exp(-max(0, p[1] - gap) / .3) * (.4 + .6 * noise(p[0] * 4, 0)) - (.35 * min(1, -dent(p[0], p[1]) / .16) if bent else 0)
-    X = list(np.linspace(-w + .05, w - .05, 12 if bent else 5))
+    m = Mesh(); w, H, n = 1.85, 2.75, 28; sl = (H - .12) / n; r = np.random.default_rng(5); tone = r.uniform(.95, 1.02, n + 1); rust = np.array([.62, .4, .27])
+    def dent(x, y):                     # a car backed into it: one deep hollow with a fold across, one small knock, the sheet around them pulled in
+        if not bent: return 0.
+        a = math.hypot((x - .35) / .78, (y - .78) / (.5 if y > .78 else .62)); c = math.hypot((x + .95) / .3, (y - 1.42) / .28); return -.15 * max(0, 1 - a) ** .85 - .06 * max(0, 1 - c) ** .9 - .012 * math.exp(-a * a)
+    def shade(p, n):
+        d = p[2] + .12 - dent(p[0], p[1]); u = noise(p[0] * 4, 0); k = (1 - .1 * noise(p[0] * 2, p[1])) * (.6 + .4 * min(1, max(0, d) / .02)) - .2 * math.exp(-max(0, 2.45 - p[1]) / .12); t = tone[min(n_of(p[1]), 28)]
+        f = math.exp(-max(0, p[1] - gap - .12) / .22) * (.25 + .6 * u); e = min(1, -dent(p[0], p[1]) / .15) * .22; return (k * t - e) * (1 - f + f * rust)
+    n_of = lambda y: max(0, int((y - .12) / sl)); X = [-1.8, -1.25, -.95, -.65, -.4, -.12, .12, .35, .58, .82, 1.1, 1.8] if bent else list(np.linspace(-w + .05, w - .05, 5))
+    PR = [(0, 0, -.8), (.2, .019, -.3), (.8, .019, .3), (1, 0, .8)]; pt = lambda x, y, d: (x, y, -.12 + d + dent(x, y)); hold = shade
+    def nv(x, y, t): e = .02; return (-(dent(x + e, y) - dent(x - e, y)) / (2 * e), t - (dent(x, y + e) - dent(x, y - e)) / (2 * e), 1)
     for i in range(n):
         y = .12 + i * sl
-        if y < gap: continue
+        if y < gap or y > H - .3: continue                                 # the last ones are inside the box
+        m.shade = shade
         for a, b in zip(X, X[1:]):
-            P = [(y, .0), (y + sl * .18, .022), (y + sl * .82, .022), (y + sl, .0)]
-            for (p, d), (q, e) in zip(P, P[1:]): m.quad('tint', (a, p, -.12 + d + dent(a, p)), (b, p, -.12 + d + dent(b, p)), (b, q, -.12 + e + dent(b, q)), (a, q, -.12 + e + dent(a, q)), '#eceeec', (0, 0, 1))
-            if gap: m.quad('tint', (a, y, -.13 + dent(a, y)), (b, y, -.13 + dent(b, y)), (b, y + sl, -.13 + dent(b, y + sl)), (a, y + sl, -.13 + dent(a, y + sl)), '#a5a7a5', (0, 0, -1))
-    g = gap; m.shade = None; m.box('metal', -w + .05, g, -.15, w - .05, g + .12, -.085, '#9aa0a2')
-    for x in (-1, 1): a, b = sorted((x * w, x * (w - .08))); m.box('metal', a, 0, -.17, b, H, -.06, ALU, 'k')
-    m.box('metal', -.13, g + .03, -.085, .13, g + .09, -.06, DARK, 'k')
-    m.shade = grime(foot=0, rough=.15); m.box('tint', -w, H - .3, -.2, w, H, .02, '#e3e5e2', 't'); m.shade = None; m.box('body', w - .02, 1.05, 0, w + .1, 1.25, .035, '#d8d6cc', 'k'); m.box('body', w + .01, 1.09, .035, w + .07, 1.21, .042, '#3c8f5a', 'k'); return m
+            for (p, d, s), (q, e, t) in zip(PR, PR[1:]): p, q = y + sl * p, y + sl * q; m.quad('tint', pt(a, p, d), pt(b, p, d), pt(b, q, e), pt(a, q, e), '#f1f2f1', (0, 0, 1), [nv(a, p, s), nv(b, p, s), nv(b, q, t), nv(a, q, t)])
+        m.shade = lambda p, n: .8 + .2 * noise(p[0], p[1] * 9)
+        for a, b in zip(X, X[1:]) if bent else ((-1.8, 1.8),): m.quad('tint', pt(a, y, -.01), pt(b, y, -.01), pt(b, y + sl, -.01), pt(a, y + sl, -.01), ('#a5a7a5', '#9a9c9a')[i % 2], (0, 0, -1))
+        m.shade = None
+        if not gap and i in (19, 20, 21):                                  # air slots
+            for x in np.linspace(-1.5, 1.5, 11): m.quad('body', *[(x + a * .055, y + sl * (.5 + b * .16), -.0995) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], '#1c2022', (0, 0, 1))
+    for x, i, a, b in ((-1.32, 12, '#e8c63a', '#c23b30'), (-1.16, 12, '#f0eee4', '#2f6aa8'), (-1.3, 14, '#f0eee4', '#c23b30'), (1.38, 15, '#e8c63a', '#2b2b2b'), (1.52, 17, '#7fb58a', '#f0eee4')):       # small adverts people stick on every shutter
+        y = .12 + i * sl + .021
+        if y < gap: continue
+        z = -.0998; m.quad('body', (x - .055, y, z), (x + .015, y, z), (x + .015, y + .052, z), (x - .055, y + .052, z), a, (0, 0, 1)); m.quad('body', (x + .015, y, z), (x + .055, y, z), (x + .055, y + .052, z), (x + .015, y + .052, z), b, (0, 0, 1))
+    if bent:                            # scratches: paint gone to rust and bare steel, along the bumper
+        for i, x0, x1, c in ((5, -.12, .5, '#7a4a32'), (6, -.25, .86, '#7a4a32'), (7, -.05, .95, '#d9dcdc'), (8, .1, .72, '#7a4a32'), (9, .3, .6, '#d9dcdc'), (4, .2, .42, '#d9dcdc')):
+            y = .12 + i * sl; K = [x0, *[x for x in X if x0 < x < x1], x1]; L = lambda x: .021 * math.sin(math.pi * min(1, max(.0, (x - x0) / (x1 - x0)))) ** .5
+            for a, b in zip(K, K[1:]): lo = y + sl * .32; m.quad('body', pt(a, lo, .0215), pt(b, lo, .0215), pt(b, lo + L(b), .0215), pt(a, lo + L(a), .0215), c, (0, 0, 1))
+    g = gap; m.shade = lambda p, n: 1 - .25 * noise(p[0] * 5, p[1] * 5); m.box('metal', -w + .08, g + .02, -.15, w - .08, g + .12, -.085, '#9aa0a2'); m.box('metal', -w + .08, g + .108, -.085, w - .08, g + .125, -.075, '#b9bec0', 'klr'); m.shade = None      # bottom bar, rubber lip, lock and two bolts
+    m.box('body', -w + .08, g, -.135, w - .08, g + .02, -.1, '#1d1f20', 't')
+    m.box('metal', -.13, g + .03, -.085, .13, g + .095, -.066, '#5d6466', 'k'); m.quad('body', *[(a * .022, g + .062 + b * .022, -.0655) for a, b in ((-1, 0), (0, -1), (1, 0), (0, 1))], '#c9a94e', (0, 0, 1))
+    for x in (-1.25, 1.25): m.box('metal', x - .07, g + .04, -.085, x + .07, g + .085, -.07, DARK, 'k')
+    for x in (-1, 1): a, b = sorted((x * w, x * (w - .08))); m.box('metal', a, 0, -.17, b, H - .3, -.075, ALU, 'kt'); a, b = sorted((x * w, x * (w - .035))); m.box('metal', a, 0, -.075, b, H - .3, -.06, '#d3d7d8', 'kbt')
+    m.shade = grime(foot=0, rough=.18); y = H - .3; C = [-w, -.62, .62, w]; P = [(-.2, y), (-.005, y), (.02, y + .035), (.02, H - .03), (-.005, H)]                # the box the roll sits in: three sheets, bent edges
+    for a, b in zip(C, C[1:]):
+        for (u, p), (v, q) in zip(P, P[1:]): m.quad('tint', (a + .006 * (a > -w), p, u), (b - .006 * (b < w), p, u), (b - .006 * (b < w), q, v), (a + .006 * (a > -w), q, v), '#e3e5e2', (0, u - .0 if p == q else p - H + .15, 1) if p != q else (0, -1, 0))
+    for x in (-1, 1): m.quad('tint', (x * w, y, -.2), (x * w, y, 0), (x * w, H, 0), (x * w, H, -.2), '#d3d5d2', (x, 0, 0))
+    m.shade = None
+    for x in C[1:-1]: m.quad('tint', (x - .006, y, .008), (x + .006, y, .008), (x + .006, H, .008), (x - .006, H, .008), '#6e7170', (0, 0, 1))
+    for x in (-1.78, -.69, -.55, .55, .69, 1.78): [m.quad('tint', *[(x + a * .011, v + b * .011, .0212) for a, b in ((-1, 0), (0, -1), (1, 0), (0, 1))], '#8d908e', (0, 0, 1)) for v in (y + .06, H - .055)]
+    x0, x1 = w - .02, w + .1; m.box('body', x0, 1.05, 0, x1, 1.25, .035, '#d8d6cc', 'k'); m.box('body', w + .032, 1.25, 0, w + .052, y + .1, .018, '#c4c0b3', 'kbt')                                   # switch: up, stop, down; a pipe runs up to the motor
+    for v, c in ((1.205, '#3c8f5a'), (1.15, '#c23b30'), (1.095, '#2f3436')): m.box('body', w + .02, v - .018, .035, w + .062, v + .018, .042, c, 'k')
+    return m
 def shutter_half(): return shutter(1.25)
 def shutter_dented(): return shutter(0, True)
 

@@ -375,7 +375,11 @@
      "zh": "紅柱",
      "file": "temple/column.glb",
      "tris": 1422,
-     "size": [0.82, 5, 0.82],
+     "size": [
+      0.82,
+      5,
+      0.82
+     ],
      "mid": "temple/column_mid.glb",
      "far": "temple/column_far.glb"
     },
@@ -393,13 +397,21 @@
      "zh": "元寶",
      "file": "temple/gold_ingot.glb",
      "tris": 222,
-     "size": [0.47, 0.16, 0.16]
+     "size": [
+      0.47,
+      0.16,
+      0.16
+     ]
     },
     "incense_burner_bronze": {
      "zh": "三足香爐",
      "file": "temple/incense_burner_bronze.glb",
      "tris": 888,
-     "size": [0.73, 1.21, 0.66]
+     "size": [
+      0.73,
+      1.21,
+      0.66
+     ]
     },
     "jinlu_furnace": {
      "zh": "金爐",
@@ -415,13 +427,21 @@
      "zh": "燈塔",
      "file": "temple/lighthouse.glb",
      "tris": 1596,
-     "size": [3.4, 10.86, 3.4]
+     "size": [
+      3.4,
+      10.86,
+      3.4
+     ]
     },
     "lotus_lamp": {
      "zh": "蓮花燈",
      "file": "temple/lotus_lamp.glb",
      "tris": 800,
-     "size": [0.47, 0.43, 0.49]
+     "size": [
+      0.47,
+      0.43,
+      0.49
+     ]
     },
     "offering_table_red": {
      "zh": "供桌",
@@ -967,7 +987,11 @@
      "zh": "籃球架",
      "file": "outdoor/basketball_hoop.glb",
      "tris": 474,
-     "size": [1.8, 3.83, 1.68]
+     "size": [
+      1.8,
+      3.83,
+      1.68
+     ]
     },
     "bench_stone": {
      "zh": "石腳長椅",
@@ -984,19 +1008,31 @@
      "zh": "椅子",
      "file": "outdoor/folding_chair.glb",
      "tris": 337,
-     "size": [0.37, 0.74, 0.38]
+     "size": [
+      0.37,
+      0.74,
+      0.38
+     ]
     },
     "gift_box": {
      "zh": "禮物盒",
      "file": "outdoor/gift_box.glb",
      "tris": 238,
-     "size": [1.02, 1.19, 1.02]
+     "size": [
+      1.02,
+      1.19,
+      1.02
+     ]
     },
     "picnic_table": {
      "zh": "野餐桌",
      "file": "outdoor/picnic_table.glb",
      "tris": 328,
-     "size": [1.8, 0.78, 1.54]
+     "size": [
+      1.8,
+      0.78,
+      1.54
+     ]
     },
     "railing": {
      "zh": "石欄杆",
@@ -1364,7 +1400,7 @@
     "arcade": {
      "zh": "騎樓",
      "file": "house_parts/ground_floor/arcade.glb",
-     "tris": 532,
+     "tris": 562,
      "size": [
       4.5,
       3.6,
@@ -1398,11 +1434,11 @@
     "room": {
      "zh": "一樓空屋",
      "file": "house_parts/ground_floor/room.glb",
-     "tris": 502,
+     "tris": 654,
      "size": [
       4.5,
       3.6,
-      8.82
+      9.1
      ],
      "sockets": {
       "window_half": [
@@ -1418,7 +1454,7 @@
     "shutter": {
      "zh": "鐵捲門",
      "file": "house_parts/ground_floor/shutter.glb",
-     "tris": 744,
+     "tris": 926,
      "size": [
       3.8,
       2.75,
@@ -1428,7 +1464,7 @@
     "shutter_half": {
      "zh": "鐵捲門（半開）",
      "file": "house_parts/ground_floor/shutter_half.glb",
-     "tris": 552,
+     "tris": 522,
      "size": [
       3.8,
       2.75,
@@ -1438,11 +1474,11 @@
     "shutter_dented": {
      "zh": "鐵捲門（撞凹）",
      "file": "house_parts/ground_floor/shutter_dented.glb",
-     "tris": 1920,
+     "tris": 2522,
      "size": [
       3.8,
       2.75,
-      0.31
+      0.33
      ]
     },
     "shell": {
