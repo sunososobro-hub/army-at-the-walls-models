@@ -10,21 +10,9 @@ def around(m, mat, hem, w, d, y, z=0, sides=1, n=12, amp=.018, fl=.02, x=0):
     with m.part('cloth', (0, 0, 0)): drape(m, mat, [(x + q, z + b) for q in lin(-a - .03, a + .03, 9)], .012, y, amp, n, 8, fl, seed=3, close=False, hem=hem)
     for s in (-1, 1): drape(m, mat, [(x + s * a, z - s * q) for q in lin(-b, b, 9)], .012, y, amp, max(4, int(n * d / w)), 6, fl, seed=5 + s, close=False, hem=hem)
     if sides > 1: drape(m, mat, [(x - q, z - b) for q in lin(-a, a, 9)], .012, y, amp, n, 6, fl, seed=8, close=False, hem=hem)
-@shape('furniture', '賭桌布', '圍在 roulette_table 底下，同原點、同方向直接疊上去；正面（+z）是獨立零件 cloth，從 y=0.74 垂到地')
-def roulette_skirt(m): around(m, 'Velvet', ('Gold', .05), 1.46, .92, .74, sides=2, n=13)
-@shape('furniture', '躺椅大毛巾', '蓋在 sun_lounger 腳那頭，同原點、同方向直接疊上去；正面（+z）是獨立零件 cloth，從 y=0.46 垂到地')
-def lounger_towel(m):
-    y = .46; m.grid('Linen', [[(x, y + .006 * sn(x * 9 + z * 7), z) for x in lin(-.42, .42, 9)] for z in lin(.92, -.42, 9)]); [m.grid('Costume6', [[(x, y + .006 + .006 * sn(x * 9 + z * 7), z) for x in lin(-.42, .42, 9)] for z in (q + .06, q - .06)]) for q in (.7, .4, .1)]
-    around(m, 'Linen', ('Costume6', .07), .84, 1.34, y, z=.25, n=7, amp=.012, fl=.012)
-@shape('furniture', '平台鋼琴', '底下圍布，正面（+z）是獨立零件 cloth，從 y=0.64 垂到地；琴蓋撐開')
-def grand_piano(m):
-    o = [(-.74, .62), (.74, .62)] + [(.74 + .0 * t, .62 - .5 * t) for t in lin(.2, 1, 3)] + [(.74 - .62 * t, .12 - .66 * (.5 - .5 * cs(pi * t))) for t in lin(.1, 1, 9)] + [(.12 - .4 * sn(t), -.54 - .16 * (1 - cs(t))) for t in lin(.3, pi / 2, 4)] + [(-.6, -.66), (-.74, -.56)]
-    ring = lambda k, y: [(x * k, y, z * k) for x, z in o]; n = len(o); m.grid('Black', [ring(.97, .63), ring(1, .65), ring(1, .93), ring(.985, .95)], True, ang=35); m.grid('Black', [[(0, .63, 0)] * n, ring(.97, .63)], True); m.grid('Gold', [ring(.93, .86), [(0, .86, 0)] * n], True); m.grid('Black', [ring(.985, .95), ring(.93, .95), ring(.93, .86)], True, ang=35)
-    for i in range(16): m.tube('Brass', [(-.55 + i * .066, .885, .4), (-.6 + i * .04, .885, -.45 + i * .03)], .003, 4)
-    with m.at(-.73, .96, 0, rot('z', 38)): m.grid('Black', [[(x * .97 + .72, .02, z * .97) for x, z in o], [(.72, .02, 0)] * n], True); m.grid('Black', [[(.72, 0, 0)] * n, [(x * .97 + .72, 0, z * .97) for x, z in o]], True)
-    m.tube('Black', [(.62, .93, .1), (.36, 1.75, .1)], .012, 6); m.box('Black', 0, .74, .72, 1.4, .05, .22, .01); m.box('Porcelain', 0, .775, .74, 1.2, .02, .16, .002); [m.box('Black', -.57 + i * .0343, .79, .71, .016, .016, .09, .002) for i in range(34) if i % 7 not in (2, 6)]; [m.box('Black', s * .67, .8, .72, .08, .09, .22, .015) for s in (-1, 1)]
-    for x, z in ((-.55, .4), (.55, .4), (-.25, -.45)): m.lathe('Black', [(0, 0), (.03, .02), (.035, .1), (.05, .5), (.06, .63)], 10, x, 0, z)
-    around(m, 'Velvet', ('Gold', .05), 1.42, 1.1, .64, sides=2, n=13)
+# roulette_skirt is made by hiding.py
+# lounger_towel is made by hiding.py
+# grand_piano is made by hiding.py
 def suitcase(m, x, y, z, w, h, d, t, mat='Trunk'):
     with m.at(x, y + h / 2, z, rot('y', t)):
         m.box(mat, 0, 0, 0, w, h, d, .025); [m.box('Dark' if mat == 'Trunk' else 'Trunk', s * w * .3, 0, 0, .045, h + .008, d + .008, .004) for s in (-1, 1)]; m.box('Brass', 0, h * .2, d / 2 + .004, .07, .05, .01, .003); m.tube('Dark', [(-.07, h * .32, d / 2), (-.06, h * .32, d / 2 + .035), (.06, h * .32, d / 2 + .035), (.07, h * .32, d / 2)], .01, 6)

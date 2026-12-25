@@ -937,7 +937,7 @@
     "roulette_table": {
      "zh": "輪盤賭桌",
      "file": "furniture/leisure/roulette_table.glb",
-     "tris": 5728,
+     "tris": 7128,
      "size": [
       1.62,
       0.99,
@@ -1019,11 +1019,11 @@
     "prop_trunk": {
      "zh": "道具箱",
      "file": "furniture/leisure/prop_trunk.glb",
-     "tris": 6392,
+     "tris": 4392,
      "size": [
       1.37,
       0.83,
-      0.79
+      0.78
      ],
      "parts": [
       "lid"
@@ -1057,11 +1057,11 @@
     "roulette_skirt": {
      "zh": "賭桌布",
      "file": "furniture/leisure/roulette_skirt.glb",
-     "tris": 3284,
+     "tris": 3838,
      "size": [
       1.55,
       0.73,
-      1.01
+      1.0
      ],
      "parts": [
       "cloth"
@@ -1071,11 +1071,11 @@
     "lounger_towel": {
      "zh": "躺椅大毛巾",
      "file": "furniture/leisure/lounger_towel.glb",
-     "tris": 2392,
+     "tris": 2880,
      "size": [
-      0.9,
-      0.46,
-      1.37
+      0.91,
+      0.48,
+      1.38
      ],
      "parts": [
       "cloth"
@@ -1085,10 +1085,10 @@
     "grand_piano": {
      "zh": "平台鋼琴",
      "file": "furniture/leisure/grand_piano.glb",
-     "tris": 5618,
+     "tris": 5960,
      "size": [
-      1.51,
-      1.86,
+      1.5,
+      1.89,
       1.53
      ],
      "parts": [
