@@ -39,6 +39,30 @@ def lump(rnd, c, r, jit=.13, low=.62):
     V = [M @ v * rnd.uniform(1 - jit, 1 + jit) for v in ICO]; V = [np.array(c) + np.array(r) * (v if v[1] > 0 else v * (1, low, 1)) for v in V]
     return np.array([[V[i] for i in f] for f in ICF])
 
+def leaves(rnd, tris, balls, count, size, lift=.30, droop=1.0):
+    """leaf points lying over the clumps like shingles, one triangle each: spread evenly (the farthest of a few tries), tip down the slope and off the surface, so the outline gets teeth.
+    Returns (clump, corners, soft normals)"""
+    area = np.cumsum([np.linalg.norm(np.cross(t[1] - t[0], t[2] - t[0])) for _, t in tris]); at, out = [], []
+    while len(out) < count:
+        best = None
+        for _ in range(14):
+            i, t = tris[int(np.searchsorted(area, rnd.random() * area[-1]))]; a, b = sorted((rnd.random(), rnd.random())); p = t[0] * a + t[1] * (b - a) + t[2] * (1 - b); d = min((np.linalg.norm(p - q) for q in at), default=9e9) * (1 if p[1] > balls[i][0][1] - .45 * balls[i][1][1] else .45)      # few on the undersides
+            if best is None or d > best[0]: best = d, i, t, p
+        _, i, t, p = best; at.append(p); c, r = map(np.array, balls[i]); n = unit(unit(np.cross(t[1] - t[0], t[2] - t[0])) + unit((p - c) / r)); fall = np.array((rnd.gauss(0, .45), -droop, rnd.gauss(0, .45))) + n * (1, 0, 1) * .4
+        d = unit(fall - n * (fall @ n)); w = np.cross(n, d); z = size * rnd.uniform(.8, 1.25); q = p - d * z * .5 - n * z * .03; P = np.array([q - w * z * .52, q + w * z * .52, p + d * z * .62 + n * z * lift * (1 - .6 * max(0, n[1]))]); m = np.cross(P[1] - P[0], P[2] - P[0])
+        if m @ n < 0: P = P[[1, 0, 2]]; m = -m
+        g = unit(unit(m) + n * .8); out.append((i, P, np.array([unit(g + (0, -.35, 0))] * 2 + [unit(g + (0, .35, 0))])))
+    return out
+
+def soft(t, ball):
+    """round normals of a clump: calm ground for the leaf points, and neighbours share their corners"""
+    c, r = map(np.array, ball); return [unit((p - c) / r) for p in t]
+
+def leafed(rnd, L, count, size, lo, hi):
+    """clumps and their leaf points, stretched together to the old outer box: [(clump, corners, normals)] twice"""
+    T = list(visible([lump(rnd, c, r) for c, r in L])); V = leaves(rnd, T, L, count, size); F = fit([(i, t) for i, t in T] + [(i, t) for i, t, _ in V], lo, hi); n = len(T)
+    return [(i, q, soft(t, L[i])) for (i, q), (_, t) in zip(F, T)], [(i, q, N) for (i, q), (_, _, N) in zip(F[n:], V)]
+
 def part_box(c, s):
     """a small eight-sided knot"""
     p = Part(); X, Y, Z = np.eye(3) * s; c = np.array(c)
@@ -94,12 +118,11 @@ def broadleaf(src):
     for k in range(6): a = k * math.pi / 3 + .35; r = .15 + .02 * (k % 2); L.append(((math.sin(a) * r, .645 + .05 * (k % 2), math.cos(a) * r * 1.25), [(.15, .15, .15), (.125, .13, .125)][k % 2]))
     for k in range(3): a = k * 2.094 + 1.2; L.append(((math.sin(a) * .115, .84, math.cos(a) * .14), (.155, .13, .16)))
     L.append(((-.02, .91, .02), (.13, .1, .13)))
-    T = fit(list(visible([lump(rnd, c, r) for c, r in L])), (-.329, .49, -.396), (.329, 1.021, .396)); tone = [rnd.uniform(.86, 1.14) for _ in L]
-    dark, mid, light = np.array((.016, .066, .018)), np.array((.040, .135, .028)), np.array((.078, .21, .038))
-    for i, t in T:
-        n = unit(np.cross(t[1] - t[0], t[2] - t[0])); f = rnd.uniform(.93, 1.07) * tone[i]; C = []
-        for v in t: h = .5 * (v[1] - .49) / .53 + .5 * (n[1] * .5 + .5); C.append((dark + (mid - dark) * min(1, h * 2) + (light - mid) * max(0, h * 2 - 1)) * f)
-        p.tri(t, None, C)
+    T, V = leafed(rnd, L, 120, .094, (-.329, .47, -.396), (.329, 1.021, .396)); tone = [rnd.uniform(.86, 1.14) for _ in L]
+    dark, mid, light = np.array((.016, .066, .018)), np.array((.040, .135, .028)), np.array((.085, .225, .040)); shade = lambda h: dark + (mid - dark) * min(1, max(0, h) * 2) + (light - mid) * min(1.2, max(0, h * 2 - 1))
+    for i, t, N in T: p.tri(t, N, [shade(.5 * (v[1] - .49) / .53 + .25 * (n[1] + 1) - .16) * tone[i] for v, n in zip(t, N)])
+    for i, t, N in V:           # leaf points: dark at the root, light at the tip
+        h = .5 * (t[:, 1].mean() - .49) / .53 + .25 * (N[0][1] + 1); f = tone[i] * rnd.uniform(.9, 1.12); p.tri(t, N, [shade(h + e) * f for e in (-.12, -.12, .20)])
     save('broadleaf', src, [p])
 
 def cedar(src):
@@ -128,13 +151,13 @@ def banyan(src):
     for a, r in ((.5, .30), (2.3, .34), (4.1, .28)): s, c = math.sin(a), math.cos(a); wood.tube([(s * 1.6, 0, c * 1.6), (s * 1.1, 1.4, c * 1.1), (s * 1.0, 4.4, c * 1.0), (s * 2.1, 8.4, c * 2.1)], [r * 1.25, r * .8, r * .8, r], 5)
     for a in (1.35, 3.2, 5.2): s, c = math.sin(a), math.cos(a); wood.tube([(s * .85, .75, c * .85), (s * 1.55, .2, c * 1.55), (s * 2.05, -.0, c * 2.05)], [.34, .2, .05], 4)
     for a, l, y in ((.1, 3.3, 9.3), (1.5, 3.5, 9.0), (2.9, 3.3, 9.4), (4.7, 3.5, 9.1)): s, c = math.sin(a), math.cos(a); wood.tube([(s * .35, 6.3, c * .35), (s * 1.7, 8.1, c * 1.7), (s * l, y, c * l)], [.62, .42, .2], 5)
-    L = [((0, 11, 0), (3.3, 2.3, 3.3))]
-    for k in range(8): a = k * math.pi / 4 + .2; z = k % 2; r = 3.75 - .2 * z; L.append(((math.sin(a) * r, 9.6 + 1.0 * z, math.cos(a) * r), (2.05, 1.5 + .15 * z, 2.05)))
+    L = [((0, 11, 0), (3.6, 2.6, 3.6))]
+    for k in range(8): a = k * math.pi / 4 + .2; z = k % 2; r = 3.75 - .2 * z; L.append(((math.sin(a) * r, 9.6 + 1.0 * z, math.cos(a) * r), (2.05, 1.5 + .35 * z, 2.05)))
     for k in range(5): a = k * 1.2566 + .6; L.append(((math.sin(a) * 2.6, 12.15 + .25 * (k % 2), math.cos(a) * 2.6), (2.1, 1.45, 2.1)))
     L += [((.5, 12.95, -.3), (2.3, 1.25, 2.2))]
-    T = fit(list(visible([lump(rnd, c, r) for c, r in L])), (-5.27, 7.3, -5.31), (5.27, 14.93, 5.31))
-    for i, t in T:                                         # three greens: light on top, dark below
-        n = unit(np.cross(t[1] - t[0], t[2] - t[0])); h = n[1] + (t[:, 1].mean() - 11) * .1 + rnd.uniform(-.22, .22); leaf[2 if h > .45 else 0 if h > -.2 else 1].tri(t)
+    T, V = leafed(rnd, L, 380, .98, (-5.27, 7.1, -5.31), (5.27, 14.93, 5.31))
+    for i, t, N in T: h = np.mean(N, 0)[1] + (t[:, 1].mean() - 11) * .1; leaf[0 if h > .25 else 1].tri(t, N)      # three greens: light on top, dark below
+    for i, t, N in V: h = N[2][1] + (t[:, 1].mean() - 11) * .1 + rnd.uniform(-.3, .3); leaf[2 if h > .42 else 0 if h > -.15 else 1].tri(t, N)
     for k in range(7):                                     # beards of air roots under the boughs, all ending above head height
         a = k * .8976 + .45; r = rnd.uniform(2.3, 3.5)
         for q in range(3): x, z = math.sin(a) * r + rnd.uniform(-.4, .4), math.cos(a) * r + rnd.uniform(-.4, .4); y = rnd.uniform(3.6, 5.6); hang.tube([(x, 9.1, z), (x + rnd.uniform(-.12, .12), y, z + rnd.uniform(-.12, .12))], [.075, .022], 3)
