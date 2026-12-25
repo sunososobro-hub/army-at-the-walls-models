@@ -174,7 +174,7 @@ def paint():
     c = c * (1 - .72 * li) + np.array([.335, .345, .270]) * (.75 + .35 * grain[..., None] - .1) * .72 * li
     q = noise(x * f, y * f, z * f, 7, 31, 4, .62) + .4 * noise(x * f, y * f, z * f, 3, 32, 2); lo = (ss(.66, .72, q) * ss(.0, .4, on[..., 2]) * (1 - li[..., 0]) * .55)[..., None]; c = c * (1 - lo) + np.array([.075, .072, .066]) * lo       # and the dark kind
     dust = (ss(.36, .05, z / H + .10 * noise(x * f, y * f, z * f, 5, 41, 3)) * .62 + .22 * up * ss(.0, .8, noise(x * f, y * f, z * f, 4, 42, 3)))[..., None]; c = c * (1 - dust) + np.array([.285, .215, .135]) * (.55 + .45 * np.clip(g, .4, 1.4))[..., None] * dust   # loess from the ground
-    return np.clip(c * (.42 + .58 * ao[..., None]) * .76, 0, 1)
+    return np.clip(c * (.42 + .58 * ao[..., None]) * .56, 0, 1)
 c = paint(); c = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
 w = lambda f, a, q: cv2.imwrite(f'{OUT}/tex/{f}.jpg', np.clip(a[..., ::-1] * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, q])
 w('rocks_c', c, 84); w('rocks_n', n, 84); w('rocks_orm', np.dstack([ao, np.clip(.86 - .08 * ss(.05, .3, curv[..., 1]), 0, 1), ao * 0]), 80); print('mean', c[hit].mean(0), n[hit].mean(0), 'used', hit.mean())
