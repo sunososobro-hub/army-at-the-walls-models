@@ -1787,7 +1787,7 @@
     "roof_tin": {
      "zh": "鐵皮屋頂",
      "file": "house_parts/roofs/roof_tin.glb",
-     "tris": 4636,
+     "tris": 4668,
      "size": [
       4.78,
       3.47,
@@ -1797,7 +1797,7 @@
     "tin_room": {
      "zh": "頂樓加蓋鐵皮屋",
      "file": "house_parts/roofs/tin_room.glb",
-     "tris": 3226,
+     "tris": 3242,
      "size": [
       4.6,
       2.85,

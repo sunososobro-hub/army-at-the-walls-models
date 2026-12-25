@@ -239,9 +239,9 @@ def sheeting(m, a, b, down, n, col='#f2f3f1', pitch=.24, h=.03, bits=3, clear=()
     for i in range(k):
         w = [(0, 0), (.52, 0), (.64, h), (.88, h), (1, 0)]; own = i in clear; t = 1 - .055 * ((i // 4 * 7) % 4 == 1) - .03 * ((i // 4) % 3 == 0) - .05 * (i % 4 == 3); P = [a + e * (i + x) * p + n * y for x, y in w]
         for q, (u, v) in enumerate(zip(P, P[1:])):
-            m.shade = (lambda x, n: (.94 + .06 * noise(x[0] * 4, x[2] * 4))) if own else lambda x, n, t=t: base(x, n) * t
-            for j in range(1 if own else bits): c = 1 if own else bits; m.quad('body' if own else 'tint', u + down * j / c, v + down * j / c, v + down * (j + 1) / c, u + down * (j + 1) / c, '#d3dccb' if own else col, n)
-            m.shade = None; m.quad('body' if own else 'tint', *[x - n * .004 for x in (u, v, v + down, u + down)], '#eef3e2' if own else under, -n)
+            m.shade = (lambda x, n: (.72 + .28 * noise(x[0] * 2.4, x[2] * 2.4))) if own else lambda x, n, t=t: base(x, n) * t
+            for j in range(1 if own else bits): c = 1 if own else bits; m.quad('body' if own else 'tint', u + down * j / c, v + down * j / c, v + down * (j + 1) / c, u + down * (j + 1) / c, '#aab7a6' if own else col, n)
+            m.shade = None; m.quad('body' if own else 'tint', *[x - n * .004 for x in (u, v, v + down, u + down)], '#dfe6d2' if own else under, -n)
         if i % 2 == 0 and not own:
             for y in screws: c = a + e * (i + .76) * p + n * (h + .002) + down * y; m.quad('body', c - e * .017 - f * .017, c + e * .017 - f * .017, c + e * .017 + f * .017, c - e * .017 + f * .017, '#6d5648', n)
     m.shade = base
@@ -306,7 +306,7 @@ def roof_tin():                         # 鐵皮屋頂: open steel frame over th
     def old(p, n):                      # rust creeps up from the eaves, dust runs down in stripes
         u = min(1, abs(p[0]) / x1); k = 1.02 - .13 * noise(p[0] * 3, p[2] * .8) - .16 * u * noise(p[2] * 6, 0); c = u ** 3 * max(0, noise(p[2] * 2.3, 1, 4) - .3) * 1.1 + .5 * max(0, noise(p[2] * 1.1, p[0] * 2, 8) - .8); return k * (1 - c + c * RUSTY)
     m.shade = old
-    for s in (-1, 1): sheeting(m, (0, r, z0), (0, r, z1), (s * x1, e - r, 0), (s * (r - e), x1, 0), clear=(9, 24, 39), screws=(.2, .6, .95))
+    for s in (-1, 1): sheeting(m, (0, r, z0), (0, r, z1), (s * x1, e - r, 0), (s * (r - e), x1, 0), clear=(11, 36), screws=(.2, .6, .95))
     m.shade = lambda p, n: 1 - .2 * noise(p[2] * 3, p[0] * 9); sl = (r - e) / x1; Q = [z0 - .01 + (z1 - z0 + .02) * i / 5 for i in range(6)]                         # ridge cap in five lengths, edges turned down over the ribs
     for i, (a, b) in enumerate(zip(Q, Q[1:])):
         y = .062 + .006 * (i % 2)
@@ -359,7 +359,7 @@ def tin_room():                         # 頂樓加蓋: a closed tin room 4.2 wi
     X = -w - .026; m.shade = lambda p, n: .95 - .3 * noise(p[1] * 4, p[2] * 4); m.box('body', X - .012, .55, -3.3, X, 1.25, -2.45, '#98a3a6', 'r'); m.shade = None; [m.quad('body', *[(X - .0135, a + i * .012, b + j * .012) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], '#5a4335', (-1, 0, 0)) for a in (.6, 1.2) for b in (-3.24, -2.88, -2.51)]                     # a patch riveted on
     X = w + .026; m.box('body', X, 1.55, -3.9, X + .05, 1.95, -3.5, '#d5d5cb', 'l'); m.rod('body', (X + .05, 1.75, -3.7), (X + .056, 1.75, -3.7), .16, '#262c2e', k=10); [m.box('body', X + .05, y, -3.87, X + .075, y + .02, -3.53, '#c2c3ba', 'l') for y in (1.6, 1.67, 1.74, 1.81, 1.88)]                      # fan with slats
     m.shade = lambda p, n: (1 - .28 * noise(p[0] * 3, p[2] * 1.2, 4)) * (lambda c: 1 - c + c * RUSTY)(max(0, min(1, -p[2] / 5.5)) ** 3 * max(0, noise(p[0] * 2.7, 1, 5) - .25))
-    D1 = np.array([0, (hb - hf) * (d + .7) / d, -d - .7]); sheeting(m, (-w - .2, hf + .06, .4), (w + .2, hf + .06, .4), D1, (0, d, hf - hb), pitch=.19, h=.028, bits=3, clear=(7, 16), screws=(.08, .5, .92))
+    D1 = np.array([0, (hb - hf) * (d + .7) / d, -d - .7]); sheeting(m, (-w - .2, hf + .06, .4), (w + .2, hf + .06, .4), D1, (0, d, hf - hb), pitch=.19, h=.028, bits=3, clear=(16,), screws=(.08, .5, .92))
     m.shade = None; y = hf + .06; yb = y + D1[1]; zb = .4 + D1[2]
     m.box('tint', -w - .2, y - .09, .385, w + .2, y + .03, .4, trim)     # fascia, side flashing, back gutter with its pipe
     for x in (-1, 1): a = np.array([x * (w + .2), y, .4]); b = a + D1; up, dn, i = np.array([0, .035, 0]), np.array([0, -.08, 0]), np.array([-x * .07, 0, 0]); m.quad('tint', a + dn, b + dn, b + up, a + up, trim, (x, 0, 0)); m.quad('tint', a + up, b + up, b + up + i, a + up + i, trim, (0, 1, 0)); j = np.array([-x * .006, 0, 0]); m.quad('tint', a + dn + j, b + dn + j, b + up + j, a + up + j, '#9fa19e', (-x, 0, 0))
