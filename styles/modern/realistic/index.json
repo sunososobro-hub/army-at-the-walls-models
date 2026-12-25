@@ -937,7 +937,7 @@
     "roulette_table": {
      "zh": "輪盤賭桌",
      "file": "furniture/leisure/roulette_table.glb",
-     "tris": 5728,
+     "tris": 7128,
      "size": [
       1.62,
       0.99,
@@ -1019,11 +1019,11 @@
     "prop_trunk": {
      "zh": "道具箱",
      "file": "furniture/leisure/prop_trunk.glb",
-     "tris": 6392,
+     "tris": 4392,
      "size": [
       1.37,
       0.83,
-      0.79
+      0.78
      ],
      "parts": [
       "lid"
@@ -1057,11 +1057,11 @@
     "roulette_skirt": {
      "zh": "賭桌布",
      "file": "furniture/leisure/roulette_skirt.glb",
-     "tris": 3284,
+     "tris": 3838,
      "size": [
       1.55,
       0.73,
-      1.01
+      1.0
      ],
      "parts": [
       "cloth"
@@ -1071,11 +1071,11 @@
     "lounger_towel": {
      "zh": "躺椅大毛巾",
      "file": "furniture/leisure/lounger_towel.glb",
-     "tris": 2392,
+     "tris": 2880,
      "size": [
-      0.9,
-      0.46,
-      1.37
+      0.91,
+      0.48,
+      1.38
      ],
      "parts": [
       "cloth"
@@ -1085,10 +1085,10 @@
     "grand_piano": {
      "zh": "平台鋼琴",
      "file": "furniture/leisure/grand_piano.glb",
-     "tris": 5618,
+     "tris": 5960,
      "size": [
-      1.51,
-      1.86,
+      1.5,
+      1.89,
       1.53
      ],
      "parts": [
@@ -1765,7 +1765,7 @@
     "drowned_1": {
      "zh": "溺水的人：長髮白洋裝的女人",
      "file": "apparitions/drowned_1.glb",
-     "tris": 13448,
+     "tris": 13940,
      "size": [
       0.48,
       1.64,
@@ -1779,10 +1779,10 @@
     "drowned_2": {
      "zh": "溺水的人：短髮的男人",
      "file": "apparitions/drowned_2.glb",
-     "tris": 13048,
+     "tris": 13895,
      "size": [
       0.59,
-      1.87,
+      1.86,
       0.36
      ],
      "parts": [
@@ -1793,10 +1793,10 @@
     "drowned_3": {
      "zh": "溺水的人：紅上衣短裙的女人",
      "file": "apparitions/drowned_3.glb",
-     "tris": 13288,
+     "tris": 13910,
      "size": [
       0.43,
-      1.62,
+      1.61,
       0.36
      ],
      "parts": [
@@ -1807,11 +1807,11 @@
     "drowned_4": {
      "zh": "溺水的人：禿頭駝背的老人",
      "file": "apparitions/drowned_4.glb",
-     "tris": 9447,
+     "tris": 13891,
      "size": [
       0.43,
-      1.6,
-      0.63
+      1.59,
+      0.62
      ],
      "parts": [
       "face"
@@ -1821,10 +1821,10 @@
     "drowned_5": {
      "zh": "溺水的人：胖的男人",
      "file": "apparitions/drowned_5.glb",
-     "tris": 13047,
+     "tris": 13895,
      "size": [
       0.8,
-      1.81,
+      1.8,
       0.42
      ],
      "parts": [
@@ -1835,10 +1835,10 @@
     "drowned_6": {
      "zh": "溺水的人：長大衣盤髮的女人",
      "file": "apparitions/drowned_6.glb",
-     "tris": 13720,
+     "tris": 13933,
      "size": [
-      0.48,
-      1.69,
+      0.47,
+      1.68,
       0.38
      ],
      "parts": [
@@ -1849,7 +1849,7 @@
     "drowned_7": {
      "zh": "溺水的人：伸手的年輕男人",
      "file": "apparitions/drowned_7.glb",
-     "tris": 13048,
+     "tris": 13898,
      "size": [
       0.56,
       1.86,
@@ -1863,10 +1863,10 @@
     "drowned_8": {
      "zh": "溺水的人：白短髮的老太太",
      "file": "apparitions/drowned_8.glb",
-     "tris": 13048,
+     "tris": 13921,
      "size": [
       0.44,
-      1.5,
+      1.49,
       0.67
      ],
      "parts": [
@@ -1877,7 +1877,7 @@
     "drowned_9": {
      "zh": "溺水的人：黃雨衣的男人",
      "file": "apparitions/drowned_9.glb",
-     "tris": 14208,
+     "tris": 13967,
      "size": [
       0.53,
       1.83,

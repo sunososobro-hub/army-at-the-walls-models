@@ -1,4 +1,4 @@
-"""The 26 cruise-ship furniture and fitting models. python3 tools/cruise/shapes.py [name ...]   (reference sheets: docs in the README of styles/modern/realistic)"""
+"""The cruise-ship furniture and fitting models. python3 tools/cruise/shapes.py [name ...]   (reference sheets: docs in the README of styles/modern/realistic)"""
 import os, sys, json, time, numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from kit import *
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'styles', 'modern', 'realistic'); S = {}
@@ -190,23 +190,7 @@ def kitchen_cupboard(m):
         with m.part(f'door_{i}', (0, 0, 0)): zz = z - .02 - i * .022; m.box('Steel', x, .55, zz, W / 2 - .01, .74, .016, .003); m.panel('Steel', x, .55, zz + .008, W / 2 - .08, .66, .005, .012); m.box('Black', x * 1.72, .6, zz + .008, .03, .16, .003, .001); m.panel('Steel', x * 1.72, .6, zz + .011, .045, .175, .006, .008)
 
 # ---------- casino
-@shape('furniture', '輪盤賭桌', '輪盤是獨立零件 wheel，繞 y 軸轉')
-def roulette_table(m):
-    L, D, H = 1.6, 1.04, .86; hx, hz = L / 2, D / 2
-    out = [(x * (hx - .1) + .1 * sn(a + b), z * (hz - .1) + .1 * cs(a + b)) for x, z, b in ((1, 1, 0), (1, -1, pi / 2), (-1, -1, pi), (-1, 1, 3 * pi / 2)) for a in lin(0, pi / 2, 6)]; ring = lambda k, y: [(x * (1 - k / hx), y, z * (1 - k / hz)) for x, z in out]
-    m.grid('Mahogany', [ring(.05, H - .13), ring(.0, H - .1), ring(-.012, H - .05), ring(.0, H - .005), ring(.02, H + .012), ring(.05, H + .01), ring(.065, H - .02)], True, ang=55, uv=np.dstack(np.meshgrid(lin(0, 7, 25), lin(0, .35, 7)))[..., ::-1]); m.grid('Mahogany', [[(0, H - .13, 0)] * 24, ring(.05, H - .13)], True); m.grid('Brass', [ring(.066, H - .021), ring(.066, H - .012), ring(.076, H - .012), ring(.076, H - .021)], True)
-    f = np.array(ring(.066, H - .02)); c = np.repeat([[0, H - .02, 0]], len(f), 0); uv = lambda q: np.stack([q[:, 0] / (L - .13) + .5, .5 - q[:, 2] / (D - .13)], 1); T = [[c[i], f[i], f[(i + 1) % len(f)]] for i in range(len(f))]; m.tris('Felt', T, [uv(np.array(t)) for t in T], 30)
-    for x in (-.52, .52): 
-        m.box('Mahogany', x, .05, 0, .12, .1, D - .16, .02); m.box('Mahogany', x, H - .16, 0, .12, .08, D - .2, .015); m.box('Mahogany', x, .4, 0, .1, .66, .26, .012); m.box('Mahogany', x, .4, 0, .12, .5, .16, .01)
-        for z in (-1, 1): m.box('Mahogany', x, .13, z * .2, .09, .08, .2, .02); m.box('Mahogany', x, H - .24, z * .18, .09, .1, .14, .02); m.cyl('Brass', x, .008, z * (D / 2 - .13), .03, .016, 12)
-    m.box('Mahogany', 0, .36, 0, .95, .11, .05, .012); [m.box('Mahogany', s * .59, .36, 0, .03, .06, .07, .008) for s in (-1, 1)]
-    wx = -.47; m.lathe('Mahogany', [(.315, 0), (.325, .02), (.325, .05), (.3, .062), (.27, .05), (.245, .022)], 40, wx, H - .02, 0, ang=50); m.lathe('Brass', [(.247, .02), (.25, .028), (.243, .03), (.238, .02)], 40, wx, H - .02, 0)
-    with m.part('wheel', (wx, H - .02, 0)):
-        a = np.arange(40) / 40 * 2 * pi; R = [(.242, .02), (.2, .012), (.14, .016), (.1, .026), (0, .034)]; P = np.array([[(wx + r * sn(t), H - .02 + y, r * cs(t)) for t in np.r_[a, 0]] for r, y in R]); U = np.array([[(.5 + r / .242 * .47 * sn(t), .5 - r / .242 * .47 * cs(t)) for t in np.r_[a, 0]] for r, y in R]); m.grid('Wheel', P, uv=U)
-        m.lathe('Brass', [(.05, .028), (.045, .04), (.018, .05), (.014, .085), (.026, .1), (.016, .12), (.02, .13), (0, .145)], 20, wx, H - .02, 0); [m.tube('Brass', [(wx, H + .06, 0), (wx + .085 * sn(t), H + .055, .085 * cs(t))], .006, 6) or m.ball('Brass', wx + .09 * sn(t), H + .055, .09 * cs(t), .012, 10) for t in (0, pi / 2, pi, 3 * pi / 2)]; m.ball('Porcelain', wx + .17, H + .008, .06, .011, 10)
-    r = np.random.default_rng(2)
-    for x, z, n in ((-.1, -.36, 7), (-.02, -.37, 4), (.32, -.08, 3), (.45, .05, 5), (.05, .1, 2)): 
-        for k in range(n): m.cyl(['Velvet', 'Porcelain', 'Dark', 'Greens'][(n + k // 3) % 4], x + .003 * r.random(), H - .017 + .0055 * k + .003, z + .003 * r.random(), .021, .005, 14, ch=.001)
+# roulette_table is made by hiding.py
 @shape('furniture', '吃角子老虎機', '拉桿是獨立零件 lever，轉軸在底部')
 def slot_machine(m):
     m.box('Mahogany', 0, .03, 0, .66, .06, .56, .015); m.box('Mahogany', 0, .42, 0, .58, .74, .48, .01); m.box('Mahogany', 0, .8, 0, .64, .05, .54, .015)
@@ -304,27 +288,7 @@ def garment(m, x, y, z, mat, kind, seed, L):
 def wardrobe_clothes(m):
     for i, (x, l) in enumerate(((-.58, 1.16), (-.50, .95), (-.42, 1.24), (-.33, 1.02), (.36, 1.2), (.45, .9), (.54, 1.1))): garment(m, x, 1.86, 0, f'Costume{(i * 3 + 1) % 7}', i % 3 == 0, i + 20, l)
     for x, z in ((-.47, .02), (.47, .04)): m.box('Trunk', x, .25, z, .3, .16, .4, .02); m.box('Brass', x, .25, z + .2, .05, .05, .01, .003)
-@shape('furniture', '道具箱', '蓋子是獨立零件 lid，軸心在後緣；裡面是空的')
-def prop_trunk(m):
-    W, D, H = 1.25, .74, .82; hy = .6
-    def bands(y0, y1, lid):
-        h = y1 - y0; c = (y0 + y1) / 2; n = 2 if lid else 5
-        for i in range(n):
-            ph = h / n; y = y0 + ph * (i + .5)
-            if lid: m.box('Trunk', 0, y, 0, W - .02, ph - .004, D - .02, .006, 'x')
-            else: [m.box('Trunk', 0, y, q * (D / 2 - .025), W - .02, ph - .004, .03, .006, 'x') or m.box('Trunk', q * (W / 2 - .025), y, 0, .03, ph - .004, D - .08, .006, 'z') for q in (-1, 1)]   # hollow: somebody hides in here
-        if not lid: m.box('Dark', 0, y0 + .02, 0, W - .06, .02, D - .06, .002)
-        for s in (-1, 1):
-            for x in (-W / 2 + .02, -.24, .24, W / 2 - .02): m.box('Iron', x, c, s * (D / 2 - .008), .05, h, .012, .003); [m.ball('Brass', x + q, y0 + h * k, s * (D / 2), .006, 6) for q in (-.014, .014) for k in (.15, .5, .85)]
-            for z in (-D / 2 + .02, 0, D / 2 - .02): m.box('Iron', s * (W / 2 - .008), c, z, .012, h, .05, .003)
-        for y in ((y0 + .018, y1 - .018) if not lid else (y0 + .018,)):
-            for s in (-1, 1): m.box('Iron', 0, y, s * (D / 2 - .005), W, .032, .014, .003); m.box('Iron', s * (W / 2 - .005), y, 0, .014, .032, D, .003)
-    bands(.02, hy, 0); [m.box('Iron', x * (W / 2 - .04), .012, z * (D / 2 - .04), .09, .024, .09, .006) for x in (-1, 1) for z in (-1, 1)]
-    for s in (-1, 1): m.box('Trunk', 0, .32, s * (D / 2 + .004), W - .1, .05, .014, .005, 'x'); m.box('Brass', s * (W / 2 + .004), .42, 0, .012, .06, .3, .004); m.tube('Rope', [(s * (W / 2 + .01), .43, -.13), (s * (W / 2 + .035), .4, -.12), (s * (W / 2 + .045), .34, -.06), (s * (W / 2 + .045), .325, 0), (s * (W / 2 + .045), .34, .06), (s * (W / 2 + .035), .4, .12), (s * (W / 2 + .01), .43, .13)], .015, 8)
-    m.box('Brass', 0, .52, D / 2 + .006, .15, .13, .012, .006); m.box('Black', 0, .5, D / 2 + .013, .01, .03, .003, .001); [m.box('Brass', x, .53, D / 2 + .008, .05, .1, .016, .006) for x in (-.42, .42)]
-    with m.part('lid', (0, hy, -D / 2)):
-        bands(hy + .006, H, 1); [m.box('Iron', x, H + .002, 0, .05, .012, D, .003) for x in (-W / 2 + .02, -.24, .24, W / 2 - .02)]; [m.box('Trunk', 0, H + .004, z, W, .02, .05, .006, 'x') for z in (-.2, .2)]; [m.box('Iron', 0, H - .004, s * (D / 2 - .012), W, .03, .03, .004) for s in (-1, 1)]
-        m.box('Brass', 0, hy + .06, D / 2 + .012, .075, .12, .012, .005); m.ball('Brass', 0, hy + .04, D / 2 + .018, .018, 10); [m.box('Brass', x, hy + .045, D / 2 + .012, .04, .08, .012, .005) for x in (-.42, .42)]
+# prop_trunk is made by hiding.py
 @shape('furniture', '舞台佈景板', '畫布正面朝 +z，背面有斜撐和沙包')
 def stage_flat(m):
     W, H = 1.5, 2.6
