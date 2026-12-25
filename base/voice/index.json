@@ -1,0 +1,56 @@
+{
+ "man_young": {
+  "name": "年輕男，害怕",
+  "lines": {
+   "stay_back": "別過來",
+   "help": "救命啊",
+   "run": "快跑",
+   "dont_want_to_die": "我不想死"
+  }
+ },
+ "man_captain": {
+  "name": "中年男隊長，大吼",
+  "lines": {
+   "keep_up": "都跟上",
+   "watch_out": "小心",
+   "hold_on": "撐住",
+   "fall_back": "往後退"
+  }
+ },
+ "woman_young": {
+  "name": "年輕女，害怕",
+  "lines": {
+   "help": "救命",
+   "stay_back": "不要過來",
+   "run": "快跑",
+   "anyone_there": "有沒有人啊"
+  }
+ },
+ "man_old": {
+  "name": "老男人，壓低聲音",
+  "lines": {
+   "they_are_here": "他們來了",
+   "hide": "快躲起來",
+   "keep_quiet": "別出聲",
+   "go": "快走"
+  }
+ },
+ "man_charge": {
+  "name": "壯漢，衝鋒",
+  "lines": {
+   "charge": "衝啊",
+   "go": "上",
+   "effort_a": "（用力揮擊聲）",
+   "effort_b": "（用力揮擊聲）"
+  }
+ },
+ "man_threatened": {
+  "name": "男人，被威脅",
+  "lines": {
+   "who_is_there": "誰在後面",
+   "stay_back": "不要過來",
+   "what_do_you_want": "你想幹嘛",
+   "let_me_go": "求你放過我"
+  }
+ }
+}
