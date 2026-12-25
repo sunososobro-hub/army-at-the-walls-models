@@ -1578,11 +1578,11 @@
     "driver_man": {
      "zh": "坐著開車的男人",
      "file": "characters/driver_man.glb",
-     "tris": 29800,
+     "tris": 44375,
      "size": [
       0.87,
-      1.11,
-      0.94
+      1.16,
+      0.98
      ],
      "parts": [
       "head"
