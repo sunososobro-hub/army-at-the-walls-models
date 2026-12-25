@@ -61,7 +61,7 @@ def lamp_post(m):
     P = [(4.8 * t, 2.52 - 1.6 * t * (1 - t) - (.034 if t in (0, 1) else 0), 0) for t in lin(0, 1, 25)]; m.tube('Black', P, .008, 3)
     for x, y, z in P[1:-1:2]:
         m.lathe('Black', [(.015, -.036), (.0165, -.012), (.006, .008)], 6, x, y, z, ang=50)
-        m.lathe('Lamp', [(0, -.0865), (.022, -.080), (.037, -.058), (.031, -.040), (.013, -.028)], 8, x, y, z, ang=80)
+        m.lathe('Lamp', [(0, -.0875), (.020, -.0815), (.0325, -.060), (.028, -.036), (.012, -.018)], 8, x, y, z, ang=80)
 
 if __name__ == '__main__':
     idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8'))
