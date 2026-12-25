@@ -66,7 +66,7 @@ for i in range(1, len(sy)): r1[i] = np.where(np.isfinite(r1[i]), r1[i], r1[i - 1
 for i in range(len(sy) - 2, -1, -1): r1[i] = np.where(np.isfinite(r1[i]), r1[i], r1[i + 1])
 ext = np.zeros(K); g = np.random.default_rng(9)
 for k in range(17): c = (k + g.uniform(-.32, .32)) / 17 * 2 * np.pi; w_ = g.uniform(.055, .10); aa = (aS - c + np.pi) % (2 * np.pi) - np.pi; ext += g.uniform(.5, 1.2) * (np.exp(-(aa / w_) ** 2) - .55 * np.exp(-(aa / w_ / 2.) ** 2))
-r1 = r1 + ext[None] * .009 * ST[:, None] ** .8 - .004 * ST[:, None]; SK = Ring(r1, sy, ZS); SFOLD = r1 - gf(r1, (0, 2.6), mode='wrap')
+r1 = r1 + ext[None] * .009 * ST[:, None] ** .8 - .004 * ST[:, None] + .013 * (sm(.1, .5, np.cos(aS)) * (1 - .5 * np.exp(-(np.sin(aS) / .2) ** 2)))[None] * sm(.15, .75, ST)[:, None]; SK = Ring(r1, sy, ZS); SFOLD = r1 - gf(r1, (0, 2.6), mode='wrap')
 hem = .007 + .007 * np.abs(g.normal(0, 1, K)); hem = .5 * hem + .5 * gf(hem, 1., mode='wrap')
 for c, h, w_ in ((5, .050, 1), (19, .034, 1), (33, .060, 1), (34, .035, 1), (46, .030, 1), (58, .052, 1), (66, .028, 1)): hem[c] += h          # tears
 
@@ -111,7 +111,7 @@ class Panel:
     def put(s, I):
         x, y, w, h = R[s.reg]; f = lambda a: cv2.resize(a.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA); H = gf(s.H, .7); N = np.stack([-np.gradient(H, axis=1) / s.mx, np.gradient(H, axis=0) / s.my, np.ones_like(H)], -1); N = f(N / np.linalg.norm(N, axis=-1, keepdims=True)); cav = s.H - gf(s.H, 7); ao = np.clip(1 + .16 * np.clip(cav, -3, .6), .55, 1)
         I[0][y:y + h, x:x + w] = f(np.clip(s.C * (.5 + .5 * ao)[..., None], 0, 1)); I[1][y:y + h, x:x + w] = N / np.linalg.norm(N, axis=-1, keepdims=True); I[2][y:y + h, x:x + w] = np.dstack([f(ao), f(np.clip(s.rough, 0, 1)), np.zeros((h, w))])
-PALE = col(196, 187, 168); BROWN, GREY, LIGHT, DARK = np.array([.72, .60, .47]), np.array([.72, .74, .74]), np.array([1.16, 1.14, 1.08]), np.array([.55, .49, .43])
+PALE = col(224, 214, 193); BROWN, GREY, LIGHT, DARK = np.array([.72, .60, .47]), np.array([.72, .74, .74]), np.array([1.16, 1.14, 1.08]), np.array([.55, .49, .43])
 HEMP, RAG = col(168, 148, 112), col(104, 84, 62)
 def sheet():
     I = [np.full((SH, SW, 3), .4), np.zeros((SH, SW, 3)), np.zeros((SH, SW, 3))]; I[1][..., 2] = 1; I[2][...] = (1, .94, 0); r = np.random.default_rng(5); j = lambda k: r.normal(0, k); w0 = 560.
@@ -122,7 +122,7 @@ def sheet():
     p = chest('back', 2, -1); p.patch(372, 262, 92, 80, -9, DARK, 8).darn(190, 380, 8, 13, 68); p.C = mix(p.C, p.C * col(204, 188, 164), .6 * np.exp(-((p.X - 280) / 90) ** 2 - ((p.Y - 200) / 130) ** 2)); p.stain(.45, mm=28).stain(.35, (96, 84, 70), 60, .7).put(I)
     p = Panel('skirt', 3, PALE).weave(); F = np.concatenate([SFOLD, SFOLD[:, :1]], 1) * 1e3; p.relief(cv2.remap(F.astype(np.float32), (p.X / p.X.max() * K).astype(np.float32), np.interp(p.Y / p.Y.max(), ST, np.arange(len(ST))).astype(np.float32), cv2.INTER_CUBIC), .075)
     p.folds([([(x := 1330 * (i + .5) / 30 + j(10), 0), (x + j(6), 50), (x + j(10), r.uniform(80, 190))], r.uniform(4, 8), r.uniform(1.4, 3.)) for i in range(30)]).crumple(1.2, 34); p.patch(1105, 200, 96, 84, 6, DARK, 14).patch(470, 330, 84, 96, -7, GREY, 15).patch(760, 170, 76, 72, 9, LIGHT, 16).darn(910, 300, 10, 14, 84).darn(330, 180, 7, 13, 78).stain(.45, mm=30)
-    e = p.X - 78 - 10 * np.sin(p.Y / 90.); p.C = mix(p.C, p.C * .35, np.exp(-(np.minimum(e, 0) / 5.) ** 2) * (e < 0)); p.H += 1.6 * sm(-1, 1, e) * sm(60, 0, e); p.stitch(e - 9, p.Y); lo = np.interp(p.X / p.X.max() * K, np.arange(K + 1), np.r_[hem, hem[0]]); p.mud(505 - p.Y, 150, .85).edge(505 - p.Y).put(I)       # the hem of the mesh is the lower edge of the picture
+    e = p.X - 78 - 10 * np.sin(p.Y / 90.); p.C = mix(p.C, p.C * .35, np.exp(-(np.minimum(e, 0) / 5.) ** 2) * (e < 0)); p.H += 1.6 * sm(-1, 1, e) * sm(60, 0, e); p.stitch(e - 9, p.Y); lo = np.interp(p.X / p.X.max() * K, np.arange(K + 1), np.r_[hem, hem[0]]); p.mud(505 - p.Y, 150, .85, (176, 152, 116)).edge(505 - p.Y).put(I)       # the hem of the mesh is the lower edge of the picture
     p = Panel('sleeve', 4, PALE).weave(); L = []
     for i in range(14): y = 205 + 11 * i + j(4); x = r.uniform(0, 420); L.append(([(x - 85, y + 24 + j(8)), (x, y + j(5)), (x + 85, y + 22 + j(8))], r.uniform(6, 11), r.uniform(3., 5.4)))
     for i in range(9): y = 385 + 12 * i + j(4); x = r.uniform(0, 420); L.append(([(x - 80, y + j(8)), (x, y + 7 + j(4)), (x + 80, y + j(8))], r.uniform(5, 8), r.uniform(1.8, 3.4)))
@@ -145,7 +145,7 @@ def uv(n, u, v, pad=2.): x, y, w, h = R[n]; u, v = np.broadcast_arrays(np.asarra
 
 # ---------------------------------------------------------------- mesh pieces
 PARTS = []
-def put(mesh, V, N, U, F, c, w): N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12); c = np.broadcast_to(np.asarray(c, float), (len(V),)); PARTS.append([mesh, np.asarray(V, float), N, np.asarray(U, float), np.asarray(F, int), np.clip(np.repeat(c[:, None], 3, 1), 0, 1), w])
+def put(mesh, V, N, U, F, c, w): N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12); c = np.broadcast_to(np.asarray(c, float), (len(V),)) * (1.14 if mesh == 'Cloth' else 1); PARTS.append([mesh, np.asarray(V, float), N, np.asarray(U, float), np.asarray(F, int), np.clip(np.repeat(c[:, None], 3, 1), 0, 1), w])
 def grid(mesh, G, U, c, w, out=None, shut=False):
     """rows x cols x 3; out = outside direction per point (or a point inside); shut = last column repeats the first"""
     r, k = G.shape[:2]; i = np.arange(r * k).reshape(r, k); a, b, e, f = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, :-1].ravel(), i[1:, 1:].ravel(); F = np.concatenate([np.stack([a, e, f], 1), np.stack([a, f, b], 1)]); du, dv = np.gradient(G, axis=1), np.gradient(G, axis=0)
@@ -164,6 +164,10 @@ def tube(mesh, path, rad, name, reps, c, w, up=np.array([0, 1., 0]), ns=7, shut=
     # the picture repeats `reps` times: cut the tube there
     cuts = np.unique(np.round(np.linspace(0, len(path) - 1, reps + 1)).astype(int))
     for a, b in zip(cuts[:-1], cuts[1:]): s = np.s_[a:b + 1]; q = (l[s] - l[a]) / (l[b] - l[a]); g_ = G[:, s]; grid(mesh, g_, uv(name, q[None], (k / (2 * np.pi))[:, None]), c, w(g_.reshape(-1, 3)), out[:, s])
+JN = [J['nodes'][x]['name'] for x in J['skins'][0]['joints']]
+def skirt_w(V):
+    """old weights, but the front follows the thigh more closely: the knee came through when running"""
+    w = carry(V, wS).copy(); k = .8 * sm(.93, .72, V[:, 1]) * sm(.0, .09, V[:, 2]) * sm(.0, .05, np.abs(V[:, 0])); r_ = JN.index('Root'); g_ = w[:, r_] * k; w[:, r_] -= g_; t = np.where(V[:, 0] > 0, JN.index('Thigh.R'), JN.index('Thigh.L')); w[np.arange(len(V)), t] += g_; return w
 wT, wS, wY = carrier([TORSO]), carrier([SKIRT]), carrier([YOKE]); head = lambda V: np.eye(15)[np.full(len(V), HEAD)]
 
 def chest_uv(V, back, arc=None):
@@ -173,7 +177,8 @@ def rim(f):
     _, wd = np.unique(P.round(4), axis=0, return_inverse=True); wd = wd.ravel(); g = wd[f]; e = np.sort(np.concatenate([g[:, [0, 1]], g[:, [1, 2]], g[:, [2, 0]]]), 1); e, n_ = np.unique(e, axis=0, return_counts=True); b = np.zeros(wd.max() + 1, bool); b[e[n_ == 1]] = True; b = b[wd] & np.isin(np.arange(len(P)), f)
     k = b & (P[:, 1] > 1.40) & (np.abs(P[:, 0]) < .11); P[k, 1] = np.where(P[k, 2] > .02, np.maximum(P[k, 1], 1.446), np.maximum(P[k, 1], 1.462))
     for i, s in enumerate((-1, 1)):
-        q = P[np.unique([x for x in SLEEVES if mid(x)[0] * s > 0][0])]; hi, lo = q[q[:, 1] > 1.22].mean(0), q[(q[:, 1] < 1.12) & (q[:, 1] > 1.0)].mean(0); D = (lo - hi) / np.linalg.norm(lo - hi); k = b & (P[:, 0] * s > .13) & (P[:, 1] < 1.33); t = (P[k] - hi) @ D; end = np.percentile(t, 80) + .006; m = t > end - .07; j = np.flatnonzero(k)[m]; P[j] += np.outer(end - t[m], D); ax = P[j] - hi; ax -= np.outer(ax @ D, D); ax /= np.linalg.norm(ax, axis=1, keepdims=True); o = hi + D * end; rs = ray([x for x in SLEEVES if mid(x)[0] * s > 0], np.tile(o, (len(j), 1)), ax); g_ = np.isfinite(rs); P[j[g_]] = (o + ax * (rs + .0035)[:, None])[g_]
+        q = P[np.unique([x for x in SLEEVES if mid(x)[0] * s > 0][0])]; hi, lo = q[q[:, 1] > 1.22].mean(0), q[(q[:, 1] < 1.12) & (q[:, 1] > 1.0)].mean(0); D = (lo - hi) / np.linalg.norm(lo - hi); k = b & (P[:, 0] * s > .172) & (P[:, 1] < 1.33); t = (P[k] - hi) @ D; end = np.percentile(t, 80) + .006; m = t > end - .07; j = np.flatnonzero(k)[m]; P[j] += np.outer(end - t[m], D); ax = P[j] - hi; ax -= np.outer(ax @ D, D); ax /= np.linalg.norm(ax, axis=1, keepdims=True); o = hi + D * end; rs = ray([x for x in SLEEVES if mid(x)[0] * s > 0], np.tile(o, (len(j), 1)), ax); g_ = np.isfinite(rs); P[j[g_]] = (o + ax * (rs + .0035)[:, None])[g_]
+        j = np.unique([x for x in SLEEVES if mid(x)[0] * s > 0][0]); t = (P[j] - hi) @ D; ax = P[j] - hi - np.outer(t, D); P[j] -= ax * (.13 * sm(end - .004, end - .022, t))[:, None]      # the sleeve starts inside the shoulder
 def jacket():
     for back in (0, 1):                         # torso, two halves that meet under the arms
         a = np.linspace(-np.pi / 2, np.pi / 2, M // 2 + 1) + np.pi * back; G = np.stack([TOR.p(a, y) for y in TY]); s = np.linalg.norm(np.diff(G, axis=1), axis=2); s = np.concatenate([np.zeros((len(TY), 1)), np.cumsum(s, 1)], 1); s -= s[:, M // 4:M // 4 + 1]; s *= (1 if not back else -1); b = sm(1.30, 1.15, TY)[:, None]; arc = G[..., 0] * (1 - b) + s * b
@@ -191,7 +196,7 @@ def jacket():
             put(mesh, P[i], N, chest_uv(P[i], back) if mesh == 'Cloth' else uv('hemp', .5 + P[i, 0] * 1.1, (1.47 - P[i, 1]) / .135), F.reshape(-1, 3), c * (.8 if mesh == 'Soldier' else 1), W[i])
     for f in SLEEVES: keep('Cloth', f, 'sleeve', (512, 1024, 512, 512))
     a = np.linspace(0, 2 * np.pi, K + 1); h = np.r_[hem, hem[0]]; G = np.stack([SK.p(a, y) for y in sy]); G[..., 1] += h[None] * sm(.55, 1., ST)[:, None]; fo = np.concatenate([SFOLD, SFOLD[:, :1]], 1); ao = np.clip(.88 + 14 * fo, .55, 1) * (1 - .2 * np.exp(-ST / .05))[:, None]
-    grid('Cloth', G, uv('skirt', a[None] / (2 * np.pi), ST[:, None]), ao, carry(G.reshape(-1, 3), wS), np.broadcast_to(dirs(a), G.shape), True)
+    grid('Cloth', G, uv('skirt', a[None] / (2 * np.pi), ST[:, None]), ao, skirt_w(G.reshape(-1, 3)), np.broadcast_to(dirs(a), G.shape), True)
 def front_z(x, y):
     """depth of the outermost cloth in front of (x, y)"""
     o = np.stack([x, y, np.full(len(x), -.0)], 1); t = ray([YOKE], o, np.tile([0, 0, 1.], (len(x), 1))); a = np.linspace(-1.5, 1.5, 121); r = []
@@ -203,7 +208,7 @@ def collar():
         T = np.gradient(path, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); S = np.cross(out, T); S /= np.linalg.norm(S, axis=1, keepdims=True); e = np.array([-1, -.93, 0, .93, 1]) * wid / 2; h = np.array([-.003, 1, 1.25, 1, -.003]) * lift; G = np.stack([path + S * x + out * y for x, y in zip(e, h)]); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]; V = G.reshape(-1, 3); grid('Soldier', G, uv(name, (l / .9)[None], np.array([0, .04, .5, .96, 1])[:, None]), np.array([.55, .95, 1, .95, .55])[:, None] * np.ones(len(path)) * c, carry(V, tr), np.broadcast_to(out, G.shape))
     def lay(x, y): z = gf(front_z(x, y), 1.2, mode='nearest'); return np.stack([x, y, z], 1)
     def nout(p): o = np.stack([1.1 * p[:, 0], np.interp(p[:, 1], [1.2, 1.45], [.02, .12]), p[:, 2] - ZT], 1); return o / np.linalg.norm(o, axis=1, keepdims=True)
-    t = np.linspace(0, .74, 9); un = lay(-.070 + .125 * t, 1.432 - .165 * t); t = np.linspace(0, 1, 17); ov = lay(.070 - .208 * t ** 1.05, 1.432 - .395 * t); a = np.linspace(.62, 2 * np.pi - .62, 21); rx, rz = .083, .066; ne = np.stack([rx * np.sin(a), 1.446 + .020 * (1 - np.cos(a)) / 2, cz + rz * np.cos(a)], 1)
+    t = np.linspace(0, .74, 9); un = lay(-.070 + .125 * t, 1.432 - .165 * t); t = np.linspace(0, 1, 17); ov = lay(.070 - .208 * t ** 1.05, 1.432 - .395 * t); a = np.linspace(.62, 2 * np.pi - .62, 21); rx, rz = .083, .066; ne = np.stack([rx * np.sin(a), 1.446 + .010 * (1 - np.cos(a)) / 2, cz + rz * np.cos(a)], 1)
     one = np.concatenate([un[::-1][:-1], ne[::-1][1:-1]]); band_out = np.concatenate([nout(un[::-1][:-1]), (lambda o: o / np.linalg.norm(o, axis=1, keepdims=True))(np.stack([ne[::-1][1:-1, 0], np.full(19, .045), ne[::-1][1:-1, 2] - cz], 1))])
     full = np.concatenate([one, ov]); fo = np.concatenate([band_out, nout(ov)]); k = len(un) - 1; sf = gf(full, (1., 0), mode='nearest'); full[1:-1] = sf[1:-1]; fo = gf(fo, (1.2, 0), mode='nearest'); fo /= np.linalg.norm(fo, axis=1, keepdims=True); band(full, fo, .043, .0065, 'collar', 1, .95)
     full[-17:] += fo[-17:] * .004               # the left side lies over the right one
@@ -212,12 +217,12 @@ def belt():
     for y, t, p in ((1.030, .006, .5), (1.004, .005, 2.2)): tube('Soldier', path(y, t, p), .0125, 'rope', 2, .95, w, ns=5, shut=True, flat=.85)
     k = .34; c = SK.p(k, 1.0, .020) + [0, .016, 0]; t = np.linspace(0, 2 * np.pi, 11); o = dirs(np.array(k)); s = np.array([o[2], 0, -o[0]]); tube('Soldier', c + np.outer(np.sin(t), s) * .017 + np.outer(np.cos(t), [0, 1., 0]) * .015 + np.outer(np.sin(2 * t), o) * .004, .0105, 'rope', 1, 1., w, up=o, ns=6)       # knot
     for da, L, bend in ((.05, .23, .5), (-.05, .17, -.7)):
-        t = np.linspace(0, 1, 9); aa = k + da + bend * .12 * np.sin(2.2 * t); pp = SK.p(aa, np.maximum(.995 - L * t, .52), .0125 + .006 * np.sin(np.pi * t)); pp[:, 1] = 1.004 - L * t; tube('Soldier', pp, np.interp(t, [0, .82, .87, 1], [.0085, .0085, .0125, .015]), 'rope', 1, .95, lambda V: carry(V, wS), up=o, ns=6)
+        t = np.linspace(0, 1, 9); aa = k + da + bend * .12 * np.sin(2.2 * t); pp = SK.p(aa, np.maximum(.995 - L * t, .52), .0125 + .006 * np.sin(np.pi * t)); pp[:, 1] = 1.004 - L * t; tube('Soldier', pp, np.interp(t, [0, .82, .87, 1], [.0085, .0085, .0125, .015]), 'rope', 1, .95, skirt_w, up=o, ns=6)
 def patches():
     from scipy.ndimage import maximum_filter
     flat = {id(S): Ring(gf(maximum_filter(S.r, (1, 5), mode=('nearest', 'wrap')), (0, 1.2), mode=('nearest', 'wrap')), S.ys, S.z0) for S in (SK, TOR)}
     def sew(S, a, y, w, h, rot, i, tr, c=1.):
-        q, qy = np.array([-1, -.94, -.5, 0, .5, .94, 1]), np.array([-1, -.93, 0, .93, 1]); X, Y = np.meshgrid(q * w / 2, qy * h / 2); r = np.radians(rot); jx, jy = rng.normal(0, .004, X.shape), rng.normal(0, .004, X.shape); x, yy = X * np.cos(r) - Y * np.sin(r) + jx, X * np.sin(r) + Y * np.cos(r) + jy; ed = np.maximum(np.abs(X) / w * 2, np.abs(Y) / h * 2) > .99; Ra = S.at(a, y); G = np.where(ed[..., None], S.p(a + x / Ra, y - yy, .0005), flat[id(S)].p(a + x / Ra, y - yy, .0025)); grid('Soldier', G, uv(f'p{i}', (q[None] + 1) / 2, (qy[:, None] + 1) / 2), np.where(ed, .5, c), carry(G.reshape(-1, 3), tr), np.broadcast_to(dirs(np.array(a)), G.shape))
+        q, qy = np.array([-1, -.94, -.5, 0, .5, .94, 1]), np.array([-1, -.93, 0, .93, 1]); X, Y = np.meshgrid(q * w / 2, qy * h / 2); r = np.radians(rot); jx, jy = rng.normal(0, .0022, X.shape), rng.normal(0, .0022, X.shape); x, yy = X * np.cos(r) - Y * np.sin(r) + jx, X * np.sin(r) + Y * np.cos(r) + jy; ed = np.maximum(np.abs(X) / w * 2, np.abs(Y) / h * 2) > .99; Ra = S.at(a, y); G = np.where(ed[..., None], S.p(a + x / Ra, y - yy, .0005), flat[id(S)].p(a + x / Ra, y - yy, .0014)); grid('Soldier', G, uv(f'p{i}', (q[None] + 1) / 2, (qy[:, None] + 1) / 2), np.where(ed, .5, c), skirt_w(G.reshape(-1, 3)) if tr is wS else carry(G.reshape(-1, 3), tr), np.broadcast_to(dirs(np.array(a)), G.shape))
     sew(SK, .50, .70, .125, .115, 6, 0, wS); sew(SK, 5.80, .80, .095, .105, -8, 1, wS); sew(SK, 3.45, .72, .13, .12, 5, 3, wS); sew(SK, 2.1, .66, .10, .11, -6, 2, wS); sew(TOR, 3.55, 1.17, .105, .10, 7, 0, wT)
 def headcloth():
     cc = np.array([0, 1.622, .036]); m = 32; a = np.linspace(0, 2 * np.pi, m + 1)[:-1]; E = np.radians(np.arange(-25, 90, 2.5)); D = lambda e: np.stack([np.sin(a) * np.cos(e), np.sin(e) + 0 * a, np.cos(a) * np.cos(e)], 1); H = np.stack([ray([CAP], np.tile(cc, (m, 1)), D(np.full(m, e))) for e in E]); lo = np.array([E[np.flatnonzero(np.isfinite(H[:, i]))[0]] for i in range(m)]); lo = gf(lo, 1.2, mode='wrap') + .02
