@@ -23,25 +23,7 @@ def sheet(m, mat, w, d, y, thick, bump, x=0, z=0, seed=0, nx=26, nz=26, over=.0)
     top = np.dstack([X * w / 2, y + thick * h * (1 + .1 * wr), Z * d / 2]); top[..., 0] += x; top[..., 2] += z; m.grid(mat, top[::-1], ang=80); lo = top.copy(); lo[..., 1] = y - thick * .35 * h; m.grid(mat, lo, ang=80)
 
 # ---------- cabin
-@shape('furniture', '雙人床', '床底淨高 0.34 m，躲得下人')
-def double_bed(m):
-    W, L = 1.56, 2.12
-    for x in (-1, 1):
-        for z, h in ((-1, 1.12), (1, .62)): m.box('Mahogany', x * (W / 2 - .045), h / 2, z * (L / 2 - .045), .09, h, .09, .01); m.box('Mahogany', x * (W / 2 - .045), h + .02, z * (L / 2 - .045), .115, .04, .115, .01); m.box('Brass', x * (W / 2 - .045), .02, z * (L / 2 - .045), .096, .04, .096, .004)
-        m.box('Mahogany', x * (W / 2 - .03), .43, 0, .04, .18, L - .16, .006); m.box('Mahogany', x * (W / 2 - .02), .5, 0, .05, .03, L - .16, .01)
-    z = -L / 2 + .045; m.box('Mahogany', 0, .72, z, W - .14, .72, .035); m.box('Mahogany', 0, 1.1, z, W - .1, .07, .07, .012); m.box('Mahogany', 0, .74, z + .02, .08, .66, .03)
-    for x in (-1, 1): m.panel('Mahogany', x * .37, .76, z + .024, .64, .54, .016, .03)
-    z = L / 2 - .045; m.box('Mahogany', 0, .45, z, W - .14, .24, .035); m.box('Mahogany', 0, .585, z, W - .1, .045, .06, .012); m.panel('Mahogany', 0, .45, z + .02, W - .24, .16, .014, .02)
-    m.box('Linen', 0, .5, 0, W - .13, .19, L - .16, .05)
-    for i in range(7): m.box('Wood', 0, .385, -.85 + i * .28, W - .1, .02, .09)
-    sheet(m, 'Linen', W - .12, 1.55, .575, .07, 12, 0, .17, 3)
-    for x in (-1, 1): sheet(m, 'Linen', .66, .44, .66, .13, 3, x * .36, -.74, 5 + x, 18, 14)
-    n = 50; a = lin(-1, 1, n); prof = [(np.clip(q, -.0, 0), 0) for q in a]; G = []   # red throw laid across the foot, hanging over both sides
-    for v in lin(0, 1, 10):
-        row = []
-        for q in a: s = q * 1.12; hw = W / 2 + .012; dn = max(0, abs(s) - hw) ; row.append((np.sign(s) * min(abs(s), hw) + np.sign(s) * .012 * sn(v * 14 + 2) * (dn > 0), .676 + .006 * sn(q * 9 + v * 5) - dn - .015 * (abs(q) > .6), .28 + v * .52 + .015 * sn(q * 6)))
-        G.append(row)
-    m.grid('Velvet', G[::-1], ang=70)
+# double_bed is made by cabin.py
 @shape('furniture', '衣櫃', '兩片門是獨立零件 door_L、door_R，軸心在外側')
 def wardrobe(m):
     W, H, D = 1.5, 2.2, .72; z = D / 2

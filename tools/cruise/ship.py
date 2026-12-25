@@ -92,12 +92,7 @@ def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Ir
 # sun_lounger is made by parlour.py
 # bar_counter and bar_shelf are made by bar.py
 # display_case is made by leisure.py
-@shape('furniture', '書櫃', '高 2.5 m')
-def bookcase(m):
-    m.box('Mahogany', 0, 1.25, -.22, W - .06, 2.4, .03); [m.box('Mahogany', x, 1.25, 0, .05, 2.5, .48, .008) for x in (-.77, .77)]; m.box('Mahogany', 0, 2.5, .02, W + .04, .1, .54, .03); m.box('Mahogany', 0, .08, 0, W, .16, .5, .01); r = np.random.default_rng(4)
-    for j in range(6):
-        y = .18 + j * .385; m.box('Mahogany', 0, y, 0, 1.5, .03, .44, .004); x = -.73
-        while x < .68: w = .05 + r.random() * .07; h = .22 + r.random() * .1; m.box(['Trunk', 'Costume0', 'Costume6', 'Costume2', 'Gold', 'Costume4'][r.integers(6)], x + w / 2, y + .015 + h / 2, .05, w - .006, h, .26, .006); x += w + (.12 if r.random() < .06 else 0)
+# bookcase is made by cabin.py
 # towel_cart is made by carts.py
 # dropped_luggage is made by luggage.py
 # planter_tree and round_planter are made by planters.py
