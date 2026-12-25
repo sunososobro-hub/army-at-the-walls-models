@@ -1329,6 +1329,239 @@
      "note": "直徑 9 m，平貼地面"
     }
    }
+  },
+  "characters": {
+   "zh": "人物",
+   "items": {
+    "guest_1": {
+     "zh": "乘客：酒紅絨布外套的老先生",
+     "file": "characters/guest_1.glb",
+     "tris": 7448,
+     "size": [
+      0.71,
+      1.75,
+      0.36
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_1_zombie": {
+     "zh": "乘客：酒紅絨布外套的老先生（殭屍）",
+     "file": "characters/guest_1_zombie.glb",
+     "tris": 7448,
+     "size": [
+      0.71,
+      1.75,
+      0.36
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_2": {
+     "zh": "乘客：綠緞晚禮服的小姐",
+     "file": "characters/guest_2.glb",
+     "tris": 7907,
+     "size": [
+      0.59,
+      1.72,
+      0.43
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_2_zombie": {
+     "zh": "乘客：綠緞晚禮服的小姐（殭屍）",
+     "file": "characters/guest_2_zombie.glb",
+     "tris": 7907,
+     "size": [
+      0.59,
+      1.72,
+      0.43
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_3": {
+     "zh": "乘客：黑燕尾服、小鬍子的紳士",
+     "file": "characters/guest_3.glb",
+     "tris": 7448,
+     "size": [
+      0.71,
+      1.83,
+      0.36
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_3_zombie": {
+     "zh": "乘客：黑燕尾服、小鬍子的紳士（殭屍）",
+     "file": "characters/guest_3_zombie.glb",
+     "tris": 7448,
+     "size": [
+      0.71,
+      1.83,
+      0.36
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_4": {
+     "zh": "乘客：深藍蕾絲長裙的老太太",
+     "file": "characters/guest_4.glb",
+     "tris": 7908,
+     "size": [
+      0.56,
+      1.66,
+      0.45
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_4_zombie": {
+     "zh": "乘客：深藍蕾絲長裙的老太太（殭屍）",
+     "file": "characters/guest_4_zombie.glb",
+     "tris": 7908,
+     "size": [
+      0.56,
+      1.66,
+      0.45
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_5": {
+     "zh": "乘客：白外套的年輕人",
+     "file": "characters/guest_5.glb",
+     "tris": 7447,
+     "size": [
+      0.69,
+      1.79,
+      0.34
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_5_zombie": {
+     "zh": "乘客：白外套的年輕人（殭屍）",
+     "file": "characters/guest_5_zombie.glb",
+     "tris": 7447,
+     "size": [
+      0.69,
+      1.79,
+      0.34
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "guest_6": {
+     "zh": "乘客：紫色長裙的紅髮女士",
+     "file": "characters/guest_6.glb",
+     "tris": 7908,
+     "size": [
+      0.6,
+      1.7,
+      0.42
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "guest_6_zombie": {
+     "zh": "乘客：紫色長裙的紅髮女士（殭屍）",
+     "file": "characters/guest_6_zombie.glb",
+     "tris": 7908,
+     "size": [
+      0.6,
+      1.7,
+      0.42
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "crew_man": {
+     "zh": "男船員",
+     "file": "characters/crew_man.glb",
+     "tris": 8032,
+     "size": [
+      0.66,
+      1.79,
+      0.34
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "crew_man_zombie": {
+     "zh": "男船員（殭屍）",
+     "file": "characters/crew_man_zombie.glb",
+     "tris": 8032,
+     "size": [
+      0.66,
+      1.79,
+      0.34
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "crew_woman": {
+     "zh": "女船員",
+     "file": "characters/crew_woman.glb",
+     "tris": 8811,
+     "size": [
+      0.59,
+      1.71,
+      0.32
+     ],
+     "parts": [],
+     "note": "15 根骨架，跟 civ 村民同一副；動作用 people_clips；有 _mid、_far"
+    },
+    "crew_woman_zombie": {
+     "zh": "女船員（殭屍）",
+     "file": "characters/crew_woman_zombie.glb",
+     "tris": 8811,
+     "size": [
+      0.59,
+      1.71,
+      0.32
+     ],
+     "parts": [],
+     "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
+    },
+    "hands_human": {
+     "zh": "第一人稱的手（活人，右手）",
+     "file": "characters/hands_human.glb",
+     "tris": 3856,
+     "size": [
+      0.16,
+      0.13,
+      0.55
+     ],
+     "parts": [],
+     "note": "原點在手腕，手指朝 -z；左手左右翻轉就好"
+    },
+    "hands_zombie": {
+     "zh": "第一人稱的手（殭屍，右手）",
+     "file": "characters/hands_zombie.glb",
+     "tris": 3856,
+     "size": [
+      0.16,
+      0.13,
+      0.53
+     ],
+     "parts": [],
+     "note": "同 hands_human"
+    },
+    "people_clips": {
+     "zh": "人物動作",
+     "file": "characters/people_clips.glb",
+     "tris": 0,
+     "size": [
+      0,
+      0,
+      0
+     ],
+     "parts": [],
+     "note": "只有動作：Idle、Walk、Run、Fear、ZIdle、ZWalk、ZBite、Turn（倒地變殭屍再爬起來，2.6 秒）"
+    }
+   }
   }
  }
 }
