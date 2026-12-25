@@ -62,7 +62,7 @@
     "court_tree": {
      "zh": "庭院樹",
      "file": "nature/court_tree.glb",
-     "tris": 1172,
+     "tris": 876,
      "size": [
       4.08,
       10.5,
@@ -74,7 +74,7 @@
     "fern": {
      "zh": "蕨",
      "file": "nature/fern.glb",
-     "tris": 12,
+     "tris": 118,
      "size": [
       2.15,
       0.7,
@@ -120,7 +120,7 @@
     "palm": {
      "zh": "椰子樹",
      "file": "nature/palm.glb",
-     "tris": 172,
+     "tris": 373,
      "size": [
       6.2,
       8.22,
@@ -130,7 +130,7 @@
     "pine": {
      "zh": "松樹",
      "file": "nature/pine.glb",
-     "tris": 960,
+     "tris": 624,
      "size": [
       2.68,
       3.9,
@@ -142,7 +142,7 @@
     "sea_rock": {
      "zh": "海岸岩石",
      "file": "nature/sea_rock.glb",
-     "tris": 1520,
+     "tris": 579,
      "size": [
       6.49,
       5.71,
