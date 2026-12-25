@@ -87,24 +87,8 @@ def engine_block(m):
 @shape('machines', '洗衣機', '工業用')
 def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Iron', 0, .04, 0, 1.24, .08, .9); m.torus('Steel', 0, .95, .49, .42, .05, 28, 8); m.lathe('Dark', [(0, 0), (.4, 0), (.38, .04), (0, .1)], 24, 0, .95, .48, rot('x', 90)); m.lathe('Glass', [(0, .12), (.2, .1), (.37, .04)], 24, 0, .95, .48, rot('x', 90)); m.box('Dark', 0, 1.75, .48, 1.1, .2, .02, .004); [m.cyl('Lamp' if i < 2 else 'Alarm', -.4 + i * .16, 1.75, .5, .025, .02, 8, 'z') for i in range(3)]; m.box('Steel', .47, .95, .54, .05, .2, .05, .01)
 # ---------- furniture
-@shape('furniture', '不鏽鋼籠車', '裡面堆紙箱和床單，躲得下人；網門是獨立零件 gate（軸心在 -x），床單是 sheets')
-def roll_cage(m):
-    m.box('Steel', 0, .2, 0, 1.2, .04, .8, .006)
-    for x in (-.58, .58):
-        for z in (-.38, .38): m.cyl('Steel', x, 1.0, z, .016, 1.6, 7); m.cyl('Black', x * .9, .08, z * .85, .07, .05, 10, 'x')
-        for y in lin(.35, 1.75, 6): m.cyl('Steel', x, y, 0, .007, .76, 5, 'z')
-        for z in lin(-.3, .3, 6): m.cyl('Steel', x, 1.05, z, .005, 1.4, 4)
-    for z, n in ((-.38, 'body'), (.38, 'gate')):
-        with m.part(n, (0 if z < 0 else -.58, 0, 0 if z < 0 else .38)): [m.cyl('Steel', 0, y, z, .007, 1.16, 5, 'x') for y in lin(.35, 1.75, 6)]; [m.cyl('Steel', x, 1.05, z, .005, 1.4, 4) for x in lin(-.5, .5, 9)]
-    for x, y, z, w, h, d in ((-.28, .4, -.05, .5, .36, .55), (.3, .37, 0, .5, .3, .6), (-.25, .75, -.05, .55, .3, .5)): m.box('Trunk', x, y, z, w, h, d, .01); m.box('Canvas', x, y + h / 2, z, w, .006, .06, .001)
-    with m.part('sheets', (0, 0, 0)): sheet(m, 'Linen', .95, .65, .98, .2, 3, 0, 0, 4, 14, 12)
-@shape('furniture', '貨箱堆', '高 2 m')
-def cargo_crates(m):
-    for x, y, z, w, h, d, a in ((-.02, .45, 0, 1.4, .9, 1.2, 0), (-.25, 1.25, 0, .8, .7, .9, 8), (.42, 1.15, .1, .5, .5, .6, -12), (-.2, 1.78, 0, .55, .36, .6, 20)):
-        with m.at(x, y, z, rot('y', a)):
-            m.box('Wood', 0, 0, 0, w - .05, h - .05, d - .05, .004)
-            for sz in (-1, 1): [m.box('Wood', 0, q * (h / 2 - .05), sz * d / 2, w, .1, .03, .004) for q in (-1, 1)]; [m.box('Wood', q * (w / 2 - .05), 0, sz * d / 2, .1, h, .035, .004) for q in (-1, 1)]
-            for sx in (-1, 1): [m.box('Wood', sx * w / 2, q * (h / 2 - .05), 0, .03, .1, d, .004) for q in (-1, 1)]
+# roll_cage is made by service.py
+# cargo_crates is made by service.py
 # sun_lounger is made by parlour.py
 @shape('furniture', '吧台', '寬 1.6 m，可以左右接；客人在 +z')
 def bar_counter(m):
@@ -126,10 +110,7 @@ def towel_cart(m):
     m.box('Teak', 0, .5, 0, 1.3, .8, .7, .02); m.box('Teak', 0, .92, 0, 1.4, .05, .8, .012); [m.cyl('Black', x, .08, z, .08, .05, 12, 'x') for x in (-.5, .5) for z in (-.25, .25)]
     for x in (-.45, 0, .45): [m.box('Linen', x + (j % 2) * .02, 1.0 + j * .075, 0, .38, .07, .5, .03) for j in range(4)]
     m.tube('Brass', [(-.68, .8, .3), (-.82, .95, .3), (-.82, .95, -.3), (-.68, .8, -.3)], .018, 7)
-@shape('props', '散落的行李', '兩個皮箱，一個翻倒')
-def dropped_luggage(m):
-    for x, z, a, t, w, h, d in ((-.25, 0, 20, 0, .62, .42, .2), (.38, .12, -35, 90, .55, .38, .19)):
-        with m.at(x, (h if t == 0 else d) / 2, z, rot('y', a) @ rot('x', t)): m.box('Trunk', 0, 0, 0, w, h, d, .025); [m.box('Dark', q * w * .3, 0, 0, .035, h + .008, d + .008, .004) for q in (-1, 1)]; m.tube('Dark', [(-.08, h / 2, 0), (-.06, h / 2 + .04, 0), (.06, h / 2 + .04, 0), (.08, h / 2, 0)], .012, 6); [m.box('Brass', q * w * .3, h / 2 - .06, d / 2 + .004, .03, .04, .012, .003) for q in (-1, 1)]
+# dropped_luggage is made by luggage.py
 # planter_tree and round_planter are made by planters.py
 # ---------- top deck
 @shape('interiors', '泳池', '11.2 x 11.2 m，池邊高 0.5 m，水會發光', reach=1.)
