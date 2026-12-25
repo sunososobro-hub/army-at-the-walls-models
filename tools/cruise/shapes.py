@@ -24,30 +24,8 @@ def sheet(m, mat, w, d, y, thick, bump, x=0, z=0, seed=0, nx=26, nz=26, over=.0)
 
 # ---------- cabin
 # double_bed is made by cabin.py
-@shape('furniture', '衣櫃', '兩片門是獨立零件 door_L、door_R，軸心在外側')
-def wardrobe(m):
-    W, H, D = 1.5, 2.2, .72; z = D / 2
-    for x in (-1, 1):
-        m.box('Mahogany', x * (W / 2 - .05), H / 2 - .02, 0, .04, H - .22, D - .1); m.box('Mahogany', x * (W / 2 - .065), H / 2 - .02, z - .07, .07, H - .22, .06, .01)
-        with m.at(x * (W / 2 - .03), 0, 0, rot('y', 90 * x)): m.panel('Mahogany', 0, .6, .004, D - .2, .78, .016, .04); m.panel('Mahogany', 0, 1.55, .004, D - .2, .9, .016, .04)
-        for zz in (-1, 1): m.box('Mahogany', x * (W / 2 - .09), .045, zz * (z - .09), .14, .09, .12, .012)
-        m.cyl('Mahogany', x * (W / 2 - .065), 1.13, z - .036, .018, 1.8, 10)
-    m.box('Mahogany', 0, .12, 0, W - .04, .1, D - .04, .012); m.box('Mahogany', 0, H - .1, 0, W - .04, .09, D - .04, .01); m.box('Mahogany', 0, H - .045, 0, W + .04, .045, D + .03, .018); m.box('Mahogany', 0, H - .01, 0, W + .1, .035, D + .08, .012)
-    m.box('Dark', 0, 1.1, -z + .07, W - .12, 1.9, .02); m.cyl('Brass', 0, 1.95, 0, .012, W - .12, 10, 'x')
-    for x in (-1, 1):
-        w = W / 2 - .105; cx = x * (w / 2 + .002); zf = z - .035
-        with m.part('door_L' if x < 0 else 'door_R', (x * (w + .002), 0, zf)):
-            m.box('Mahogany', cx, 1.13, zf, w - .004, 1.86, .035)
-            for y, h in ((1.36, 1.24), (.44, .42)): m.box('Cream', cx, y, zf + .017, w - .17, h, .012, .003, 'y'); m.panel('Mahogany', cx, y, zf + .022, w - .13, h + .05, .02, .028); m.panel('Brass', cx, y, zf + .026, w - .2, h - .05, .005, .006)
-            m.box('Dark', cx, 1.86, zf + .024, .24, .12, .006); [m.box('Brass', cx, 1.815 + i * .0175, zf + .03, .24, .009, .012, .002) for i in range(6)]; m.panel('Brass', cx, 1.86, zf + .03, .27, .15, .012, .014)
-            hx = x * .045; m.tube('Brass', [(hx, 1.02 + .16 * t, zf + .02 + .035 * sn(pi * t) ** .5) for t in lin(0, 1, 9)], .008); [m.ball('Brass', hx, y, zf + .022, .014, 10) for y in (1.02, 1.18)]
-            [m.cyl('Brass', x * (w - .002), y, zf + .016, .009, .08, 10) for y in (.4, 1.13, 1.9)]
-@shape('furniture', '床裙', '掛在雙人床底下，把床底遮起來；跟 double_bed 同原點、同方向直接疊上去。兩側是獨立零件 cloth_L（-x）、cloth_R（+x），從 y=0.35 垂到地')
-def bed_skirt(m):
-    x, y1, z0, z1 = .742, .35, -.98, .98
-    for s, n in ((-1, 'cloth_L'), (1, 'cloth_R')):
-        with m.part(n, (0, 0, 0)): drape(m, 'Linen', [(s * x, z) for z in (lin(z0, z1, 9) if s < 0 else lin(z1, z0, 9))], .012, y1, .016, 13, 8, .02, seed=5 + s, close=False, hem=('Damask', .05))
-    drape(m, 'Linen', [(q, z1 + .01) for q in lin(-x + .03, x - .03, 7)], .012, y1, .014, 9, 5, .015, seed=9, close=False, hem=('Damask', .05))
+# wardrobe is made by armoire.py
+# bed_skirt is made by armoire.py
 # shower_stall is made by closet.py
 @shape('furniture', '員工置物櫃', '三片門是獨立零件 door_0 到 door_2')
 def staff_locker(m):
