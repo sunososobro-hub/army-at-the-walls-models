@@ -925,7 +925,7 @@
     "folding_screen": {
      "zh": "黃銅屏風",
      "file": "furniture/leisure/folding_screen.glb",
-     "tris": 14712,
+     "tris": 20752,
      "size": [
       1.61,
       1.96,
@@ -965,11 +965,11 @@
     "theatre_seat": {
      "zh": "劇院座椅",
      "file": "furniture/leisure/theatre_seat.glb",
-     "tris": 4026,
+     "tris": 5737,
      "size": [
       0.66,
       1.05,
-      0.64
+      0.65
      ],
      "parts": [
       "seat"
@@ -1019,11 +1019,11 @@
     "prop_trunk": {
      "zh": "道具箱",
      "file": "furniture/leisure/prop_trunk.glb",
-     "tris": 4392,
+     "tris": 6310,
      "size": [
-      1.37,
+      1.36,
       0.83,
-      0.78
+      0.77
      ],
      "parts": [
       "lid"
@@ -1085,7 +1085,7 @@
     "grand_piano": {
      "zh": "平台鋼琴",
      "file": "furniture/leisure/grand_piano.glb",
-     "tris": 5960,
+     "tris": 8188,
      "size": [
       1.5,
       1.89,

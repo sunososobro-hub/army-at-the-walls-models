@@ -77,23 +77,7 @@ def glass(m, x, y, z, s=1): m.lathe('Water', [(0, 0), (.03 * s, .002), (.004, .0
 # ---------- casino
 # roulette_table is made by hiding.py
 # slot_machine is made by parlour.py
-@shape('furniture', '黃銅屏風', '四片摺屏，展開約 1.6 m')
-def folding_screen(m):
-    w, H = .43, 1.95; x = -.79; z = .06
-    for i in range(4):
-        a = 22 * (-1) ** i; cx, cz = x + w / 2 * cs(np.radians(a)), z - w / 2 * sn(np.radians(a))
-        with m.at(cx, 0, cz, rot('y', a)):
-            for s in (-1, 1): m.box('Mahogany', s * (w / 2 - .016), H / 2 - .03, 0, .03, H - .14, .035, .005); m.box('Brass', s * (w / 2 - .016), .025, 0, .036, .05, .04, .006)
-            for y in (.12, .62, 1.42): m.box('Mahogany', 0, y, 0, w - .05, .028, .03, .005)
-            t = lin(0, pi, 13); m.tube('Mahogany', [((w / 2 - .016) * cs(q), H - .11 + .1 * sn(q), 0) for q in t], .018, 7)
-            m.lathe('Linen', [(.0, -.3), (.055, -.27), (.068, -.2), (.068, .2), (.055, .27), (0, .3)], 20, 0, 1.02, 0, sz=.12); o = [(.07 * sn(q), 1.02 + (.23 if cs(q) > 0 else -.23) + .075 * cs(q), 0) for q in lin(0, 2 * pi, 28, endpoint=False)]; m.tube('Brass', o, .008, 4, True)
-            for s in (-1, 1):
-                m.box('Brass', s * .125, 1.02, 0, .008, .78, .01, .002); [m.box('Brass', s * .1, y, 0, .06, .008, .01, .002) for y in (.78, .9, 1.02, 1.14, 1.26)]
-                for y0, y1 in ((.135, .605), (1.435, 1.86)):
-                    c = (y0 + y1) / 2; h = (y1 - y0) / 2; m.box('Brass', s * .06, c, 0, .007, h * 2 - .03, .01, .002); m.tube('Brass', [(s * .06 + s * .065 * sn(q), c + h * .9 * cs(q), 0) for q in lin(0, pi, 14)], .0055, 4); m.tube('Brass', [(s * .06 * sn(q), c + h * .55 * cs(q), 0) for q in lin(0, pi, 12)], .0055, 4)
-                    for d in (-1, 1): m.tube('Brass', [(s * .19, c + d * h * .92, 0), (s * .1, c + d * h * .3, 0), (s * .06, c, 0)], .005, 4); m.tube('Brass', [(s * (.105 + .032 * cs(q)), c + d * h * .55 + .032 * sn(q), 0) for q in lin(0, 2 * pi, 14, endpoint=False)], .005, 4, True)
-        x += w * cs(np.radians(a)); z -= w * sn(np.radians(a))
-        if i < 3: [m.cyl('Brass', x, y, z, .011, .07, 10) for y in (.35, 1.0, 1.65)]
+# folding_screen is made by salon.py
 @shape('nature', '大型盆栽')
 def potted_palm(m):
     m.box('Mahogany', 0, .04, 0, .42, .08, .42, .015); m.lathe('Brass', [(0, .08), (.15, .08), (.155, .1), (.08, .13), (.06, .17), (.08, .19), (.15, .22), (.235, .31), (.262, .41), (.255, .5), (.225, .55), (.235, .57), (.285, .59), (.285, .605), (.235, .6), (.215, .56), (0, .555)], 36, ang=50)
