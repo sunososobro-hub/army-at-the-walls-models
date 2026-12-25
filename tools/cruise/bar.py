@@ -19,14 +19,14 @@ def cornice(m, mat, y, z, w, prof, back):
 def panel(m, x, y, z, w, h, stile=.055, brass=0, d=.010):
     """stiles and rails, a bead, a sunk edge and a raised field, all one skin facing +z"""
     frame(m, M, x, y, z, w, h, [(0, 0), (stile, 0), (stile + .005, d * .8), (stile + .016, d * .6), (stile + .022, -d * 1.2), (stile + .058, 0)], M)
-    if brass: frame(m, B, x, y, z, w, h, [(stile + .070, .0015), (stile + .077, .0015)])
+    if brass: frame(m, B, x, y, z, w, h, [(stile + .064, 0), (stile + .068, .006), (stile + .076, .006), (stile + .080, 0)])
 
 # ---------- bottles: rows of (radius, height), as parts of the full height; the first colour is the drink, then glass, then stopper
 KIND = {
  'whisky': ([(.92, 0), (1, .03), (1, .60), (.88, .67), (.36, .75), (.34, .86)], (.12, .48)), 'wine': ([(.95, 0), (1, .02), (1, .55), (.80, .66), (.40, .76), (.36, .86)], (.14, .42)),
  'gin': ([(.94, 0), (1, .02), (1, .66), (.80, .72), (.42, .76), (.40, .88)], (.10, .54)), 'round': ([(.62, 0), (.92, .08), (1, .26), (.80, .44), (.34, .56), (.30, .78)], (.17, .36)),
  'decanter': ([(.90, 0), (1, .04), (.98, .30), (.66, .46), (.30, .56), (.40, .72)], None)}
-INK = {'amber': (.46, .17, .025), 'rust': (.22, .055, .015), 'green': (.035, .11, .035), 'clear': (.42, .48, .45), 'blue': (.03, .08, .20), 'dark': (.045, .03, .02), 'gold': (.62, .34, .05), 'red': (.24, .015, .015)}
+INK = {'amber': (.33, .11, .015), 'rust': (.22, .055, .015), 'green': (.035, .11, .035), 'clear': (.42, .48, .45), 'blue': (.03, .08, .20), 'dark': (.045, .03, .02), 'gold': (.62, .34, .05), 'red': (.24, .015, .015)}
 CAPS = [(.03, .03, .03), (.25, .03, .02), (.50, .33, .10), (.16, .08, .035)]; LABEL = [(.80, .70, .50), (.03, .03, .035), (.84, .78, .66), (.28, .03, .025), (.62, .46, .20)]
 pc = lambda c, k=1: P + '|' + ','.join(f'{min(1, v * k):.2f}' for v in c)
 def bottle(m, x, y, z, r, h, kind, ink, cap=0, lab=0, seg=8, half=False):
