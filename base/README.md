@@ -11,13 +11,18 @@
 | `textures/ground/cliff_rock_1024_*` | layered rock wall, lay it from the side on steep ground; one tile = about 3 m | ambientCG Rock023, CC0 |
 | `textures/ground/loess_{scrub,yard,bank}_c.jpg` | dry loess, 1K, one tile = 3 m: with dead grass and stones; trodden street; dug bank with layers | owner's own AI-generated images (made for Army at the Walls); CC0 |
 | `textures/ground/loess_{stony,fine}_{c,n,r}.jpg` | loess with stones, and fine loess, 1K, one tile = 3 m; the `_n` and `_r` maps were worked out from the colour image | same |
+| `textures/ground/{red_soil,hill_grass,river_mud}_1024_{c,n}.webp` | Taiwan hill country, 1K: red laterite, coarse hill grass, wet river mud; one tile = about 3 m | owner's own AI-generated images (made for Bagua Hill 1895); large light and dark patches are evened out so the tiling does not show from far away; the `_n` maps were worked out from the colour image; CC0 |
+| `textures/surface/gunstock_wood_512_c.webp` | dark oiled gunstock wood, colour only | same |
+| `textures/surface/{rammed_earth,bamboo_poles,indigo_cloth}_1024_{c,n}.webp` | rammed earth wall, one tile = about 3 m; bamboo poles side by side; indigo-dyed homespun | same |
 | `textures/surface/wood_planks_c.jpg`, `foliage_c.jpg` | dark old planks (one tile = 2 m); dense leaves for tree crowns, 1K | same |
 | `textures/surface/concrete_*` | concrete | ambientCG Concrete048, CC0 |
 | `textures/surface/fabric_*` | woven cloth, normal and ORM only | ambientCG Fabric083, CC0 |
 | `textures/surface/leather_*` | leather | ambientCG Leather038, CC0 |
+| `textures/{ground,paving,surface}/<name>_1024_{c,n,r}.webp`, from ambientCG: `sand_fine` = Ground054, `moss_soil` = Ground068, `dirt_weedy` = Ground106, `rock_layered` = Rock051, `brick_pavers` = PavingStones152, `asphalt` = Road012A, `dark_tiles` = Tiles140, `veined_stone` = Rock058, `bamboo_green` = Bamboo001A, `bark_mossy` = Bark016, `clay` = Clay005, `concrete_pebble` = Concrete049, `corrugated_steel` = CorrugatedSteel009, `fabric_plain` = Fabric084, `metal_smooth` = Metal049A, `plaster` = Plaster001, `wood_raw` = Wood096, `wood_strips` = WoodFloor051 | 1K sets first packed for the Yunlian Temple. Suggested size of one tile: 1.0 to 1.5 m for `asphalt`, `bamboo_green`, `clay`, `corrugated_steel`, `fabric_plain`, `metal_smooth`, `wood_strips`; about 2 m for the other cut or laid materials; 2.5 to 3 m for soil and stone. `metal_smooth` is nearly white, tint it. No metalness map: set metalness yourself | ambientCG, CC0 |
 | `textures/skin/skin_{light,dark,old}.jpg` | skin colour for the MakeHuman base mesh UVs; areas under clothes are flat colour | MakeHuman community Skins 02 (MargaretToigo, Mindfront, onlytheghosts), CC0 |
 | `sfx/charge_loop.mp3` | crowd shouting while charging, 7.7 s, loops without a gap | sound taken from the owner's own AI-generated (Gemini) video; CC0 |
 | `sfx/battle_start.mp3` | an army starting its attack, 8 s | same |
+| `sfx/`: `war_drum`, `gong`, `crossbow_volley`, `fire_arrows_hit_wood`, `ram_hits_gate`, `millstone_drop`, `sword_on_shield`, `army_run_steps` | single battle sounds, 1.1 to 1.5 s each, one event per file | same |
 | `tools/pack_to_glb.py` | converts cloudball's packed bodies to `.glb` | this repo |
 
 File endings: `_c` colour (sRGB), `_n` normal map (OpenGL, +Y), `_orm` R = occlusion, G = roughness, B = metalness. `_r` roughness alone, grey. `_h` height 0..1 (1024 only): when two grounds blend, let the higher one show first, so stones stand out of the mud instead of fading.

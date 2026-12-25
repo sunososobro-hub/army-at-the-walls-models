@@ -1,6 +1,6 @@
 # taiwan/lowpoly
 
-114 low-poly scenery models from the Yunlian Temple (雲蓮寺) web game, sorted by folder.
+Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (雲蓮寺) web game; `street/`, `machines/` and `house_parts/` are made by `tools/`.
 
 ![all models of both Taiwan styles](../../docs/preview-taiwan.png)
 
@@ -16,6 +16,15 @@
 | `animals/` | 動物 | dolphin, hawk, tiger deity |
 | `outdoor/` | 戶外家具 | bench, railing, tables, tent, telescope, basketball hoop |
 | `handheld/` | 手持小物 | broom, umbrella, camera, helmet, street snacks |
+| `street/`, `machines/` | 路邊設施、機具 | utility pole, wires, bus stop, cranes; `tools/street/build.py` |
+| `house_parts/` | 房屋零件 | townhouse (透天厝) in pieces: arcade, shutters, walls, windows, air conditioners, tin roofs, water tanks; `tools/house/build.py` |
+
+## 房屋零件怎麼拼
+
+- 一戶 4.5 公尺寬、12 公尺深，正面在 z = 0 朝 +z。由下往上：`arcade`＋`room`（高 3.6）→ 每層一個 `shell`（側牆、後牆）＋一個 `front_*`（正面），高 3.3 → `roof_flat` → 鐵皮、樓梯間、水塔
+- `index.json` 的 `sockets` 寫哪裡可以裝什麼：`[x, y, z, 轉幾度]`，數字是相對這個零件的原點
+- 名字是 `tint_1` 的節點由遊戲給顏色；有 `tint_texture` 的，可以再貼那張磁磚圖（一張等於 0.96 公尺見方，UV 的單位是公尺）
+- 範例街：`tools/house/street.html`，拍照用 `tools/house/street.mjs`
 
 ## 改模型前先看：雲蓮寺正在用這些檔案
 
