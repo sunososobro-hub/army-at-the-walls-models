@@ -6,14 +6,15 @@ Bucket layout:
   v/<game>/version.json    copy of games/<game>/version.json: the commit the live game uses. Same for config.json. Replaced on every push
   v/main.json              the list of the newest commit, for test sites
 Every commit of main gets a list; the ones already in the bucket are skipped.
-A moved folder goes into MOVED: lists then name its files at the old place too, so games keep working and need no new release."""
+  python3 tools/r2/upload.py --list <commit>   print that commit's list {path: name}, old places included (for the games' test tools)
+A moved folder or file gets a row in moved.json: lists then name it at the old place too, so games keep working and need no new release."""
 import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 URL = os.environ.get('UPLOAD_URL', 'https://meshmoor-upload.sunososobro.workers.dev')
 SKIP = ('docs/', 'tools/', '.github/')          # not game files; files in the repository root are skipped too
-MOVED = {}                                      # {'new/folder/': 'old/folder/'}
+MOVED = json.load(open(os.path.join(ROOT, 'tools/r2/moved.json')))      # [[new, old], ...]: a folder (ends in /) or one file; lists name the files at the old place too
 LIVE = ('version.json', 'config.json')
 TRIES, TOKEN_S, JOBS = 4, 240, 8                # GitHub tokens live 5 minutes
 git = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, check=True).stdout
@@ -26,8 +27,10 @@ def files_of(commit):
         if kind != 'blob' or mode == '120000' or '/' not in path or path.startswith(SKIP): continue
         ext = os.path.splitext(path)[1].lower()
         out[path] = sha + (ext if ext[1:].isalnum() and len(ext) <= 9 else '')
-    for new, old in MOVED.items():
-        for path in [p for p in out if p.startswith(new)]: out.setdefault(old + path[len(new):], out[path])
+    here = list(out)
+    for new, old in MOVED:
+        for path in here:
+            if path.startswith(new) if new.endswith('/') else path == new: out.setdefault(old + path[len(new):], out[path])
     return out
 
 def live_files():
@@ -73,4 +76,6 @@ def main():
     for k, body in live.items(): call('PUT', k, body)
     print('done')
 
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    if '--list' in sys.argv: print(json.dumps(files_of(sys.argv[sys.argv.index('--list') + 1])))
+    else: main()

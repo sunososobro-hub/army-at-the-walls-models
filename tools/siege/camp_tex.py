@@ -1,12 +1,13 @@
 """Pictures for the camp things: tent, war drum, millstone, and one repeating roof tile sheet. All painted here (CC0); the roof sheet starts
-from the owner's styles/three-kingdoms-realistic/tex/roof_tile_base.jpg (CC0).
-  python3 tools/siege/camp_tex.py [tent war_drum millstone roof_tile]      writes games/army-at-the-walls/mods/tex/<name>.webp, 1024 x 1024
+from the owner's styles/three-kingdoms/realistic/characters/tex/roof_tile_base.jpg (CC0).
+  python3 tools/siege/camp_tex.py [tent war_drum millstone roof_tile]      writes styles/three-kingdoms/lowpoly/tex/<name>.webp, 1024 x 1024
 v = 0 is the top row (glTF, flipY = false). tools/siege/camp.py holds the matching layouts."""
 import math, os, sys
+import where
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = os.path.join(ROOT, 'games/army-at-the-walls/mods/tex')
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = where.TEX
 N = 1024
 hexc = lambda c: np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -120,7 +121,7 @@ def millstone():
 
 # ---- roof tiles: same 12 x 12 rows as the owner's sheet, so it drops in at the same repeat; every tile gets its own tone, some are mossy, some newer
 def roof_tile():
-    rng = np.random.default_rng(5); im = np.asarray(Image.open(os.path.join(ROOT, 'styles/three-kingdoms-realistic/tex/roof_tile_base.jpg')).convert('RGB').resize((N, N))) / 255.; A = im.copy(); y, x = np.mgrid[0:N, 0:N]; P = N / 12
+    rng = np.random.default_rng(5); im = np.asarray(Image.open(os.path.join(ROOT, 'styles/three-kingdoms/realistic/characters/tex/roof_tile_base.jpg')).convert('RGB').resize((N, N))) / 255.; A = im.copy(); y, x = np.mgrid[0:N, 0:N]; P = N / 12
     rib = np.abs(((x / P + .5) % 1) - .5) < .245; cx = np.where(rib, np.floor(x / P + .5) % 12, np.floor(x / P)).astype(int)
     row = np.where(rib, np.floor(y / P) % 12, 12 + np.floor(y / P * 2) % 24).astype(int); T = rng.normal(1, .11, (12, 36)); W = rng.normal(0, .018, (12, 36)); new = rng.random((12, 36)) < .06; T[new] *= 1.18; old = rng.random((12, 36)) < .10; T[old] *= .74
     t, w = np.clip(T, .5, 1.6)[cx, row], W[cx, row]; A *= t[..., None]; A *= 1 + w[..., None] * np.array([1, .1, -1.1])

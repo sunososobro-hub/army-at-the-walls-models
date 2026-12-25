@@ -5,11 +5,12 @@ The game puts ONE leg file under all four corners (pivot y .82, x +-.17, z +-.58
 the leg only holds what looks alike front and back: one main joint (knee in front, hock behind), cannon, fetlock with feather, pastern, hoof.
 Tack is a guess for 228 AD (推測): low padded saddle on a felt blanket, breast strap, crupper, bit with cheek bars. No stirrups: no evidence for them yet."""
 import json, math, os, struct, sys
+import where
 import numpy as np
 import fast_simplification
 from skimage.measure import marching_cubes
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '../../games/army-at-the-walls/mods')
+OUT = sys.argv[1] if len(sys.argv) > 1 else None
 RND = np.random.default_rng(228)
 lin = lambda h: np.array([((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (1, 3, 5)])
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
@@ -216,12 +217,12 @@ def make_body():
     for i in range(len(T)):
         w = np.cross(d[i], [1, 0, 0]); lob = 1 + (.17 * np.cos(5 * a + i * .25)) * min(1, i / 3); o = np.cos(a)[:, None] * [1, 0, 0] * .85 + np.sin(a)[:, None] * w; P.append(T[i] + o * (r[i] * lob)[:, None]); O.append(o); cc.append(HAIR * (1.05 + .45 * np.cos(5 * a + i * .25))[:, None])
     P, O, cc = map(np.array, (P, O, cc)); P[-1, :, 1] += np.abs(np.sin(2.5 * a)) * .03; M.grid(P, cc, None, O, True)
-    M.save(os.path.join(OUT, 'horse_body.glb'), 'horse_body', ((-.2923, .5978, -1.1352), (.2923, 2.0701, 1.7208)), UVB)
+    M.save(where.put('horse_body', OUT), 'horse_body', ((-.2923, .5978, -1.1352), (.2923, 2.0701, 1.7208)), UVB)
 
 def make_leg():
     M = Parts(); v, t, n = carve(leg, (-.075, -.81, -.08), (.075, .11, .10), .004, 780); x, y, z = v.T
     flat = np.abs(y + .7989) < .002; c = COAT * (1 - ss(-.12, -.34, y))[:, None] + BLACK * ss(-.12, -.34, y)[:, None]; h = ss(-.722, -.730, y)[:, None]; c = c * (1 - h) + lin('#4a4038') * h; c = np.where(((y < -.700) & (y > -.728))[:, None], BLACK * 1.5, c); c *= shade(leg, v, n, (.012, .03), .5)[:, None]
-    M.add(v, n, c, t); M.save(os.path.join(OUT, 'horse_leg.glb'), 'horse_leg', ((-.0581, -.7989, -.0639), (.0584, .0962, .0876)), UVL)
+    M.add(v, n, c, t); M.save(where.put('horse_leg', OUT), 'horse_leg', ((-.0581, -.7989, -.0639), (.0584, .0962, .0876)), UVL)
 
 if __name__ == '__main__':
     if 'leg' not in sys.argv[2:]: make_body()

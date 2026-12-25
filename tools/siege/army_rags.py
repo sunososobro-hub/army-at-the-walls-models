@@ -1,6 +1,6 @@
 """Unarmoured soldier (issue #58): worn hemp jacket, rope belt, headcloth over a topknot, muddy leg wraps and straw shoes for the bodies `Cloth` and `Soldier` of army_cloth.glb, with one painted sheet.
   python3 tools/siege/army_rags.py <folder that holds the OLD army_cloth.glb and tex/> <output folder>
-Old files: git show e283327:styles/three-kingdoms-realistic/... (faces and beards may differ).
+Old files: git show d2e8fb5:styles/three-kingdoms-realistic/... (faces and beards may differ).
 Jacket, skirt and headcloth are new meshes laid on the old shapes; bone weights come from the nearest old vertices. Shoulders, sleeves, trousers, leg wraps and shoes keep their old mesh with new pictures.
 Material `Cloth` (jacket, skirt, sleeves) is painted pale: the game multiplies the team colour in. Everything in `Soldier` has its own colour, sewn-on patches too.
 Skin, beards, bones and clips are copied as they are. All pictures are painted by this file (CC0). Headcloth, rope belt, patches and straw shoes are guesses (推測)."""

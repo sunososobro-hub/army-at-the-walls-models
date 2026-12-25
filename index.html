@@ -12,7 +12,7 @@ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,50),O=new THREE.
 const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(2,3,4);S.add(new THREE.HemisphereLight(0xffffff,0x554433,.9),sun);
 C.position.set(0,1.3,4);O.target.set(0,.95,0);O.update();
 const fit=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};onresize=fit;fit();
-const L=new THREE.GLTFLoader(),cache={},load=u=>cache[u]||(cache[u]=new Promise((y,n)=>L.load(/^http/.test(u)?u:'styles/three-kingdoms-lowpoly/'+u,y,undefined,n)));
+const L=new THREE.GLTFLoader(),cache={},load=u=>cache[u]||(cache[u]=new Promise((y,n)=>L.load(/^http/.test(u)?u:'styles/three-kingdoms/lowpoly/'+u,y,undefined,n)));
 const NAMES={recruit:'新兵（長兵）',veteran:'老兵',farmer:'農夫',woman:'婦人',elder:'老翁',grandmother:'老婦',helmet_iron:'鐵盔紅纓',helmet_leather:'皮盔',helmet_cloth:'紅布幘',hair_topknot:'頭頂髮髻',hair_loose:'披頭散髮',hair_bun:'腦後低髻'};
 const opt=(sel,v,t)=>sel.add(new Option(t||v,v));
 let man,group,mixers=[],run=0;
@@ -35,8 +35,8 @@ const pickCat=()=>{const c=$('cat').value,w=$('who');w.length=0;$('anim').hidden
  if(c){for(const [k,v] of Object.entries(world.categories[c].items))opt(w,k,v.zh);showWorld();return}
  for(const k in man.characters)opt(w,k,NAMES[k]);$('head').hidden=false;C.near=.1;C.far=50;C.updateProjectionMatrix();C.position.set(0,1.3,4);O.target.set(0,.95,0);O.update();show()};
 let world;
-Promise.all(['styles/three-kingdoms-lowpoly/manifest.json','styles/taiwan-lowpoly/index.json','styles/taiwan-realistic/index.json'].map(f=>fetch(f).then(r=>r.json()))).then(([m,...ws])=>{man=m;world={categories:{}};
- ws.forEach((w,i)=>{const dir=['taiwan-lowpoly','taiwan-realistic'][i];for(const [k,c] of Object.entries(w.categories)){for(const it of Object.values(c.items))it.url=new URL('styles/'+dir+'/'+it.file,location.href).href;world.categories[dir+'/'+k]={zh:c.zh+(i?'・精細':''),items:c.items}}});
+Promise.all(['styles/three-kingdoms/lowpoly/manifest.json','styles/taiwan/lowpoly/index.json','styles/taiwan/realistic/index.json'].map(f=>fetch(f).then(r=>r.json()))).then(([m,...ws])=>{man=m;world={categories:{}};
+ ws.forEach((w,i)=>{const dir=['taiwan/lowpoly','taiwan/realistic'][i];for(const [k,c] of Object.entries(w.categories)){for(const it of Object.values(c.items))it.url=new URL('styles/'+dir+'/'+it.file,location.href).href;world.categories[dir+'/'+k]={zh:c.zh+(i?'・精細':''),items:c.items}}});
  opt($('cat'),'','人物');for(const [k,c] of Object.entries(world.categories))opt($('cat'),k,c.zh+'（'+Object.keys(c.items).length+'）');
  opt($('head'),'','原本的頭');for(const k in m.headwear)opt($('head'),k,NAMES[k]);
  $('who').onchange=()=>{if($('cat').value)return showWorld();const r=$('who').value==='recruit';$('head').hidden=!r;if(!r)$('head').value='';show()};$('head').onchange=show;$('anim').onchange=()=>$('cat').value?showWorld():show();$('cat').onchange=pickCat;pickCat()});

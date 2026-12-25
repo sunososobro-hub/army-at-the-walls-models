@@ -1,13 +1,14 @@
-"""Textures for the ditch bridge and the two arrow covers.  python3 tools/siege/cover_tex.py   writes into games/army-at-the-walls/mods/tex/
+"""Textures for the ditch bridge and the two arrow covers.  python3 tools/siege/cover_tex.py   writes into styles/three-kingdoms/lowpoly/tex/
 bridge_kit.webp  1024 x 1024, read through TEXCOORD_1 of bridge_deck_23, bridge_rail_23 and screen, multiplied by the vertex colours: 7 whole planks (3.6 m each), rope, iron, end grain, mud, two hides
 mantlet.webp     1024 x 1024, read through TEXCOORD_0 of mantlet, final colour (no vertex colours): front | back of the board wall, below them pole wood, rope, iron
 v runs DOWN in both (flipY = false). The rectangles are in cover.py (KIT, SHIELD). Wood grain comes from base/textures/surface/wood_planks_c.jpg (the owner's, CC0); everything else is painted here."""
 import os
+import where
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as blur, map_coordinates
 from cover import KIT, SHIELD, BOARDS, BOARD_HOLES, HIDE_HOLES
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = os.path.join(ROOT, 'games/army-at-the-walls/mods/tex')
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = where.TEX
 rng = np.random.default_rng(37); N = 1024
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 lerp = lambda a, b, t: a + (np.asarray(b) - a) * t[..., None]

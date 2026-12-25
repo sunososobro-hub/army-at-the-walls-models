@@ -5,6 +5,7 @@ knuckles, tendons, creases, nails and shade are worked in on a dense copy and ca
 Forearm: all code. The bracer (laced leather over the sleeve) is a guess for Three Kingdoms infantry (推測).
 Fixed by the game (`HAND` in index.html): right hand, back +Y, knuckles -Z, thumb -X, grip channel along X through y -.006 z -.018."""
 import json, os, struct, sys, urllib.request
+import where
 import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial import cKDTree
@@ -12,7 +13,7 @@ import arms_paint
 
 MH = 'https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/'
 CACHE = os.path.expanduser('~/.cache/meshmoor-mh'); GC = np.array([-.006, -.018])   # grip centre (y, z)
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
+OUT = None
 uni = lambda v: np.asarray(v, float) / np.linalg.norm(v)
 lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)])
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
@@ -251,4 +252,4 @@ def forearm(path):
 if __name__ == '__main__':
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else ''; a = [x for x in sys.argv[1:] if not x.startswith('--') and x != only]; out = a[0] if a else OUT
     for n, f in (('fp_hand', hand),) + (('fp_forearm', forearm),):
-        if only in ('', n): f(os.path.join(out, n + '.glb'))
+        if only in ('', n): f(where.put(n, out))

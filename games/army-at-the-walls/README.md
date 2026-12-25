@@ -2,7 +2,7 @@
 
 遊戲開場讀這個資料夾的 `version.json`，只有一行：`{"ref":"<完整 40 碼 commit sha>"}`。改這一行就上線，約 5 分鐘內玩家看得到；改回舊的 sha 就退回。
 
-遊戲裡的路徑對到庫裡的位置（`game/index.html` 的 `MODLIB.layers`，由上往下第一個符合的算）：
+遊戲裡的路徑對到庫裡的**舊位置**（`game/index.html` 的 `MODLIB.layers`，由上往下第一個符合的算）：
 
 | 遊戲用 | 庫裡 |
 |---|---|
@@ -10,6 +10,18 @@
 | `weapons/crossbow.glb` | `games/army-at-the-walls/weapons/crossbow.glb` |
 | `mh/` | `styles/three-kingdoms-realistic/` |
 | 其他（`lod/`、`parts/`、`weapons/`、`manifest.json`） | `styles/three-kingdoms-lowpoly/` |
+
+2026-12-25 搬家後，檔案在下面的新位置；R2 的清單同時寫新舊兩個名字（`tools/r2/moved.json`），所以遊戲不用改：
+
+| 遊戲用 | 檔案現在放在 `styles/three-kingdoms/` 的 |
+|---|---|
+| `mods/<名字>.glb` | `lowpoly/` 底下照種類分：`characters/soldiers`、`civilians`、`fallen`、`first_person`，`animals`、`siege`、`camp`、`buildings`、`nature`、`weapons` |
+| `mods/tex/` | `lowpoly/tex/` |
+| `weapons/crossbow.glb` | `lowpoly/weapons/` |
+| `mh/`（`mh/lod/`、`mh/nature/`） | `realistic/characters/`（`realistic/crowd/`、`realistic/nature/`） |
+| `parts/`、`parts/common/`、`lod/` | `lowpoly/characters/`、`headwear/`、`characters/assembled/` |
+
+`mods/index.json` 留在這裡：加一個新造型，檔案放新位置，`moved.json` 加一行，這裡加名字。
 
 - `mods/`：遊戲用程式畫的造型，同名檔會蓋掉程式版；`index.json` 沒列的不載。只換形狀，材質、貼圖、染色仍由遊戲給，所以 `tree`、`tent`、`roof_*`、`millstone`、`war_drum` 沒有顏色，`ram_*` 的顏色在頂點色裡。
   - `tree`、`tent`：高 1、半徑 1，遊戲再逐棵拉到實際大小；底部 y = 0。`roof_gable`、`roof_hip`：底面 1×1、高 1，同樣會被拉伸，UV 要保留。
@@ -25,7 +37,7 @@
   - `tex/ladder.webp`、`tex/ladder_n.webp`：這兩個共用的顏色圖和法線圖（1024，自製，畫法在 `tools/siege/ladders_paint.py`）：舊木、踩亮的橫檔、麻繩、鏽鐵、斷面。要等遊戲接上才看得到：UV 換成第二套、`map` 換成這張、頂點色和染色照舊相乘、`flipY=false`、`wrapS` 重複、`normalScale=(1,-1)`。
   - `bridge_deck_23`、`bridge_rail_23`、`mantlet`、`screen`：壕橋的橋面、欄杆，櫓，橋頭木幔，由 `tools/siege/cover.py` 產生；敵側是 -z，橋面最高 0.175。櫓和木幔的形制屬推測。
   - `tex/bridge_kit.webp`（橋面、欄杆、木幔）、`tex/mantlet.webp`（櫓）：完整貼圖（1024，自製，木紋取自庫裡的 `wood_planks_c.jpg`，畫法在 `tools/siege/cover_tex.py`），遊戲接了才看得到，都是 `flipY=false`。`bridge_kit` 用第二組 UV（`TEXCOORD_1`）、照舊乘頂點色；`mantlet` 用 `TEXCOORD_0`、只用 `map`，材質顏色給白、不開頂點色。
-- `hero_xbow.glb`（在 `styles/three-kingdoms-realistic/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
+- `hero_xbow.glb`（在 `styles/three-kingdoms/realistic/characters/`，貼圖 `tex/hero_*.jpg`）：近看用的魏弩手，身體與臉來自 MakeHuman（CC0 1.0，來源同該資料夾 `SOURCES.json`、`SOURCES_kit.json`），甲片、鬍眉、貼圖自製，不含 Mixamo。規格同 `army_armor.glb`（15 骨、`beard_*`、`MHSkin`、`Cloth` 染隊色、動作前綴 `xb_`）。只有桌機版用。甲制屬推測。
 - 兵的臉（`mh/` 的 `army_armor`、`army_cloth`、`wei_spear`、`wei_sword`）：由 `tools/siege/faces.py` 產生。四檔共用 `tex/army_face_base.jpg`、`tex/army_face_normal.jpg`（一張圖四種皮膚：年輕、曬黑鬍渣、刀疤、老兵）和 `tex/army_beard.png`。六個頭型照舊由遊戲挑；第 i 個頭型該用哪一格寫在 `scene.extras.faceCells[i]`＝要加到臉部 UV 的 `[du, dv]`（只加 u < `headUV[0]` 且 v < `headUV[1]` 的頂點，手和眼睛不動），`vet[i]` 是老兵。遊戲沒接時全部用第 1 格。
 - 百姓四人（`mh/` 的 `civ_farmer`、`civ_elder`、`civ_woman`、`civ_grandmother`）：由 `tools/siege/civs.py` 產生。四檔共用 `tex/civ_face_*.jpg`（一張圖四張臉）和 `tex/civ_cloth_*.jpg`（粗布、補丁、髒污）；布是淺灰，衣色在頂點色，遊戲再乘每人的衣色。老翁的白鬍子用 `tex/civ_beard_old.png`，已照遊戲的提亮倍數調好。頭和身體改自 MakeHuman（CC0），衣服和貼圖自製；衣式、頭巾、補丁屬推測。
 
@@ -36,12 +48,12 @@
 | 組 | 檔案 | 用在哪 |
 |---|---|---|
 | 地面 | `base/textures/ground/loess_scrub_c`、`loess_yard_c`、`loess_bank_c`、`loess_stony_n`、`loess_stony_r`、`loess_fine_n` | 城外大地、城內街道、壕溝、凹凸、粗糙度、第二層凹凸 |
-| 城牆 | `styles/three-kingdoms-realistic/tex/rammed_wall_{base,normal,rough}`、`wall_walk_base` | 牆身、牆頂走道 |
+| 城牆 | `styles/three-kingdoms/realistic/characters/tex/rammed_wall_{base,normal,rough}`、`wall_walk_base` | 牆身、牆頂走道 |
 | 土屋 | 同上 `mud_wall_base` | 房屋、垛口、門墩 |
 | 屋瓦 | 同上 `roof_tile_base` | 屋頂 |
 | 木頭 | `base/textures/surface/wood_planks_c` | 柵欄、望樓、壕橋、雲梯 |
 | 樹葉 | `base/textures/surface/foliage_c` | 樹冠 |
-| 旗布 | `styles/three-kingdoms-realistic/tex/cloth_wei_base`、`cloth_shu_base` | 魏旗、蜀旗的布紋（只取明暗，不改旗色） |
+| 旗布 | `styles/three-kingdoms/realistic/characters/tex/cloth_wei_base`、`cloth_shu_base` | 魏旗、蜀旗的布紋（只取明暗，不改旗色） |
 
 來源：19 張都是 owner 自己用 Gemini 生的圖（`_n`、`_r`、`_normal`、`_rough` 由底色圖算出來），CC0。`loess_stony_c`、`loess_fine_c`、`loess_fine_r` 這款遊戲沒用到。
 

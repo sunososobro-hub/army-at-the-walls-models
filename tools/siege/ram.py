@@ -3,12 +3,13 @@ Atlas cells: 0 wood (ten boards side by side, grain along v), 1 hide (three rows
 The game's own atlas knows only wood, hide and iron, so every spot also works with that one; tools/siege/ram_tex.py paints the matching full one.
 Colours below are display colours; the file stores linear ones. A bluish grey counts as iron: weather() gives it rust and wear. Timber is greyed by weather, hides are raw (pale) or have hair left on (dark).
 Front is -z. The beam slides -0.33 .. +0.77 along z under fixed ropes, so its rope bands are as wide as that travel.
-  python3 tools/siege/ram.py [name ...]      rebuilds games/army-at-the-walls/mods/<name>.glb"""
+  python3 tools/siege/ram.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
 import json, math, os, random, struct, sys
+import where
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
+OUT = None
 WOOD, HIDE, IRON = 0, 1, 3
 CELL = {WOOD: (0, .5), HIDE: (.5, .5), IRON: (.5, 0)}
 W1, W2, W3, FE, RP = '#6b6052', '#574d42', '#40382f', '#34383e', '#9c9078'
@@ -311,4 +312,4 @@ def ram_far():
     m.beam((0, 4.4, -HALF), (0, 4.4, HALF), .23, .23, W2, ch=0); return m
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ['ram_near', 'ram_beam', 'ram_far', 'wheel_55']: globals()[n]().save(os.path.join(OUT, n + '.glb'), n, 'Paint' if n == 'wheel_55' else None)
+    for n in sys.argv[1:] or ['ram_near', 'ram_beam', 'ram_far', 'wheel_55']: globals()[n]().save(where.put(n, OUT), n, 'Paint' if n == 'wheel_55' else None)

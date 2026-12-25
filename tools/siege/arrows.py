@@ -4,12 +4,13 @@ A stuck arrow is buried to its middle, so the tail (feathers, nock, thread) is w
 Shape: Han arrows from the Juyan forts had a three-edged head, a bamboo shaft lacquered and bound with thread at both ends, and three feathers
 (from memory, not checked: 推測). Sizes are about 1.6 x life because the game's are; the shaft is a little stout so that a volley still reads from afar.
 The game paints both in ONE flat colour today; the picture inside arrow_near.glb shows once the game uses it.
-  python3 tools/siege/arrows.py      rebuilds both glb files in games/army-at-the-walls/mods"""
+  python3 tools/siege/arrows.py      rebuilds both glb files in styles/three-kingdoms/lowpoly/weapons"""
 import json, math, os, struct, sys
+import where
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../games/army-at-the-walls/mods')
+OUT = None
 W, H = 512, 256                                             # picture: shaft strip (rows 0-96), feather (104-184), iron head (192-256)
 FIN = [math.radians(a) for a in (15, 135, 255)]             # this turn makes three feathers fill a square box
 span = lambda s: s / (math.cos(FIN[0]) - math.cos(FIN[1]))  # feather radius that gives a box s wide
@@ -77,7 +78,7 @@ def save(m, name, jpg=None):
          'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}, 'indices': 3, 'material': 0}]}],
          'accessors': [A(0, 'VEC3', min=P.min(0).tolist(), max=P.max(0).tolist()), A(1, 'VEC3'), A(2, 'VEC2'), {'bufferView': 3, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}], 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
     if jpg: j['images'] = [{'name': name, 'mimeType': 'image/jpeg', 'bufferView': 4}]; j['samplers'] = [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 33071, 'wrapT': 33071}]; j['textures'] = [{'source': 0, 'sampler': 0}]; mat['pbrMetallicRoughness']['baseColorTexture'] = {'index': 0}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); p = os.path.join(OUT, name + '.glb')
+    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); p = where.put(name, OUT)
     with open(p, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
     print(f'{name}: {len(I) // 3} triangles, {len(V)} vertices, {os.path.getsize(p) / 1024:.1f} KB, size {np.ptp(P, 0).round(4)} from {P.min(0).round(4)} to {P.max(0).round(4)}')
 
