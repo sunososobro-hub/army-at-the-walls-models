@@ -84,7 +84,7 @@
     "flower_pot_large": {
      "zh": "大花盆",
      "file": "nature/flower_pot_large.glb",
-     "tris": 1832,
+     "tris": 2204,
      "size": [
       0.72,
       0.72,
@@ -96,7 +96,7 @@
     "flower_pot_shop": {
      "zh": "店面花盆",
      "file": "nature/flower_pot_shop.glb",
-     "tris": 1304,
+     "tris": 1833,
      "size": [
       0.56,
       0.77,
@@ -108,7 +108,7 @@
     "flower_pot_street": {
      "zh": "老街花盆",
      "file": "nature/flower_pot_street.glb",
-     "tris": 1192,
+     "tris": 1640,
      "size": [
       0.48,
       0.74,
