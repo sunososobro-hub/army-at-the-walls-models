@@ -246,37 +246,122 @@ def shutter_half(): return shutter(1.25)
 def shutter_dented(): return shutter(0, True)
 
 # ---- upper floors
-def shell():                            # the two side walls and the back of one floor; the front is a separate part
-    m = Mesh(); H = [(-1.6, 1., -.4, 2.4), (.85, 1.75, 1.55, 2.35)]; m.shade = grime([(-1.7, -.3, 1.), (.75, 1.65, 1.75)], foot=.04, top=F + .9, s=4, rough=.14)
-    for n, x in (('x+', W), ('x-', -W)): m.wall('body', n, x, -D, 0, 0, F, '#b3b0a7', step=.3, up=.83)
-    m.wall('body', 'z-', -D, -W, W, 0, F, '#bdb9ae', H, .4, .12); m.shade = None; [m.box('body', a - .08, b - .07, -D - .09, c + .08, b, -D, SLAB, 'f') for a, b, c, d in H]
-    m.rod('body', (2.0, 0, -D - .07), (2.0, F, -D - .07), .05, '#c9c5b6', k=8, caps=False); m.rod('body', (.3, 0, -D - .06), (.3, F, -D - .06), .035, '#b9b5a8', k=6, caps=False)
+TRIM = '#cbc6b8'
+def cells(m, mat, n, at, us, vs, col, out):
+    """flat wall facing n with cuts at exactly us x vs; col(u, v) at the middle of a cell gives its colour, None leaves it open"""
+    sg = 1 if n[1] == '+' else -1; pt = (lambda u, v: (at, v, u)) if n[0] == 'x' else (lambda u, v: (u, v, at))
+    for a, b in zip(us, us[1:]):
+        for c, d in zip(vs, vs[1:]):
+            k = col((a + b) / 2, (c + d) / 2)
+            if k: m.quad(mat, pt(a, c), pt(b, c), pt(b, d), pt(a, d), k, out)
+def split(ks, step):                    # the marks ks with even cuts between them, none wider than step
+    r = []
+    for p, q in zip(ks, ks[1:]): n = max(1, math.ceil((q - p) / step - 1e-6)); r += [p + (q - p) * i / n for i in range(n)]
+    return r + [ks[-1]]
+def weather(s=0, dark=.3):              # bare concrete: cloudy, black mould on everything that lies flat and along top edges
+    def f(p, n): k = 1 - .16 * noise(p[0] * 1.7 + s, p[1] * 2 + p[2], s) - .22 * max(0, noise(p[0] * 7, p[2] * 3, s + 2) - .5); return max(.4, k - (dark * (.55 + .6 * noise(p[0] * 5, p[2] * 6, s)) if n[1] > .5 else .3 if n[1] < -.5 else 0))
+    return f
+
+def shell():                            # the two side walls and the back of one floor; the front is a separate part. Side walls: concrete frame, plastered brick set back between the columns
+    m = Mesh(); H = [(-1.6, 1., -.4, 2.4), (.85, 1.75, 1.55, 2.35)]; B, c, e = 2.88, .36, .035; cols = [(-c, 0), (-4.18, -3.82), (-8.18, -7.82), (-D, -D + c)]; r = np.random.default_rng(5)
+    for x in (-1, 1):
+        n = 'x+' if x > 0 else 'x-'; o = (x, 0, 0); s = 4 + x; frame = grime(foot=.05, top=F + .5, s=s, rough=.16); X = x * W
+        m.shade = frame; cells(m, 'body', n, X, split([-D, 0], 1.6), [B, F], lambda u, v: '#bab6ab', o)
+        for a, b in cols: cells(m, 'body', n, X, [a, b], split([0, B], 1.), lambda u, v: '#bab6ab', o)
+        for i, ((_, a), (b, _)) in enumerate(zip(cols[::-1], cols[::-1][1:])):
+            streaks = [(a + r.random() * 3, .25 + r.random() * .5) for _ in range(3)]; q = X - x * e
+            def shade(p, nn, s=s + i * 2, streaks=streaks): k = 1.0 - .2 * noise(p[2], p[1] * .8, s) - .16 * math.exp(-p[1] / .4) - .34 * math.exp(-(B - p[1]) / .22); return max(.42, k - sum(.3 * math.exp(-abs(p[2] - z) / w) * (.3 + .7 * p[1] / B) for z, w in streaks))
+            m.shade = shade; tone = ('#b3aea2', '#a9a59b', '#b8b1a2')[(i + (x > 0)) % 3]; cells(m, 'body', n, q, split([a, b], .75), split([0, B], .96), lambda u, v: tone, o)
+            m.shade = None; m.quad('body', (X, B, a), (X, B, b), (q, B, b), (q, B, a), '#5f5c55', (0, -1, 0)); m.quad('body', (X, 0, a), (X, 0, b), (q, 0, b), (q, 0, a), '#8a867b', (0, 1, 0)); [m.quad('body', (X, 0, z), (q, 0, z), (q, B, z), (X, B, z), '#827e74', (0, 0, d)) for z, d in ((a, 1), (b, -1))]
+            if i == 1: continue          # a thin crack in the two outer bays
+            f, w0 = q + x * .006, .011; pts = [(b - .7, B)]
+            while pts[-1][1] > 1.2: pts.append((pts[-1][0] + (r.random() - .5) * .5, pts[-1][1] - .35 - .3 * r.random()))
+            for (z0, y0), (z1, y1) in zip(pts, pts[1:]): m.quad('body', (f, y0, z0 - w0), (f, y0, z0 + w0), (f, y1, z1 + w0 * .7), (f, y1, z1 - w0 * .7), '#7b786f', o)
+    # back: kitchen and bathroom side with its pipes, gas water heater and greasy fan outlet
+    m.shade = grime([(-1.7, -.3, 1.), (.75, 1.65, 1.75), (.0, .16, 2.6)], foot=.1, top=F + .5, s=4, rough=.16); hole = lambda u, v: None if any(a < u < c and b < v < d for a, b, c, d in H) else '#bdb9ae'
+    cells(m, 'body', 'z-', -D, split([-W, -1.6, -.4, .85, 1.55, W], .45), split([0, 1., 1.75, 2.4, F], .8), lambda u, v: hole(u, v) if not (.85 < u < 1.55 and v > 1.75) else None, (0, 0, -1)); cells(m, 'body', 'z-', -D, [.85, 1.55], [2.35, 2.4], lambda u, v: '#bdb9ae', (0, 0, -1)); cells(m, 'body', 'z-', -D, [.85, 1.55], [2.4, F], lambda u, v: '#bdb9ae', (0, 0, -1))
+    m.shade = weather(3)
+    for a, b, c1, d in H:
+        z, y = -D, -D + .12; [m.quad('body', *q, '#a5a197', o) for q, o in ((((a, b, z), (c1, b, z), (c1, b, y), (a, b, y)), (0, 1, 0)), (((a, d, z), (c1, d, z), (c1, d, y), (a, d, y)), (0, -1, 0)), (((a, b, z), (a, d, z), (a, d, y), (a, b, y)), (1, 0, 0)), (((c1, b, z), (c1, d, z), (c1, d, y), (c1, b, y)), (-1, 0, 0)))]
+        m.box('body', a - .08, b - .07, -D - .09, c1 + .08, b, -D, SLAB, 'f'); m.box('body', a - .1, d + .02, -D - .11, c1 + .1, d + .08, -D, '#a5a197', 'f')
+    m.shade = None; m.rod('body', (2.0, 0, -D - .07), (2.0, F, -D - .07), .05, '#c9c5b6', k=6, caps=False); m.rod('body', (.3, 0, -D - .06), (.3, F, -D - .06), .035, '#b9b5a8', k=6, caps=False); m.bar('body', (.3, .42, -D - .06), (1.95, .34, -D - .06), .05, '#c1bdae'); [m.box('body', x - .06, y, -D - .125 + (x < 1) * .02, x + .06, y + .045, -D, '#8f8b80', 'f') for x in (2.0, .3) for y in (.8, 2.7)]
+    m.box('body', 1.62, 1.12, -D - .15, 1.9, 1.6, -D - .01, '#e2e0d8'); m.quad('body', (1.66, 1.17, -D - .152), (1.86, 1.17, -D - .152), (1.86, 1.23, -D - .152), (1.66, 1.23, -D - .152), '#4a4d4c', (0, 0, -1)); m.rod('metal', (1.76, 1.6, -D - .08), (1.76, 1.82, -D - .08), .035, ALU, k=6); m.bar('body', (1.7, .36, -D - .05), (1.7, 1.12, -D - .05), .022, '#b98b4e')
+    m.box('metal', -.05, 2.6, -D - .12, .2, 2.82, -D, ALU, 'f'); [m.quad('body', (-.03, y, -D - .122), (.18, y, -D - .122), (.18, y + .03, -D - .122), (-.03, y + .03, -D - .122), '#4b4339', (0, 0, -1)) for y in (2.64, 2.7, 2.76)]
     m.sockets = {'window_half': [[-1., 1., -D, 180]], 'window_bath': [[1.2, 1.75, -D, 180]], 'ac': [[-1.9, .45, -D, 180]], 'up': [[0, F, 0]]}; return m
 
-def band(m, z=0., out=.06, drain=True):
-    m.shade = grime(foot=.1, rough=.2, s=7); m.box('body', -W, 0, z - .02, W, .16, z + out, '#c4c0b4', 'lrk')
-    if drain: m.shade = None; m.rod('body', (W - .1, 0, .1), (W - .1, F, .1), .045, '#d2cebf', k=8, caps=False); [m.box('body', W - .16, y, 0, W - .04, y + .04, .15, '#a9a69a', 'k') for y in (.7, 2.6)]
+def band(m, out=.06, wires=3.07):
+    """floor line with a sloping top and a drip edge, the rain pipe, and the cables every old street has; they meet those of the next house"""
+    m.shade = weather(7, .4); X = split([-W, W], .75)
+    for a, b in zip(X, X[1:]): m.quad('body', (a, .03, out), (b, .03, out), (b, .15, out), (a, .15, out), TRIM, (0, 0, 1)); m.quad('body', (a, .15, out), (b, .15, out), (b, .2, 0), (a, .2, 0), TRIM, (0, 1, .5))
+    m.shade = None; m.quad('body', (-W, 0, .02), (W, 0, .02), (W, .03, .02), (-W, .03, .02), '#77736a', (0, 0, 1)); m.quad('body', (-W, .03, .02), (W, .03, .02), (W, .03, out), (-W, .03, out), '#77736a', (0, -1, 0))
+    x, z = W - .1, .1; m.shade = lambda p, n: .8 + .2 * noise(p[1], 0, 3); m.rod('body', (x, 0, z), (x, F, z), .042, '#d2cebf', k=6, caps=False); m.shade = None; m.rod('body', (x, 1.6, z), (x, 1.72, z), .05, '#bfbbab', k=6, caps=False); [m.box('body', x - .06, y, 0, x + .06, y + .035, .15, '#99958a', 'k') for y in (.7, 2.6)]
+    for y, z0, sag, r, col in ((wires, .035, .022, .015, '#2c2e30'), (wires - .042, .03, .014, .009, '#c9c5b8')):
+        P = [(x, y - sag * (i % 2), z0) for i, x in enumerate(np.linspace(-W, W, 7))]
+        for (a, h, z), (b, g, _) in zip(P, P[1:]): m.quad('body', (a, h - r, z), (b, g - r, z), (b, g + r, z), (a, h + r, z), col, (0, 0, 1))
+    for x in np.linspace(-W, W, 7)[2:-1:2]: m.box('body', x - .012, wires - .07, 0, x + .012, wires + .03, .045, '#8b8880', 'kb')
 
-def front_wide():                       # one wide window under a concrete rain ledge
-    m = Mesh(); h = (-1.2, 1., 1.2, 2.4); m.shade = grime([(-1.35, 1.35, .93), (-1.5, 1.5, 2.55)], low=.16, foot=.12, top=F, s=1); m.wall('tint', 'z+', 0, -W, W, .0, F, WHITE, [h], .25, .2); band(m)
-    m.shade = grime(foot=0, rough=.3, s=3); m.box('body', -1.5, 2.55, 0, 1.5, 2.65, .5, '#c4c0b4', 'k'); m.box('body', -1.32, .92, -.02, 1.32, 1., .1, '#c4c0b4', 'k')
+def surround(m, h, w=.09, out=.055):    # raised cement frame around a window
+    a, b, c, d = h; q = lambda *p, n: m.quad('body', *p, TRIM, n)
+    for x, y in ((a, a - w), (c, c + w)): l, r = sorted((x, y)); s = -1 if y < x else 1; q((l, b, out), (r, b, out), (r, d + w, out), (l, d + w, out), n=(0, 0, 1)); q((y, b, 0), (y, d + w, 0), (y, d + w, out), (y, b, out), n=(s, 0, 0)); q((x, b, 0), (x, d, 0), (x, d, out), (x, b, out), n=(-s, 0, 0))
+    q((a, d, out), (c, d, out), (c, d + w, out), (a, d + w, out), n=(0, 0, 1)); q((a, d, 0), (c, d, 0), (c, d, out), (a, d, out), n=(0, -1, 0))
+def ledge(m, x0, x1, y, out, th=.09, rise=.08, seg=.5, ends=True):
+    """concrete slab over or under a window: top slopes to the street, a drip groove below its edge"""
+    X = split([x0, x1], seg)
+    for a, b in zip(X, X[1:]): m.quad('body', (a, y, out), (b, y, out), (b, y + th, out), (a, y + th, out), TRIM, (0, 0, 1)); m.quad('body', (a, y + th, out), (b, y + th, out), (b, y + th + rise, 0), (a, y + th + rise, 0), TRIM, (0, 1, .1))
+    m.quad('body', (x0, y, 0), (x1, y, 0), (x1, y, out), (x0, y, out), TRIM, (0, -1, 0))
+    if out > .2: m.quad('body', (x0 + .04, y - .002, out - .07), (x1 - .04, y - .002, out - .07), (x1 - .04, y - .002, out - .045), (x0 + .04, y - .002, out - .045), '#4c4a44', (0, -1, 0))
+    for x, s in ((x0, -1), (x1, 1)): m.quad('body', (x, y, 0), (x, y, out), (x, y + th, out), (x, y + th + rise, 0), TRIM, (s, 0, 0))
+DEEP = '#a79f92'                        # tint_1 again but darker: the same tiles in a second shade
+
+def front_wide():                       # one wide window in a deep concrete frame, darker tiles below it
+    m = Mesh(); h = (-1.2, 1., 1.2, 2.4); m.shade = grime([(-1.44, 1.44, .93), (-1.5, 1.5, 2.55)], low=.2, foot=.16, top=F, s=1)
+    col = lambda u, v: None if h[0] < u < h[2] and h[1] < v < h[3] else DEEP if abs(u) < 1.44 and v < 1. else WHITE
+    cells(m, 'tint', 'z+', 0, split([-W, -1.44, -1.2, 1.2, 1.44, W], .3), [0, .32, .6, 1., 1.7, 2.4, 2.72, F], col, (0, 0, 1)); m.shade = None; m.wall('tint', 'z+', 0, *h[::2], *h[1::2], WHITE, [h], 9, .2); band(m)
+    m.shade = weather(3); surround(m, h); ledge(m, -1.5, 1.5, 2.55, .5, .08, .1); ledge(m, -1.46, 1.46, .9, .13, .06, .045, .75)
+    for x in (-1, 1):                   # side fins carry the slab; they stay clear of the window cage (1.32)
+        a, b = sorted((x * 1.36, x * 1.45)); [m.quad('body', *q, TRIM, n) for q, n in ((((a, 1.0, .12), (b, 1.0, .12), (b, 2.55, .36), (a, 2.55, .36)), (0, 0, 1)), (((a, 1.0, 0), (a, 1.0, .12), (a, 2.55, .36), (a, 2.55, 0)), (-1, 0, 0)), (((b, 1.0, 0), (b, 1.0, .12), (b, 2.55, .36), (b, 2.55, 0)), (1, 0, 0)))]
     m.sockets = {'window_wide': [[0, 1., 0]], 'ac': [[1.62, .3, 0]], 'up': [[0, F, 0]]}; return m
 
-def front_two():                        # two windows, vertical fins between them
-    m = Mesh(); H = [(-1.65, 1., -.45, 2.4), (.45, 1., 1.65, 2.4)]; m.shade = grime([(-1.75, -.35, .93), (.35, 1.75, .93)], low=.16, foot=.12, top=F, s=5); m.wall('tint', 'z+', 0, -W, W, 0, F, WHITE, H, .25, .2); band(m)
-    for a, b, c, d in H: m.shade = grime(foot=0, rough=.3, s=a); m.box('body', a - .1, .92, -.02, c + .1, 1., .1, '#c4c0b4', 'k'); m.box('body', a - .1, 2.4, -.02, c + .1, 2.49, .35, '#c4c0b4', 'k')
-    m.shade = grime(foot=.1, top=F, s=9)
-    for x in (-.27, 0, .27): m.box('body', x - .05, .16, 0, x + .05, F, .22, '#d6d1c3', 'kbt')
+def front_two():                        # two windows, tall concrete fins between them
+    m = Mesh(); H = [(-1.65, 1., -.45, 2.4), (.45, 1., 1.65, 2.4)]; m.shade = grime([(-1.78, -.35, .93), (.35, 1.78, .93)], low=.2, foot=.16, top=F, s=5)
+    col = lambda u, v: None if any(a < u < c and b < v < d for a, b, c, d in H) else DEEP if abs(u) < .36 else WHITE
+    cells(m, 'tint', 'z+', 0, split([-W, -1.65, -.45, -.36, .36, .45, 1.65, W], .4), [0, .34, .62, 1., 1.7, 2.4, 2.75, F], col, (0, 0, 1)); m.shade = None; [m.wall('tint', 'z+', 0, *h[::2], *h[1::2], WHITE, [h], 9, .2) for h in H]; band(m)
+    for h in H: m.shade = weather(h[0]); surround(m, h, .07); ledge(m, h[0] - .11, h[2] + (.11 if h[0] > 0 else .09), 2.47, .35, .07, .08, .7); ledge(m, h[0] - .11, h[2] + .11, .9, .12, .06, .045, .75)
+    m.shade = grime(foot=.12, low=.2, top=F, s=9, rough=.2); z = .2
+    for x in (-.27, 0, .27): cells(m, 'body', 'z+', z, [x - .035, x + .035], [.16, .9, 2., F], lambda u, v: '#d6d1c3', (0, 0, 1)); [cells(m, 'body', 'x+', x + s * .035, [0, z], [.16, 1.6, F], lambda u, v: '#cbc6b8', (s, 0, 0)) for s in (-1, 1)]
+    m.shade = None
+    for x in (-.135, .135):             # tied together at the sill, the middle and the lintel of the windows
+        for y in (.88, 1.66, 2.46): a, b, z1 = x - .1, x + .1, .17; m.quad('body', (a, y, z1), (b, y, z1), (b, y + .1, z1), (a, y + .1, z1), '#c9c4b5', (0, 0, 1)); m.quad('body', (a, y + .1, 0), (b, y + .1, 0), (b, y + .1, z1), (a, y + .1, z1), '#8d897e', (0, 1, 0)); m.quad('body', (a, y, 0), (b, y, 0), (b, y, z1), (a, y, z1), '#807c72', (0, -1, 0))
     m.sockets = {'window_half': [[-1.05, 1., 0], [1.05, 1., 0]], 'ac': [[-1.05, .22, 0]], 'up': [[0, F, 0]]}; return m
 
-def front_balcony():                    # recessed balcony: low tiled wall, steel rail, sliding door behind
-    m = Mesh(); d = -1.3; o = W - .3; h = (-1.2, .12, 1.2, 2.32); m.shade = grime([(-o, o, .9)], low=.16, foot=.12, top=F, s=8)
-    m.wall('tint', 'z+', 0, -W, W, 0, F, WHITE, [(-o, .9, o, 2.85)], .25); m.shade = lambda p, n: .82 - .1 * noise(p[0] * 2, p[1] * 2)
-    m.wall('tint', 'z-', -.14, -o, o, .1, .9, WHITE, step=1); m.wall('tint', 'z+', d, -o, o, .1, 2.95, WHITE, [h], .6, .15); [m.wall('tint', 'x-' if x > 0 else 'x+', x * o, d, 0, .1, 2.95, WHITE, step=.7) for x in (-1, 1)]
-    m.quad('tint', (-o, 2.85, 0), (o, 2.85, 0), (o, 2.85, -.14), (-o, 2.85, -.14), WHITE, (0, -1, 0)); m.wall('tint', 'z-', -.14, -o, o, 2.85, 2.95, WHITE, step=5)
+def cloth(m, x, y, z, P, col):          # washing: quads of (x, y) hanging in a slightly turned plane, both sides
+    for q in P:
+        p = [(x + u, y + v, z + u * .25 + .03 * math.sin(v * 5 + u * 9)) for u, v in q]; m.quad('body', *p, col, (0, 0, 1)); m.quad('body', *[(a, b, c - .006) for a, b, c in p], col, (0, 0, -1))
+def front_balcony():                    # recessed balcony: pierced cement blocks in the low wall, steel rail, washing, sliding door behind
+    m = Mesh(); d = -1.3; o = W - .3; h = (-1.2, .12, 1.2, 2.32); g = (-1.4, .34, 1.4, .74); m.shade = grime([(-o, o, .9)], low=.2, foot=.14, top=F, s=8)
+    col = lambda u, v: None if (abs(u) < o and .9 < v < 2.85) or (g[0] < u < g[2] and g[1] < v < g[3]) else DEEP if abs(u) < o and v < .9 else WHITE
+    cells(m, 'tint', 'z+', 0, split([-W, -o, g[0], g[2], o, W], .95), [0, .34, .74, .9, 1.8, 2.85, F], col, (0, 0, 1)); m.shade = lambda p, n: (.84 - .1 * noise(p[0] * 2, p[1] * 2)) * (1 - .22 * (p[1] > 2.9) - .15 * (p[2] < d + .01 and p[1] < .2))
+    m.wall('tint', 'z-', -.14, -o, o, .1, .9, WHITE, [g], 9); m.wall('tint', 'z+', d, -o, o, .1, 2.95, WHITE, [h], 1.3, .15); [m.wall('tint', 'x-' if x > 0 else 'x+', x * o, d, 0, .1, 2.95, WHITE, step=1.4) for x in (-1, 1)]
+    for x in (-1, 1): m.quad('tint', (x * o, .9, 0), (x * o, .9, -.14), (x * o, 2.85, -.14), (x * o, 2.85, 0), WHITE, (-x, 0, 0))
+    m.quad('tint', (-o, 2.85, 0), (o, 2.85, 0), (o, 2.85, -.14), (-o, 2.85, -.14), WHITE, (0, -1, 0)); m.quad('tint', (-o, 2.85, -.14), (o, 2.85, -.14), (o, 2.95, -.14), (-o, 2.95, -.14), WHITE, (0, 0, -1))
     m.quad('body', (-o, .1, d), (o, .1, d), (o, .1, -.14), (-o, .1, -.14), '#9a5f4a', (0, 1, 0)); m.quad('body', (-o, 2.95, d), (o, 2.95, d), (o, 2.95, -.1), (-o, 2.95, -.1), '#dedacf', (0, -1, 0)); band(m)
-    m.shade = grime(foot=0, rough=.25); m.box('body', -o, .88, -.17, o, .94, .04, '#c4c0b4'); m.shade = None; [m.bar('metal', (-o, y, -.07), (o, y, -.07), .045, STEEL) for y in (1.06, 1.18)]; [m.bar('metal', (x, .94, -.07), (x, 1.18, -.07), .035, STEEL) for x in np.linspace(-o + .1, o - .1, 6)]
-    m.rod('metal', (-o, 2.45, -.75), (o, 2.45, -.75), .016, STEEL, k=6, caps=False); m.sockets = {'door_balcony': [[0, .12, d]], 'ac': [[-1.4, .1, -1.05, 90]], 'up': [[0, F, 0]]}; return m
+    # pierced blocks (花磚): seven squares, each with a diamond between its four corners
+    m.shade, k = None, (g[2] - g[0]) / 7; P = '#d3cdbd'
+    for y, n in ((g[1], 1), (g[3], -1)): m.quad('body', (g[0], y, 0), (g[2], y, 0), (g[2], y, -.14), (g[0], y, -.14), '#a8a294', (0, n, 0))
+    for i in range(8):
+        x = g[0] + i * k; a, b = max(g[0], x - .022), min(g[2], x + .022); m.quad('body', (a, g[1], -.02), (b, g[1], -.02), (b, g[3], -.02), (a, g[3], -.02), P, (0, 0, 1)); [m.quad('body', (u, g[1], -.02), (u, g[3], -.02), (u, g[3], -.12), (u, g[1], -.12), '#a8a294', (s, 0, 0)) for u, s in ((a, -1), (b, 1)) if g[0] < u < g[2]]
+    for i in range(7):
+        c = np.array([g[0] + (i + .5) * k, (g[1] + g[3]) / 2]); Q = [c + v for v in np.array([[k / 2, 0], [0, .2], [-k / 2, 0], [0, -.2]])]
+        for p, q in zip(Q, Q[1:] + Q[:1]): i0, i1 = c + (p - c) * .76, c + (q - c) * .76; m.quad('body', (*p, -.03), (*q, -.03), (*i1, -.03), (*i0, -.03), P, (0, 0, 1)); v = c - (p + q) / 2; m.quad('body', (*i0, -.03), (*i1, -.03), (*i1, -.11), (*i0, -.11), '#978f80', (v[0], v[1], 0))
+    m.shade = weather(5); m.box('body', -o, .88, -.17, o, .94, .04, TRIM, 'lr'); m.shade = None
+    m.rod('metal', (-o, 1.2, -.07), (o, 1.2, -.07), .03, STEEL, k=5, caps=False); m.bar('metal', (-o, 1.0, -.07), (o, 1.0, -.07), .025, STEEL)
+    for x in np.linspace(-o + .1, o - .1, 6): m.box('metal', x - .017, .94, -.087, x + .017, 1.18, -.053, STEEL, 'bt')
+    m.rod('metal', (-o, 2.45, -.75), (o, 2.45, -.75), .016, STEEL, k=4, caps=False); [m.box('metal', x - .006, 2.45, -.756, x + .006, 2.95, -.744, STEEL, 'bt') for x in (-1.1, 1.1)]
+    shirt = [((-.2, -.62), (.2, -.62), (.2, -.02), (-.2, -.02)), ((-.36, -.26), (-.2, -.34), (-.2, -.06), (-.2, -.02)), ((.2, -.34), (.36, -.26), (.2, -.02), (.2, -.06))]; y = 2.42
+    cloth(m, -1.52, y, -.75, shirt, '#e9e6dc'); cloth(m, -.78, y, -.75, shirt, '#6f8fae'); cloth(m, -.2, y, -.75, [((-.17, -.8), (-.02, -.8), (0, -.3), (-.16, 0)), ((.02, -.8), (.17, -.8), (.16, 0), (0, -.3)), ((-.16, 0), (0, -.3), (.16, 0), (0, 0))], '#4a5160'); cloth(m, .42, y, -.75, [((-.22, -.5), (.22, -.5), (.22, 0), (-.22, 0))], '#d9a9a0'); cloth(m, .42, y, -.75, [((-.22, -.68), (.22, -.68), (.22, -.5), (-.22, -.5))], '#b9786c')
+    m.rod('body', (1.62, .1, -.42), (1.62, .42, -.42), .13, '#8a4a34', .17, 6, False); m.bar('body', (1.62, .42, -.42), (1.6, 1.15, -.42), .03, '#6f5a40')      # potted tree in the corner
+    for i in range(7): t, y0, l = i * 2.4, 1.0 + (i % 4) * .12, .3 - (i % 3) * .04; c, s = math.cos(t), math.sin(t); A = [(1.6, y0, -.42), (1.6 + l * .55 * c - .07 * s, y0 + .16, -.42 + l * .55 * s + .07 * c), (1.6 + l * c, y0 + .06, -.42 + l * s), (1.6 + l * .55 * c + .07 * s, y0 + .16, -.42 + l * .55 * s - .07 * c)]; m.quad('body', *A, ('#4f7d3c', '#67904c', '#41692f')[i % 3], (0, 1, 0)); m.quad('body', *[(a, b - .005, q) for a, b, q in A], '#3b5f2c', (0, -1, 0))
+    m.rod('body', (0, 2.95, -.55), (0, 2.88, -.55), .14, '#f4f1e4', .11, 6); m.sockets = {'door_balcony': [[0, .12, d]], 'ac': [[-1.4, .1, -1.05, 90]], 'up': [[0, F, 0]]}; return m
 
 # ---- windows: origin is the bottom middle of the opening, on the wall face
 def pane(w, h, n, mull=.045, z=-.13, col=ALU, tint=None, rail=None):
