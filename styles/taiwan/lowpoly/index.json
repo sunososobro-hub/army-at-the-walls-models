@@ -992,12 +992,8 @@
     "bench_stone": {
      "zh": "石腳長椅",
      "file": "outdoor/bench_stone.glb",
-     "tris": 684,
-     "size": [
-      1.5,
-      0.89,
-      0.44
-     ],
+     "tris": 504,
+     "size": [1.5, 0.89, 0.43],
      "mid": "outdoor/bench_stone_mid.glb"
     },
     "folding_chair": {
@@ -1074,22 +1070,14 @@
     "tent": {
      "zh": "帳篷",
      "file": "outdoor/tent.glb",
-     "tris": 7,
-     "size": [
-      2.4,
-      1.6,
-      2.21
-     ]
+     "tris": 367,
+     "size": [2.46, 1.64, 2.18]
     },
     "tent_large": {
      "zh": "大帳篷",
      "file": "outdoor/tent_large.glb",
-     "tris": 10,
-     "size": [
-      2.6,
-      1.7,
-      2.41
-     ]
+     "tris": 550,
+     "size": [2.65, 1.7, 2.45]
     }
    }
   },
