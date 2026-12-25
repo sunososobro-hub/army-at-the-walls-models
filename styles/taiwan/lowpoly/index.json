@@ -205,7 +205,7 @@
      "file": "buildings/house_tin.glb",
      "tris": 436,
      "size": [
-      5.50,
+      5.5,
       4.55,
       4.62
      ]
@@ -215,7 +215,7 @@
      "file": "buildings/hut.glb",
      "tris": 106,
      "size": [
-      4.20,
+      4.2,
       5.34,
       3.85
      ]
@@ -1250,6 +1250,146 @@
       1.07,
       1.06,
       1.12
+     ]
+    }
+   }
+  },
+  "street": {
+   "zh": "路邊設施",
+   "items": {
+    "utility_pole": {
+     "zh": "電線杆",
+     "file": "street/utility_pole.glb",
+     "tris": 436,
+     "size": [
+      2.4,
+      10.3,
+      0.56
+     ]
+    },
+    "transmission_tower": {
+     "zh": "電塔",
+     "file": "street/transmission_tower.glb",
+     "tris": 1620,
+     "size": [
+      17.8,
+      30.25,
+      8.8
+     ]
+    },
+    "wire": {
+     "zh": "電線",
+     "file": "street/wire.glb",
+     "tris": 128,
+     "size": [
+      50.01,
+      1.44,
+      0.06
+     ]
+    },
+    "hydrant": {
+     "zh": "消防栓",
+     "file": "street/hydrant.glb",
+     "tris": 304,
+     "size": [
+      0.4,
+      0.96,
+      0.39
+     ]
+    },
+    "bus_stop": {
+     "zh": "公車亭",
+     "file": "street/bus_stop.glb",
+     "tris": 344,
+     "size": [
+      3.97,
+      3.02,
+      1.5
+     ]
+    },
+    "ad_pillar": {
+     "zh": "廣告柱",
+     "file": "street/ad_pillar.glb",
+     "tris": 368,
+     "size": [
+      1.56,
+      4.16,
+      1.56
+     ]
+    },
+    "bench_park": {
+     "zh": "公園長椅",
+     "file": "street/bench_park.glb",
+     "tris": 180,
+     "size": [
+      1.6,
+      0.93,
+      0.61
+     ]
+    },
+    "stone_stele": {
+     "zh": "石碑",
+     "file": "street/stone_stele.glb",
+     "tris": 88,
+     "size": [
+      5.8,
+      7.9,
+      5.8
+     ]
+    },
+    "ring_sculpture": {
+     "zh": "鋼環雕塑",
+     "file": "street/ring_sculpture.glb",
+     "tris": 1020,
+     "size": [
+      4.68,
+      5.46,
+      3.25
+     ]
+    },
+    "shrub_cluster": {
+     "zh": "矮樹叢",
+     "file": "street/shrub_cluster.glb",
+     "tris": 396,
+     "size": [
+      7.39,
+      2.08,
+      5.83
+     ]
+    }
+   }
+  },
+  "machines": {
+   "zh": "機具",
+   "items": {
+    "tower_crane": {
+     "zh": "塔式吊車",
+     "file": "machines/tower_crane.glb",
+     "tris": 2504,
+     "size": [
+      6.4,
+      56.02,
+      55.05
+     ]
+    },
+    "crawler_crane": {
+     "zh": "履帶吊車",
+     "file": "machines/crawler_crane.glb",
+     "tris": 992,
+     "size": [
+      4.42,
+      20.79,
+      14.55
+     ]
+    },
+    "wind_turbine": {
+     "zh": "風力發電機（1 公尺高，遊戲自己放大）",
+     "file": "machines/wind_turbine.glb",
+     "tris": 136,
+     "size": [
+      0.58,
+      1.01,
+      0.11
      ]
     }
    }
