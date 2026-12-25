@@ -1,0 +1,86 @@
+{
+ "styles/three-kingdoms/realistic/characters/wei_spear.glb": {
+  "from": "5f0c9d9b78e72d4a86e210022fd15bafb08ca7b2",
+  "file": "phone/styles/three-kingdoms/realistic/characters/wei_spear.glb"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/army_kit_base.jpg": {
+  "from": "eb4588ad2882cbbcd96f89de2670059705417647",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/army_kit_base.webp"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/army_kit_normal.jpg": {
+  "from": "2d5eaf66c13592c4bed654c49ab4b38605b3e837",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/army_kit_normal.webp"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/army_kit_orm.jpg": {
+  "from": "0b644190db99b9c09d6fca8858913157c9c0d16f",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/army_kit_orm.webp"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/army_rags_base.jpg": {
+  "from": "b9f86f92ad0ee2f6e322714520380fcfe5c34aa8",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/army_rags_base.webp"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/army_rags_normal.jpg": {
+  "from": "d5d6fd8480ba6df205ae5eafcf52ef834a4b6fbc",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/army_rags_normal.webp"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/army_rags_orm.jpg": {
+  "from": "b1d1f2bbaadd9bc79816967225ea2810fe7597d0",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/army_rags_orm.webp"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/wei_sword_base.jpg": {
+  "from": "6ef1388df2e806cbe2ce4c9f84f2ca5063b0b305",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/wei_sword_base.webp"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/wei_sword_normal.jpg": {
+  "from": "00ac53d0d14b845c76417a75e22aad7f0212af9d",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/wei_sword_normal.webp"
+ },
+ "styles/three-kingdoms/realistic/characters/tex/wei_sword_orm.jpg": {
+  "from": "18533fd5e9ff9df8eb22dea5c4eaf708baebb0fb",
+  "file": "phone/styles/three-kingdoms/realistic/characters/tex/wei_sword_orm.webp"
+ },
+ "styles/three-kingdoms/realistic/nature/tex/rocks_c.jpg": {
+  "from": "d08546d56ed0cc18c813ec51af3521753829926b",
+  "file": "phone/styles/three-kingdoms/realistic/nature/tex/rocks_c.webp"
+ },
+ "styles/three-kingdoms/realistic/nature/tex/rocks_n.jpg": {
+  "from": "0c6a491437b77f43a27305ab190ff4d1e8ce0686",
+  "file": "phone/styles/three-kingdoms/realistic/nature/tex/rocks_n.webp"
+ },
+ "base/textures/ground/mud_1024_c.webp": {
+  "from": "02335a5d9baf0a40954b673af7ef977a77e51863",
+  "file": "phone/base/textures/ground/mud_1024_c.webp"
+ },
+ "base/textures/ground/mud_1024_h.webp": {
+  "from": "d2ea23e193d2563c684f70adb182b3a8287f4629",
+  "file": "phone/base/textures/ground/mud_1024_h.webp"
+ },
+ "base/textures/ground/mud_1024_n.webp": {
+  "from": "c91085433e41e9a3f7449b93dff7944095f58780",
+  "file": "phone/base/textures/ground/mud_1024_n.webp"
+ },
+ "base/textures/ground/dry_grass_1024_c.webp": {
+  "from": "7f82cd1cd6acad213b46ae0914728878e1fce518",
+  "file": "phone/base/textures/ground/dry_grass_1024_c.webp"
+ },
+ "base/textures/ground/dry_grass_1024_h.webp": {
+  "from": "ac09e091017f611425abb81439fa7dc6e31b7a82",
+  "file": "phone/base/textures/ground/dry_grass_1024_h.webp"
+ },
+ "base/textures/ground/dry_grass_1024_n.webp": {
+  "from": "8f03ddc6a2cfce1f130a47ae8c98db6baf413339",
+  "file": "phone/base/textures/ground/dry_grass_1024_n.webp"
+ },
+ "base/textures/ground/gravel_1024_c.webp": {
+  "from": "66f275a8d24ab098863be1815ca7bccf83486868",
+  "file": "phone/base/textures/ground/gravel_1024_c.webp"
+ },
+ "base/textures/ground/gravel_1024_h.webp": {
+  "from": "2ee86ef0667f159c0685030161e7dc0747e3f510",
+  "file": "phone/base/textures/ground/gravel_1024_h.webp"
+ },
+ "base/textures/ground/gravel_1024_n.webp": {
+  "from": "ecca876d7557361b28e1f86d87d3740bfa604732",
+  "file": "phone/base/textures/ground/gravel_1024_n.webp"
+ }
+}
