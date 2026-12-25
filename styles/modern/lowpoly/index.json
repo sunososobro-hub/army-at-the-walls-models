@@ -287,6 +287,50 @@
      "parts": "g0 to g9"
     }
    }
+  },
+  "weapons": {
+   "zh": "隨身武器",
+   "items": {
+    "cleaver": {
+     "zh": "菜刀",
+     "file": "weapons/cleaver.glb",
+     "tris": 72,
+     "size": [
+      0.036,
+      0.31,
+      0.108
+     ],
+     "parts": [
+      "cleaver"
+     ]
+    },
+    "stick": {
+     "zh": "棍子",
+     "file": "weapons/stick.glb",
+     "tris": 56,
+     "size": [
+      0.039,
+      0.95,
+      0.039
+     ],
+     "parts": [
+      "stick"
+     ]
+    },
+    "pistol": {
+     "zh": "手槍",
+     "file": "weapons/pistol.glb",
+     "tris": 108,
+     "size": [
+      0.029,
+      0.136,
+      0.186
+     ],
+     "parts": [
+      "pistol"
+     ]
+    }
+   }
   }
  }
 }
