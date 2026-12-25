@@ -1165,7 +1165,7 @@
     "helmet": {
      "zh": "安全帽",
      "file": "handheld/helmet.glb",
-     "tris": 242,
+     "tris": 384,
      "size": [
       0.26,
       0.15,
@@ -1175,7 +1175,7 @@
     "jar": {
      "zh": "罈子",
      "file": "handheld/jar.glb",
-     "tris": 104,
+     "tris": 386,
      "size": [
       0.17,
       0.22,
@@ -1185,7 +1185,7 @@
     "snack_cup": {
      "zh": "杯裝點心",
      "file": "handheld/snack_cup.glb",
-     "tris": 76,
+     "tris": 386,
      "size": [
       0.09,
       0.13,
@@ -1195,7 +1195,7 @@
     "snack_haw": {
      "zh": "糖葫蘆",
      "file": "handheld/snack_haw.glb",
-     "tris": 296,
+     "tris": 398,
      "size": [
       0.05,
       0.35,
@@ -1205,7 +1205,7 @@
     "snack_ice": {
      "zh": "冰棒",
      "file": "handheld/snack_ice.glb",
-     "tris": 28,
+     "tris": 351,
      "size": [
       0.05,
       0.29,
