@@ -28,7 +28,7 @@ def parts(folder, want=lambda f: True, ext=('.glb',)):
 
 # the shelves: (id, theme, style, folder). A shelf with an index.json is read from it, otherwise from its folders
 SHELVES = [('three-kingdoms-lowpoly', '三國', '低模'), ('three-kingdoms-realistic', '三國', '寫實'), ('taiwan-lowpoly', '台灣', '低模'), ('taiwan-realistic', '台灣', '寫實'), ('modern-lowpoly', '現代', '低模'), ('modern-realistic', '現代', '寫實')]
-KIND = {'characters': '人物', 'headwear': '頭飾', 'weapons': '兵器', 'siege': '攻城器械', 'camp': '營地', 'animals': '動物', 'buildings': '建築', 'nature': '植物石頭', 'crowd': '遠景士兵', 'anims': '動作', 'fallen': '倒地的人', 'soldiers': '士兵', 'civilians': '百姓', 'first_person': '第一人稱的手', 'assembled': '組好的樣子'}
+KIND = {'characters': '人物', 'athletes': '運動員', 'headwear': '頭飾', 'weapons': '兵器', 'siege': '攻城器械', 'camp': '營地', 'animals': '動物', 'buildings': '建築', 'nature': '植物石頭', 'crowd': '遠景士兵', 'anims': '動作', 'fallen': '倒地的人', 'soldiers': '士兵', 'civilians': '百姓', 'first_person': '第一人稱的手', 'assembled': '組好的樣子'}
 EXTRA = {'assembled', 'anims'}          # shown, but not counted as parts: whole figures made of other parts, and motions
 place = lambda i: 'styles/' + '/'.join(i.rsplit('-', 1))
 

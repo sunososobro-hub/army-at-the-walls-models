@@ -1,5 +1,5 @@
 """Turn cloudball's packed player bodies into plain .glb files (one per build). Needs numpy.
-Usage: python3 base/tools/pack_to_glb.py <folder> styles/modern/realistic/characters
+Usage: python3 base/tools/pack_to_glb.py <folder> styles/modern/realistic/athletes
 <folder> holds players.b64.txt copied from cloudball assets/ and skin_uv.b64.txt rebuilt from it with cloudball's
 assets/tools/skin_uv.py (needs MakeHuman base.obj). The skin_uv.b64.txt committed in cloudball may be older than the body file.
 Input: players.b64.txt (format in cloudball assets/tools/pack_players.py) and skin_uv.b64.txt (assets/tools/skin_uv.py); both CC0,
