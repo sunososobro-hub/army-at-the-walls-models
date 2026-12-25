@@ -41,7 +41,7 @@ def base():
         for i, x in L: w[i, b] += x
     for g in ('helper-l-eye', 'helper-r-eye'): w[np.unique(F[g])] = np.eye(15)[2]
     return np.array(V), F, S['joints'], w / np.maximum(w.sum(1, keepdims=True), 1e-6)
-V0, FG, JN, W0 = base()
+V0, FG, JN, W0 = base() if sys.argv[1:] != ['clips'] else (None,) * 4   # `people.py clips` writes the motions only and needs no MakeHuman data
 def morph(p):
     V = V0.copy()
     for f in (f'caucasian-{p["sex"]}-{p["age"]}', f'universal-{p["sex"]}-{p["age"]}-{p["body"][0]}-{p["body"][1]}'):
@@ -257,7 +257,19 @@ def motions():
         t = a * 2.6; f = sm(.05, .55, t) * (1 - sm(1.75, 2.5, t)); tw = sm(.6, .8, t) * (1 - sm(1.6, 1.8, t)); z = sm(1.6, 2.6, t); j = np.sin(t * 34) * tw + .6 * np.sin(t * 51) * tw; zi, zo = idle(0); get = sm(1.75, 2.1, t) * (1 - sm(2.2, 2.55, t)); d = {}
         for b in ('Thigh.R', 'Shin.R', 'Foot.R', 'Thigh.L', 'Shin.L', 'Foot.L', 'Chest', 'Head', 'UpperArm.L', 'UpperArm.R', 'Forearm.L', 'Forearm.R', 'Grip.L', 'Grip.R'): d[b] = np.array(zi.get(b, (0, 0, 0)), float) * z
         d['Root'] = np.array([-88 * f, 8 * f + 2 * j, 0]); d['Chest'] = d['Chest'] + [10 * f + 9 * j + 34 * get, 0, 5 * j]; d['Head'] = d['Head'] + [-14 * f + 10 * j, 9 * j, 8 * f]; d['UpperArm.L'] = d['UpperArm.L'] + [-30 * sm(.05, .3, t) * f + 12 * j, 0, -48 * f]; d['UpperArm.R'] = d['UpperArm.R'] + [-18 * f - 10 * j, 0, 62 * f]; d['Forearm.L'] = d['Forearm.L'] + [-40 * f, 0, 0]; d['Forearm.R'] = d['Forearm.R'] + [-24 * f + 10 * j, 0, 0]; d['Thigh.R'] = d['Thigh.R'] + [-34 * f + 5 * j - 40 * get, 0, 6 * f]; d['Shin.R'] = d['Shin.R'] + [48 * f + 62 * get, 0, 0]; d['Thigh.L'] = d['Thigh.L'] + [-8 * f - 30 * get, 0, -8 * f]; d['Shin.L'] = d['Shin.L'] + [12 * f + 6 * j + 76 * get, 0, 0]; return d, (0, lowest(d), -.25 * f)
-    return dict(ZIdle=(3.4, idle), ZWalk=(1.3, walk), ZBite=(.5, bite), Turn=(2.6, turn))
+    def hid(pose):   # hiding: face buried, then (from .15 s) the head comes up and looks at whoever opened it, shaking; a game drives it by the second
+        def f(a): t = a * 1.; k = sm(.15, .5, t); j = np.sin(t * 40) * (.5 + k); return pose(k, j)
+        return f
+    def cower(k, j):   # on the floor, knees pulled up, arms round the shins
+        d = {'Root': (-8, 0, 0), 'Thigh.R': (-112, 0, 5), 'Shin.R': (128, 0, 0), 'Foot.R': (-8, 0, 0), 'Thigh.L': (-106, 0, -5), 'Shin.L': (124, 0, 0), 'Foot.L': (-10, 0, 0), 'Chest': (40 - 14 * k + j, j, 0), 'Head': (34 - 62 * k + j, 3 * j, 9 * k), 'UpperArm.L': (-72 + j, 0, 14), 'UpperArm.R': (-72 - j, 0, -14), 'Forearm.L': (-42, 38, 0), 'Forearm.R': (-42, -38, 0), 'Grip.L': (10, 0, 0), 'Grip.R': (10, 0, 0)}
+        return d, (0, lowest(d), 0)
+    def flat(k, j):   # on the stomach in a low space (.34 m), forehead on the hands, then the face comes up
+        d = {'Root': (88, 0, 0), 'Thigh.R': (-6, 0, 12), 'Shin.R': (14, 0, 0), 'Foot.R': (60, 0, 0), 'Thigh.L': (-4, 0, -9), 'Shin.L': (10, 0, 0), 'Foot.L': (60, 0, 0), 'Chest': (-3 - 5 * k + .4 * j, 0, 0), 'Head': (4 - 74 * k + j, 2 * j, 0), 'UpperArm.L': (-128, 0, -34), 'UpperArm.R': (-128, 0, 34), 'Forearm.L': (-62, 58, 0), 'Forearm.R': (-62, -58, 0)}
+        return d, (0, lowest(d), 0)
+    def low(k, j):   # on knees and elbows under something .7 m high, bottom over the origin
+        d = {'Root': (58, 0, 0), 'Thigh.R': (-112, 0, 9), 'Shin.R': (138, 0, 0), 'Foot.R': (40, 0, 0), 'Thigh.L': (-108, 0, -9), 'Shin.L': (136, 0, 0), 'Foot.L': (40, 0, 0), 'Chest': (24 - 14 * k + .6 * j, 0, 0), 'Head': (22 - 72 * k + j, 3 * j, 8 * k), 'UpperArm.L': (-118 + 14 * k, 0, -4), 'UpperArm.R': (-118 + 14 * k, 0, 4), 'Forearm.L': (-58, 26, 0), 'Forearm.R': (-58, -26, 0)}
+        return d, (0, lowest(d), -1.02)
+    return dict(Cower=(1., hid(cower)), CowerLow=(1., hid(low)), CowerFlat=(1., hid(flat)), ZIdle=(3.4, idle), ZWalk=(1.3, walk), ZBite=(.5, bite), Turn=(2.6, turn))
 REST = {'Chest': (0, 1.14, 0), 'Head': (0, .46, .05), 'Thigh': (.11, .95, 0), 'Shin': (.01, -.42, .01), 'Foot': (.01, -.44, -.02)}
 def lowest(d):   # how far the root has to move so that the lowest part of the body lies on the floor
     def m(b): x, y, z, w = quat(d.get(b, (0, 0, 0))); return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
@@ -318,8 +330,9 @@ def hands():
         V, F, N, uv, I = hand(z); n = 'hands_zombie' if z else 'hands_human'; cv2.imwrite(LIB + f'/styles/modern/realistic/tex/{n}_c.jpg', I[..., ::-1].astype(np.uint8), [1, 88]); W = np.zeros((len(V), 15)); W[:, 0] = 1; save(OUT + n + '.glb', dict(V=V, F=F, W=W, N=N, UV=uv, J=np.zeros((15, 3))), n + '_c.jpg', None); raw = open(OUT + n + '.glb', 'rb').read(); L = struct.unpack_from('<I', raw, 12)[0]; j = json.loads(raw[20:20 + L]); j['nodes'] = [dict(name='hand', mesh=0)]; j['scenes'] = [dict(nodes=[0])]; j.pop('skins'); [j['meshes'][0]['primitives'][0]['attributes'].pop(k) for k in ('JOINTS_0', 'WEIGHTS_0')]; s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); rest = raw[20 + L:]; open(OUT + n + '.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(s) + len(rest)) + struct.pack('<I4s', len(s), b'JSON') + s + rest); print(n, len(F), 'tris', np.round(V.min(0), 2), np.round(V.max(0), 2))
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); T = LIB + '/styles/modern/realistic/tex/'
-    if sys.argv[1:] in ([], ["hands"]): clips(OUT + 'people_clips.glb', LIB + '/styles/three-kingdoms/realistic/characters/civ_farmer.glb'); hands()
-    for n in [a for a in sys.argv[1:] if a != "hands"] or (list(P) if len(sys.argv) < 2 else []):
+    if sys.argv[1:] in ([], ["hands"], ["clips"]): clips(OUT + 'people_clips.glb', LIB + '/styles/three-kingdoms/realistic/characters/civ_farmer.glb')
+    if sys.argv[1:] in ([], ["hands"]): hands()
+    for n in [a for a in sys.argv[1:] if a not in ("hands", "clips")] or (list(P) if len(sys.argv) < 2 else []):
         for t, suf in enumerate(('', '_mid', '_far')):
             G = build(n, t)
             for z in (0, 1):

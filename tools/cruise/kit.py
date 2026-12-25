@@ -23,7 +23,7 @@ for i, c in enumerate([(.42, .12, .13), (.80, .72, .55), (.16, .19, .24), (.62, 
 
 # where a model is filed when its kind has sub-folders (docs/tree-rules.md: more than 20 parts in one folder = split)
 PLACE = {n: d for d, names in {
- "furniture/cabin": "double_bed wardrobe shower_stall bookcase",
+ "furniture/cabin": "double_bed bed_skirt wardrobe wardrobe_clothes shower_stall bookcase",
  "furniture/dining": "buffet_table round_table kitchen_counter kitchen_cupboard bar_counter bar_shelf",
  "furniture/leisure": "folding_screen roulette_table slot_machine theatre_seat stage_curtain stage_flat costume_rack prop_trunk display_case sun_lounger",
  "furniture/service": "staff_locker laundry_cart roll_cage cargo_crates towel_cart",

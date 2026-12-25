@@ -774,6 +774,33 @@
      ],
      "parts": [],
      "note": "高 2.5 m"
+    },
+    "bed_skirt": {
+     "zh": "床裙",
+     "file": "furniture/cabin/bed_skirt.glb",
+     "tris": 2994,
+     "size": [
+      1.57,
+      0.34,
+      2.01
+     ],
+     "parts": [
+      "cloth_L",
+      "cloth_R"
+     ],
+     "note": "掛在雙人床底下，把床底遮起來；跟 double_bed 同原點、同方向直接疊上去。兩側是獨立零件 cloth_L（-x）、cloth_R（+x），從 y=0.35 垂到地"
+    },
+    "wardrobe_clothes": {
+     "zh": "衣櫃裡的衣服",
+     "file": "furniture/cabin/wardrobe_clothes.glb",
+     "tris": 6112,
+     "size": [
+      1.28,
+      1.78,
+      0.61
+     ],
+     "parts": [],
+     "note": "掛進 wardrobe 裡（同原點、同方向），中間空出一個人的位置"
     }
    }
   },
@@ -795,14 +822,16 @@
     "round_table": {
      "zh": "圓餐桌",
      "file": "furniture/dining/round_table.glb",
-     "tris": 7828,
+     "tris": 8556,
      "size": [
       1.6,
-      1.22,
+      1.23,
       1.61
      ],
-     "parts": [],
-     "note": "桌巾垂到地，桌底躲得下人"
+     "parts": [
+      "cloth"
+     ],
+     "note": "桌巾垂到地，桌底躲得下人；桌巾垂下來的部分是獨立零件 cloth，掀開看得到四支桌腳"
     },
     "kitchen_counter": {
      "zh": "料理台",
