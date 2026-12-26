@@ -1323,6 +1323,16 @@
       1.06,
       1.12
      ]
+    },
+    "shopping_bag": {
+     "zh": "塑膠提袋",
+     "file": "handheld/shopping_bag.glb",
+     "tris": 268,
+     "size": [
+      0.19,
+      0.46,
+      0.35
+     ]
     }
    }
   },
