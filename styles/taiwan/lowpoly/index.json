@@ -1716,6 +1716,49 @@
       ]
      }
     },
+    "shell_plain": {
+     "zh": "樓層側牆和後牆（側牆乾淨，髒污給遊戲畫）",
+     "file": "house_parts/walls/shell_plain.glb",
+     "tris": 670,
+     "size": [
+      4.5,
+      3.3,
+      12.15
+     ],
+     "sockets": {
+      "window_half": [
+       [
+        -1.0,
+        1.0,
+        -12.0,
+        180
+       ]
+      ],
+      "window_bath": [
+       [
+        1.2,
+        1.75,
+        -12.0,
+        180
+       ]
+      ],
+      "ac": [
+       [
+        -1.9,
+        0.45,
+        -12.0,
+        180
+       ]
+      ],
+      "up": [
+       [
+        0,
+        3.3,
+        0
+       ]
+      ]
+     }
+    },
     "front_wide": {
      "zh": "外牆：一扇大窗",
      "file": "house_parts/walls/front_wide.glb",

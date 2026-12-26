@@ -334,7 +334,7 @@ def weather(s=0, dark=.3):              # bare concrete: cloudy, black mould on 
     def f(p, n): k = 1 - .16 * noise(p[0] * 1.7 + s, p[1] * 2 + p[2], s) - .22 * max(0, noise(p[0] * 7, p[2] * 3, s + 2) - .5); return max(.4, k - (dark * (.55 + .6 * noise(p[0] * 5, p[2] * 6, s)) if n[1] > .5 else .3 if n[1] < -.5 else 0))
     return f
 
-def shell():                            # the two side walls and the back of one floor; the front is a separate part. Side walls: concrete frame, plastered brick set back between the columns
+def shell(plain=False):                 # plain: nothing on the side walls that shows the same on every house (hole, crack, streaks, paint): the game draws the dirt by place. The two side walls and the back of one floor; the front is a separate part. Side walls: concrete frame, plastered brick set back between the columns
     m = Mesh(); H = [(-1.6, 1., -.4, 2.4), (.85, 1.75, 1.55, 2.35)]; B, c, e = 2.88, .36, .035; cols = [(-c, 0), (-4.18, -3.82), (-8.18, -7.82), (-D, -D + c)]; r = np.random.default_rng(5)
     for x in (-1, 1):
         n = 'x+' if x > 0 else 'x-'; o = (x, 0, 0); s = 4 + x; frame = grime(foot=.05, top=F + .5, s=s, rough=.16); X = x * W
@@ -345,6 +345,7 @@ def shell():                            # the two side walls and the back of one
             def shade(p, nn, s=s + i * 2): return 1. - .13 * noise(p[2], p[1] * .8, s) - .16 * math.exp(-p[1] / .4) - .12 * math.exp(-(B - p[1]) / .3)
             m.shade = shade; tone = ('#b3aea2', '#a9a59b', '#b8b1a2')[(i + (x > 0)) % 3]; cells(m, 'body', n, q, split([a, b], .75), split([0, B], .96), lambda u, v: tone, o)
             m.shade = None; m.quad('body', (X, B, a), (X, B, b), (q, B, b), (q, B, a), '#5f5c55', (0, -1, 0)); m.quad('body', (X, 0, a), (X, 0, b), (q, 0, b), (q, 0, a), '#8a867b', (0, 1, 0)); [m.quad('body', (X, 0, z), (q, 0, z), (q, B, z), (X, B, z), '#827e74', (0, 0, d)) for z, d in ((a, 1), (b, -1))]
+            if plain: m.shade = None; continue
             side = lambda u, y, d=.004: (q + x * d, y, u); T = np.linspace(a + .3, b - .3, 4); runs(m, 'body', tone, shade, o, side, [(z + (r.random() - .5) * .5, .06 + .1 * r.random(), B, B - .7 - 1.7 * r.random(), .3 + .22 * r.random()) for z in T])          # black water from under the beam
             if i == (1 if x > 0 else 2):          # plaster off, brick behind
                 z, y, C = a + 1.2, 1.15, ('#a85a46', '#8f4838', '#a05443', '#ad604b', '#98503f'); m.shade = lambda p, n: 1 - .25 * noise(p[1] * 6, p[2] * 6, 2); patch(m, side(z, y), (0, 0, 1), (0, 1, 0), o, .56, .46, 5, '#8d857a', 12, '#c2bdaf', jag=.3)
@@ -370,6 +371,8 @@ def shell():                            # the two side walls and the back of one
     m.box('metal', -.05, 2.6, -D - .12, .2, 2.82, -D, ALU, 'f'); [m.quad('body', (-.03, y, -D - .122), (.18, y, -D - .122), (.18, y + .03, -D - .122), (-.03, y + .03, -D - .122), '#4b4339', (0, 0, -1)) for y in (2.64, 2.7, 2.76)]
     runs(m, 'body', '#bdb9ae', G, (0, 0, -1), lambda u, y: (u, y, -D - .004), [(-1.66, .05, .95, .1, .5), (-.36, .05, .95, .2, .48), (.8, .045, 1.7, .6, .48), (.08, .11, 2.6, .9, .55, [1.05, .9, .7]), (-1.72, .05, 2.48, 1.4, .4), (-.28, .05, 2.48, 1.2, .42), (1.1, .07, 3.3, 2.5, .35)])
     m.sockets = {'window_half': [[-1., 1., -D, 180]], 'window_bath': [[1.2, 1.75, -D, 180]], 'ac': [[-1.9, .45, -D, 180]], 'up': [[0, F, 0]]}; return m
+
+def shell_plain(): return shell(True)
 
 def band(m, out=.06, wires=3.07):
     """floor line with a sloping top and a drip edge, the rain pipe, and the cables every old street has; they meet those of the next house"""
@@ -881,11 +884,11 @@ def water_tank_flat():                  # stainless steel, lying on its side
     pipe(m, 'body', [(-.28, 0, -.455), (-.28, y, -.468), (-.28, y + .27, -.468), (-.28, y + .27, -.36)], .021, '#5f87ad', k=5, bend=.06); m.rod('body', (-.28, y + .27, -.415), (-.28, y + .27, -.4), .038, '#8d9496', k=8); return m
 
 PARTS = [(arcade, '騎樓', 'wall_tile'), (room, '一樓空屋', None), (room_open, '一樓空屋（沒有東西，天花板留樓梯口）', None), (shutter, '鐵捲門', None), (shutter_half, '鐵捲門（半開）', None), (shutter_dented, '鐵捲門（撞凹）', None),
-         (shell, '樓層側牆和後牆', None), (front_wide, '外牆：一扇大窗', 'wall_tile'), (front_two, '外牆：兩扇窗', 'wall_tile'), (front_balcony, '外牆：陽台', 'wall_tile'),
+         (shell, '樓層側牆和後牆', None), (shell_plain, '樓層側牆和後牆（側牆乾淨，髒污給遊戲畫）', None), (front_wide, '外牆：一扇大窗', 'wall_tile'), (front_two, '外牆：兩扇窗', 'wall_tile'), (front_balcony, '外牆：陽台', 'wall_tile'),
          (window_wide, '鋁窗（四片）', None), (window_half, '鋁窗（兩片）', None), (window_bath, '浴室氣窗', None), (door_balcony, '陽台落地門', None), (grille_wide, '鐵窗（大）', None), (grille_half, '鐵窗（小）', None),
          (ac_split, '分離式冷氣室外機', None), (ac_window, '窗型冷氣', None),
          (roof_flat, '頂樓和女兒牆', 'wall_tile'), (stair_house, '樓梯間', None), (roof_tin, '鐵皮屋頂', None), (tin_room, '頂樓加蓋鐵皮屋', None), (water_tank, '水塔（直立）', None), (water_tank_flat, '水塔（橫躺）', None)]
-FOLDER = {n: d for d, names in {'ground_floor': 'arcade room room_open shutter shutter_half shutter_dented', 'walls': 'shell front_wide front_two front_balcony', 'windows': 'window_wide window_half window_bath door_balcony grille_wide grille_half', 'utilities': 'ac_split ac_window water_tank water_tank_flat', 'roofs': 'roof_flat stair_house roof_tin tin_room'}.items() for n in names.split()}
+FOLDER = {n: d for d, names in {'ground_floor': 'arcade room room_open shutter shutter_half shutter_dented', 'walls': 'shell shell_plain front_wide front_two front_balcony', 'windows': 'window_wide window_half window_bath door_balcony grille_wide grille_half', 'utilities': 'ac_split ac_window water_tank water_tank_flat', 'roofs': 'roof_flat stair_house roof_tin tin_room'}.items() for n in names.split()}
 if __name__ == '__main__':
     f = os.path.join(OUT, 'index.json'); raw = open(f, encoding='utf8').read(); ix = json.loads(raw); items = {}
     for fn, zh, tex in PARTS: n = fn.__name__; items[n] = {'zh': zh, **fn().save(n, FOLDER[n]), **({'tint_texture': f'base/textures/surface/{tex}_c.webp'} if tex else {})}; print(n, items[n]['tris'], items[n]['size'])

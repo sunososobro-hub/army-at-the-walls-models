@@ -90,6 +90,10 @@ def slacks(end, waist, crease=True):
     return f
 def crew(w, h, e, mm, o): Y, X = np.mgrid[0:h, 0:w] * mm; r = np.sin(2 * np.pi * X / max(2.6, 3 * mm)); v = .84 + .05 * r; v = v * (1 - .2 * sm(2.5, 0, Y)); return G(v), .5 * r, .88
 def collar(w, h, e, mm, o): ink.seed(3); t, y = weave(h, w, mm, 1.1, .8); Y, X = np.mgrid[0:h, 0:w] * mm; d = np.minimum(np.minimum(X, w * mm - X), np.abs(Y - .82 * h * mm)); s = stitches(d, X + Y, 6, mm); return G(np.clip(.74 * (1 + .05 * t + .04 * y) + .08 * s, 0, 1)), .1 * t + .3 * s + .5 * sm(7, 5, d), .82
+def mask(w, h, e, mm, o):
+    """a surgical mask: pleats across, a white edge"""
+    ink.seed(12); Y, X = np.mgrid[0:h, 0:w] * mm; t = (Y / (h * mm)); pl = sum(sm(at, at + .012, t) * sm(at + .16, at + .02, t) for at in (.28, .45, .62)); A = np.broadcast_to(col(150, 190, 206), (h, w, 3)) * (.98 + .02 * noise(h, w, 1.5))[..., None]; A = mix(A, A * .80, sum(np.exp(-((t - at) / .012) ** 2) for at in (.28, .45, .62))); A = mix(A, col(226, 230, 230), np.clip(sm(.06, .05, t) + sm(.95, .96, t), 0, 1)); return A, 1.1 * pl + .04 * noise(h, w, 1), .85
+def sleeves(w, h, e, mm, o): ink.seed(13); t, y = weave(h, w, mm, .9); Y = np.mgrid[0:h, 0:w][0] * mm; f = fbm(h, w, (14 / mm, 50 / mm)); d = h * mm - Y; return G(np.clip(.84 * (1 + .03 * y + .05 * f) * (1 - .12 * seam(d, 28, 1.5)), 0, 1)), 1.6 * f + .5 * sm(30, 27, d) + .05 * y, .86
 def lip(w, h, e, mm, o): ink.seed(4); return G(.62 + .03 * noise(h, w, 2)), 0 * noise(h, w, 2), .9
 def shoe(w, h, e, mm, o):
     """u along the foot, v over it: toe cap, laces, heel piece"""
