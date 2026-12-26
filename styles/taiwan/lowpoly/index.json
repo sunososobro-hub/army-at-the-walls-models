@@ -1947,6 +1947,196 @@
      ]
     }
    }
+  },
+  "doors": {
+   "zh": "房門",
+   "items": {
+    "door_wood_narrow": {
+     "zh": "窄木門",
+     "file": "doors/door_wood_narrow.glb",
+     "tris": 60,
+     "size": [
+      1.2,
+      2.06,
+      0.19
+     ]
+    },
+    "door_wood_wide": {
+     "zh": "寬木門",
+     "file": "doors/door_wood_wide.glb",
+     "tris": 60,
+     "size": [
+      1.4,
+      2.3,
+      0.19
+     ]
+    }
+   }
+  },
+  "signs": {
+   "zh": "店招牌",
+   "items": {
+    "shop_sign_01": {
+     "zh": "招牌：麵店",
+     "file": "signs/shop_sign_01.glb",
+     "tris": 598,
+     "size": [
+      4.27,
+      2.26,
+      1
+     ]
+    },
+    "shop_sign_02": {
+     "zh": "招牌：藥局",
+     "file": "signs/shop_sign_02.glb",
+     "tris": 696,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_03": {
+     "zh": "招牌：五金行",
+     "file": "signs/shop_sign_03.glb",
+     "tris": 404,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_04": {
+     "zh": "招牌：髮廊",
+     "file": "signs/shop_sign_04.glb",
+     "tris": 675,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_05": {
+     "zh": "招牌：自助餐",
+     "file": "signs/shop_sign_05.glb",
+     "tris": 763,
+     "size": [
+      4.27,
+      3.82,
+      1
+     ]
+    },
+    "shop_sign_06": {
+     "zh": "招牌：機車行",
+     "file": "signs/shop_sign_06.glb",
+     "tris": 772,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_07": {
+     "zh": "招牌：銀樓",
+     "file": "signs/shop_sign_07.glb",
+     "tris": 817,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_08": {
+     "zh": "招牌：眼鏡行",
+     "file": "signs/shop_sign_08.glb",
+     "tris": 647,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_09": {
+     "zh": "招牌：早餐店",
+     "file": "signs/shop_sign_09.glb",
+     "tris": 591,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_10": {
+     "zh": "招牌：水果行",
+     "file": "signs/shop_sign_10.glb",
+     "tris": 374,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_11": {
+     "zh": "招牌：文具行",
+     "file": "signs/shop_sign_11.glb",
+     "tris": 418,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_12": {
+     "zh": "招牌：牛肉麵店",
+     "file": "signs/shop_sign_12.glb",
+     "tris": 781,
+     "size": [
+      4.27,
+      3.82,
+      1
+     ]
+    },
+    "shop_sign_13": {
+     "zh": "招牌：洗衣店",
+     "file": "signs/shop_sign_13.glb",
+     "tris": 471,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_14": {
+     "zh": "招牌：彩券行",
+     "file": "signs/shop_sign_14.glb",
+     "tris": 519,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_15": {
+     "zh": "招牌：飲料店",
+     "file": "signs/shop_sign_15.glb",
+     "tris": 597,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_16": {
+     "zh": "招牌：牙醫",
+     "file": "signs/shop_sign_16.glb",
+     "tris": 636,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    }
+   }
   }
  }
 }
