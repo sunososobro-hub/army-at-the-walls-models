@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "ea4109ddc1440feaff5b2713e400d65d232bda8f",
+   "ref": "0bb78b583d0e55384ba5f94298d474010b03d6de",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 78.4,
-   "models": 256
+   "size_mb": 83.6,
+   "models": 262
   }
  }
 }
