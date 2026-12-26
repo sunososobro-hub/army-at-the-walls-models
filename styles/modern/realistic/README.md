@@ -59,6 +59,17 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 
 CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`). Body, wheel and roof rack now come from `truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
 
+## Everyday cars (`vehicles/cars/`): saloon, hatchback, city car, coupe, nineties saloon
+
+Our own designs: no real make, no badge, the plates are blank. Made by `tools/cars/sedans.py` (then `sedans_pack.py`), CC0.
+
+- `sedan_body`, `hatchback_body`, `citycar_body`, `coupe_body`, `sedan_90s_body` come without wheels. Empty nodes `wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr` mark the hubs (right-hand ones are already turned round): hang a copy of the wheel there. `index.json` -> `wheels` says which wheel, its places and its scale.
+- `car_wheel_alloy` and `car_wheel_cap` turn about x, outside towards +x, radius 0.32 m.
+- Recolour with the colour of material `Paint`: its picture is white, the default colour is only a factor.
+- Nodes: `door_*` (left ones open with about -1.0 rad about y, right ones +1.0), `hood`, `trunk` or `tailgate`, `headlight_l`, `headlight_r`, `taillight_l`, `taillight_r`, `bumper_front`, `bumper_rear`, `steering_wheel`, `cabin`, `plate_f`, `plate_r` (hide them or put your own text on `Plate`). Pivots are in `index.json`.
+- Lamps: make `Headlight`, `Taillight` and `Indicator` glow to switch them on.
+- Around 50,000 / 13,500 / 3,500 triangles: use `_mid` beyond about 12 m, `_far` beyond about 40 m.
+
 ## The drowned, a truck driver and a rescue rope (11)
 
 - `apparitions/drowned_1` to `drowned_9`: nine different people, men and women, standing still, faces turned into a spiral. Turn the picture of material `SpiralFace` (centre 0.5, 0.5) to make the face move; share it with the emissive map. Meant for murky water, 3.5 m or more away. Feet at y = 0.
