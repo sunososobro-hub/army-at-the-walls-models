@@ -220,5 +220,33 @@
 		"sealed_shopfront",
 		"military_backpack",
 		"arm_bandage"
-	]
+	],
+	"tuning": {
+		"game": {
+			"daySeconds": 240,
+			"nightShare": 0.3,
+			"awaySecondsPerDay": 3600,
+			"shambleSpeed": 0.75,
+			"sightDay": 14,
+			"sightNight": 7,
+			"lightReach": 60,
+			"callReach": 8,
+			"walkNoise": 6,
+			"fightNoise": 20,
+			"daysWithoutFood": 1.5,
+			"mealValue": 0.6,
+			"startMeals": 2,
+			"startMoney": 600,
+			"daysToTurn": 2,
+			"daysToFester": 4
+		},
+		"light": {
+			"exposure": 1,
+			"haze": 1,
+			"mist": 1,
+			"windowGlow": 1.5,
+			"streetLampPower": 90,
+			"streetPoolStrength": 0.28
+		}
+	}
 }
