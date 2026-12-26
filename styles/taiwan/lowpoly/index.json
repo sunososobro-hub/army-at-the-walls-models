@@ -2422,30 +2422,30 @@
     "supermarket": {
      "zh": "超市",
      "file": "shops/supermarket.glb",
-     "tris": 5549,
+     "tris": 7038,
      "size": [
       13.4,
-      6.2,
+      7.26,
       9.3
      ]
     },
     "hypermarket": {
      "zh": "大賣場",
      "file": "shops/hypermarket.glb",
-     "tris": 5971,
+     "tris": 9946,
      "size": [
       31.0,
-      11.45,
+      14.6,
       26.5
      ]
     },
     "gas_station": {
      "zh": "加油站",
      "file": "shops/gas_station.glb",
-     "tris": 2711,
+     "tris": 4464,
      "size": [
       18.0,
-      7.4,
+      9.52,
       14.0
      ]
     }
