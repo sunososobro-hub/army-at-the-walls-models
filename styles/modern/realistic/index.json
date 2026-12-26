@@ -1273,6 +1273,82 @@
       ],
       "scale": 0.875
      }
+    },
+    "coupe_body": {
+     "zh": "雙門跑車車身",
+     "file": "vehicles/cars/coupe_body.glb",
+     "mid": "vehicles/cars/coupe_body_mid.glb",
+     "far": "vehicles/cars/coupe_body_far.glb",
+     "tris": 45704,
+     "tris_mid": 13497,
+     "tris_far": 3682,
+     "size": [
+      1.99,
+      1.18,
+      4.38
+     ],
+     "parts": [
+      "body",
+      "bumper_front",
+      "bumper_rear",
+      "cabin",
+      "door_fl",
+      "door_fr",
+      "glass_rear",
+      "headlight_l",
+      "headlight_r",
+      "hood",
+      "plate_f",
+      "plate_r",
+      "roof",
+      "steering_wheel",
+      "taillight_l",
+      "taillight_r",
+      "trunk",
+      "windshield"
+     ],
+     "pivots": {
+      "door_fl": [
+       0.87,
+       0.29,
+       0.66
+      ],
+      "door_fr": [
+       -0.87,
+       0.29,
+       0.66
+      ],
+      "hood": [
+       0,
+       0.81,
+       0.77
+      ],
+      "trunk": [
+       0,
+       0.97,
+       -1.58
+      ],
+      "steering_wheel": [
+       0.37,
+       0.783,
+       0.24
+      ]
+     },
+     "wheels": {
+      "file": "vehicles/cars/car_wheel_alloy.glb",
+      "radius": 0.335,
+      "front": [
+       0.795,
+       0.335,
+       1.36
+      ],
+      "rear": [
+       0.795,
+       0.335,
+       -1.26
+      ],
+      "scale": 1.0469
+     }
     }
    }
   },
