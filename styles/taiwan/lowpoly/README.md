@@ -9,6 +9,7 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 | `nature/` | 植物石頭 | trees, bamboo, fern, flower pots, rock, tetrapod |
 | `buildings/` | 建築攤位 | old-street house, ten shops, stalls, pavilion, huts |
 | `shops/` | 店面建築 | one-storey shops that stand alone (drink stand, breakfast shop, coffee shop, two-storey fast food, open-front hot pot eatery, retail store), 7.2 × 5.6 m plot, origin in its middle, plinth down to y = -1; `sockets` says where stools, tables and scooters go; `tools/shops/` |
+| `civic/` | 公共建築 | post office, bank, train station, metro entrance, police station, fire station; own emblems, no lettering; origin in the middle of the plot, plinth down to y = -1; `sockets` says where scooters and benches go; `tools/civic/` |
 | `temple/` | 廟宇 | columns, furnace, incense burner, stone lions, offering table, lighthouse |
 | `lighting/` | 燈籠路燈 | lanterns, stone lanterns, lamp posts |
 | `festival/` | 節慶 | dragon and lion dance, glove puppets, Christmas trees, snowman |

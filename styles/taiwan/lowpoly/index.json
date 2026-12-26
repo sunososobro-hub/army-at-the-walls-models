@@ -2450,6 +2450,147 @@
      ]
     }
    }
+  },
+  "civic": {
+   "zh": "公共建築",
+   "items": {
+    "post_office": {
+     "zh": "郵局",
+     "file": "civic/post_office.glb",
+     "tris": 3108,
+     "size": [
+      7.24,
+      6.36,
+      5.6
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        2.45,
+        0.11,
+        2.45,
+        80
+       ]
+      ]
+     }
+    },
+    "bank": {
+     "zh": "銀行",
+     "file": "civic/bank.glb",
+     "tris": 3963,
+     "size": [
+      9.2,
+      7.14,
+      7.6
+     ],
+     "sockets": {
+      "street/bench_park": [
+       [
+        3.3,
+        0.11,
+        2.6,
+        0
+       ]
+      ]
+     }
+    },
+    "train_station": {
+     "zh": "火車站",
+     "file": "civic/train_station.glb",
+     "tris": 6325,
+     "size": [
+      14.4,
+      8.89,
+      9.2
+     ],
+     "sockets": {
+      "street/bench_park": [
+       [
+        -5.2,
+        0.11,
+        2.1,
+        0
+       ],
+       [
+        -2.0,
+        0.11,
+        2.1,
+        0
+       ],
+       [
+        2.0,
+        0.11,
+        2.1,
+        0
+       ],
+       [
+        5.2,
+        0.11,
+        2.1,
+        0
+       ]
+      ]
+     }
+    },
+    "metro_entrance": {
+     "zh": "捷運出入口",
+     "file": "civic/metro_entrance.glb",
+     "tris": 2642,
+     "size": [
+      6.4,
+      5.39,
+      7.6
+     ]
+    },
+    "police_station": {
+     "zh": "派出所",
+     "file": "civic/police_station.glb",
+     "tris": 4556,
+     "size": [
+      11.0,
+      10.3,
+      8.8
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        -4.5,
+        0.12,
+        3.1,
+        180
+       ],
+       [
+        -3.1,
+        0.12,
+        3.1,
+        180
+       ],
+       [
+        3.1,
+        0.12,
+        3.1,
+        180
+       ],
+       [
+        4.5,
+        0.12,
+        3.1,
+        180
+       ]
+      ]
+     }
+    },
+    "fire_station": {
+     "zh": "消防隊",
+     "file": "civic/fire_station.glb",
+     "tris": 4113,
+     "size": [
+      11.6,
+      9.5,
+      9.4
+     ]
+    }
+   }
   }
  }
 }
