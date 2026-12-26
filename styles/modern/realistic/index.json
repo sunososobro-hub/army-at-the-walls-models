@@ -2499,9 +2499,9 @@
      "file": "vehicles/cars/truck_flatbed.glb",
      "mid": "vehicles/cars/truck_flatbed_mid.glb",
      "far": "vehicles/cars/truck_flatbed_far.glb",
-     "tris": 38152,
+     "tris": 37416,
      "tris_mid": 12500,
-     "tris_far": 3370,
+     "tris_far": 3400,
      "size": [
       1.96,
       1.87,
@@ -3878,6 +3878,165 @@
       "scale": 1.0
      },
      "note": "輪子放 wheels 寫的位置，右邊轉 180 度；警示燈 beacon_l／beacon_r／beacon_side_*／beacon_rear_* 各自可閃；door_slide 往後滑；stretcher 可拿掉；字在 marking"
+    },
+    "truck_mixer": {
+     "zh": "水泥預拌車",
+     "file": "vehicles/cars/truck_mixer.glb",
+     "mid": "vehicles/cars/truck_mixer_mid.glb",
+     "far": "vehicles/cars/truck_mixer_far.glb",
+     "tris": 56851,
+     "tris_mid": 14999,
+     "tris_far": 3991,
+     "size": [
+      3.05,
+      3.32,
+      7.99
+     ],
+     "parts": [
+      "beacon",
+      "cabin",
+      "chute",
+      "door_l",
+      "door_r",
+      "drum",
+      "glass_rear",
+      "headlight_l",
+      "headlight_r",
+      "hood",
+      "hopper",
+      "marker_lamps",
+      "plate_f",
+      "plate_r",
+      "platform",
+      "roof",
+      "steering_wheel",
+      "sun_visor",
+      "taillight_l",
+      "taillight_r",
+      "water_tank",
+      "windshield"
+     ],
+     "pivots": {
+      "door_l": [
+       1.2,
+       1.2,
+       3.58
+      ],
+      "door_r": [
+       -1.2,
+       1.2,
+       3.58
+      ],
+      "drum": [
+       0.0,
+       2.03,
+       1.86
+      ],
+      "chute": [
+       0,
+       1.55,
+       -2.3393
+      ],
+      "beacon": [
+       -0.75,
+       3.065,
+       2.85
+      ],
+      "steering_wheel": [
+       0.58,
+       1.945,
+       3.41
+      ]
+     },
+     "wheel": "vehicles/cars/truck_wheel.glb",
+     "wheels": {
+      "wheel_fl": {
+       "at": [
+        1.0,
+        0.52,
+        3.15
+       ],
+       "scale": 1.3
+      },
+      "wheel_r1l": {
+       "at": [
+        1.065,
+        0.52,
+        -1.12
+       ],
+       "turn": 180,
+       "scale": 1.3
+      },
+      "wheel_r1l_in": {
+       "at": [
+        0.715,
+        0.52,
+        -1.12
+       ],
+       "scale": 1.3
+      },
+      "wheel_r2l": {
+       "at": [
+        1.065,
+        0.52,
+        -2.48
+       ],
+       "turn": 180,
+       "scale": 1.3
+      },
+      "wheel_r2l_in": {
+       "at": [
+        0.715,
+        0.52,
+        -2.48
+       ],
+       "scale": 1.3
+      },
+      "wheel_fr": {
+       "at": [
+        -1.0,
+        0.52,
+        3.15
+       ],
+       "turn": 180,
+       "scale": 1.3
+      },
+      "wheel_r1r": {
+       "at": [
+        -1.065,
+        0.52,
+        -1.12
+       ],
+       "scale": 1.3
+      },
+      "wheel_r1r_in": {
+       "at": [
+        -0.715,
+        0.52,
+        -1.12
+       ],
+       "turn": 180,
+       "scale": 1.3
+      },
+      "wheel_r2r": {
+       "at": [
+        -1.065,
+        0.52,
+        -2.48
+       ],
+       "scale": 1.3
+      },
+      "wheel_r2r_in": {
+       "at": [
+        -0.715,
+        0.52,
+        -2.48
+       ],
+       "turn": 180,
+       "scale": 1.3
+      }
+     },
+     "note": "三軸，後輪是雙輪。滾筒 drum 繞自己的 Z 軸轉；車頭改 Paint、滾筒改 Drum、螺旋色帶改 Stripe；chute 是出料槽，可左右擺"
     }
    }
   }

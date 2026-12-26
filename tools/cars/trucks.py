@@ -490,7 +490,7 @@ def mixer():
         door=soft([*B, (-2.515, .86), (-2.515, 2.805), (-3.495, 2.805), (B[0][0], 1.83)], [0] * len(B) + [.03, .06, .06, 0]), window=soft([(-3.485, 1.87), (-2.605, 1.87), (-2.605, 2.735), (-3.415, 2.735)], [.04, .06, .07, .06]), split=-3.22, handle=(-2.665, 1.66), sides=[[(-3.485, 2.815), (-2.505, 2.815), (-2.505, .85), (-2.36, .85), (-2.36, 2.96), (-3.455, 2.96)]], rear=(2.05, 2.65), gutter=[(-3.465, 2.822), (-2.52, 2.822), (-2.485, 2.65)], crown=.055, edge=.10)
     cab(q, c); cabin(c, 1.11, -2.78, 1.86, -3.58, 1.92, -4.05, 1.34, tilt=32, wr=.23, seats=((.58, .54), (-.45, .56)), front=-4.06)
     bucket(q.at, gr, .08, black, 'body', M['hole']); trim(q.at, gr, ((-.030, .001), (-.022, .022), (.004, .022), (.014, -.012)), inox)
-    for i in range(11): s = -.52 + .104 * i; keep(skinstrip([[q.at((s + a) * (1 + (z - 1.0) * .12), z, o) for a, o in ((-.022, -.05), (-.017, .004), (.017, .004), (.022, -.05))] for z in np.linspace(.99, 1.51, 4)], paint, F=(0, -3.6, 1.25)), 1)
+    for i in range(11): s = -.52 + .104 * i; keep(skinstrip([[q.at((s + a) * (1 + (z - 1.0) * .12), z, o) for a, o in ((-.022, -.05), (-.017, .004), (.017, .004), (.022, -.05))] for z in np.linspace(.99, 1.51, 4)], paint, F=(0, -3.6, 1.25)))
     skinstrip([[q.at(s, z, o) for z, o in ((1.215, 0), (1.217, .016), (1.283, .016), (1.285, 0))] for s in np.linspace(-.62, .62, 11)], inox, F=(0, -3.6, 1.25))
     sheet(q.at, soft([(-.95, 1.60), (.95, 1.60), (.95, 1.70), (-.95, 1.70)], .03), black, 'hood', .012, .010, .005, da=.1, db=.06); skinstrip([[q.at(s, z, o) for z, o in ((1.815, .003), (1.824, .012), (1.868, .012), (1.876, .003))] for s in np.linspace(-1.16, 1.16, 31)], black, F=(0, -3.5, 1.7)); wiper(q, .24, .74, 1.86, 1.97); wiper(q, -.30, .20, 1.86, 1.97); wiper(q, -.86, -.36, 1.86, 1.97)
     skinstrip([[(x, q.yf(2.84) + .06 * (x / 1.04) ** 2 - d, z) for x in np.linspace(-1.08, 1.08, 11)] for d, z in ((-.01, 2.905), (.17, 2.835), (.175, 2.81), (.165, 2.81), (0, 2.875))], black, 'sun_visor', (0, -3.8, 2.3), 40); [box((e * .52, q.yf(2.96) + .22, 3.065), (.12, .07, .05), M['amber'], 'marker_lamps', .012) for e in (-1, 1)]; beacon(-.75, -2.85, 3.065, 'beacon')
@@ -546,7 +546,7 @@ def mixer():
     for e, k in ((1, 'l'), (-1, 'r')):
         WHEEL['wheel_f' + k] = (e * 1.0, YF, R, e < 0, sc)
         for i, y in ((1, YR), (2, YS)): WHEEL[f'wheel_r{i}{k}'] = (e * 1.065, y, R, e > 0, sc); WHEEL[f'wheel_r{i}{k}_in'] = (e * .715, y, R, e < 0, sc)
-    return dict(tint=[.05, .24, .22], tints=dict(Drum=[.86, .86, .83], Stripe=[.05, .24, .22]), spin=dict(drum=rot('X', 10.5)), pivots=dict(door_l=(1.20, -3.58, 1.2), door_r=(-1.20, -3.58, 1.2), drum=tuple(P0), chute=(0, pc.y - .22, 1.55), beacon=(-.75, -2.85, 3.065)))
+    return dict(tint=[.05, .24, .22], tints=dict(Drum=[.86, .86, .83], Stripe=[.05, .24, .22]), spin=dict(drum=rot('X', 10.5)), apart=['drum'], pivots=dict(door_l=(1.20, -3.58, 1.2), door_r=(-1.20, -3.58, 1.2), drum=tuple(P0), chute=(0, pc.y - .22, 1.55), beacon=(-.75, -2.85, 3.065)))
 
 # ---------- wheels ----------
 def wheel(R, W, rim, nuts, holes, hr):
@@ -656,7 +656,11 @@ def main():
         print(n, 'tris', sum(C.values()), C, flush=True)
         if '--count' in sys.argv: Q = {}; [Q.__setitem__(k, Q.get(k, 0) + tri(o.data)) for o in PARTS for k in [(o.name.split('.')[0], o.data.materials[0].name, tri(o.data))]]; print(sorted(Q.items(), key=lambda x: -x[1])[:28]); return
         if '--look' in sys.argv: views(n); return
-        levels(); unwrap(SIZE, weigh if n in TRUCKS else None); J = bake(list(PARTS), n, SIZE, uv=False, quality=86, margin=4); json.dump(info, open(f'{W}/{n}.json', 'w')); bpy.ops.wm.save_as_mainfile(filepath=keep)
+        levels(); unwrap(SIZE, weigh if n in TRUCKS else None); far_off = Matrix.Translation((20, 0, 0)); [o.data.transform(far_off) for o in PARTS if o.name.split('.')[0] in info.get('apart', ())]        # what spins is baked by itself, so no shadow of a fixed part turns with it
+        J = bake(list(PARTS), n, SIZE, uv=False, quality=86, margin=4)
+        if info.get('apart'):
+            for v in J.data.vertices: v.co.x -= 20 * (v.co.x > 10)
+        json.dump(info, open(f'{W}/{n}.json', 'w')); bpy.ops.wm.save_as_mainfile(filepath=keep)
     outward(J); import cv2; [cv2.imwrite(f'{W}/{n}_{k}_{t}.jpg', cv2.resize(cv2.imread(f'{W}/{n}_{t}.jpg'), None, fx=f, fy=f, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88]) for k, f in (('mid', .5), ('far', .25)) for t in ('c', 'n', 'orm')]
     a = dict(pivots=info['pivots'], tints={k: v for k, v in dict(Paint=info['tint'], **info.get('tints', {})).items() if v}, double=('Trim', 'Paint', 'Canvas', 'Body', 'Box', 'Drum', 'Stripe') if n in TRUCKS else ()); P_ = f'{OUT}/{V}/{n}'; spin = {k: Matrix(m) for k, m in info['spin'].items()}
     r = write(P_ + '.glb', J, n, **a); r['tris_mid'] = write(P_ + '_mid.glb', lighter(J, 1, mid), n + '_mid', **a)['tris']; r['tris_far'] = write(P_ + '_far.glb', lighter(J, 2, far), n + '_far', **a)['tris']; [finish(P_ + s + '.glb', spin, parent=info.get('parent', {})) for s in ('', '_mid', '_far')]
