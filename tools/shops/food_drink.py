@@ -113,12 +113,15 @@ def paving(m):
     for i in range(8):
         for j in range(2): m.box(-3.55 + i * .89, .1, 1.56 + j * .62, -3.55 + i * .89 + .86, .115, 1.56 + j * .62 + .59, ('#aaa79e', '#a19e95', '#b1aea5')[(i + 2 * j) % 3])
 
-def tilehouse(m, inner='#8d8a82', top=4.95):
+def tilehouse(m, inner='#8d8a82', top=4.95, side_open=()):
+    """side_open: ((side, z),) leaves that side wall open in front of z, under a beam"""
     paving(m)
     m.box(-3.45, -1, -2.65, 3.45, top - .35, -2.4, RAW); m.box(-3.2, .1, -2.4, 3.2, 2.85, -2.38, inner)
     for s in (-1, 1):
         a, b = sorted((s * 3.45, s * 3.2))
-        m.box(a, -1, -2.4, b, top - .35, 1.1, RAW)                       # side wall, bare render
+        zo = dict(side_open).get(s, 1.1)
+        m.box(a, -1, -2.4, b, top - .35, zo, RAW)                        # side wall, bare render
+        if zo < 1.1: m.box(a, 2.85, zo, b, top - .35, 1.1, RAW); m.box(a, -1, zo, b, .1, 1.1, RAW)
         x = s * 3.45
         for k, (z, y, w, h) in enumerate(((-2.0, .1, .5, 1.1), (-.7, 2.6, .7, 1.4), (.35, .1, .35, .7), (-1.5, 3.3, .3, 1.2))):   # damp stains
             X = x + s * .004; p = [(X, y, z + w), (X, y, z), (X, y + h, z + w * .25), (X, y + h * .7, z + w)]
