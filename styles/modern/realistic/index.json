@@ -3519,6 +3519,88 @@
       }
      },
      "note": "後輪是雙輪。車頭改 Paint、車斗改 Body；tailgate 可掀、packer 是壓板；屋頂有喇叭和警示燈（材質 Beacon）"
+    },
+    "police_car": {
+     "zh": "警車車身",
+     "file": "vehicles/cars/police_car.glb",
+     "mid": "vehicles/cars/police_car_mid.glb",
+     "far": "vehicles/cars/police_car_far.glb",
+     "tris": 44023,
+     "tris_mid": 14255,
+     "tris_far": 3492,
+     "size": [
+      2.26,
+      1.69,
+      4.9
+     ],
+     "parts": [
+      "hood",
+      "door_fl",
+      "door_rl",
+      "door_fr",
+      "door_rr",
+      "beacon_l",
+      "beacon_r",
+      "steering_wheel"
+     ],
+     "pivots": {
+      "hood": [
+       0,
+       0.966,
+       1.2146
+      ],
+      "door_fl": [
+       0.9,
+       0.235,
+       0.862
+      ],
+      "door_rl": [
+       0.9,
+       0.235,
+       -0.178
+      ],
+      "door_fr": [
+       -0.9,
+       0.235,
+       0.862
+      ],
+      "door_rr": [
+       -0.9,
+       0.235,
+       -0.178
+      ],
+      "beacon_l": [
+       0.335,
+       1.561,
+       -0.02
+      ],
+      "beacon_r": [
+       -0.335,
+       1.561,
+       -0.02
+      ],
+      "steering_wheel": [
+       0.37,
+       0.9,
+       0.44
+      ]
+     },
+     "wheels": {
+      "file": "vehicles/cars/service_wheel_small.glb",
+      "radius": 0.335,
+      "front": [
+       0.775,
+       0.335,
+       1.4
+      ],
+      "rear": [
+       0.775,
+       0.335,
+       -1.4
+      ],
+      "scale": 1.0
+     },
+     "note": "輪子放 wheels 寫的位置，右邊轉 180 度；警示燈 beacon_l（紅）／beacon_r（藍）／beacon_front_* 各自可閃；改顏色改 Paint（底）和 Accent（色帶）；字在 marking、push_bar 可拿掉"
     }
    }
   }

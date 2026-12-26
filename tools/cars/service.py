@@ -1,7 +1,7 @@
 """Big and official cars of our own design: city bus, coach, ambulance, patrol car, fire engine, and their wheels. No real make, badge, unit name or plate.
 Every distance is its own build (LOD 0 full, 1 mid, 2 far), as in tools/offroad/truck.py, whose helpers are used here.
   python3 tools/cars/service.py <out folder> <name> [0|1|2] [--draft | --count]   (--draft: flat colours, no bake)      names: bus coach ambulance police fire wheel_heavy wheel_dual wheel_light
-  python3 tools/cars/service.py <out folder> --index <shelf>                      tidy, copy to the shelf, write index.json; WORK as when they were made
+  python3 tools/cars/service.py <out folder> [names] --index <shelf>                      tidy, copy to the shelf, write index.json; WORK as when they were made
 Build space as in kit.py: metres, z up, front = -y, left (driver) = +x."""
 import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/../offroad')
 import kit, truck as T
@@ -186,9 +186,9 @@ def disc(M, prof, mat, node='body', seg=20, angle=25):
     return o
 def roof(z0, h, ins, mat, crown=.03, node='roof', steps=None):
     """closes the top: rolls over from the skin at z0, up h and in by ins, then a slight crown to a ridge"""
-    W, r, R, y0, y1, f0, f1, q0, q1, L = SH.ends(z0); n, m = lod((6, 4), (3, 2), (1, 1)); a = [f0 * i / 3 for i in range(4)][:: lod(1, 1, 3)] + [f0 + (f1 - f0) * i / n for i in range(1, n + 1)] + [q0 + (q1 - q0) * i / m for i in range(m + 1)] + [q1 + (L - q1) * i / 2 for i in (1, 2)][lod(0, 0, 1):]
-    a = a + [-q for q in reversed(a[1:-1])]; k = steps or lod(5, 3, 1); S = []; base = [(SH.pt(q, z0), SH.n(q, z0)) for q in a]
-    for i in range(k + 1): t = math.pi / 2 * i / k; S.append([p - Vector((n_.x, n_.y, 0)).normalized() * ins * (1 - math.cos(t)) + Z3 * h * math.sin(t) for p, n_ in base])
+    W, r, R, y0, y1, f0, f1, q0, q1, L = SH.ends(z0); n, m = lod((6, 4), (3, 2), (2, 2)); a = [f0 * i / 3 for i in range(4)] + [f0 + (f1 - f0) * i / n for i in range(1, n + 1)] + [q0 + (q1 - q0) * i / m for i in range(m + 1)] + [q1 + (L - q1) * i / 2 for i in (1, 2)][lod(0, 0, 1):]
+    a = a + [-q for q in reversed(a[1:-1])]; k = steps or lod(5, 3, 1); S = []; base = [(SH.pt(q, z0), SH.n(q, z0), min(ins, .92 * R) if abs(q) > q0 - .001 else ins) for q in a]        # no wider than the corner, or it folds
+    for i in range(k + 1): t = math.pi / 2 * i / k; S.append([p - Vector((n_.x, n_.y, 0)).normalized() * e * (1 - math.cos(t)) + Z3 * h * math.sin(t) for p, n_, e in base])
     top = S[-1]
     for f in lod((.55, .0), (.0,), (.0,)): S.append([Vector((p.x * f, p.y + (0 if y0 < p.y < y1 else (y0 - p.y) * .35 * (1 - f) if p.y <= y0 else (y1 - p.y) * .35 * (1 - f)), p.z + crown * (1 - f * f))) for p in top])
     return facing(loft(S, mat, node, closed=True, angle=40), Z3)
@@ -233,9 +233,9 @@ def mats():
     glass = plain('Glass', (.045, .060, .062), .04, 0., .50); lamp = plain('Headlight', (.88, .90, .90), .10); tail = plain('Taillight', (.42, .012, .010), .20); amber = plain('Indicator', (.80, .25, .02), .22); clear = plain('Lens', (.80, .84, .86), .04, 0., .22); mir = plain('Mirror', (.75, .78, .80), .05, 1.); led = plain('Sign', (1., .42, .04), .5, 0., 1., 1.); red = plain('Beacon_red', (.75, .015, .010), .15); blue = plain('Beacon_blue', (.015, .06, .80), .15)
 
 # ---------- things every big car has ----------
-def onside(text, s, y, z, h, mat, o=.0025):
-    """letters standing upright on a flank, read from outside"""
-    letters(text, frame(s * SH.side(y, z), z), h, mat, bend=lambda x, q, t: SH.at(s * SH.side(y + s * x, z + q), z + q, o))
+def onside(text, s, y, z, h, mat, o=.0025, on=None):
+    """letters standing upright on a flank, read from outside; on: the door they hang on"""
+    letters(text, frame(s * SH.side(y, z), z), h, mat, 'marking' + ('_' + on if on else ''), bend=lambda x, q, t: SH.at(s * SH.side(y + s * x, z + q), z + q, o))
 def dots(text, M, h, mat, node, px=16, font=5, fill=.82):
     """text as rows of small lit bars on frame M (centred)"""
     from PIL import Image, ImageDraw, ImageFont
@@ -260,10 +260,10 @@ def letters(text, M, h, mat, node='marking', t=.0025, mirror_=False, bend=None, 
     for f in bm.faces:
         if f.normal.dot(n) < 0: f.normal_flip()
     bm.to_mesh(me); bm.free(); return add(me, mat, node, smooth=False)
-def chassis(x, y0, y1, axles, z=.56, rw=.48, w=1.25, deep=(.50, .62)):
+def chassis(x, y0, y1, axles, z=.56, rw=.48, w=1.25, ball=.19):
     mirror(lambda s: box((s * x, (y0 + y1) / 2, z), (.09, y1 - y0, .20), dark, bev=0)); near(lambda: [box((0, y, z), (2 * x, .08, .14), dark, bev=0) for y in np.arange(y0 + .3, y1, 1.3)])
     for y in axles:
-        cyl((0, y, rw), .065, 2 * w - .5, 'x', dark, seg=10); lathe([(-.22, .07), (-.08, .19), (.08, .19), (.22, .07)], (0, y, rw), 'x', dark, seg=14); near(lambda: mirror(lambda s: cyl((s * (x + .06), y + .22, z + .02), .11, .20, 'z', rubber, seg=12, bev=.03)))
+        cyl((0, y, rw), .065, 2 * w - .5, 'x', dark, seg=10); lathe([(-.22, .07), (-.08, ball), (.08, ball), (.22, .07)], (0, y, rw), 'x', dark, seg=14); near(lambda: mirror(lambda s: cyl((s * (x + .06), y + .22, z + .02), .11, .20, 'z', rubber, seg=12, bev=.03)))
     near(lambda: tube([(0, axles[0], z - .06), (0, axles[-1] + (.0 if len(axles) > 1 else 1.6), z - .06)], .045, dark, fil=0, seg=8))
 def well(y, z, r, x0, x1, z0=.3):
     """dark barrel over a wheel, both sides"""
@@ -527,7 +527,7 @@ def ambulance():
     ZW, YF, YR, AR = .335, -1.75, 1.55, .405; yc = lambda z: SH.yf(z) + SH.bow + SH.rf(z) + .02; yb = lambda z: SH.yr(z) - .165
     L = SH.ends(1.1)[-1]; f_ = lambda a: L - abs(a - TAIL) if a > TAIL / 2 else abs(a); aw = SH.side(-1.28, 1.05)
     LIVERY = ([((-2 * L, z), (2 * TAIL, z)) for z in (.98, 1.115, 1.14, 1.165)], lambda a, z: f_(a) > aw - .02 and (.98 < z < 1.115 or 1.14 < z < 1.165))
-    chassis(.36, -2.3, 2.5, (YF, YR), .42, ZW, .90); box((0, .1, .345), (1.18, 4.7, .02), dark, bev=0); [box((s * .77, y, .345), (.36, l, .02), dark, bev=0) for s in (-1, 1) for y, l in ((-.10, 2.4), (2.22, .5))]; [well(y, ZW, AR + .015, .62, .985, .34) for y in (YF, YR)]
+    chassis(.36, -2.3, 2.5, (YF, YR), .30, ZW, .90, .09); box((0, .1, .345), (1.18, 4.7, .02), dark, bev=0); [box((s * .77, y, .345), (.36, l, .02), dark, bev=0) for s in (-1, 1) for y, l in ((-.10, 2.4), (2.22, .5))]; [well(y, ZW, AR + .015, .62, .985, .34) for y in (YF, YR)]
     def poly(s, y0, y1, z0, z1, ay=None):
         f0, f1 = [(y if callable(y) else (lambda z, y=y: y)) for y in (y0, y1)]; Z = levels(z0, z1)
         return sd(s, [(f0(z0), z0)] + (arch(ay, ZW, AR, z0) if ay is not None else []) + [(f1(z0), z0)] + [(f1(z), z) for z in Z[1:]] + [(f0(z), z) for z in reversed(Z[1:])])
@@ -568,12 +568,16 @@ def ambulance():
         n = 'door_r' + 'rl'[s > 0]; x = lambda q: s * q; P = bk([(x(.004), .456), (x(.796), .456), (x(.796), 2.116), (x(.004), 2.116)], .2); H = bk(soft([(x(.07), 1.27), (x(.70), 1.27), (x(.68), 1.90), (x(.07), 1.90)], .05)); panel(P, paint, n, holes=[H]); trim(H, RUB, rubber, n) if T.LOD < 2 else None; panel(inset(H, .017), frost, n, 0, -.006, 0); PIV[n] = (s * .80, SH.yr(.5), .456); near(lambda: [cyl(tuple(SH.at(SH.tail(s * .81, z), z, .012)), .014, .10, 'z', gun, n, 10) for z in (.60, 1.18, 1.98)])
         n = 'taillight_' + 'rl'[s > 0]; m = lambda z: frame(SH.tail(s * .905, z), z, .001); [lamp_bar(m(z), .12, h, mt, nn, .028, .016, 4) for z, h, mt, nn in ((1.05, .13, amber, 'indicator_' + 'rl'[s > 0]), (.88, .18, tail, n), (.72, .11, lamp, n))]
         lamp_bar(frame(SH.tail(s * .62, 2.27), 2.27), .24, .085, red, 'beacon_rear_' + 'rl'[s > 0], .026, .014, 5)
-    handle(SH.tail(-.10, 1.075), 1.075, 'door_rr', w=.14); lamp_bar(frame(SH.tail(0, 2.27), 2.27), .30, .05, lamp, 'worklight', .02, .012, 6)
+    handle(SH.tail(-.10, 1.075), 1.075, 'door_rr', w=.14)
     panel(tz(.285, .442), black, off=.03, bev=.012, t=.05); box((0, SH.yr(.43) + .05, .435), (1.30, .16, .02), gun, bev=.004); near(lambda: [box((0, SH.yr(.43) + .01 + .025 * i, .449), (1.24, .008, .006), rubber, bev=0) for i in range(5)]); licence(frame(SH.tail(0, .365), .365, .031), .32, .13)
+    # --- lining, so that nobody inside sees the back of the sheet
+    def line_(P, node, holes=()): near(lambda: panel(P, liner, node, 0, -.024, 0, livery=False, holes=holes).data.flip_normals())
+    W_ = lambda s, a, b: [sd(s, rr(a - .02, 1.25, b + .02, 1.92, .06))]; line_(poly(1, -.20, .75, .45, 1.975), 'cabin', W_(1, -.16, .62)); line_(poly(-1, -.29, .75, .42, 1.975), 'door_slide', W_(-1, -.16, .62)); [line_(poly(s, .77, lambda z: yb(z) - .01, .75, 1.975), 'cabin', W_(s, .92, 2.38)) for s in (1, -1)]
+    [line_(bk([(s * .02, .48), (s * .78, .48), (s * .78, 2.10), (s * .02, 2.10)], .2), 'door_r' + 'rl'[s > 0], [bk(rr(s * .05, 1.25, s * .72, 1.92, .04))]) for s in (1, -1)]; line_(fr(rect(-.70, 2.0, .70, 2.36)), 'cabin'); line_(bk(rect(-.72, 2.13, .72, 2.36)), 'cabin')
     # --- letters
     sk = lambda a0, z0, o=.0025: (lambda x, z, t: SH.at(a0 + x, z0 + z, o))
-    for s in (1, -1): onside('救護車', s, .22, .80, .20, scarlet)
-    letters('救護車', frame(0, 2.155), .17, scarlet, bend=lambda x, z, t: SH.at(-SH.nose(x, 2.155 + z) , 2.155 + z, .0025)); letters('救護車', frame(SH.tail(0, .74), .74), .17, scarlet, bend=sk(SH.tail(0, .74), .74))
+    onside('救護車', 1, .22, .80, .20, scarlet); onside('救護車', -1, .22, .80, .20, scarlet, on='door_slide')
+    letters('救護車', frame(0, 2.155), .17, scarlet, bend=lambda x, z, t: SH.at(-SH.nose(x, 2.155 + z) , 2.155 + z, .0025)); letters('救護車', frame(TAIL, 2.27), .15, scarlet, bend=sk(TAIL, 2.27))
     # --- light bar, vent
     lightbar(2.545, -.35, 1.42, (red, red)); lathe([(0, .16), (.05, .16), (.075, .13), (.08, .001)], (0, 1.2, 2.565), 'z', white, 'roof', 22); cyl((.55, .55, 2.66), .006, .24, 'z', black, 'roof', 6)
     # --- cab
@@ -596,7 +600,7 @@ def police():
     w = smooth((.18, .85), (.45, .905), (.68, .912), (.90, .895), (1.0, .865), (1.2, .795), (1.40, .690)); SH = Shell(w, smooth((.18, -2.24), (.40, -2.36), (.58, -2.37), (.70, -2.30), (.77, -2.12), (.86, -1.72), (.93, -1.36), (.975, -1.19), (1.2, -.82), (1.36, -.52), (1.40, -.38)), smooth((.18, 2.26), (.45, 2.37), (.80, 2.36), (.93, 2.31), (.985, 2.16), (1.03, 1.80), (1.06, 1.66), (1.2, 1.42), (1.36, 1.12), (1.40, .98)), smooth((.18, .44), (.60, .42), (.80, .34), (.98, .22), (1.40, .22)), smooth((.18, .34), (.85, .28), (1.05, .18), (1.40, .18)), .10, .07, lod(ZR, [.44, .60, .70, .765, .84, .915, .965, 1.0, 1.04, 1.12, 1.28, 1.36], [.60, .77, .86, .975, 1.04, 1.36]))
     ZW, YF, YR, AR = .335, -1.40, 1.40, .385; yc = lambda z: SH.yf(z) + SH.bow + SH.rf(z) + .02; yt = lambda z: SH.yr(z) - SH.bowr - SH.rr(z) - .02; ar = lambda z: math.sqrt(max(0, AR ** 2 - (z - ZW) ** 2)); L = SH.ends(.7)[-1]
     A0 = SH.side(-1.785, .70); fold = lambda a: L - abs(a - TAIL) if a > TAIL / 2 else abs(a); LIVERY = ([((-2 * L, z), (2 * TAIL, z)) for z in (.55, .70, .715, .745)[:lod(4, 4, 2)]] + [((e * (A0 + .02), .3), (e * (A0 + .22), 1.0)) for e in (-1, 1)], lambda a, z: 0 if fold(a) < A0 + .02 + .2857 * (z - .3) or a > TAIL / 2 else 1 if .55 < z < .70 else 2 if T.LOD < 2 and .715 < z < .745 else 0)
-    chassis(.36, -1.9, 1.9, (YF, YR), .30, ZW, .84); box((0, 0, .215), (1.12, 4.1, .02), dark, bev=0); [box((s * .70, 0, .215), (.30, 1.9, .02), dark, bev=0) for s in (-1, 1)]; [well(y, ZW, AR + .012, .56, .885, .22) for y in (YF, YR)]
+    [cyl((0, y, .28), .05, 1.1, 'x', dark, seg=8) for y in (YF, YR)]; box((0, 0, .215), (1.12, 4.1, .02), dark, bev=0); [box((s * .70, 0, .215), (.30, 1.9, .02), dark, bev=0) for s in (-1, 1)]; [well(y, ZW, AR + .012, .56, .885, .22) for y in (YF, YR)]
     def outline(s, *runs): return ccw([p for r in runs for p in r])
     col = lambda s, f, z0, z1: [(s * SH.side(f(z), z), z) for z in levels(z0, z1)]
     nz = lambda y, z0, z1: wrap(y, z0, z1, step=.2); tz = lambda y, z0, z1: wrap(y, z0, z1, True, .2)
@@ -609,6 +613,7 @@ def police():
         lamp_round(X(.585, .668, -.034), .030, lamp, n); lamp_round(X(.685, .680, -.034), .032, lamp, n); lamp_bar(X(.80, .690, -.030), .10, .040, amber, 'indicator_' + 'rl'[s > 0], .018, .008, 4); near(lambda: (tube([SH.at(s * SH.nose(x, z), z, -.018) for x, z in ((.53, .635), (.70, .640), (.82, .650), (.875, .685))], .006, lamp, n, .03, 5), panel(inset(H, .002), clear, n, 0, -.001, 0, livery=False), lamp_round(frame(s * SH.nose(.73, .375), .375, .001), .036, lamp, n)))
     hx = lambda z: .56 + .16 * min(1, max(0, (z - .757) / .19)); hb = [(SH.nose(hx(z), z), z) for z in levels(.762, .966)]; hood = ccw(dense([(-hb[0][0], .762), (hb[0][0], .762)], .2, False) + hb[1:-1] + dense([(hb[-1][0], .966), (-hb[-1][0], .966)], .2, False) + [(-a, z) for a, z in reversed(hb[1:-1])]); panel(hood, paint, 'hood', bev=.004); PIV['hood'] = (0, SH.yf(.966), .966); near(lambda: panel(hood, dark, 'hood', 0, -.03, 0, livery=False))
     panel(nz(-.868, .970, .998), black, off=-.004, bev=.002)
+    near(lambda: (box((0, -1.55, .36), (1.10, 1.15, .22), dark, bev=.02), box((0, -1.50, .56), (.62, .56, .22), steel, bev=.03), box((0, -1.50, .69), (.50, .44, .05), black, bev=.02), box((.44, -1.22, .62), (.20, .26, .20), black, bev=.01), box((-.42, -1.75, .56), (.26, .30, .20), black, bev=.03), tube([(-.42, -1.62, .60), (-.40, -1.35, .68), (-.20, -1.32, .70)], .04, rubber, fil=.06, seg=10), cyl((-.44, -1.25, .64), .07, .16, 'z', white, seg=12), box((0, -1.96, .52), (.90, .06, .28), steel)))        # what shows under the open bonnet
     for s in (1, -1):
         F = [(s * SH.side(y, z), z) for y, z in dense([p for p in arch(YF, ZW, AR, .235, lod(18, 10, 6)) if p[0] > YF or p[1] > .605], .12, False)]; f0 = YF - ar(.606)
         panel(outline(s, [(s * SH.side(f0, .606), .606)] + F, col(s, lambda z: -.868, .235, .966), [(s * SH.nose(hx(z) + .006, z), z) for z in reversed(levels(.762, .966))], [(s * (SH.nose(hx(.762), .762) + (SH.side(f0 - .004, .762) - SH.nose(hx(.762), .762)) * i / 6), .762) for i in range(1, 6)], [(s * SH.side(f0 - .004, z), z) for z in (.762, .70)]), paint, bev=.004)
@@ -637,8 +642,8 @@ def police():
     RW = dense(bk(soft([(-.70, 1.085), (0, 1.080), (.70, 1.085), (.60, 1.355), (0, 1.362), (-.60, 1.355)], [.04, .4, .04, .05, .4, .05]), .15), .15); panel(tz(lambda z: tq(z) + .006, 1.055, 1.398), paint, holes=[RW], bev=.003); pane(RW, 'glass')
     roof(1.398, .050, .16, paint, .018)
     # --- letters
-    [(onside('POLICE', s, .175, .625, .105, white), onside('警察', s, -.44, .855, .15, navy)) for s in (1, -1)]
-    inv = lambda y: min((abs(SH.yf(z) - y), z) for z in np.linspace(.76, .97, 400))[1]; letters('警察', mv((0, -1.72, 0)) @ rot('X', -78), .27, navy, bend=lambda x, z, t: (lambda q: SH.at(SH.nose(x, q), q, .003))(inv(-1.72 + z))); letters('POLICE', frame(SH.tail(0, .628), .628), .040, navy, bend=lambda x, z, t: SH.at(TAIL + x, .632 + z, .0025))
+    [(onside('POLICE', s, .60, .625, .105, white, on='door_r' + 'rl'[s > 0]), onside('警察', s, -.33, .855, .15, navy, on='door_f' + 'rl'[s > 0])) for s in (1, -1)]
+    inv = lambda y: min((abs(SH.yf(z) - y), z) for z in np.linspace(.76, .97, 400))[1]; letters('警察', mv((0, -1.72, 0)) @ rot('X', -78), .27, navy, 'marking_hood', bend=lambda x, z, t: (lambda q: SH.at(SH.nose(x, q), q, .003))(inv(-1.72 + z))); letters('POLICE', frame(SH.tail(0, .628), .628), .040, navy, bend=lambda x, z, t: SH.at(TAIL + x, .632 + z, .0025))
     # --- light bar, push bar, aerials
     lightbar(1.462, .02, 1.16, (red, blue), .092, .27); p = 'push_bar'; mirror(lambda s: (tube([(s * .30, -2.36, .26), (s * .30, -2.47, .30), (s * .30, -2.49, .60), (s * .29, -2.44, .72)], .022, steel, p, .05, 10), near(lambda: box((s * .30, -2.40, .34), (.05, .14, .07), steel, p))))
     [tube([(-.30, -2.485, z), (.30, -2.485, z)], .018, steel, p, 0, 8) for z in (.40, .58)]; near(lambda: [box((s * .30, -2.505, .47), (.055, .035, .24), rubber, p, .012) for s in (-1, 1)]); mirror(lambda s: lamp_bar(mv((s * .17, -2.49, .49)), .11, .045, red if s > 0 else blue, 'beacon_front_' + 'rl'[s > 0], .02, .008, 4)); near(lambda: [tube([(x, y, z), (x + .01, y + .10, z + h)], .004, black, 'roof', 0, 5) for x, y, z, h in ((.45, .72, 1.43, .42), (-.35, 1.95, 1.0, .60))])
@@ -673,7 +678,7 @@ def fire():
         [lamp_round(X(x, 1.04, -.026), .078, lamp, n) for x in (.715, .895)]; lamp_bar(X(1.055, 1.04, -.026), .085, .17, amber, 'indicator_' + 'rl'[s > 0], .026, .012, 4); lamp_bar(X(.72, .62, .056), .20, .085, lamp, n, .018, .012, 5); lamp_bar(X(.74, 1.29, .001), .22, .07, red, 'beacon_front_' + 'rl'[s > 0], .024, .012, 5)
     licence(frame(0, .455, .056), .36, .10) if T.LOD == 0 else None
     WS = dense(fr(soft([(-1.10, 1.60), (0, 1.58), (1.10, 1.60), (1.06, 2.44), (0, 2.46), (-1.06, 2.44)], [.10, .5, .10, .09, .5, .09]), .2), .2); panel(nz(lambda z: yc(z) - .006, 1.506, 2.70), paint, holes=[WS], bev=.004); pane(WS, 'windshield'); wiper(-.80, 1.565, -.40, 1.85, .80); wiper(.10, 1.56, .50, 1.85, .80)
-    letters('消防', frame(0, 2.575), .16, white, bend=lambda x, z, t: SH.at(SH.nose(x, 2.575 + z), 2.575 + z, .0025))
+    near(lambda: panel(fr(rect(-.95, 2.50, .95, 2.66)), liner, 'cabin', 0, -.03, 0, livery=False).data.flip_normals()); letters('消防', frame(0, 2.575), .16, white, bend=lambda x, z, t: SH.at(SH.nose(x, 2.575 + z), 2.575 + z, .0025))
     # --- cab doors, four of them; the wheel arch cuts into both
     for s in (1, -1):
         S = 'rl'[s > 0]; m = -2.66; e = -1.40; z0 = .62; AF = arch(YF, ZW, AR, z0, lod(20, 12, 8)); front = [p for p in AF if p[0] < m - .02]; back = [p for p in AF if p[0] > m + .02]; zm = ZW + ar(ZW) * math.sqrt(1 - ((m - YF) / AR) ** 2); up = lambda y: [(s * SH.side(y, z), z) for z in levels(zm, 2.42)]
@@ -763,12 +768,12 @@ TINT = dict(fire=dict(Paint=[.50, .010, .008], Accent=[.92, .92, .86]), police=d
 T.SCALE.update(under=.35, floor=.45, liner=.40, dash=.65, seat=.9, seat_shell=.75, gap=.10, plastic=.8, gloss=.75, pole=.5, white=.7, paint=1.25, accent=1.25)
 FILE = dict(bus='bus_city', coach='coach', ambulance='ambulance', police='police_car', fire='fire_engine', wheel_heavy='service_wheel_large', wheel_dual='service_wheel_dual', wheel_light='service_wheel_small')
 ZHN = dict(service_wheel_large='大車輪子（前，單胎）', service_wheel_dual='大車輪子（後，雙胎）', service_wheel_small='公務車輪子', bus_city='市區公車車身', coach='遊覽車車身', ambulance='救護車車身', police_car='警車車身', fire_engine='消防車車身')
-def index(shelf):
+def index(shelf, only=()):
     """tidy the files, copy them to the shelf and add them to its list; other groups' lines stay"""
     f = shelf + '/index.json'; j = json.load(open(f, encoding='utf8')); items = j['categories'].setdefault('vehicles/cars', dict(zh='汽車', items={}))['items']; done = json.load(open(W + '/info_service.json'))
     for n, z in ZHN.items():
         i = done.get(n)
-        if not i or 'tris_far' not in i: continue
+        if not i or 'tris_far' not in i or only and n not in only: continue
         e = dict(zh=z, **{k: f'vehicles/cars/{n}{t}.glb' for k, t in (('file', ''), ('mid', '_mid'), ('far', '_far'))}, **{k: i[k] for k in ('tris', 'tris_mid', 'tris_far', 'size')}, parts=list(i['pivots']))
         if i['pivots']: e['pivots'] = i['pivots']
         if i.get('wheels'): (w, x, y, q), (v, _, _, p) = i['wheels']; e['wheels'] = dict(file=f'vehicles/cars/{w}.glb', **({'file_rear': f'vehicles/cars/{v}.glb'} if v != w else {}), radius=y, front=[x, y, -q], rear=[x, y, -p], scale=1.0)
@@ -784,9 +789,16 @@ def build(nm, L, out, draft=False, count=False):
     if draft:
         J, names = join_only()
     else: J = T.bake_joined(stem, SIZE['wheel' if W_ else 'big'][L], .15 if W_ else .5)
-    J = spread(J); tint = TINT.get(nm, {}); path = f'{out}/vehicles/cars/{stem}.glb'; r = write(path, J, stem, pivots={k: v for k, v in PIV.items()}, tints=tint, double=('Trim', 'Paint', 'Accent') if not W_ else ()); f = W + '/info_service.json'; info = json.load(open(f)) if os.path.exists(f) else {}; e = info.setdefault(stem[:-len(TAG[L])] if L else stem, {}); e['tris' + TAG[L]] = r['tris']
+    J = spread(J); tint = TINT.get(nm, {}); path = f'{out}/vehicles/cars/{stem}.glb'; r = write(path, J, stem, pivots={**PIV, **{'marking_' + k: v for k, v in PIV.items()}}, tints=tint, double=('Trim', 'Paint', 'Accent') if not W_ else ()); hang(path); f = W + '/info_service.json'; info = json.load(open(f)) if os.path.exists(f) else {}; e = info.setdefault(stem[:-len(TAG[L])] if L else stem, {}); e['tris' + TAG[L]] = r['tris']
     if L == 0: e.update(size=r['size'], pivots={k: [round(v[0], 4), round(v[2], 4), round(-v[1], 4)] for k, v in PIV.items()}, **META.get(nm, {}))
     json.dump(info, open(f, 'w'))
+def hang(f):
+    """node marking_<door> becomes a child of <door>, so letters go with it"""
+    b = open(f, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); N = {q['name']: i for i, q in enumerate(j['nodes'])}; kids = [k for k in N if k.startswith('marking_')]
+    if not kids: return
+    for k in kids:
+        q, p = j['nodes'][N[k]], j['nodes'][N[k[8:]]]; p.setdefault('children', []).append(N[k]); q.pop('translation', None); j['scenes'][0]['nodes'].remove(N[k])
+    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); r = b[20 + n:]; open(f, 'wb').write(struct.pack('<III', 0x46546C67, 2, 20 + len(t) + len(r)) + struct.pack('<II', len(t), 0x4E4F534A) + t + r)
 def finish(f):
     """thin triangles can lose their normal: give them the face's; and save the big pictures smaller (as tools/offroad/pack.py)"""
     import cv2
@@ -809,7 +821,7 @@ def join_only():
     bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in PARTS]; bpy.context.view_layer.objects.active = PARTS[0]; bpy.ops.object.join(); J = bpy.context.object; J['names'] = json.dumps(names); return J, names
 if __name__ == '__main__':
     A = sys.argv[1:]
-    if '--index' in A: index(A[-1]); sys.exit()
+    if '--index' in A: index(A[-1], [FILE[a] for a in A if a in FILE]); sys.exit()
     names = [a for a in A[1:] if a in ('bus', 'coach', 'ambulance', 'police', 'fire', 'wheel_heavy', 'wheel_dual', 'wheel_light')]
     for nm in names:
         for L in [int(a) for a in A[1:] if a.isdigit()] or [0, 1, 2]: build(nm, L, A[0], DRAFT, '--count' in A)

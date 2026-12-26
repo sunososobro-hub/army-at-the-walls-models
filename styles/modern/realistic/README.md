@@ -132,7 +132,7 @@ CC0 1.0, original work, all made by code.
 
 ## Big and official cars: city bus, coach, ambulance, patrol car, fire engine
 
-`vehicles/cars/`, made by `tools/cars/service.py`, CC0. Our own designs: no real make, badge, unit name or plate; the ambulance has no protected emblem. Letters (救護車, 警察, 消防車) sit in node `marking` and can be hidden.
+`vehicles/cars/`, made by `tools/cars/service.py`, CC0. Our own designs: no real make, badge, unit name or plate; the ambulance has no protected emblem. Letters (救護車, 警察, 消防車) sit in node `marking`, those on a door or bonnet in `marking_<door>` (a child of it, so they move along); hide them if not wanted.
 
 - `bus_city`, `coach`, `ambulance`, `police_car`, `fire_engine` come without wheels. `index.json` -> `wheels` says which wheel goes where (`file`, and `file_rear` where the back axle has twin tyres; places are for the left side, put a second one at -x turned 180 degrees about y). Wheels turn about x: `service_wheel_large` (front of big ones), `service_wheel_dual` (twin, behind), `service_wheel_small`.
 - Recolour with materials `Paint` and `Accent` (second colour); their pictures are white.
