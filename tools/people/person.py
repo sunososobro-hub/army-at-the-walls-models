@@ -54,7 +54,7 @@ def build(o, out, S=2048):
     # ---- clothes
     P = {}
     o['wear_tints'] = {}
-    for name, make in o['wear'].items(): P[name] = make(fit, name); o['wear_tints'][name] = P[name]['tint']; P[name]['V'] = fit.settle(P[name]['V'], P[name]['W']); P[name]['V0s'] = fit.settle(P[name]['V0'], P[name]['W']); log(name)
+    for name, make in o['wear'].items(): P[name] = make(fit, name); o['wear_tints'][name] = P[name]['tint']; P[name]['V'] = fit.beside_arms(fit.settle(P[name]['V'], P[name]['W']), P[name]['W']); P[name]['V0s'] = fit.settle(P[name]['V0'], P[name]['W']); log(name)
     fit2 = w.Fit(X, J); shoes = {k: [w.shoe(fit2, k, '#ffffff', detail=d) for d in (1, .3)] for k in 'LR'}
     # ---- parts for each of the two finest levels: dict(V, T, U corner values in chart units, chart, W, tint, N)
     lv = w.LV; FL = [lv - 1, max(0, lv - 2)]; parts = [[], []]; charts = {}

@@ -19,6 +19,9 @@ class Fit:
             q = [b.BI[n + k] for n in ('UpperArm.', 'Forearm.', 'Grip.')]; A, Z = s.J[q], s.rest[q]; R = b.between(A[1] - A[0], Z[1] - Z[0]); R2 = b.between(A[2] - A[1], Z[2] - Z[1])
             for i, r in ((0, R), (1, R2), (2, R2)): out += W[:, q[i]][:, None] * ((P - A[i]) @ r.T + Z[i])
         return out
+    def beside_arms(s, P, W):
+        """what flares out over the hips while the arms are away has to stay inside them when they hang"""
+        J = s.rest if s.rest is not None else s.J; y = P[:, 1]; x = np.abs(P[:, 0]); q = [b.BI[n + 'R'] for n in ('Grip.', 'Forearm.', 'UpperArm.')]; most = np.interp(y, [J[i][1] for i in q], [J[i][0] for i in q]) - .060 * s.k; a = .165 * s.k; most = np.maximum(most, a + .02); f = S(1.13 * s.k, 1.0 * s.k, y) * (W[:, 6:9].sum(1) + W[:, 12:15].sum(1) < .5) * S(.60 * s.k, .72 * s.k, y); n = np.where(x > a, a + (most - a) * np.tanh((x - a) / (most - a)), x); P = P.copy(); P[:, 0] = np.sign(P[:, 0]) * (x + f * (n - x)); return P
     def along(s, P, k):
         """0 at the shoulder, 1 at the elbow, 2 at the wrist"""
         a, e, h = (s.J[b.BI[n + k]] for n in ('UpperArm.', 'Forearm.', 'Grip.')); u = ((P - a) @ (e - a)) / ((e - a) @ (e - a)); w = 1 + ((P - e) @ (h - e)) / ((h - e) @ (h - e)); return np.where(w > 1, w, np.minimum(u, 1))
@@ -126,7 +129,8 @@ def clean_hem(p):
     for L in loops(F):                                                                 # sleeves
         if np.ptp(V0[L][:, 0]) < .2 and p['neck'][L].mean() < .3: L = np.array(L); T = tidy(V[L], True, 30); off = np.linalg.norm(V[L] - T, axis=1) > .004; V[L[off]] = T[off]; V[L] = tidy(V[L], True, 2)
     L = np.array(min(loops(F), key=lambda L: V0[L][:, 1].mean() + (np.ptp(V0[L][:, 0]) < .15))); low = V0[L][:, 1] < V0[L][:, 1].min() + .012; whole_ = low.all()
-    if not whole_: k = np.where(low & ~np.roll(low, 1))[0][0]; L = np.roll(L, -k)[:low.sum()]                       # open in front: from one corner to the other
+    if not whole_:
+        starts = np.where(low & ~np.roll(low, 1))[0]; runs = [int(np.argmin(np.r_[np.roll(low, -k), False])) for k in starts]; k, n = max(zip(starts, runs), key=lambda q: q[1]); L = np.roll(L, -k)[:n]                       # open in front: from one corner to the other
     T = tidy(V[L], whole_, 60); off = np.linalg.norm(V[L] - T, axis=1) > .005; V[L[off]] = T[off]; V[L] = tidy(V[L], whole_, 2); t = cKDTree(V[L][:, [0, 2]]); q = np.where(V[:, 1] < V[L][:, 1].max() + .02)[0]; d, i = t.query(V[q][:, [0, 2]]); low = V[q, 1] < V[L][i, 1] - .003; V[q[low], 1] = V[L][i[low], 1]
 def lie_on(p, fit):
     """over the hips a shirt moves with the trousers under it, or they would come through at every step"""
