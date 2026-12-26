@@ -5,7 +5,7 @@ Usage: python3 tools/lod.py --config games/tiecuo/config.json [--min-tris 8000]
 Mid = 37% tris (error cap 0.02), far = 11% tris (error cap 0.05),
 via gltfpack (npx). Skips survivor_man_mid (generator-made, hero.py).
 """
-import argparse, json, os, struct, subprocess, sys
+import argparse, json, os, shutil, struct, subprocess, sys
 
 def tris(path):
     d = open(path, 'rb').read()
@@ -33,7 +33,7 @@ def main():
             if key == 'survivor_man' and suf == '_mid':
                 continue
             dst = base + suf + '.glb'
-            subprocess.run(['npx', '-y', 'gltfpack', '-i', path, '-o', dst,
+            subprocess.run([shutil.which('npx') or 'npx.cmd', '-y', 'gltfpack', '-i', path, '-o', dst,
                             '-si', ratio, '-se', se, '-noq', '-kn', '-km'],
                            check=True, capture_output=True)
             print(key, suf, t, '->', tris(dst), os.path.getsize(dst), 'B')
