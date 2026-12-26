@@ -2686,6 +2686,126 @@
       "scale": 1.0
      },
      "note": "輪子放 wheels 寫的位置，右邊轉 180 度；改顏色改 Paint 和 Accent（波浪）；車門 door_front"
+    },
+    "truck_flatbed": {
+     "zh": "平斗小貨車",
+     "file": "vehicles/cars/truck_flatbed.glb",
+     "mid": "vehicles/cars/truck_flatbed_mid.glb",
+     "far": "vehicles/cars/truck_flatbed_far.glb",
+     "tris": 38152,
+     "tris_mid": 12500,
+     "tris_far": 3370,
+     "size": [
+      1.96,
+      1.87,
+      4.16
+     ],
+     "parts": [
+      "cabin",
+      "door_l",
+      "door_r",
+      "gate_l",
+      "gate_r",
+      "glass_rear",
+      "headlight_l",
+      "headlight_r",
+      "hood",
+      "plate_f",
+      "plate_r",
+      "rack",
+      "roof",
+      "steering_wheel",
+      "tailgate",
+      "taillight_l",
+      "taillight_r",
+      "windshield"
+     ],
+     "pivots": {
+      "door_l": [
+       0.735,
+       0.7,
+       1.4
+      ],
+      "door_r": [
+       -0.735,
+       0.7,
+       1.4
+      ],
+      "hood": [
+       0,
+       1.05,
+       1.72
+      ],
+      "gate_l": [
+       0.77,
+       0.767,
+       -0.8725
+      ],
+      "gate_r": [
+       -0.77,
+       0.767,
+       -0.8725
+      ],
+      "tailgate": [
+       0,
+       0.767,
+       -2.102
+      ],
+      "steering_wheel": [
+       0.33,
+       1.1,
+       1.19
+      ]
+     },
+     "wheel": "vehicles/cars/truck_wheel_small.glb",
+     "wheels": {
+      "wheel_fl": {
+       "at": [
+        0.635,
+        0.29,
+        1.27
+       ]
+      },
+      "wheel_rl": {
+       "at": [
+        0.64,
+        0.29,
+        -1.16
+       ]
+      },
+      "wheel_fr": {
+       "at": [
+        -0.635,
+        0.29,
+        1.27
+       ],
+       "turn": 180
+      },
+      "wheel_rr": {
+       "at": [
+        -0.64,
+        0.29,
+        -1.16
+       ],
+       "turn": 180
+      }
+     },
+     "note": "藍色小發財型。輪子用 truck_wheel_small，掛在 wheel_* 空節點；改顏色改 Paint；三面斗板 gate_l、gate_r、tailgate 可放下"
+    },
+    "truck_wheel_small": {
+     "zh": "小貨車輪子",
+     "file": "vehicles/cars/truck_wheel_small.glb",
+     "mid": "vehicles/cars/truck_wheel_small_mid.glb",
+     "far": "vehicles/cars/truck_wheel_small_far.glb",
+     "tris": 8620,
+     "tris_mid": 1500,
+     "tris_far": 700,
+     "size": [
+      0.18,
+      0.58,
+      0.58
+     ],
+     "parts": []
     }
    }
   }

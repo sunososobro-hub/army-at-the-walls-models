@@ -70,6 +70,17 @@ Our own designs: no real make, no badge, the plates are blank. Made by `tools/ca
 - Lamps: make `Headlight`, `Taillight` and `Indicator` glow to switch them on.
 - Around 50,000 / 13,500 / 3,500 triangles: use `_mid` beyond about 12 m, `_far` beyond about 40 m.
 
+## Work trucks (`vehicles/cars/truck_*`): drop-side, canvas, box, garbage, concrete mixer
+
+Lorries as they are seen in Taiwanese streets. Our own designs: no real make, badge, office name or plate (plates are blank: nodes `plate_f`, `plate_r`). Made by `tools/cars/trucks.py`, CC0.
+
+- Bodies: `truck_flatbed`, `truck_canvas`, `truck_box`, `truck_garbage`, `truck_mixer`, each with `_mid` (beyond about 12 m) and `_far` (beyond about 40 m). They come without wheels.
+- Wheels: empty nodes `wheel_*` carry place, turn and scale: hang a copy of the wheel named in `index.json` (`wheel`) on each. A wheel turns about its own x. Outer rear wheels of a pair are put on the other way round, so they show their hollow side, as on real lorries.
+- Recolour with the colour of the materials `Paint` (cab), `Canvas`, `Box` (cargo box), `Body` (garbage container), `Drum` and `Stripe` (mixer): the pictures under them are white.
+- Moves (radians, from the pivots in `index.json`): `door_l` about y -1.0, `door_r` +1.0; `gate_l` about z -1.57, `gate_r` +1.57, `tailgate` of the two open lorries about x -1.57; `cargo_door_l` about y -1.8, `cargo_door_r` +1.8, `side_door` -1.8; garbage: `tailgate` about x +0.9, `packer` about x; mixer: `drum` spins about its own z (the slant is in the node), `chute` swings about y.
+- Lamps are nodes (`headlight_l`, `headlight_r`, `taillight_l`, `taillight_r`, `marker_lamps`, `beacon*`): light up `Headlight`, `Taillight`, `Indicator`, `Reverse`, `Beacon`. Seats, dash and `steering_wheel` are inside; hide `cabin` far away.
+- Hide `canvas` on `truck_canvas` for the bare hoops.
+
 ## The drowned, a truck driver and a rescue rope (11)
 
 - `apparitions/drowned_1` to `drowned_9`: nine different people, men and women, standing still, faces turned into a spiral. Turn the picture of material `SpiralFace` (centre 0.5, 0.5) to make the face move; share it with the emissive map. Meant for murky water, 3.5 m or more away. Feet at y = 0.
