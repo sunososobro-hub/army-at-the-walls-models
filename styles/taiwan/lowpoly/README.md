@@ -8,6 +8,7 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 |---|---|---|
 | `nature/` | 植物石頭 | trees, bamboo, fern, flower pots, rock, tetrapod |
 | `buildings/` | 建築攤位 | old-street house, ten shops, stalls, pavilion, huts |
+| `shops/` | 店面建築 | one-storey shops that stand alone (drink stand, breakfast shop, coffee shop), 7.2 × 5.6 m plot, origin in its middle, plinth down to y = -1; `sockets` says where stools, tables and scooters go; `tools/shops/` |
 | `temple/` | 廟宇 | columns, furnace, incense burner, stone lions, offering table, lighthouse |
 | `lighting/` | 燈籠路燈 | lanterns, stone lanterns, lamp posts |
 | `festival/` | 節慶 | dragon and lion dance, glove puppets, Christmas trees, snowman |
