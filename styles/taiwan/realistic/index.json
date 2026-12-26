@@ -162,6 +162,22 @@
      ]
     }
    }
+  },
+  "characters": {
+   "zh": "人物",
+   "items": {
+    "survivor_man": {
+     "zh": "主角・年輕男子（工作外套、牛仔褲、背包）",
+     "file": "characters/people/survivor_man.glb",
+     "tris": 54152,
+     "size": [
+      0.66,
+      1.75,
+      0.48
+     ],
+     "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/hero/hero.py 用庫裡的零件組成"
+    }
+   }
   }
  }
 }
