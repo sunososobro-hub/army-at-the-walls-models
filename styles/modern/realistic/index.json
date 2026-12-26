@@ -1186,6 +1186,93 @@
       0.64
      ],
      "parts": []
+    },
+    "citycar_body": {
+     "zh": "小型都會車車身",
+     "file": "vehicles/cars/citycar_body.glb",
+     "mid": "vehicles/cars/citycar_body_mid.glb",
+     "far": "vehicles/cars/citycar_body_far.glb",
+     "tris": 49814,
+     "tris_mid": 13498,
+     "tris_far": 3560,
+     "size": [
+      1.83,
+      1.69,
+      3.43
+     ],
+     "parts": [
+      "body",
+      "bumper_front",
+      "bumper_rear",
+      "cabin",
+      "door_fl",
+      "door_fr",
+      "door_rl",
+      "door_rr",
+      "headlight_l",
+      "headlight_r",
+      "hood",
+      "plate_f",
+      "plate_r",
+      "roof",
+      "steering_wheel",
+      "tailgate",
+      "taillight_l",
+      "taillight_r",
+      "windshield"
+     ],
+     "pivots": {
+      "door_fl": [
+       0.72,
+       0.32,
+       0.8
+      ],
+      "door_fr": [
+       -0.72,
+       0.32,
+       0.8
+      ],
+      "door_rl": [
+       0.73,
+       0.32,
+       -0.106
+      ],
+      "door_rr": [
+       -0.73,
+       0.32,
+       -0.106
+      ],
+      "hood": [
+       0,
+       0.98,
+       1.04
+      ],
+      "tailgate": [
+       0,
+       1.56,
+       -1.455
+      ],
+      "steering_wheel": [
+       0.325,
+       0.955,
+       0.56
+      ]
+     },
+     "wheels": {
+      "file": "vehicles/cars/car_wheel_cap.glb",
+      "radius": 0.28,
+      "front": [
+       0.655,
+       0.28,
+       1.22
+      ],
+      "rear": [
+       0.655,
+       0.28,
+       -1.2
+      ],
+      "scale": 0.875
+     }
     }
    }
   },
