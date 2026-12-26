@@ -464,14 +464,14 @@ def garbage():
     n = 'packer'; pk = [(2.36, 2.38), (2.44, 2.42), (2.80, 1.62), (2.92, 1.18), (2.84, 1.14), (2.70, 1.52)]; keep(prism(pk, 'x', -.985, .985, iron, n, .01, 1)); [keep(prism([(2.46, 2.36), (2.60, 2.30), (2.90, 1.62), (2.93, 1.24), (2.82, 1.60)], 'x', x - .03, x + .03, bd, n, .005, 1)) for x in (-.8, -.4, 0, .4, .8)]; keep(box((0, 2.885, 1.165), (1.96, .09, .045), M['haz'], n, .006)); cyl((0, 2.39, 2.40), .055, 2.0, 'x', steel, n, 12)
     # foot boards, buckets for kitchen scraps, lamps
     for e in (1, -1):
-        k = 'l' if e > 0 else 'r'; box((e * .80, 3.36, .47), (.56, .34, .035), M['deck'], 'step_' + k, .005); [box((e * x, 3.10, .56), (.045, .40, .05), steel, 'step_' + k) for x in (.60, 1.0)]; [box((e * x, 2.95, .66), (.045, .05, .22), steel, 'step_' + k) for x in (.60, 1.0)]; box((e * .80, 3.532, .47), (.56, .006, .05), M['tape'], 'step_' + k, 0); box((e * .80, 2.86, .60), (.10, .12, .20), u)
-        tail(e * .30, 3.20, .575, 'taillight_' + k, .46, .13, ('tail', 'tail', 'amber', 'white')); box((e * .92, 3.10, 2.20), (.13, .06, .08), black, 'taillight_' + k, .01, r=rot('X', -40)); box((e * .92, 3.125, 2.225), (.11, .03, .06), M['tail'], 'taillight_' + k, .008, r=rot('X', -40))
-    box((0, 3.14, .575), (.10, .12, .16), u); box((0, 3.17, .45), (.36, .012, .14), black, bev=.004); box((0, 3.178, .45), (.32, .006, .115), M['plate'], 'plate_r', bev=.002); box((0, 2.98, .575), (1.2, .35, .06), u); beacon(0, 2.46, 2.79, 'beacon_rear')
+        k = 'l' if e > 0 else 'r'; box((e * .80, 3.36, .47), (.56, .34, .035), M['deck'], 'step_' + k, .005); [box((e * x, 3.10, .56), (.045, .40, .05), steel, 'step_' + k) for x in (.60, 1.0)]; [box((e * x, 2.95, .66), (.045, .05, .22), steel, 'step_' + k) for x in (.60, 1.0)]; box((e * .80, 3.532, .47), (.56, .006, .05), M['tape'], 'step_' + k, 0); box((e * .80, 2.86, .60), (.10, .12, .20), u, 'tailgate')
+        tail(e * .30, 3.20, .575, 'taillight_' + k, .46, .13, ('tail', 'tail', 'amber', 'white')); box((e * .92, 3.10, 2.20), (.13, .06, .08), black, 'tailgate', .01, r=rot('X', -40)); box((e * .92, 3.125, 2.225), (.11, .03, .06), M['tail'], 'tailgate', .008, r=rot('X', -40))
+    box((0, 3.14, .575), (.10, .12, .16), u, 'tailgate'); box((0, 3.17, .45), (.36, .012, .14), black, 'tailgate', bev=.004); box((0, 3.178, .45), (.32, .006, .115), M['plate'], 'plate_r', bev=.002); box((0, 2.98, .575), (1.2, .35, .06), u, 'tailgate'); beacon(0, 2.46, 2.79, 'beacon_rear')
     pl = M['pail'] = surface('pail', (.60, .13, .035), .5, vary=.25, mud=.35, mudz=(.4, 1.2)); n = 'scrap_buckets'
     x, m = .80, pl; lathe([(0, 0), (0, .135), (.02, .145), (.30, .175), (.33, .188), (.345, .188), (.345, .170), (.05, .135), (.05, 0)], (x, 3.36, .49), 'z', m, n, 22); lathe([(.350, 0), (.362, .12), (.350, .19), (.335, .194)], (x, 3.36, .49), 'z', M['grey2'], n, 22); tube([(x - .185, 3.36, .80), (x - .15, 3.40, .90), (x + .15, 3.40, .90), (x + .185, 3.36, .80)], .006, zinc, n, .06, 6)
     box((-1.135, 2.42, 1.62), (.07, .16, .26), M['grey2'], 'tailgate', .012); [cyl((-1.175, 2.42 + a, 1.62 + b), .020, .02, 'x', M[m], 'tailgate', 12) for a, b, m in ((0, .07, 'orange'), (-.04, -.01, 'rubber'), (.04, -.01, 'rubber'), (0, -.08, 'zinc'))]
     for e, k in ((1, 'l'), (-1, 'r')): WHEEL['wheel_f' + k] = (e * .90, YF, R, e < 0, sc); WHEEL[f'wheel_r{k}'] = (e * .965, YR, R, e > 0, sc); WHEEL[f'wheel_r{k}_in'] = (e * .65, YR, R, e < 0, sc)
-    return dict(tint=[.86, .56, .07], tints=dict(Body=[.86, .56, .07]), pivots=dict(door_l=(1.10, -3.03, 1.0), door_r=(-1.10, -3.03, 1.0), tailgate=(0, 2.075, 2.83), packer=(0, 2.39, 2.40), beacon_l=(.74, -2.45, 2.655), beacon_r=(-.74, -2.45, 2.655), beacon_rear=(0, 2.46, 2.79)))
+    return dict(tint=[.86, .56, .07], tints=dict(Body=[.86, .56, .07]), parent={k: 'tailgate' for k in ('packer', 'beacon_rear', 'step_l', 'step_r', 'scrap_buckets', 'taillight_l', 'taillight_r', 'plate_r')}, pivots=dict(door_l=(1.10, -3.03, 1.0), door_r=(-1.10, -3.03, 1.0), tailgate=(0, 2.075, 2.83), packer=(0, 2.39, 2.40), beacon_l=(.74, -2.45, 2.655), beacon_r=(-.74, -2.45, 2.655), beacon_rear=(0, 2.46, 2.79)))
 
 # ---------- 5: concrete mixer ----------
 def cement(k, zc=1.4):
@@ -617,7 +617,7 @@ def lighter(J, lvl, target):
     o = out[-1]; t = tri(o.data); target -= tri(out[0].data) if len(out) > 1 else 0
     if t > target: d = o.modifiers.new('d', 'DECIMATE'); d.ratio = target / t; act(o); bpy.ops.object.modifier_apply(modifier='d')
     act(o); [x.select_set(True) for x in out]; len(out) > 1 and bpy.ops.object.join(); o = bpy.context.object; bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38)); o['names'] = J['names']; print('level', lvl, t, '->', tri(o.data), flush=True); return o
-def finish(f, spin={}, orm=.5):
+def finish(f, spin={}, orm=.5, parent={}):
     """last touches on a written file: unit normals, turned axes (spin: node -> matrix), empty wheel nodes, smaller roughness picture"""
     import cv2; b = open(f, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = bytearray(b[28 + n:])
     def arr(k): a = j['accessors'][k]; return np.frombuffer(B, {5126: '<f4', 5123: '<u2', 5125: '<u4'}[a['componentType']], a['count'] * {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3}[a['type']], j['bufferViews'][a['bufferView']]['byteOffset']).reshape(a['count'], -1)
@@ -629,7 +629,10 @@ def finish(f, spin={}, orm=.5):
             if R is not None: P_[:] = P_ @ R; N[:] = N @ R; a = j['accessors'][p['attributes']['POSITION']]; a['min'], a['max'] = P_.min(0).tolist(), P_.max(0).tolist()
         if R is not None: k = spin[x['name']].to_quaternion(); x['rotation'] = [round(v, 6) for v in (k.x, k.y, k.z, k.w)]
     for k, (x, y, z, turn, sc) in sorted(WHEEL.items()): j['nodes'].append(dict(name=k, translation=[round(x, 4), round(z, 4), round(-y, 4)], **(dict(rotation=[0, 1, 0, 0]) if turn else {}), **(dict(scale=[sc] * 3) if sc != 1 else {})))
-    j['scenes'][0]['nodes'] = list(range(len(j['nodes']))); j['asset']['generator'] = 'meshmoor cars'; im = {i['bufferView']: k for k, i in enumerate(j.get('images', []))}; out = b''
+    at = {x['name']: i for i, x in enumerate(j['nodes'])}; kids = set()
+    for a, b in parent.items():       # carried along by another node
+        if a in at and b in at: x, y = j['nodes'][at[a]], j['nodes'][at[b]]; x['translation'] = [p - q_ for p, q_ in zip(x.get('translation', (0, 0, 0)), y['translation'])]; y.setdefault('children', []).append(at[a]); kids.add(at[a])
+    j['scenes'][0]['nodes'] = [i for i in range(len(j['nodes'])) if i not in kids]; j['asset']['generator'] = 'meshmoor cars'; im = {i['bufferView']: k for k, i in enumerate(j.get('images', []))}; out = b''
     for v, d in enumerate(j['bufferViews']):
         x = bytes(B[d['byteOffset']:d['byteOffset'] + d['byteLength']])
         if im.get(v) == 2: x = cv2.imencode('.jpg', cv2.resize(cv2.imdecode(np.frombuffer(x, np.uint8), 1), None, fx=orm, fy=orm, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 82])[1].tobytes()
@@ -656,7 +659,7 @@ def main():
         levels(); unwrap(SIZE, weigh if n in TRUCKS else None); J = bake(list(PARTS), n, SIZE, uv=False, quality=86, margin=4); json.dump(info, open(f'{W}/{n}.json', 'w')); bpy.ops.wm.save_as_mainfile(filepath=keep)
     outward(J); import cv2; [cv2.imwrite(f'{W}/{n}_{k}_{t}.jpg', cv2.resize(cv2.imread(f'{W}/{n}_{t}.jpg'), None, fx=f, fy=f, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88]) for k, f in (('mid', .5), ('far', .25)) for t in ('c', 'n', 'orm')]
     a = dict(pivots=info['pivots'], tints={k: v for k, v in dict(Paint=info['tint'], **info.get('tints', {})).items() if v}, double=('Trim', 'Paint', 'Canvas', 'Body', 'Box', 'Drum', 'Stripe') if n in TRUCKS else ()); P_ = f'{OUT}/{V}/{n}'; spin = {k: Matrix(m) for k, m in info['spin'].items()}
-    r = write(P_ + '.glb', J, n, **a); r['tris_mid'] = write(P_ + '_mid.glb', lighter(J, 1, mid), n + '_mid', **a)['tris']; r['tris_far'] = write(P_ + '_far.glb', lighter(J, 2, far), n + '_far', **a)['tris']; [finish(P_ + s + '.glb', spin) for s in ('', '_mid', '_far')]
+    r = write(P_ + '.glb', J, n, **a); r['tris_mid'] = write(P_ + '_mid.glb', lighter(J, 1, mid), n + '_mid', **a)['tris']; r['tris_far'] = write(P_ + '_far.glb', lighter(J, 2, far), n + '_far', **a)['tris']; [finish(P_ + s + '.glb', spin, parent=info.get('parent', {})) for s in ('', '_mid', '_far')]
     r['pivots'] = {k: [round(v[0], 4), round(v[2], 4), round(-v[1], 4)] for k, v in info['pivots'].items()}; r['nodes'] = json.loads(J['names']); r['wheels'] = {k: dict(at=[round(v[0], 4), round(v[2], 4), round(-v[1], 4)], **(dict(turn=180) if v[3] else {}), **(dict(scale=v[4]) if v[4] != 1 else {})) for k, v in info['wheel'].items()}; json.dump(r, open(f'{W}/info_{n}.json', 'w'))
 def views(n):
     L = np.array([v.co for o in PARTS for v in o.data.vertices]); lo, hi = L.min(0), L.max(0); s = float(max(hi - lo)); c = (lo + hi) / 2

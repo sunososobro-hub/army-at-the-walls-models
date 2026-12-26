@@ -3381,6 +3381,144 @@
       0.8
      ],
      "parts": []
+    },
+    "truck_garbage": {
+     "zh": "垃圾車",
+     "file": "vehicles/cars/truck_garbage.glb",
+     "mid": "vehicles/cars/truck_garbage_mid.glb",
+     "far": "vehicles/cars/truck_garbage_far.glb",
+     "tris": 51366,
+     "tris_mid": 14500,
+     "tris_far": 3983,
+     "size": [
+      2.8,
+      2.71,
+      7.2
+     ],
+     "parts": [
+      "beacon_l",
+      "beacon_r",
+      "beacon_rear",
+      "cabin",
+      "door_l",
+      "door_r",
+      "glass_rear",
+      "headlight_l",
+      "headlight_r",
+      "ladder",
+      "marker_lamps",
+      "packer",
+      "plate_f",
+      "plate_r",
+      "roof",
+      "scrap_buckets",
+      "speakers",
+      "steering_wheel",
+      "step_l",
+      "step_r",
+      "sun_visor",
+      "tailgate",
+      "taillight_l",
+      "taillight_r",
+      "windshield"
+     ],
+     "pivots": {
+      "door_l": [
+       1.1,
+       1.0,
+       3.03
+      ],
+      "door_r": [
+       -1.1,
+       1.0,
+       3.03
+      ],
+      "tailgate": [
+       0,
+       2.83,
+       -2.075
+      ],
+      "packer": [
+       0,
+       2.4,
+       -2.39
+      ],
+      "beacon_l": [
+       0.74,
+       2.655,
+       2.45
+      ],
+      "beacon_r": [
+       -0.74,
+       2.655,
+       2.45
+      ],
+      "beacon_rear": [
+       0,
+       2.79,
+       -2.46
+      ],
+      "steering_wheel": [
+       0.55,
+       1.585,
+       2.83
+      ]
+     },
+     "wheel": "vehicles/cars/truck_wheel.glb",
+     "wheels": {
+      "wheel_fl": {
+       "at": [
+        0.9,
+        0.46,
+        2.62
+       ],
+       "scale": 1.15
+      },
+      "wheel_rl": {
+       "at": [
+        0.965,
+        0.46,
+        -1.3
+       ],
+       "turn": 180,
+       "scale": 1.15
+      },
+      "wheel_rl_in": {
+       "at": [
+        0.65,
+        0.46,
+        -1.3
+       ],
+       "scale": 1.15
+      },
+      "wheel_fr": {
+       "at": [
+        -0.9,
+        0.46,
+        2.62
+       ],
+       "turn": 180,
+       "scale": 1.15
+      },
+      "wheel_rr": {
+       "at": [
+        -0.965,
+        0.46,
+        -1.3
+       ],
+       "scale": 1.15
+      },
+      "wheel_rr_in": {
+       "at": [
+        -0.65,
+        0.46,
+        -1.3
+       ],
+       "turn": 180,
+       "scale": 1.15
+      }
+     },
+     "note": "後輪是雙輪。車頭改 Paint、車斗改 Body；tailgate 可掀、packer 是壓板；屋頂有喇叭和警示燈（材質 Beacon）"
     }
    }
   }
