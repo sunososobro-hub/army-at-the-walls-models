@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "1ed66858f71694e881ef9989210de1e57863c208",
+   "ref": "94e1c6d59c05a9721da4de043bbe624fce60fc1f",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 49.8,
+   "size_mb": 50.0,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "1ed66858f71694e881ef9989210de1e57863c208",
+   "ref": "94e1c6d59c05a9721da4de043bbe624fce60fc1f",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 169.4,
-   "models": 338
+   "size_mb": 170.4,
+   "models": 342
   }
  }
 }
