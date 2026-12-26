@@ -226,6 +226,7 @@
 		"arm_bandage"
 	],
 	"tuning": {
+		"start": {"day": 30, "hotDead": 0.55, "homeDead": 0.15, "ruralDead": 0.05, "weeklyRise": 0.09, "billhook": 1, "pistol": 1, "rounds": 6},
 		"game": {
 			"daySeconds": 240,
 			"nightShare": 0.3,
