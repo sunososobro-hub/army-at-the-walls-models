@@ -4104,6 +4104,59 @@
      "note": "同上；左手握護木 z 0.25"
     }
    }
+  },
+  "furniture/home": {
+   "zh": "家具・住家",
+   "items": {
+    "sofa": {
+     "zh": "三人沙發",
+     "file": "furniture/home/sofa.glb",
+     "tris": 5388,
+     "size": [
+      1.94,
+      0.85,
+      0.86
+     ],
+     "parts": [],
+     "note": "布沙發，寬 1.9 m，靠牆放"
+    },
+    "coffee_table": {
+     "zh": "茶几",
+     "file": "furniture/home/coffee_table.glb",
+     "tris": 1442,
+     "size": [
+      1.1,
+      0.58,
+      0.6
+     ],
+     "parts": [],
+     "note": "上面有茶盤茶壺，寬 1.1 m"
+    },
+    "tv_cabinet": {
+     "zh": "電視櫃加電視",
+     "file": "furniture/home/tv_cabinet.glb",
+     "tris": 2160,
+     "size": [
+      1.62,
+      1.3,
+      0.49
+     ],
+     "parts": [],
+     "note": "寬 1.6 m，靠牆；螢幕是關著的"
+    },
+    "fridge": {
+     "zh": "冰箱",
+     "file": "furniture/home/fridge.glb",
+     "tris": 1588,
+     "size": [
+      0.68,
+      1.74,
+      0.69
+     ],
+     "parts": [],
+     "note": "雙門，高 1.74 m，靠牆"
+    }
+   }
   }
  }
 }

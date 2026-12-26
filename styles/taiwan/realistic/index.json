@@ -178,6 +178,23 @@
      "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/hero/hero.py 用庫裡的零件組成"
     }
    }
+  },
+  "furniture": {
+   "zh": "家具",
+   "items": {
+    "altar_table": {
+     "zh": "神明廳神桌",
+     "file": "furniture/altar_table.glb",
+     "tris": 6274,
+     "size": [
+      1.69,
+      2.18,
+      0.84
+     ],
+     "parts": [],
+     "note": "長案桌加八仙桌、神明燈、香爐、公媽牌位、牆上掛圖；背面 z=-0.41 貼牆"
+    }
+   }
   }
  }
 }

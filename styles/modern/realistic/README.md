@@ -139,3 +139,7 @@ CC0 1.0, original work, all made by code.
 - Flashing lights are nodes: `beacon_l`, `beacon_r` (roof bar), and `beacon_front_*`, `beacon_side_*`, `beacon_rear_*` where fitted. They share materials `Beacon_red` / `Beacon_blue`: clone the material before making one node glow. Lamps: `headlight_*`, `taillight_*`, `indicator_*`; `worklight` on the ambulance and fire engine.
 - Doors, `steering_wheel`, `monitor` (water cannon), `stretcher`, `hood` turn or move about the pivots in `index.json`. Route signs of the bus: `sign_front`, `sign_side`, `sign_rear`.
 - Use `_mid` beyond about 20 m and `_far` beyond about 60 m.
+
+## Townhouse furniture (`furniture/home/`)
+
+`sofa`, `coffee_table`, `tv_cabinet`, `fridge`: a living room and kitchen of today. Metres, base at y = 0, front +z, centred (put the -z side against the wall), shared textures in `tex/`, soft shadows in `COLOR_0`. The family altar is `../../taiwan/realistic/furniture/altar_table.glb`. CC0 1.0, all made by code: `python3 tools/house/furniture.py`.
