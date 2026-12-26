@@ -1449,6 +1449,26 @@
       2.5
      ]
     },
+    "store_front_a-gemini": {
+     "zh": "超商店面二版（暖色）",
+     "file": "street/store_front_a-gemini.glb",
+     "tris": 3056,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "store_front_b-gemini": {
+     "zh": "超商店面二版（冷色）",
+     "file": "street/store_front_b-gemini.glb",
+     "tris": 2708,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
     "store_shell": {
      "zh": "超商後殼",
      "file": "street/store_shell.glb",
