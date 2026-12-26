@@ -30,6 +30,7 @@
 | `sfx/battle/`: `war_drum`, `gong`, `crossbow_volley`, `fire_arrows_hit_wood`, `ram_hits_gate`, `millstone_drop`, `sword_on_shield`, `army_run_steps` | single battle sounds, 1.1 to 1.5 s each, one event per file | same |
 | `sfx/steps/step_{road,tile,soil}.wav` | one footstep on each kind of floor, 0.1 to 0.2 s. Vary pitch and volume a little on each play | made by code (noise and tones) for this library; CC0 |
 | `sfx/fight/fight_{swing,thud,slash,fall,shot,empty,bitten}.wav` | close-fight and gun sounds, 0.1 to 1.1 s. Delays are built in: `thud` and `slash` hit 0.08 s in, `fall` 0.5 s in | same |
+| `sfx/doors/shutter_{roll,rattle}.wav` | a roll-up shutter going up or down (2.5 s, ends with a thud), and a locked one being shaken (0.45 s) | same |
 | `sfx/ambience/{wind_loop,air_loop}.wav`, `wind_gust.wav` | quiet wind and air, 3 s each, loop without a gap; one gust, 3.5 s | same |
 | `voice/<speaker>/<line>.mp3` | 56 short shouts and lines in Mandarin, 14 speakers, mono, 0.4 to 1.8 s, one line per file, no music or background. `man_*`, `woman_*`: no era in the words, any game can use them. `archer_*`, `wallman_*`, `lookout_*`, `soldier_cheer`, `squad_leader`: defending a wall against ladders. Who says what: `voice/index.json` | sound taken from the owner's own AI-generated (Google Flow) videos; CC0 |
 | `tools/pack_to_glb.py` | converts cloudball's packed bodies to `.glb` | this repo |

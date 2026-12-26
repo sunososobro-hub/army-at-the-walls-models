@@ -2123,6 +2123,16 @@
       1.04,
       0.08
      ]
+    },
+    "shutter_curtain_door": {
+     "zh": "鐵捲門的門片（中間有小門洞）",
+     "file": "house_parts/ground_floor/shutter_curtain_door.glb",
+     "tris": 1505,
+     "size": [
+      3.6,
+      2.56,
+      0.2
+     ]
     }
    }
   },
