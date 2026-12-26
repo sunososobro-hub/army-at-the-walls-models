@@ -2023,7 +2023,7 @@
       0
      ],
      "parts": [],
-     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/moves/moves.py"
+     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）、ShowArmL、ShowArmR（把那隻前臂舉到胸前給人看，照骨頭名字；L 是人物自己的右手）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/moves/moves.py"
     },
     "driver_man": {
      "zh": "坐著開車的男人",

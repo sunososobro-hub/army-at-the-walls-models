@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Everyday motions for the 15-bone people: python3 tools/moves/moves.py  ->  styles/modern/realistic/characters/people_moves.glb
 
-Walk, Jog, Run, Stand, StandBack (hands behind the back), StandHips (hands on the hips). Both arms are free; the older Walk, Idle and Run of
+Walk, Jog, Run, Stand, StandBack (hands behind the back), StandHips (hands on the hips), ShowArmL, ShowArmR (that
+forearm held up for somebody in front to look at; bone names, so L is the arm at -x). Both arms are free; the older Walk, Idle and Run of
 people_clips.glb come from a farmer who carries a tool in the right hand. Same bone names, no rest rotations, +y up, facing +z, 1.70 m tall.
 The feet are made first: while one is on the ground it rolls over heel and ball and goes back at exactly the speed of the walk, then the legs
 are bent to reach it. So a game that moves the body `metres` forward per round (extras of each animation) has feet that do not slide.
@@ -93,11 +94,28 @@ def hang(s, br, w): return {'UpperArm.': euler(-2 - .8 * br, 0, 2.5 * s - 1.5 * 
 def back(s, br, w): return {'UpperArm.': euler(33 - .8 * br, 0, -5 * s), 'Forearm.': euler(6 + 5 * s, 0, 62 * s), 'Grip.': euler(0, 0, 14 * s)}
 def hips(s, br, w): return {'UpperArm.': euler(20 - .8 * br, 0, -38 * s - 1.5 * w), 'Forearm.': euler(-32, 0, 82 * s), 'Grip.': euler(18, 0, -34 * s)}
 
+# joints of the arm of the 1.70 m body, as HIP above
+SHOULDER, ELBOW, WRIST = np.array([-.171, 1.329, .004]), np.array([-.222, 1.091, -.001]), np.array([-.263, .851, .014])
+def show(which, seconds=3.):
+    """holds a forearm up across the chest, for somebody in front to look at: its outer side forward, the other arm hangs"""
+    base = stand(hang, 9.)[2]
+    def aim(rest, to, face, faced):   # turn that puts the bone along `to` and brings the side of the skin that looks to `face` at rest round to `faced`
+        def frame(y, f): y = y / np.linalg.norm(y); x = np.cross(y, f); x /= np.linalg.norm(x); return np.stack([x, y, np.cross(x, y)], 1)
+        return frame(np.array(to, float), np.array(faced, float)) @ frame(rest, np.array(face, float)).T
+    def pose(t):
+        d, at, _ = base(.02 + t * .06); tremble = np.sin(TAU * t * 9) * .006 + np.sin(TAU * t * 13) * .004; out = -1 if which == 'L' else 1
+        m, r = np.array([out, 1, 1]), np.array([-out, 1, 1])
+        a = aim((ELBOW - SHOULDER) * r, np.array([.22, -.80, .58]) * m, [0, 0, 1], [0, .58, .80]); f = aim((WRIST - ELBOW) * r, np.array([-.72, .30 + tremble, .60]) * m, np.array([.8, 0, .6]) * m, [0, .2, 1])
+        d['UpperArm.' + which] = a; d['Forearm.' + which] = a.T @ f; d['Grip.' + which] = euler(-6, 0, 0)
+        d['Chest'] = euler(2, 0, 0); d['Head'] = euler(9, 0, 0); return d, at, 0
+    return seconds, 0, pose
+
 MOVES = {
     'Walk': (32, steps(1.04, 1.26, .62, .305, [(0, -17), (.075, 0), (.30, 1), (.42, 9), (.53, 32), (.62, 57), (.72, 42), (.84, 4), (.94, -14), (1, -17)], [(.22, .182), (.5, .132), (.80, .106), (.93, .086)], .085, walk)),
     'Jog': (28, steps(.70, 1.96, .35, .225, [(0, -6), (.05, 0), (.15, 2), (.25, 24), (.35, 56), (.48, 62), (.66, 30), (.85, 2), (1, -6)], [(.28, .37), (.5, .34), (.8, .17), (.93, .105)], .065, jog)),
     'Run': (28, steps(.58, 3.40, .235, .265, [(0, -2), (.04, 0), (.10, 6), (.18, 34), (.235, 62), (.38, 86), (.58, 48), (.84, 4), (1, -2)], [(.25, .46), (.45, .52), (.7, .32), (.88, .19), (.95, .125)], .055, run)),
     'Stand': (54, stand(hang)), 'StandBack': (54, stand(back, 11.)), 'StandHips': (54, stand(hips, 10.)),
+    'ShowArmL': (54, show('L')), 'ShowArmR': (54, show('R')),
 }
 
 def main():

@@ -24,6 +24,7 @@
 | `textures/terrain/` | 512 px ground, tinted and evened out from `ground/` and `surface/` | `tools/surfaces/ground.py`; CC0 |
 | `textures/data/`, `textures/sky/` | value noise, blue noise, a banded biome map; six cube faces of a star sky (2048 px) | drawn by `tools/surfaces/drawn.py`; CC0 |
 | `textures/skin/skin_{light,dark,old}.jpg` | skin colour for the MakeHuman base mesh UVs; areas under clothes are flat colour | MakeHuman community Skins 02 (MargaretToigo, Mindfront, onlytheghosts), CC0 |
+| `textures/skin/wounds.webp` | what lies on skin, see-through around it, 4 tiles of 512: bite, cut / scratch, bandage (goes once round the arm); down the picture is towards the hand | drawn by `tools/surfaces/wounds.py`, CC0 |
 | `sfx/battle/charge_loop.mp3` | crowd shouting while charging, 7.7 s, loops without a gap | sound taken from the owner's own AI-generated (Gemini) video; CC0 |
 | `sfx/battle/battle_start.mp3` | an army starting its attack, 8 s | same |
 | `sfx/battle/`: `war_drum`, `gong`, `crossbow_volley`, `fire_arrows_hit_wood`, `ram_hits_gate`, `millstone_drop`, `sword_on_shield`, `army_run_steps` | single battle sounds, 1.1 to 1.5 s each, one event per file | same |
