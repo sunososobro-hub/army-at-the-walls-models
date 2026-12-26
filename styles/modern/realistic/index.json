@@ -2123,6 +2123,87 @@
      "note": "站著不動的整件。臉是漩渦：轉材質 SpiralFace 的貼圖就會轉。要在濁水裡隔 3.5 m 以上看"
     }
    }
+  },
+  "vehicles/cars": {
+   "zh": "汽車",
+   "items": {
+    "suv_wheel": {
+     "zh": "休旅車輪子",
+     "file": "vehicles/cars/suv_wheel.glb",
+     "mid": "vehicles/cars/suv_wheel_mid.glb",
+     "far": "vehicles/cars/suv_wheel_far.glb",
+     "tris": 8437,
+     "tris_mid": 2597,
+     "tris_far": 698,
+     "size": [
+      0.22,
+      0.67,
+      0.67
+     ],
+     "parts": []
+    },
+    "suv_small": {
+     "zh": "小型休旅車身",
+     "file": "vehicles/cars/suv_small.glb",
+     "mid": "vehicles/cars/suv_small_mid.glb",
+     "far": "vehicles/cars/suv_small_far.glb",
+     "tris": 57966,
+     "tris_mid": 13495,
+     "tris_far": 3468,
+     "size": [
+      2.21,
+      1.43,
+      4.18
+     ],
+     "parts": [
+      "door_fr",
+      "door_rr",
+      "door_fl",
+      "door_rl",
+      "tailgate",
+      "hood",
+      "steering_wheel"
+     ],
+     "pivots": {
+      "door_fr": [
+       -0.8458,
+       0.34,
+       0.8215
+      ],
+      "door_rr": [
+       -0.851,
+       0.34,
+       -0.1335
+      ],
+      "door_fl": [
+       0.8458,
+       0.34,
+       0.8215
+      ],
+      "door_rl": [
+       0.851,
+       0.34,
+       -0.1335
+      ],
+      "tailgate": [
+       0,
+       1.516,
+       -1.5553
+      ],
+      "hood": [
+       0,
+       0.9947,
+       1.06
+      ],
+      "steering_wheel": [
+       0.36,
+       0.95,
+       0.3712
+      ]
+     },
+     "note": "輪子用 suv_wheel：x=±0.775、y=0.335、z=1.29／-1.29；改顏色改 Paint"
+    }
+   }
   }
  }
 }

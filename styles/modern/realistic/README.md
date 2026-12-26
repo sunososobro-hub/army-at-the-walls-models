@@ -68,6 +68,7 @@ CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pick
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
 
+<<<<<<< Updated upstream
 ## Hill wood (13): `nature/forest/`
 
 Trees and undergrowth of a warm, wet hill wood, made to be drawn by the thousand: two slim broadleaf trees with bare limbs, two round ones, two Japanese cedars, two saplings, a clump of bamboo, a wild shrub, roadside weeds with small white flowers, a fern, a giant taro. `nature/silvergrass` goes with them.
@@ -93,3 +94,16 @@ A clay pot, a brown plastic pot and a polystyrene box grown full, as they stand 
 
 - One mesh, one material, one shared picture `tex/pots_c.webp` (its leaves are cut from the hill wood's). Draw them like the hill wood: cut-out, both sides, do not turn the normal round; `COLOR_0` is how much light gets in.
 - Metres, foot at y = 0. CC0 1.0, made by `tools/nature/pots_real.py`.
+=======
+## Street cars: SUVs, vans, taxi
+
+`vehicles/cars/`, made by `tools/cars/vans.py`. Our own designs: no real make, badge, plate or company name. All have `_mid` and `_far`; sizes, moving parts and wheel places (`note`) are in `index.json`.
+
+- Bodies come without wheels. A wheel turns about x, outside towards +x; turn it 180 degrees about y for the right side.
+- Recolour with the colour of material `Paint` (white picture underneath). Number plates are blank.
+- Moves: `door_fl`, `door_rl` (left, about y, open = -1.0 rad), `door_fr`, `door_rr` (right, +1.0), `tailgate` (about x, open = +1.2), `hood` (about x, open = -0.7), `steering_wheel`.
+- Lamps are nodes of their own (`headlight_l`, `headlight_r`, `taillight_l`, `taillight_r`): light up their materials `Headlight`, `Taillight`, `Indicator`.
+- Seats, dashboard and wheel are in `cabin` and `steering_wheel`; hide both far away.
+
+CC0 1.0, original work, all made by code.
+>>>>>>> Stashed changes

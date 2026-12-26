@@ -1,0 +1,509 @@
+"""Five street cars of our own design (no real make, no badge, no plate, no company name): small SUV, family SUV, seven-seater with sliding doors, square van, estate taxi; and their wheels.
+  python3 tools/cars/vans.py <out folder> <name> [--draft]     --draft: no baking, flat colours, near model only
+  python3 tools/cars/vans.py <out folder> pack <name> ...       shrink the pictures, copy the files to the shelf and write index.json (WORK as when they were made)
+How a car is made: one smooth skin per car (Skin), wrapped round nose and tail. Every panel is an outline drawn on that skin (sheet), so light runs on over the gaps.
+Coordinates on the skin: u along the car (equal to y on the flanks, going on round the corners), z up. On the nose `a` and on the tail `b` count from the middle, left is +."""
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'offroad'))
+from kit import *
+import kit
+from bisect import bisect_right
+from pickup import soft, rr, inset, dense, arc, pad
+OUT = sys.argv[1]; DRAFT = '--draft' in sys.argv; PIV = {}; COARSE = 1.35
+def box(*a, seg=1, **k): return kit.box(*a, seg=seg, **k)
+lerp = lambda a, b, t: a + (b - a) * t
+def sstep(x, a, b): t = min(1., max(0., (x - a) / (b - a))); return t * t * (3 - 2 * t)
+
+def curve(P):
+    """smooth curve through points without overshoot (monotone cubic); straight on beyond the ends"""
+    X = [p[0] for p in P]; Y = [p[1] for p in P]; n = len(P); h = [X[i + 1] - X[i] for i in range(n - 1)]; d = [(Y[i + 1] - Y[i]) / h[i] for i in range(n - 1)]
+    m = [d[0]] + [0 if d[i - 1] * d[i] <= 0 else 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i]) for i in range(1, n - 1)] + [d[-1]]
+    def f(x):
+        if x <= X[0]: return Y[0] + m[0] * (x - X[0])
+        if x >= X[-1]: return Y[-1] + m[-1] * (x - X[-1])
+        i = bisect_right(X, x) - 1; t = (x - X[i]) / h[i]; a, b = t * t * (3 - 2 * t), t * (1 - t)
+        return Y[i] * (1 - a) + Y[i + 1] * a + h[i] * b * (m[i] * (1 - t) - m[i + 1] * t)
+    return f
+
+class Round:
+    """a quarter of a superellipse, half width w, depth d, exponent n, walked at even speed"""
+    def __init__(s, w, d, n):
+        P = [(math.cos(t) ** (2 / n), math.sin(t) ** (2 / n)) for t in [math.pi / 2 * i / 3000 for i in range(3001)]]; L = [0]
+        for a, b in zip(P, P[1:]): L.append(L[-1] + math.hypot((b[0] - a[0]) * w, (b[1] - a[1]) * d))
+        s.L = L[-1]; s.K = 400; s.T = []; j = 0
+        for k in range(s.K + 1):
+            q = s.L * k / s.K
+            while j < 2999 and L[j + 1] < q: j += 1
+            f = (q - L[j]) / max(1e-12, L[j + 1] - L[j]); s.T.append((lerp(P[j][0], P[j + 1][0], f), lerp(P[j][1], P[j + 1][1], f)))
+    def at(s, l):
+        k = max(0, min(1, l / s.L)) * s.K; i = min(s.K - 1, int(k)); a, b = s.T[i], s.T[i + 1]; return lerp(a[0], b[0], k - i), lerp(a[1], b[1], k - i)
+
+class Skin:
+    """wide(z): half width; nose(z), tail(z): y of the middle line; yf, yr: where the corners start; nf, nr: how square they are; press(y, z): creases;
+    ft(y), rail(y): upper edge before and behind the pillar foot ya; the skin rolls in below it with radius r0, r1"""
+    def __init__(s, wide, nose, tail, yf, yr, nf, nr, ft, rail, ya, yh, press=lambda y, z: 0, bow=.02, r0=.055, r1=.10):
+        s.wide, s.nose, s.tail, s.yf, s.yr, s.press, s.bow = wide, nose, tail, yf, yr, press, bow; w = wide(.7); s.top = lambda y: (ft(y), r0, 1 - sstep(y, ya - .30, ya - .03)) if y < ya else (rail(max(y, yh)), r1, 1)
+        s.F, s.R = Round(w, yf - nose(.6), nf), Round(w, tail(.6) - yr, nr); s.u0, s.u1 = yf - s.F.L, yr + s.R.L; s.nf, s.nr = nf, nr
+    def half(s, y, z):
+        x = s.wide(z) + s.press(y, z) - s.bow * ((y - .1) / 1.6) ** 2; t, r, m = s.top(y); q = min(.985, max(0, .93 * (z - t + r) / r)); return x - m * r * (1 - math.sqrt(1 - q * q))
+    def raw(s, u, z):
+        if u < s.yf: X, Y = s.F.at(s.yf - u); return Vector((s.half(s.yf, z) * X, s.yf - (s.yf - s.nose(z)) * Y, z))
+        if u > s.yr: X, Y = s.R.at(u - s.yr); return Vector((s.half(s.yr, z) * X, s.yr + (s.tail(z) - s.yr) * Y, z))
+        return Vector((s.half(u, z), u, z))
+    def pn(s, u, z, e=.004):
+        lo, hi = u - e, u + e
+        P = s.raw(u, z); du = (s.raw(hi, z) if hi < s.u1 else P) - (s.raw(lo, z) if lo > s.u0 else P); dz = s.raw(u, z + e) - s.raw(u, z - e)
+        if u <= s.u0 + 1e-6: du = Vector((1, 0, 0))
+        if u >= s.u1 - 1e-6: du = Vector((-1, 0, 0))
+        return P, du.cross(dz).normalized()
+    def side(s, k):
+        def f(u, z): P, N = s.pn(u, z); return (P, N) if k > 0 else (Vector((-P.x, P.y, P.z)), Vector((-N.x, N.y, N.z)))
+        return f
+    def front(s, a, z): return s.side(1 if a >= 0 else -1)(s.u0 + abs(a), z)
+    def rear(s, b, z): return s.side(1 if b >= 0 else -1)(s.u1 - abs(b), z)
+def on(f, u, z, o=0.): P, N = f(u, z); return P + N * o
+def numeric(f, e=.004, flip=1):
+    """surface point function -> point and normal"""
+    def g(a, b): n = (f(a + e, b) - f(a - e, b)).cross(f(a, b + e) - f(a, b - e)).normalized() * flip; return f(a, b), n
+    return g
+
+def shape(V, F, N, mat, node, uv=None):
+    """mesh with given vertex normals; faces are turned to agree with them"""
+    G_ = []
+    for f in F:
+        a = sum((V[i].cross(V[f[(k + 1) % len(f)]]) for k, i in enumerate(f)), Vector()); G_.append(f if a.dot(sum((N[i] for i in f), Vector())) >= 0 else f[::-1])
+    me = bpy.data.meshes.new('s'); me.from_pydata([tuple(v) for v in V], [], G_); me.polygons.foreach_set('use_smooth', [True] * len(G_))
+    if uv:
+        l = me.uv_layers.new(name='UVMap').data
+        for p in me.polygons:
+            for i in p.loop_indices: l[i].uv = uv[me.loops[i].vertex_index]
+    o = add(me, mat, node, 0, smooth=False); me.normals_split_custom_set_from_vertices([tuple(n) for n in N]); o['sheet'] = bool(uv); return o
+def sheet(poly, fn, mat, node='body', t=.016, holes=(), du=.08, dv=.045, off=0., edge=.004, cu=(), cv=(), rim=True, warp=None):
+    """an outline (with holes) on a surface fn(a, b) -> point, normal: cut into a grid, bent, its edge rounded and folded in by t. cu, cv: extra cuts; warp(a): the rows run along this line, extra rows close below it"""
+    if warp: h = warp; bend = lambda P: [(a, b - h(a)) for a, b in dense(P, .10)]; f0 = fn; fn = lambda a, b: f0(a, b + h(a)); poly, holes, cv = bend(poly), [bend(q) for q in holes], (-.115, -.095, -.075, -.055, -.037, -.020)
+    du *= COARSE; dv *= COARSE; bm = bmesh.new()
+    for loop in (poly, *holes):
+        v = [bm.verts.new((a, b, 0)) for a, b in loop]
+        for a, b in zip(v, v[1:] + v[:1]): bm.edges.new((a, b))
+    bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=bm.edges[:], normal=(0, 0, 1))
+    for ax, d, more in ((0, du, cu), (1, dv, cv)):
+        lo, hi = min(p[ax] for p in poly), max(p[ax] for p in poly); n = max(1, round((hi - lo) / d)); C = [c for c in more if lo + .006 < c < hi - .006]; C += [c for c in [lo + (hi - lo) * i / n for i in range(1, n)] if all(abs(c - q) > d * .4 for q in C)]
+        for c in C: q = [0, 0, 0]; q[ax] = 1; p = [0, 0, 0]; p[ax] = c; bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=.005, plane_co=p, plane_no=q)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=.003); bmesh.ops.dissolve_degenerate(bm, dist=1e-5, edges=bm.edges[:]); bmesh.ops.join_triangles(bm, faces=bm.faces[:], angle_face_threshold=.1, angle_shape_threshold=3.1); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.verts.index_update()
+    O2 = {}; B = []
+    for e in bm.edges:
+        if len(e.link_faces) == 1:
+            a, b = e.verts; m = e.link_faces[0].calc_center_median(); d = (b.co - a.co).normalized(); n = Vector((d.y, -d.x, 0)); n = n if n.dot(a.co - m) > 0 else -n; B.append((a.index, b.index))
+            for q in (a, b): O2[q.index] = O2.get(q.index, Vector()) + n
+    P2 = [v.co.copy() for v in bm.verts]; F = [[v.index for v in f.verts] for f in bm.faces]; bm.free(); O2 = {i: v.normalized() if v.length > 1e-6 else Vector((1, 0, 0)) for i, v in O2.items()}; V = []; N = []; UV = []
+    rim = rim and t > 0
+    for i, p in enumerate(P2):
+        q = p - O2[i] * edge if rim and i in O2 else p; a, n = fn(q.x, q.y); V.append(a + n * off); N.append(n); UV.append((q.x, q.y))
+    if rim:
+        I = {}
+        for i, d in O2.items():
+            p = P2[i]; a, n = fn(p.x, p.y); q = p + d * .002; o3 = (fn(q.x, q.y)[0] - a).normalized(); I[i] = len(V); V += [a + n * (off - edge * .7), a + n * (off - t)]; N += [(n + o3).normalized(), (n * .15 + o3).normalized()]; UV += [(q.x, q.y), (p.x + d.x * t, p.y + d.y * t)]
+        F += [[a, b, I[b], I[a]] for a, b in B] + [[I[a], I[b], I[b] + 1, I[a] + 1] for a, b in B]
+    return shape(V, F, N, mat, node, UV)
+
+# ---------- outlines ----------
+def clip(P, f, line=None):
+    """part of an outline where f(p) > 0; line(t) -> point between the two crossings, else straight"""
+    out = []; X = []
+    for i, p in enumerate(P):
+        q = P[(i + 1) % len(P)]; a, b = f(p), f(q)
+        if a > 0: out.append(tuple(p))
+        if (a > 0) != (b > 0):
+            lo, hi = (p, q) if a > 0 else (q, p)
+            for _ in range(30): m = (lerp(lo[0], hi[0], .5), lerp(lo[1], hi[1], .5)); lo, hi = (m, hi) if f(m) > 0 else (lo, m)
+            out.append(tuple(lo)); X.append(len(out) - 1)
+    if line and len(X) == 2:
+        i, j = X if X[1] - X[0] == 1 else (X[1], X[0]); a, b = out[i], out[j]; mid = [line(a, b, k / 12) for k in range(1, 12)]; out = out[:i + 1] + mid + out[i + 1:] if i < j else out + mid
+    return out
+def area(P): return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])) / 2
+def ccw(P): return P if area(P) > 0 else P[::-1]
+def clean(P, d=.004):
+    out = []
+    for p in P:
+        if not out or math.dist(p, out[-1]) > d: out.append(tuple(p))
+    while len(out) > 3 and math.dist(out[0], out[-1]) <= d: out.pop()
+    return out
+def shrink(P, d): return clean(inset(ccw(clean(P)), d))
+mir = lambda P: [(-a, b) for a, b in P][::-1]
+sym = lambda P: P + [(-a, b) for a, b in reversed(P) if abs(a) > 1e-6]
+def ring(P, fn, prof, mat, node='body', angle=50, closed=True):
+    """a moulding along an outline; prof: (distance inwards, height over the skin)"""
+    P = clean(P); R = [inset(P, d) if closed else P for d, _ in prof]; n = len(P); loft([[on(fn, *R[k][i % n], prof[k][1]) for k in range(len(prof))] for i in range(n + (1 if closed else 0))], mat, node, angle=angle)
+def bead(L, fn, r, mat, node='body', off=0., seg=6, flat=1.):
+    """a round strip along a line on the skin"""
+    tube([on(fn, a, b, off) for a, b in L], r, mat, node, 0, seg)
+
+# ---------- colours and surfaces ----------
+def mats(tint):
+    global paint, black, gloss, rubber, dark, seat, cloth, chrome, alloy, silver, web, carpet, glass, lens, lamp, tail, amber, mirr, screen, white, TINT, redin
+    TINT = tint
+    if DRAFT:
+        def surface(n, c, r=.6, m=0., slot='Trim', **k): return plain('Paint' if slot == 'Paint' else n, tint if slot == 'Paint' else c, r, m)
+    else: surface = kit.surface
+    def coat(g, c, r, me, bump):
+        """washed last month: even gloss, a grey film low down and behind the wheels, thin runs under the edges"""
+        sx = g.n('ShaderNodeSeparateXYZ'); g.L.new(g.pos, sx.inputs[0]); z = sx.outputs[2]; low = g.m('SUBTRACT', 1., g.step(z, .24, .78)); f = g.m('MULTIPLY', g.step(g.m('ADD', g.m('MULTIPLY', low, .8), g.m('MULTIPLY', g.m('SUBTRACT', g.noise(5, 8, .68), .5), .9)), .30, 1.0), .42)
+        film = g.m('MULTIPLY', g.step(g.noise(2.2, 6, .6), .42, .75), .055); run = g.m('MULTIPLY', g.step(g.noise(15, 4, .6, stretch=(1, 1, .04)), .55, .72), .05); f = g.m('ADD', f, g.m('ADD', film, run)); r = g.m('ADD', .20, g.m('MULTIPLY', g.m('SUBTRACT', g.noise(9, 5), .5), .05))
+        return g.mix(f, c, (.50, .47, .42)), g.m('ADD', r, g.m('MULTIPLY', f, .75)), me, 0.
+    def sewn(g, c, r, me, bump):
+        sx = g.n('ShaderNodeSeparateXYZ'); g.L.new(g.pos, sx.inputs[0]); q = g.m('ABSOLUTE', g.m('SUBTRACT', g.m('FRACT', g.m('DIVIDE', g.m('SUBTRACT', sx.outputs[2], sx.outputs[1]), .075)), .5)); k = g.m('SUBTRACT', 1., g.step(q, .0, .09)); return g.mix(g.m('MULTIPLY', k, .5), c, (.012, .012, .013)), r, me, g.m('SUBTRACT', bump, g.m('MULTIPLY', k, .004))
+    paint = surface('paint', (.86, .86, .86), .22, 0., 'Paint', vary=.02, fn=coat); black = surface('plastic', (.026, .027, .029), .58, 0., grain=.00012, grain_scale=420., mud=.17, mudz=(.18, .70), vary=.08); gloss = surface('gloss', (.010, .010, .011), .16, 0., vary=.05); rubber = surface('rubber', (.013, .013, .013), .72, 0., vary=.1)
+    dark = surface('under', (.020, .019, .018), .86, .1, mud=.7, mudz=(.2, .7)); seat = surface('seat', (.060, .060, .064), .80, 0., vary=.12, fn=sewn); cloth = surface('cloth', (.105, .103, .100), .90, 0., vary=.10); carpet = surface('carpet', (.030, .030, .031), .95, 0., vary=.2); chrome = surface('steel_chrome', (.62, .63, .64), .16, 1., vary=.05); alloy = surface('steel_alloy', (.50, .51, .52), .30, .85, vary=.05, mud=.3, mudz=(.2, .6)); silver = surface('silver', (.34, .35, .36), .38, .6, vary=.06, mud=.25, mudz=(.2, .6)); web = surface('web', (.030, .030, .032), .85, 0.); redin = surface('red_in', (.34, .012, .010), .30, 0.); white = surface('white', (.72, .73, .74), .35, 0., vary=.03)
+    glass = plain('Glass', (.045, .060, .058), .04, 0., .52); lens = plain('LampGlass', (.80, .84, .86), .03, 0., .20); lamp = plain('Headlight', (.92, .94, .95), .10); tail = plain('Taillight', (.42, .010, .012), .12); amber = plain('Indicator', (.80, .26, .03), .18); mirr = plain('Mirror', (.75, .78, .80), .05, 1.); screen = plain('Screen', (.012, .015, .020), .12)
+
+# ---------- the parts every car has ----------
+class Car:
+    """yw: wheel places (front, rear), rw, ra: wheel and arch radius; sill: lower edge of the doors; belt(y), rail(y): window line and roof edge; ft(y): edge of the bonnet
+    A: windscreen pillar in side view (foot, head); door: outline of the whole door opening; yb: seam between the doors"""
+    def __init__(s, **k): s.__dict__.update(k)
+    def edgeline(s, u): return s.rail(max(s.A[1][0], min(u, s.skin.yr)))
+    def arch(s, i, r, a0=0, a1=180, n=24): return arc(s.yw[i], s.rw, r, a0, a1, n)
+    def ws(s, u, v):
+        """windscreen: u from side to side (-1 .. 1), v from foot to head"""
+        (y0, z0), (y1, z1) = s.A; y, z = lerp(y0, y1, v), lerp(z0, z1, v) + s.abow * 4 * v * (1 - v); k = 1 - u * u; x = s.skin.half(y, z); return Vector((u * x, y - k * lerp(s.b0, s.b1, v), z + k * lerp(.012, s.crown(y1 - s.b1), v)))
+    def crown(s, y): return s.crn
+    def H(s, x, y): xe = max(.05, s.skin.half(min(max(y, s.A[1][0]), s.skin.yr), s.rail(y))); return Vector((x, y, s.rail(y) + s.crown(y) * (1 - min(1.2, abs(x) / xe) ** 2.2)))
+    def hoodedge(s, y):
+        k = s.skin
+        if y >= k.yf: return k.half(y, s.ft(y))
+        z = s.ft(y); d = k.yf - k.nose(z); q = min(1, (k.yf - y) / d); return max(.02, k.half(k.yf, z) * (1 - q ** k.nf) ** (1 / k.nf))
+    def bonnet(s, x, y): c = s.hoodc * sstep(y, s.y0, s.y0 + .55); r = min(1.1, abs(x) / s.hoodedge(y)); return Vector((x, y, s.ft(y) + c * (1 - r ** 2.6) + s.hoodp(x, y) * sstep(y, s.y0 + .02, s.y0 + .30)))
+    def edge_at(s, a, d=0.):
+        """height of the bonnet gap on the nose at distance a from the middle"""
+        z = s.ft(s.skin.yf)
+        for _ in range(12): z = s.ft(s.skin.raw(s.skin.u0 + abs(a), z).y)
+        return z - d
+
+    def under(s, L, fn, w=.020, off=-.016, mat=None, node='body'):
+        """dark strip behind a gap, so that nobody looks through the car"""
+        A = []
+        for i, p in enumerate(L):
+            a, b = L[max(0, i - 1)], L[min(len(L) - 1, i + 1)]; d = Vector((b[0] - a[0], b[1] - a[1])).normalized(); A.append((p, Vector((-d.y, d.x)) * w))
+        loft([[on(fn, p[0] - n.x, p[1] - n.y, off), on(fn, p[0] + n.x, p[1] + n.y, off)] for p, n in A], mat or rubber, node, angle=80)
+    def lining(s, k, rear_u, z0, wins=()):
+        """inside of the car behind the rear door, windscreen pillars and header"""
+        f = s.skin.side(k); back = lambda u, z: (f(u, z)[0], -f(u, z)[1]); D = ccw(s.door); m = max(p[0] for p in D); E = [p for p in D if p[0] > (s.yw[1] if len(D) < 3 else m - .30) and p[1] > z0]; E = sorted(E, key=lambda p: p[1]); zt = s.rail(s.skin.yr) - .03
+        P = [(rear_u(z0) + .0, z0), (rear_u(s.belt(s.skin.yr)), s.belt(s.skin.yr)), (rear_u(zt) - .01, zt)] + [(u, s.rail(u) - .03) for u in [lerp(s.skin.yr, E[-1][0] + .02, i / 5) for i in range(6)]] + [(p[0] + .02, p[1]) for p in E[::-1]]; sheet(ccw(clean(P, .01)), back, cloth, 'body', 0, holes=[ccw(inset(ccw(w), .012)) for w in wins], off=.055, du=.16, dv=.12)
+        (y0, z0_), (y1, z1) = s.A; Df = sorted([p for p in D if p[1] > s.belt(p[0]) - .02 and p[0] < y1 + .25], key=lambda p: p[1]); S = []
+        for i in range(9):
+            v = lerp(.0, 1., i / 8); z = lerp(z0_, z1, v); y = lerp(y0, y1, v); j = min(Df, key=lambda p: abs(p[1] - z)); a = s.ws(k * .93, v); b = on(f, max(j[0] + .02, y + .05), min(z, j[1]), -.060); c = s.ws(k * .995, v); S.append([c + Vector((0, .010, -.012)), a + Vector((0, .030, -.022)), (a + b) / 2 + Vector((-k * .012, .02, -.01)), b])
+        loft(S, cloth, 'body', angle=60)
+    def boot(s, y0, z, mat=None):
+        """floor of the luggage space, out to the lining"""
+        k = s.skin; e = [(k.raw(u, z + .02).x - .045, k.raw(u, z + .02).y - .03) for u in [lerp(y0, k.u1, i / 16) for i in range(17)]]; e[-1] = (0, e[-1][1]); P = ccw(clean(sym([(0, y0)] + e))); sheet(P, lambda x, y: (Vector((x, y, z)), Vector((0, 0, 1))), mat or carpet, 'cabin', .03, du=.4, dv=.4)
+    def header(s):
+        n = 14; loft([[s.ws(u, .945) + Vector((0, .012, -.014)), s.ws(u, .95) + Vector((0, .055, -.045)), Vector((s.ws(u, 1).x, s.A[1][0] + .20, s.H(s.ws(u, 1).x * .96, s.A[1][0] + .2).z - .040))] for u in [lerp(-.96, .96, i / n) for i in range(n + 1)]], cloth, 'body', angle=60)
+    def chassis(s):
+        W = s.skin.half(0, .5); mirror(lambda q: box((q * .46, 0, s.sill - .06), (.08, s.yw[1] - s.yw[0] + .9, .09), dark)); box((0, .1, s.sill - .02), (2 * W - .12, s.yw[1] - s.yw[0] - 2 * s.ra + .02, .03), dark)
+        nose, end = s.skin.nose(.4), s.skin.tail(.4); box((0, (nose + s.yw[0]) / 2 + .12, .27), (1.0, s.yw[0] - nose - .10, .03), dark); box((0, s.yw[0] - .02, .46), (.95, .70, .36), dark, bev=.04); box((0, (s.yw[1] + end) / 2 - .02, .38), (.95, end - s.yw[1] - .10, .22), dark, bev=.04)
+        for i, y in enumerate(s.yw):
+            for q in (-1, 1):
+                A = [math.radians(-12 + 204 * k / 16) for k in range(17)]; r = s.ra + .012; loft([[(q * x, y + r * math.cos(a), s.rw + r * math.sin(a)) for x in (.56, s.skin.raw(y + r * math.cos(a), max(.2, s.rw + r * math.sin(a))).x - .022)] for a in A], dark, angle=60); prism([(y + r * math.cos(a), s.rw + r * math.sin(a)) for a in A], 'x', q * .55, q * .56, dark, bev=0)
+                tube([(q * .52, y + .10, s.rw - .05), (q * .50, y + .06, s.rw + .30)], .032, dark, fil=0, seg=8); tube([(q * .30, y + .02, s.rw - .10), (q * .64, y, s.rw - .06)], .026, dark, fil=0, seg=6)
+            tube([(-.60, y, s.rw), (.60, y, s.rw)], .035 if i else .022, dark, fil=0, seg=8)
+        tube([(.18, s.yw[0] + .4, .25), (.18, .6, .25), (.30, s.yw[1] - .3, .27), (.50, s.yw[1] + .1, .30), (.52, end - .16, .27)], .030, silver, fil=.12, seg=8, n=3); cyl((.52, end - .30, .27), .085, .30, 'y', silver, seg=12, bev=.02)
+    def flank(s, k, rear_u, low, frame=None, lamp_hole=None, win=(), tailtop=None):
+        """the big outer side panel: windscreen pillar, roof edge, rear corner. rear_u(z): gap to the tailgate; low: height of the rear bumper gap"""
+        f = s.skin.side(k); (y0, z0), (y1, z1) = s.A; g = .0035; n = 10; D = ccw(s.door)
+        up = [(lerp(y0, y1, i / n), lerp(z0, z1, i / n) + s.abow * 4 * i / n * (1 - i / n)) for i in range(n + 1)]
+        ye = s.skin.yr; top = [(y, s.rail(y)) for y in [lerp(y1, ye, i / 14) for i in range(1, 15)]]
+        # round the corner the upper edge follows the roof
+        ue = rear_u(s.rail(ye)); wrap = [(u, s.roofend(u)) for u in [lerp(ye, ue, i / 10) for i in range(1, 11)]]
+        zt = wrap[-1][1]; back = [(rear_u(z), z) for z in [lerp(zt, low, i / 16) for i in range(1, 17)]]
+        ar = [p for p in s.arch(1, s.ra, 0, 180, 40) if p[1] < low]; r_in = [p for p in ar if p[0] > s.yw[1]]
+        a1 = math.degrees(math.asin(min(1, max(-1, (low - s.rw) / s.ra)))); A = s.arch(1, s.ra, a1, 178, 26)
+        # down the door opening: from its lower rear corner over the top to the pillar foot
+        i0 = min(range(len(D)), key=lambda i: math.dist(D[i], (s.yw[1] - s.ra, s.sill))); i1 = min(range(len(D)), key=lambda i: math.dist(D[i], (D[0][0], s.belt(D[0][0])))); i1 = min((i for i in range(len(D)) if D[i][1] <= s.belt(D[i][0]) + .004 and D[i][0] < s.yb), key=lambda i: -D[i][1])
+        path = []; i = i0
+        while True:
+            path.append(D[i])
+            if i == i1: break
+            i = (i + 1) % len(D)
+        P = up + top + wrap + back + A + path; P = clean(P[::-1], .006); s.lining(k, rear_u, low - .02, win); ho = [w for w in win] + ([lamp_hole] if lamp_hole else [])
+        sheet(P, f, paint, 'body', .03, holes=[ccw(h) for h in ho], du=.075, dv=.045, warp=s.edgeline)
+    def jamb(s, k):
+        """what shows between and behind the doors: dark frame of the opening, middle post"""
+        f = s.skin.side(k); D = clean(dense(ccw(s.door), .10), .01); O_, I_ = inset(D, -.012), inset(D, .045); n = len(D); loft([[on(f, *O_[i % n], -.022), on(f, *O_[i % n], -.034), on(f, *I_[i % n], -.040), on(f, *I_[i % n], -.09)] for i in range(n + 1)], rubber, angle=40)
+        yb, zt = s.yb, s.rail(s.yb) - .05; loft([[on(f, yb + a, z, o) for a, o in ((-.05, -.10), (-.05, -.034), (.05, -.034), (.05, -.10))] for z in [lerp(s.sill, zt, i / 14) for i in range(15)]], black, angle=30)
+    def door_(s, k, nm, P, wmat=None, hy=None, fw=.034, hinge=None, handle=True, winr=.03, card=True, glassin=None, moulding=True, frame=None):
+        """one door: lower panel, window frame, glass, lining. P: its outline; hinge: y of the pivot"""
+        f = s.skin.side(k); g = .0035; B = s.belt; line = lambda a, b, t: (lerp(a[0], b[0], t), B(lerp(a[0], b[0], t))); Q = shrink(P, g); lo = ccw(clean(clip(Q, lambda p: B(p[0]) - p[1], line))); hi = ccw(clean(clip(Q, lambda p: p[1] - B(p[0]), line)))
+        y0, y1 = min(p[0] for p in lo), max(p[0] for p in lo); PIV[nm] = (k * (s.skin.half(hinge if hinge is not None else y0, .7) - .03), hinge if hinge is not None else y0 + .01, s.sill); wm = wmat or gloss; hz = s.hz(hy) if hy is not None else None
+        ho = [rr(hy, hz, .185, .066, .026, 4)] if handle and hy is not None else []; sheet(lo, f, paint, nm, .045, holes=ho, du=.075, dv=.045, cv=s.lines, cu=s.ucuts)
+        W = glassin or soft(shrink(hi, fw), winr, 3); W = clean(W); sheet(hi, f, frame or wm, nm, .040, holes=[W], du=.14, dv=.09, edge=.003, warp=s.edgeline); ring(W, f, ((-.002, -.003), (.004, -.003), (.007, -.009), (.007, -.030), (-.01, -.034)), rubber, nm); sheet(inset(W, .003), f, glass, nm, 0, off=-.008, du=.14, dv=.09)
+        if moulding: a = [(y, B(y)) for y in [lerp(y0 + .004, y1 - .004, i / 12) for i in range(13)]]; loft([[on(f, y, z + d, o) for d, o in ((-.013, .000), (-.011, .005), (.006, .006), (.011, .002), (.012, -.012))] for y, z in a], s.belt_mat, nm, cap=True, angle=50)
+        if card:
+            C = shrink(clip(lo, lambda p: B(p[0]) - .012 - p[1], lambda a, b, t: (lerp(a[0], b[0], t), B(lerp(a[0], b[0], t)) - .012)), .028); back = lambda u, z: (f(u, z)[0], -f(u, z)[1]); sheet(C, back, cloth, nm, 0, off=.060, du=.2, dv=.12); ym = (y0 + y1) / 2; zz = B(ym) - .20
+            sheet(rr(ym, zz, (y1 - y0) * .62, .085, .035), back, black, nm, .045, off=.100, du=.2, dv=.1); sheet(rr(ym, s.sill + .16, (y1 - y0) * .55, .13, .04), back, black, nm, .03, off=.085, du=.2, dv=.1)
+        if handle and hy is not None: s.handle(f, nm, ho[0], hy, hz)
+    def handle(s, f, nm, Hh, hy, hz):
+        """pressed cup with a grip standing over it"""
+        loft([[on(f, hy + (y - hy) * a, hz + (z - hz) * b, o) for y, z in Hh + Hh[:1]] for a, b, o in ((1.02, 1.04, -.002), (.96, .90, -.010), (.86, .74, -.022), (.60, .45, -.028))], paint, nm, angle=60); sheet([(hy + (y - hy) * .62, hz + (z - hz) * .47) for y, z in Hh], f, paint, nm, 0, off=-.028)
+        S = []
+        for y, o, w, t_ in ((-.104, -.004, .024, .006), (-.100, .010, .031, .012), (-.078, .018, .031, .014), (-.04, .023, .027, .013), (0, .025, .026, .013), (.04, .023, .027, .013), (.078, .018, .031, .014), (.100, .010, .031, .012), (.104, -.004, .024, .006)):
+            P, N = f(hy + y, hz + .003); up = Vector((0, 0, 1)); S.append([P + N * (o + math.copysign(abs(math.cos(a)) ** .6, math.cos(a)) * t_ / 2) + up * math.copysign(abs(math.sin(a)) ** .6, math.sin(a)) * w / 2 for a in [2 * math.pi * j / 10 for j in range(10)]])
+        loft(S, s.grip, nm, cap=True, closed=True, angle=60)
+    def cladding(s, k, i, w=.055, mat=None, a0=0, a1=180, off=.012, square=0., r_=None):
+        """moulding round a wheel arch"""
+        f = s.skin.side(k); A = arc(s.yw[i], s.rw, s.ra - .004, a0, a1, 30); sq = lambda t: 1 + square * abs(math.sin(2 * t)) ** 1.5; B = [(s.yw[i] + (s.ra + w) * sq(t) * math.cos(t), s.rw + (s.ra + w) * sq(t) * math.sin(t)) for t in [math.radians(lerp(a0, a1, j / 30)) for j in range(31)]]
+        loft([[on(f, *a, -.035), on(f, *a, off - .004), on(f, lerp(a[0], b[0], .10), lerp(a[1], b[1], .10), off + .003), on(f, lerp(a[0], b[0], .85), lerp(a[1], b[1], .85), off), on(f, *b, off - .005), on(f, *b, -.004)] for a, b in zip(A, B)], mat or black, cap=True, angle=45)
+    def screen_(s, wiper=True, frit=.05):
+        s.header()
+        g = numeric(s.ws, flip=-1); g = g if g(0, .5)[1].y < 0 else numeric(s.ws); q = .972
+        O_ = clean(dense(soft([(-q, .012), (q, .012), (q, .978), (-q, .978)], .05, 4), .12), .002); sheet(O_, g, glass, 'windshield', 0, du=.14, dv=.2, off=.002)
+        I_ = clean(dense(soft([(-q + frit * 1.1, .085), (q - frit * 1.1, .085), (q - frit * 1.1, .925), (-q + frit * 1.1, .925)], .10, 5), .12), .002); sheet(O_, g, gloss, 'windshield', 0, holes=[I_], du=.14, dv=.25, off=-.003)
+        E = [(-1, v / 10) for v in range(11)]
+        for q_ in (-1, 1): tube([g(q_ * .986, lerp(.0, .985, v / 10))[0] for v in range(11)], .0085, rubber, 'body', 0, 6)
+        # cowl under the glass, wipers
+        loft([[g(u, -.004)[0] + Vector((0, d, e)) for d, e in ((.03, -.03), (.004, -.004), (-.06, -.012), (-.115, -.022), (-.12, -.06))] for u in [i / 12 - 1 for i in range(25)]], black, angle=50)
+        for u, L, sg in s.wipers:
+            a = g(u, .010)[0] + Vector((0, -.050, .004)); b = g(u + sg * L * .55 / 1.0, .115); b = b[0] + b[1] * .020; cyl(a, .016, .022, 'z', black, seg=10); tube([a + Vector((0, 0, .012)), (a + b) / 2 + g(u, .06)[1] * .016, b], .0065, black, fil=.05, seg=6)
+            bl = [g(u + sg * L * t, .055 + .11 * t) for t in [i / 6 for i in range(7)]]; tube([p + n * .012 for p, n in bl], .0055, rubber, fil=0, seg=5)
+    def roof_(s, mat, ends, node='roof', gap=.010, ribs=()):
+        """roof skin from the windscreen to the outline `ends` [(x, y) from the left edge to the middle]"""
+        y1 = s.A[1][0]; xe = lambda y: s.skin.half(min(y, s.skin.yr), s.rail(y)) - gap; fr = [(u * xe(y1), y1 - s.b1 * (1 - u * u) + .010) for u in [1 - i / 8 for i in range(9)]]; L = [(xe(y), y) for y in [lerp(y1 + .02, ends[0][1] - .02, i / 14) for i in range(15)]]
+        P = sym(clean(fr[::-1][:0] + [(0, fr[-1][1])] + fr[::-1][1:] + L + ends)); P = ccw(clean(P)); g = numeric(s.H); sheet(P, g, mat, node, .02, du=.10, dv=.10, cu=(-.5, 0, .5)); sheet(shrink(P, .05), lambda x, y: (g(x, y)[0], -g(x, y)[1]), cloth, node, 0, off=.035, du=.25, dv=.25)
+        for k in (-1, 1): tube([on(s.skin.side(k), y, s.rail(y), -.004) for y in [lerp(y1, ends[0][1], i / 18) for i in range(19)]] + [on(s.skin.side(k), u, s.roofend(u), .002) for u in [lerp(s.skin.yr, s.skin.u1 - .55, i / 6) for i in range(1, 7)]], .0105, rubber, 'body', 0, 6)
+    def hood_(s, gap=.004, mat=None):
+        k = s.skin; e = []; yc = s.A[0][0] - .06
+        for i in range(24):
+            a = (k.yf - k.u0) * i / 23; p = k.raw(k.u0 + a, s.edge_at(a)); e.append((p.x, p.y))
+        e += [(s.hoodedge(y), y) for y in [lerp(k.yf, yc, i / 10) for i in range(1, 11)]]; cow = [(u * s.hoodedge(yc), yc - s.b0 * (1 - u * u) - .055 * (1 - u * u)) for u in [1 - i / 10 for i in range(1, 11)]]
+        for q in (-1, 1): s.under([(q * a, s.edge_at(a) - .018) for a in [(k.yf - k.u0) * i / 16 for i in range(17)]], k.front, .022, -.020); s.under([(y, s.ft(y) - .016) for y in [lerp(k.yf, yc, i / 6) for i in range(7)]], k.side(q), .022, -.020)
+        P = shrink(sym(clean(e + cow)), gap); g = numeric(s.bonnet); sheet(P, g, mat or paint, 'hood', .022, du=.075, dv=.075, cu=s.hoodcuts); PIV['hood'] = (0, yc, s.ft(yc)); I_ = shrink(P, .02); sheet(I_, lambda x, y: (g(x, y)[0], -g(x, y)[1]), dark, 'hood', 0, off=.020, du=.3, dv=.3)
+    def fender(s, k, uS, low=None):
+        """front wing between the nose, the bonnet, the windscreen pillar and the front door. uS: gap to the nose"""
+        f = s.skin.side(k); D = ccw(s.door); y0, z0 = s.A[0]; yd = min(p[0] for p in D); a1 = 180 - math.degrees(math.asin(min(1, ((low or s.rw + .2) - s.rw) / s.ra)))
+        top = [(u, s.edge_at(u - s.skin.u0) if u < s.skin.yf else s.ft(u)) for u in [lerp(uS, y0, i / 16) for i in range(17)]]
+        fr = [p for p in D if p[0] < yd + .06 and p[1] <= s.belt(p[0]) + .002]; fr = sorted(fr, key=lambda p: -p[1]); z1 = s.yw[0] + s.ra; A = s.arch(0, s.ra, 2, a1, 28); P = top + [(fr[0][0], s.belt(fr[0][0]))] + fr + [(max(z1 + .01, fr[-1][0] - .02), s.sill)] + A + [(uS, A[-1][1])]
+        sheet(shrink(P, .0035), f, paint, 'body', .03, du=.075, dv=.045, cv=s.lines, cu=s.ucuts)
+    def rocker(s, k, z0=.20, mat=None, off=0.):
+        f = s.skin.side(k); y0, y1 = s.yw[0] + s.ra + .004, s.yw[1] - s.ra - .004; loft([[on(f, y, s.sill - .004, off - .02), on(f, y, s.sill - .004, off + .004), on(f, y, s.sill - .035, off + .010), on(f, y, z0 + .05, off + .004), on(f, y, z0, off - .035), on(f, y, z0, off - .16)] for y in [lerp(y0, y1, i / 16) for i in range(17)]], mat or black, cap=True, angle=45)
+    def mirror_(s, k, nm, y, z, mat=None, size=(.215, .150), stalk=.075):
+        """door mirror: foot, painted shell, glass, repeater"""
+        f = s.skin.side(k); p = on(f, y, z, -.004); w, h = size; c = p + Vector((k * (stalk + w / 2), -.015, .045)); loft([[p + Vector((k * x, dy + r1 * math.cos(a), dz + r2 * math.sin(a))) for a in [2 * math.pi * i / 10 for i in range(10)]] for x, dy, dz, r1, r2 in ((-.01, .0, 0, .065, .028), (.02, 0, .003, .050, .022), (stalk * .7, -.01, .014, .042, .020), (stalk + .04, -.012, .024, .040, .026))], black, nm, closed=True, cap=True, angle=60)
+        S = [[c + Vector((k * x * a * w, dy + abs(x) ** 2 * w * .12, zz * b * h - .012 * (x > 0) * x)) for x, zz in rr(0, 0, 1, 1, .32, 5)] for a, b, dy in ((.90, .86, .045), (.94, .92, .058), (.99, .985, .055), (1, 1, .030), (.96, .95, -.010), (.84, .82, -.045), (.62, .58, -.068), (.32, .28, -.078), (.06, .05, -.080))]
+        loft(S[:4], black, nm, closed=True, angle=60); loft(S[3:], mat or paint, nm, closed=True, cap=True, angle=70); G_ = [c + Vector((k * x * .89 * w, .050 + abs(x) ** 2 * w * .12, zz * .85 * h)) for x, zz in rr(0, 0, 1, 1, .32, 5)]; add(mesh(G_, [tuple(range(len(G_)))]), mirr, nm)
+        a = [c + Vector((k * w * t, lerp(-.062, .012, ((t + .1) / .58) ** 2) - .012, -.012)) for t in (.10, .22, .34, .44, .495)]; loft([[p_ + Vector((0, 0, d)) for d in (-.007, .007)] + [p_ + Vector((0, .014, .007)), p_ + Vector((0, .014, -.007))] for p_ in a], amber, nm, closed=True, cap=True)
+    def seats(s, y, z, xs, w=.50, h=.60, lean=-14, node='cabin', bench=False, mat=None):
+        """a row: y = foot of the backrest, z = top of the cushion"""
+        m = mat or seat
+        for x in xs:
+            pad(Matrix.Translation((x, y - .50, z - .06)) @ rot('X', -86), w, .52, .14, m, node, .012 if bench else .028); pad(Matrix.Translation((x, y - .01, z - .02)) @ rot('X', lean), w, h, .13, m, node, .012 if bench else .036)
+            t = math.radians(-lean); top = Vector((x, y - .01 + math.sin(t) * h, z - .02 + math.cos(t) * h)); pad(Matrix.Translation(top + Vector((0, .005, .045))) @ rot('X', lean * .6), .26, .17, .085, cloth if mat is None else m, node, .010, 14); [tube([top + Vector((e * .055, -.01, -.04)), top + Vector((e * .055, .008, .09))], .006, chrome, node, 0, 6) for e in (-1, 1)]
+            if not bench: box((x, y - .27, z - .20), (w * .72, .46, .16), black, node); box((x + (1 if x > 0 else -1) * -w * .48, y - .20, z - .12), (.035, .34, .09), black, node, .012)
+        if bench: box((0, y - .28, z - .19), (abs(xs[0]) + abs(xs[-1]) + w, .46, .16), carpet, node)
+    def dash(s, y, z, x=None, drop=.42, sy=.24, node='cabin', sx=.36, tilt=62, wide=None):
+        """dashboard: y = its rear edge, z = its top; steering wheel in a node of its own"""
+        W = wide or s.skin.half(y, z) - .075; yb = s.A[0][0] - s.b0 * .3; n = 18
+        loft([[(x_, y_, z_ + .030 * k_ * math.exp(-((x_ - sx) / .20) ** 4)) for y_, z_, k_ in ((yb, z - .02, 0), (lerp(yb, y, .55), z - .004, .6), (y - .035, z - .004, 1), (y, z - .030, 1), (y + .005, z - .085, .6), (y - .035, z - .14, 0), (y - .020, z - .20, 0), (y - .06, z - .30, 0), (y - .20, z - drop, 0))] for x_ in [lerp(-W, W, i / n) for i in range(n + 1)]], black, node, angle=40)
+        box((0, yb + .02, z - .36), (2 * W + .02, .02, .72), dark, node, 0); box((0, y + .006, z + .035), (.255, .016, .150), gloss, node, .006); box((0, y + .0150, z + .035), (.238, .003, .134), screen, node, 0); box((sx, y - .012, z + .012), (.26, .02, .075), screen, node, .006); [box((x_, y + .004, z - .060), (.12, .014, .045), gloss, node, .006) for x_ in (-W + .11, -.13, .13, W - .09)]; box((0, y - .004, z - .165), (.24, .02, .075), gloss, node, .008); [cyl((x_, y + .010, z - .165), .018, .022, 'y', silver, node, 12) for x_ in (-.08, 0, .08)]
+        box((0, y + .22, z - .42), (.22, .72, .26), black, node, .04, seg=2); tube([(0, y + .10, z - .30), (0, y + .13, z - .21)], .010, silver, node, 0, 8); cyl((0, y + .134, z - .20), .024, .055, 'z', black, node, 10, .012)
+        c = Vector((sx, y + sy * .62, z - .035)); M = Matrix.Translation(c) @ rot('X', tilt); n = 'steering_wheel'; PIV[n] = tuple(c); R = .182; tube([M @ Vector((R * math.cos(t), R * math.sin(t) * .97, 0)) for t in [i * math.pi / 15 for i in range(30)]], .0150, rubber, n, 0, 8, True)
+        for t in (0, math.pi, -math.pi / 2): d = Vector((math.cos(t), math.sin(t), 0)); e = Vector((-d.y, d.x, 0)); loft([[M @ (d * r + e * w_ * q + Vector((0, 0, h_))) for q in (-1, 1)] for r, w_, h_ in ((.045, .030, -.010), (.11, .018, -.012), (.175, .015, 0))], black, n); loft([[M @ (d * r + e * w_ * q + Vector((0, 0, h_ + .007))) for q in (-1, 1)] for r, w_, h_ in ((.045, .030, -.010), (.11, .018, -.012), (.175, .015, 0))], silver, n)
+        kit.lathe([(0, .068), (.012, .066), (.022, .050), (.026, 0)], (0, 0, 0), 'z', black, n, 20); o = PARTS[-1]; o.data.transform(M @ Matrix.Translation((0, 0, -.012))); tube([M @ Vector((0, 0, -.01)), M @ Vector((0, 0, -.24))], .025, black, node, 0, 10); [tube([M @ Vector((e * .03, .01, -.06)), M @ Vector((e * .17, .03, -.05))], .008, black, node, 0, 6) for e in (-1, 1)]
+        for q in (-1, 1): t = s.ws(q * .5, .93); box((q * .36, t.y + .115, t.z - .012), (.34, .14, .016), cloth, node, .006, r=rot('X', 12))
+        t = s.ws(0, .90); box((0, t.y + .075, t.z - .035), (.225, .025, .062), black, node, .012); box((0, t.y + .0885, t.z - .035), (.205, .002, .048), mirr, node, 0)
+    def floor(s, y0, y1, z, node='cabin'): W = s.skin.half(0, z + .1) - .07; box((0, (y0 + y1) / 2, z), (2 * W, y1 - y0, .02), carpet, node, 0)
+    def belts(s, y, zt, z0, node='cabin'):
+        for q in (-1, 1): x = s.skin.half(y, zt) - .085; loft([[Vector((q * (x_), y + d, z_)) for d in (-.022, .022)] for x_, z_ in ((x, zt), (s.skin.half(y, .9) - .10, .90), (s.skin.half(y, .6) - .10, z0))], web, node); box((q * x, y, zt), (.02, .05, .06), black, node, .006)
+
+    # lamps: a hole in the panel, a dark box behind it, light units, a clear cover on the skin
+    def pocket(s, P, fn, node, d=.05, mat=None, k=.92, floor=None):
+        P = ccw(clean(P)); c = (sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P)); I_ = [(lerp(c[0], a, k), lerp(c[1], b, k)) for a, b in P]; n = len(P); loft([[on(fn, *P[i % n], -.002), on(fn, *I_[i % n], -d)] for i in range(n + 1)], mat or gloss, node, angle=50); sheet(I_, fn, floor or mat or gloss, node, 0, off=-d, du=.08, dv=.06)
+    def cover(s, P, fn, node, mat=None, off=-.002, t=0): sheet(shrink(P, .003), fn, mat or lens, node, t, off=off, du=.05, dv=.05)
+    def reflector(s, a, b, r, fn, node, d=.045, eye=True):
+        """a round light unit: bright ring, bowl, projector glass"""
+        P, N = fn(a, b); M = Matrix.Translation(P - N * d) @ N.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        def turn(prof, m, seg=22): kit.lathe(prof, (0, 0, 0), 'z', m, node, seg); PARTS[-1].data.transform(M)
+        turn([(.034, r), (.036, r * .93), (.020, r * .80), (.004, r * .45), (.0, 0)], chrome); turn([(.030, r * 1.02), (.036, r * 1.02), (.037, r * .97), (.034, r * .94)], silver)
+        if eye: turn([(.004, r * .62), (.022, r * .60), (.034, r * .42), (.040, r * .20), (.041, 0)], lamp)
+    def strip_(s, L, w, fn, node, mat, off=-.010, t=.018):
+        """a glowing bar along a line on the skin"""
+        A = []
+        for i, p in enumerate(L):
+            a, b = L[max(0, i - 1)], L[min(len(L) - 1, i + 1)]; d = Vector((b[0] - a[0], b[1] - a[1])).normalized(); n = Vector((-d.y, d.x)); A.append((p, n))
+        loft([[on(fn, p[0] - n.x * w / 2, p[1] - n.y * w / 2, off - t), on(fn, p[0] - n.x * w / 2, p[1] - n.y * w / 2, off - .002), on(fn, p[0] - n.x * w * .3, p[1] - n.y * w * .3, off), on(fn, p[0] + n.x * w * .3, p[1] + n.y * w * .3, off), on(fn, p[0] + n.x * w / 2, p[1] + n.y * w / 2, off - .002), on(fn, p[0] + n.x * w / 2, p[1] + n.y * w / 2, off - t)] for p, n in A], mat, node, cap=True, angle=50)
+
+    # nose and tail
+    def roofend(s, u):
+        z = s.rail(s.skin.yr)
+        for _ in range(8): p = s.skin.raw(u, z); z = s.H(p.x, p.y).z
+        return z - .010
+    def rim_(s): return [(p.x, p.y) for p in [s.skin.raw(u, s.roofend(u)) for u in [lerp(s.skin.yr, s.skin.u1, i / 16) for i in range(17)]]]
+    def nose_(s, uS, low, z0, zc, holes=(), more=()):
+        """painted nose from wing to wing; zc(a): its lower edge; below it a dark chin down to z0"""
+        f, k = s.skin.front, s.skin; aS = uS - k.u0; ar = [(u - k.u0, z) for u, z in s.arch(0, s.ra, 178, 90, 40)]; up = [p for p in ar if zc(1.) < p[1] < low]; dn = [p for p in ar if z0 + .02 < p[1] < zc(1.)]; join = (up[0][0] if up else ar[0][0], zc(1.))
+        top = [(a, s.edge_at(a)) for a in [aS * i / 18 for i in range(19)]]; e = up[-1][0] if up else ar[0][0]; half_ = top + [(aS, low), (e, low)] + up[::-1] + [(a, zc(a)) for a in [e * (1 - i / 14) for i in range(15)]]
+        P = sym(clean(half_)); sheet(shrink(P, .003), f, paint, 'body', .03, holes=[ccw(h) for h in holes], du=.055, dv=.04, cu=(0,) + tuple(more)); s.under([(a, zc(a)) for a in [e * i / 12 for i in range(-12, 13)]], f); [s.under([(q * aS, z) for z in (low, .7, s.edge_at(aS))], f) for q in (-1, 1)]; return [(a, zc(a) - .004) for a in [e * i / 14 for i in range(15)]] + dn[::-1] + [(ar[0][0] - .015, z0)]
+    def tail_(s, low, z0, zc, holes=()):
+        """painted bumper of the tail; returns the outline of the dark part under it"""
+        f, k = s.skin.rear, s.skin; ar = [(k.u1 - u, z) for u, z in s.arch(1, s.ra, 2, 90, 40)]; up = [p for p in ar if zc(1.) < p[1] < low]; dn = [p for p in ar if z0 + .02 < p[1] < zc(1.)]; e = up[-1][0] if up else ar[0][0]
+        P = sym(clean([(a, low) for a in [e * i / 14 for i in range(15)]] + up[::-1] + [(a, zc(a)) for a in [(up[0][0] if up else e) * (1 - i / 14) for i in range(15)]])); s.under([(a, zc(a)) for a in [e * i / 12 for i in range(-12, 13)]], f); s.under([(a, low) for a in [e * i / 12 for i in range(-12, 13)]], f); sheet(shrink(P, .003), f, paint, 'body', .03, holes=[ccw(h) for h in holes], du=.055, dv=.04, cu=(0,)); return [(a, zc(a) - .004) for a in [e * i / 14 for i in range(15)]] + dn[::-1] + [(ar[0][0] - .015, z0)]
+    def grille(s, P, fn, d=.035, bars=(), mat=None, rib=.008, slant=0, node='body', back=None):
+        """an opening with slats behind it. bars: ('h' | 'v', spacing)"""
+        P = ccw(clean(P)); s.pocket(P, fn, node, d + .02, black, .97, back or dark); a0, a1, b0, b1 = min(p[0] for p in P), max(p[0] for p in P), min(p[1] for p in P), max(p[1] for p in P); I_ = shrink(P, .004)
+        def span(ax, v):
+            X = []
+            for p, q in zip(I_, I_[1:] + I_[:1]):
+                if (p[ax] - v) * (q[ax] - v) < 0: X.append(lerp(p[1 - ax], q[1 - ax], (v - p[ax]) / (q[ax] - p[ax])))
+            return (min(X), max(X)) if len(X) > 1 else None
+        for kind, sp in bars:
+            lo, hi = (b0, b1) if kind == 'h' else (a0, a1); n = max(1, round((hi - lo) / sp))
+            for i in range(1, n):
+                v = lerp(lo, hi, i / n); q = span(1 if kind == 'h' else 0, v)
+                if not q or q[1] - q[0] < .02: continue
+                m = max(2, int((q[1] - q[0]) / .09)); L = [(lerp(*q, j / m), v) if kind == 'h' else (v, lerp(*q, j / m)) for j in range(m + 1)]; s.strip_(L, rib, fn, node, mat or black, off=-d * (.45 if kind == 'h' else .6), t=.012)
+    def plate(s, z, fn, node='body', w=.17, h=.078): sheet(rr(0, z, 2 * w + .02, 2 * h + .015, .012), fn, black, node, .01, off=.008, du=.1, dv=.1); sheet(rr(0, z, 2 * w, 2 * h, .010), fn, white, node, .003, off=.013, du=.1, dv=.1)       # blank: the game may write on it
+    def gate(s, W, low, win, holes=(), fmat=None, frame=.0, wiper=True, split=None):
+        """tailgate; W(z): half width; win: outline of the window; split(b): height where the upper, dark part starts"""
+        f, k = s.skin.rear, s.skin; n = 'tailgate'; zt = s.roofend(k.u1 - W(s.roofend(k.u1))); half_ = [(W(z), z) for z in [lerp(low, zt, i / 16) for i in range(17)]] + [(b, s.roofend(k.u1 - b)) for b in [W(zt) * (1 - i / 10) for i in range(1, 11)]]; P = shrink(ccw(sym(clean([(0, low)] + half_))), .004); [s.under([(q * W(z), z) for z in [lerp(low, zt, i / 14) for i in range(15)]], f, .026, -.022) for q in (-1, 1)]; win = ccw(clean(win)); PIV[n] = (0, k.tail(zt) - .10, zt)
+        if split: line = lambda a, b, t: (lerp(a[0], b[0], t), split(lerp(a[0], b[0], t))); sheet(clip(P, lambda p: split(p[0]) - p[1], line), f, paint, n, .04, holes=[ccw(h) for h in holes], du=.06, dv=.045, cu=(0,)); sheet(clip(P, lambda p: p[1] - split(p[0]), line), f, fmat or gloss, n, .04, holes=[win], du=.10, dv=.08)
+        else: sheet(P, f, paint, n, .04, holes=[win] + [ccw(h) for h in holes], du=.06, dv=.045, cu=(0,))
+        ring(win, f, ((-.002, -.003), (.004, -.003), (.008, -.010), (.008, -.030)), rubber, n); sheet(inset(win, .003), f, glass, n, 0, off=-.007, du=.08, dv=.08); fr = shrink(win, .045); sheet(inset(win, .003), f, gloss, n, 0, holes=[dense(fr, .1)], off=-.011, du=.10, dv=.10)
+        z1 = min(p[1] for p in win) - .03; C = ccw(sym(clean([(0, low + .03)] + [(W(z) - .05, z) for z in [lerp(low + .03, z1, i / 6) for i in range(7)]] + [(0, z1)]))); sheet(C, lambda a, b: (f(a, b)[0], -f(a, b)[1]), cloth, n, 0, off=.045, du=.15, dv=.12)
+        if wiper: zb = min(p[1] for p in win) + .015; cyl(on(f, 0, zb, .006), .020, .030, 'y', black, n, 12); s.strip_([(t, zb + .02 + .05 * t) for t in [i * .085 for i in range(5)]], .012, f, n, black, off=.022, t=.008)
+
+    def spoiler(s, W, d, mat, h=.035, node='tailgate'):
+        """lip over the rear window"""
+        k = s.skin; S = []
+        for i in range(21):
+            b = lerp(-W, W, i / 20); P = k.rear(b, s.roofend(k.u1 - abs(b)))[0]; e = (1 - abs(i / 10 - 1) ** 6); P = P + Vector((0, 0, .012)); q = P + Vector((0, d * (.45 + .55 * e), -.030 - .008 * (1 - e))); S.append([P + Vector((0, -.06, .004)), P + Vector((0, 0, .002)), P + Vector((0, d * .5, -.008)), q, q + Vector((0, -.004, -.014)), P + Vector((0, d * .35, -h - .025)), P + Vector((0, .0, -h - .02))])
+        loft(S, mat, node, cap=True, angle=40); s.strip_([(b, s.roofend(k.u1 - abs(b)) - .055) for b in [i * .03 - .12 for i in range(9)]], .012, k.rear, node, tail, d * .5, .010)
+    def rails(s, k, y0, y1, mat, h=.045):
+        P = lambda y, d: on(s.skin.side(k), y, s.rail(y), 0) + Vector((-k * .055, 0, d)); tube([P(y0, .005), P(y0 + .10, h)] + [P(lerp(y0 + .10, y1 - .10, i / 6), h) for i in range(1, 6)] + [P(y1 - .10, h), P(y1, .005)], .0135, mat, 'body', .05, 8, n=3); [box(P(y, h / 2), (.022, .07, h), mat, 'body', .006) for y in (y0 + .10, (y0 + y1) / 2, y1 - .10)]
+
+STD = dict(abow=.012, b0=.16, b1=.06, crn=.045, hoodc=.035, hoodp=lambda x, y: 0., hoodcuts=(), lines=(), ucuts=(), wipers=((.42, .62, -1), (-.28, .50, -1)))
+
+def suv_small():
+    """小型休旅: short, tall, a dark floating roof, slim lamps above and round ones below"""
+    mats([.62, .20, .07]); belt = curve([(-1.0, 1.0), (0, 1.012), (.9, 1.045), (1.5, 1.09), (2.1, 1.12)]); rail = curve([(-.26, 1.532), (.25, 1.560), (.8, 1.550), (1.5, 1.505), (1.9, 1.47)]); ft = curve([(-2.08, .865), (-1.95, .905), (-1.6, .953), (-1.29, .975), (-1.0, 1.0)])
+    def press(y, z):
+        zc = .845 + .03 * (y + .2) / 1.5; d = z - zc; c = .013 * (1 - sstep(d, 0, .035)) * sstep(d, -.22, 0) * sstep(y, -1.6, -.9); lo = -.014 * math.exp(-((z - .52) / .07) ** 2) * sstep(y, -1.0, -.6) * (1 - sstep(y, .6, 1.0))
+        return c + lo + .016 * math.exp(-((y - 1.32) / .42) ** 2) * sstep(z, .3, .75) * (1 - sstep(z, .93, 1.08))
+    sk = Skin(curve([(.18, .795), (.34, .850), (.5, .872), (.7, .878), (.85, .866), (.97, .848), (1.03, .828), (1.1, .800), (1.3, .738), (1.56, .650)]), curve([(.18, -1.90), (.3, -2.00), (.45, -2.055), (.62, -2.075), (.78, -2.065), (.87, -2.02), (.95, -1.93)]), curve([(.18, 1.95), (.3, 2.04), (.5, 2.085), (.75, 2.075), (.92, 2.05), (1.05, 2.00), (1.25, 1.89), (1.42, 1.76), (1.58, 1.58)]), -1.42, 1.42, 3.0, 3.2, ft, rail, -1.0, -.26, press)
+    ra, rw = .385, .335; Y = (-1.29, 1.29); cl = [(p[0], p[1]) for p in arc(Y[1], rw, ra + .072, 178, 122, 10)]
+    D = soft([(-.83, .34), (.80, .34)] + cl + [(1.078, 1.03), (1.062, 1.36), (.965, 1.483), (.3, 1.512), (-.14, 1.485), (-.835, 1.004)], [.03, .02] + [0] * 11 + [.03, .06, .07, .2, .06, 0], 4)
+    s = Car(**{**STD, **dict(skin=sk, yw=Y, rw=rw, ra=ra, sill=.34, belt=belt, rail=rail, ft=ft, A=((-1.0, 1.0), (-.26, 1.532)), door=D, yb=.12, y0=-2.05, lines=(.845,), hz=lambda y: belt(y) - .115, belt_mat=gloss, grip=gloss, hoodc=.040, hoodp=lambda x, y: .012 * (sstep(abs(x), .22, .30) - 1) * -1 * 0 + .014 * (1 - sstep(abs(abs(x) - .40), 0, .10)), hoodcuts=(-.4, 0, .4))})
+    uS, low = -1.70, .55; f, r = sk.front, sk.rear; s.chassis()
+    HL = soft([(.47, .765), (.70, .765), (.93, .795), (.955, .862), (.70, .836), (.47, .822)], [.015, .05, .03, .012, .05, .015], 3); ML = soft([(.655, .505), (.86, .505), (.90, .58), (.875, .668), (.70, .660), (.63, .60)], .035, 3); GR = soft([(-.455, .762), (.455, .762), (.455, .826), (-.455, .826)], .012, 2)
+    ru = lambda z: sk.u1 - lerp(.68, .57, sstep(z, 1.0, 1.45)); lampP = soft([(1.76, .845), (sk.u1 - .69, .845), (sk.u1 - .69, .985), (1.70, .985)], .025, 3); qw = soft([(1.150, 1.120), (1.66, 1.165), (1.50, 1.395), (1.075, 1.450), (1.138, 1.37)], [.03, .05, .06, .03, .05], 3)
+    for k in (-1, 1):
+        g = s.skin.side(k); L = 'l' if k > 0 else 'r'; s.flank(k, ru, .62, win=[qw], lamp_hole=lampP); s.jamb(k); yb = s.yb
+        s.door_(k, 'door_f' + L, clip(D, lambda p: yb - p[0]), hy=-.045); s.door_(k, 'door_r' + L, clip(D, lambda p: p[0] - yb), hy=.90); s.fender(k, uS, low); s.rocker(k)
+        ring(qw, g, ((-.002, -.003), (.005, -.003), (.008, -.010), (.008, -.030)), rubber); sheet(inset(qw, .004), g, glass, 'glass', 0, off=-.008)
+        # floating roof: dark skin over the rear pillar
+        dk = soft([(1.085, 1.105), (1.68, 1.150), (sk.u1 - .69, 1.165), (sk.u1 - .60, 1.44), (1.9, 1.46), (1.42, 1.485), (1.03, 1.500), (1.072, 1.38)], [.01, 0, .02, .02, .04, 0, .02, .04], 3); sheet(ccw(dk), g, gloss, 'body', .004, holes=[inset(qw, .001)], off=.0065, du=.06, dv=.045, warp=s.edgeline)
+        for i in (0, 1): s.cladding(k, i, .058, a0=-3 if i else 4, a1=176 if i else 183, off=.013)
+        for nm, h in (('door_f', lambda p: yb - p[0]), ('door_r', lambda p: p[0] - yb)): sheet(clip(shrink(clip(D, h), .0035), lambda p: .43 - p[1]), g, black, nm + L, .014, off=.010, du=.12)
+        s.mirror_(k, 'door_f' + L, -.70, 1.045, gloss)
+        # upper lamps: a slim blade; main lamps: round, in a dark cheek
+        n = 'headlight_' + L; m = lambda P: P if k > 0 else mir(P); s.pocket(m(HL), f, n, .045); s.strip_(m([(.50, .800), (.70, .812), (.90, .838)]) if k > 0 else m([(.50, .800), (.70, .812), (.90, .838)]), .016, f, n, lamp, -.012); s.strip_(m([(.60, .776), (.74, .784), (.90, .806)]), .014, f, n, amber, -.014); s.cover(m(HL), f, n)
+        s.pocket(m(ML), f, n, .055); s.reflector(k * .775, .588, .066, f, n, .050); s.strip_(m([(.665, .535), (.66, .60), (.69, .645)]), .010, f, n, silver, -.03); s.cover(m(ML), f, n)
+        n = 'taillight_' + L; q = [(k * (sk.u1 - u), z) for u, z in lampP]; s.pocket(q, r, n, .045, redin, .95); lp = [(k * b, z) for b, z in ((.70, .965), (.84, .965), (.915, .950), (.90, .885), (.84, .865), (.72, .865))]; s.strip_(lp, .020, r, n, tail, -.010); s.strip_([(k * .73, .915), (k * .84, .915)], .030, r, n, amber, -.014); s.cover(q, r, n, plain('TailGlass', (.50, .012, .014), .04, 0., .55))
+    zc = lambda a: .455 + .05 * sstep(abs(a), .55, .95)
+    under = s.nose_(uS, low, .20, zc, [HL, mir(HL), ML, mir(ML), GR]); ch = ccw(sym(clean(under + [(0, .20)]))); lo_ = soft([(-.50, .285), (.50, .285), (.56, .415), (-.56, .415)], .03, 3); sheet(ch, f, black, 'body', .03, holes=[lo_], off=.004, du=.06, dv=.05); s.grille(lo_, f, .04, (('h', .030), ('v', .12)))
+    sheet(soft([(-.40, .205), (.40, .205), (.47, .262), (-.47, .262)], .02, 3), f, silver, 'body', .015, off=.012, du=.08); s.grille(GR, f, .03, (('h', .022),), gloss); s.strip_([(a, .808) for a in [i * .05 - .42 for i in range(17)]], .010, f, 'body', chrome, -.002, .010); s.plate(.545, f, w=.165, h=.05)
+    # tail
+    zc2 = lambda b: .50 - .02 * sstep(abs(b), .5, .9); under = s.tail_(.62, .22, zc2); sheet(ccw(sym(clean(under + [(0, .22)]))), r, black, 'body', .03, off=.004, du=.06, dv=.05); sheet(soft([(-.42, .225), (.42, .225), (.48, .30), (-.48, .30)], .02, 3), r, silver, 'body', .012, off=.012, du=.08); [sheet(rr(q * .80, .435, .16, .028, .010), r, tail, 'body', .006, off=.010, du=.05) for q in (-1, 1)]
+    Wg = lambda z: lerp(.68, .57, sstep(z, 1.0, 1.45)); win = soft([(-.60, 1.165), (.60, 1.165), (.50, 1.445), (-.50, 1.445)], .07, 4); pl = soft([(-.24, .660), (.24, .660), (.24, .800), (-.24, .800)], .02, 3); s.gate(Wg, .62, win, [pl], split=lambda b: 1.095)
+    s.pocket(pl, r, 'tailgate', .02, paint, .93, paint); s.plate(.728, lambda a, b: (lambda P, N: (P - N * .02, N))(*r(a, b)), 'tailgate', .165, .05); sheet(rr(0, .835, .30, .026, .010), r, black, 'tailgate', .015, off=.012); s.strip_([(b, .945) for b in [i * .08 - .64 for i in range(17)]], .030, r, 'tailgate', tail, .004, .012); s.strip_([(b, .918) for b in [i * .08 - .64 for i in range(17)]], .010, r, 'tailgate', chrome, .004, .010)
+    s.roof_(gloss, s.rim_()); s.spoiler(.58, .13, gloss); s.hood_(); s.screen_()
+    mirror(lambda q: s.rails(q, -.10, 1.25, black))
+    s.floor(-.95, .90, .33); s.dash(-.52, .985); s.seats(.16, .66, (-.36, .36)); s.seats(1.02, .68, (-.33, .33), .62, .56, -16, bench=True); s.belts(.13, 1.38, .45); s.boot(1.12, .64)
+    return s
+
+def suv_wheel():
+    """alloy wheel 0.67 m: turns about x, outside towards +x (turn it half round for the right side)"""
+    mats([1, 1, 1]); R = .335; n = 'wheel'; tyre = rubber if DRAFT else kit.surface('tyre', (.016, .016, .0165), .84, 0., vary=.15, fn=lambda g, c, r, me, b: (g.mix(g.m('MULTIPLY', g.step(g.noise(6, 7, .65), .45, .75), .30), c, (.10, .094, .085)), r, me, b)); P = [(-.092, .222), (-.104, .232), (-.110, .262), (-.108, .295), (-.098, .320), (-.084, .331)]
+    for a, b in ((-.062, -.052), (-.020, -.010), (.010, .020), (.052, .062)): P += [(a, .335), (a + .001, .327), (b - .001, .327), (b, .335)]
+    P += [(-d, r) for d, r in [(-.084, .331), (-.098, .320), (-.108, .295), (-.110, .262), (-.104, .232), (-.092, .222)]]; lathe(P, (0, 0, 0), 'x', tyre, n, 56, angle=40)
+    for q in (-1, 1):
+        for i in range(56): m = rot('X', 360 / 56 * i); box(m @ Vector((q * .073, 0, .3315)), (.020, .0035, .009), dark, n, 0, r=m @ rot('Z', q * 24))
+        lathe([(q * .1095, .280), (q * .1125, .282), (q * .1125, .286), (q * .109, .288)], (0, 0, 0), 'x', tyre, n, 48)
+    lathe([(.094, .224), (.103, .226), (.105, .220), (.100, .212), (.080, .208), (.030, .204), (-.075, .206), (-.094, .222)], (0, 0, 0), 'x', silver, n, 48, angle=40); lathe([(.105, .2265), (.1065, .2225), (.103, .2125), (.090, .2095)], (0, 0, 0), 'x', alloy, n, 48, angle=60)
+    # five split spokes, cut from one dished face
+    dep = lambda r: .090 - .030 * sstep(r, .20, .06) - .012 * math.exp(-(r / .05) ** 2); face = numeric(lambda a, b: Vector((dep(math.hypot(a, b)), a, b)), .003); pol = lambda r, t: (r * math.cos(math.radians(t)), r * math.sin(math.radians(t))); H = []
+    for i in range(5):
+        c = 72 * i + 90; H.append(soft([pol(.075, c + 36 - 13), pol(.075, c + 36 + 13), pol(.199, c + 36 + 20), pol(.203, c + 36), pol(.199, c + 36 - 20)], [.012, .012, .014, .10, .014], 3)); H.append(soft([pol(.110, c), pol(.199, c - 6.5), pol(.2015, c), pol(.199, c + 6.5)], [.006, .008, 0, .008], 2))
+    sheet([pol(.2115, 7.5 * i) for i in range(48)], face, alloy, n, .030, holes=[ccw(h) for h in H], du=.05, dv=.05, edge=.004)
+    for i in range(5): q = rot('X', 72 * i + 36); cyl(q @ Vector((.054, 0, .052)), .011, .014, 'x', dark, n, 10, .001); cyl(q @ Vector((.056, 0, .052)), .0075, .018, 'x', chrome, n, 6, .001)
+    lathe([(.045, .031), (.066, .030), (.070, .024), (.071, 0)], (0, 0, 0), 'x', gloss, n, 20); lathe([(.030, 0), (.030, .155), (.018, .155), (.018, .150), (.010, .150), (.010, .155), (-.002, .155), (-.002, 0)], (0, 0, 0), 'x', surface_disc(), n, 32, angle=30); q = rot('X', -20); lathe([(.034, .06), (.034, .070), (-.03, .075)], (0, 0, 0), 'x', dark, n, 20)
+def surface_disc(): return plain('disc', (.30, .30, .30), .3, .9) if DRAFT else kit.surface('steel_disc', (.30, .30, .30), .32, .9, vary=.2)
+
+# ---------- pictures, files ----------
+def unwrap(size):
+    """panels keep the flat outline they were cut from; the rest is unfolded; then all islands get their share of the picture"""
+    for o in PARTS:
+        me = o.data
+        if not o.get('sheet'): [me.uv_layers.remove(u) for u in list(me.uv_layers)]; me.uv_layers.new(name='UVMap')
+        me.uv_layers.active_index = 0
+    def edit(L): bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in L]; bpy.context.view_layer.objects.active = L[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    edit([o for o in PARTS if not o.get('sheet')]); bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=0, area_weight=.3, scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
+    edit(PARTS); bpy.ops.uv.average_islands_scale(); bpy.ops.object.mode_set(mode='OBJECT')
+    for o in PARTS:
+        n, m = o.name.split('.')[0], o.data.materials[0].name; z = max(v.co.z for v in o.data.vertices); k = 1. if m == 'paint' else .30 if m == 'under' else 1.5 if n == 'steering_wheel' else .60 if n == 'cabin' else .22 if not MATS[m]['slot'] else .45 if m in ('carpet', 'cloth') else .9
+        if n == 'wheel': k = 1
+        u = np.empty(len(o.data.loops) * 2, np.float32); o.data.uv_layers[0].data.foreach_get('uv', u); o.data.uv_layers[0].data.foreach_set('uv', u * k)
+    edit(PARTS); bpy.ops.uv.pack_islands(margin=2.5 / size, rotate=True, shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+def lighter(J, q, small):
+    """copy for a distance: drop loose bits under `small` metres, then thin the rest"""
+    o = J.copy(); o.data = J.data.copy(); bpy.context.scene.collection.objects.link(o); bm = bmesh.new(); bm.from_mesh(o.data); seen = set(); kill = []
+    for f in bm.faces:
+        if f in seen: continue
+        st, isl = [f], []; seen.add(f)
+        while st:
+            c = st.pop(); isl.append(c)
+            for e in c.edges:
+                for g in e.link_faces:
+                    if g not in seen: seen.add(g); st.append(g)
+        P = [v.co for g in isl for v in g.verts]; d = max(max(p[i] for p in P) - min(p[i] for p in P) for i in range(3))
+        if d < small: kill += isl
+    bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free(); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; d = o.modifiers.new('d', 'DECIMATE'); have = tri(o.data); d.ratio = min(1, q / have); bpy.ops.object.modifier_apply(modifier='d')
+    bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38)); o['names'] = J['names']; return o
+
+ZH = dict(suv_small='小型休旅車身', suv_wheel='休旅車輪子')
+def pack(names):
+    import cv2, shutil, struct as st
+    shelf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'styles/modern/realistic'); os.makedirs(shelf + '/vehicles/cars', exist_ok=True); J = json.load(open(shelf + '/index.json', encoding='utf8')); its = J['categories'].setdefault('vehicles/cars', dict(zh='汽車', items={}))['items']
+    for n in names:
+        i = json.load(open(f'{W}/info_{n}.json'))[n]; e = dict(zh=ZH[n], file=f'vehicles/cars/{n}.glb', mid=f'vehicles/cars/{n}_mid.glb', far=f'vehicles/cars/{n}_far.glb', tris=i['tris'], tris_mid=i['tris_mid'], tris_far=i['tris_far'], size=i['size'], parts=list(i['pivots']))
+        if i['pivots']: e['pivots'] = i['pivots']
+        if n in NOTE: e['note'] = NOTE[n]
+        its[n] = e
+        for x in ('', '_mid', '_far'):
+            b = open(f'{OUT}/vehicles/cars/{n}{x}.glb', 'rb').read(); k = st.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + k]); B = bytearray(b[28 + k:]); im = {q['bufferView']: c for c, q in enumerate(j['images'])}; out = b''
+            for a in [p['attributes']['NORMAL'] for m in j['meshes'] for p in m['primitives']]:        # thinned copies hold slivers without a normal
+                v = j['bufferViews'][j['accessors'][a]['bufferView']]; N = np.frombuffer(B, '<f4', v['byteLength'] // 4, v['byteOffset']).reshape(-1, 3); L = np.linalg.norm(N, axis=1, keepdims=True); N[:] = np.where(L > 1e-6, N / np.maximum(L, 1e-6), [0, 1, 0])
+            for v, d in enumerate(j['bufferViews']):
+                q = bytes(B[d['byteOffset']:d['byteOffset'] + d['byteLength']])
+                if v in im and not x:
+                    p = cv2.imdecode(np.frombuffer(q, np.uint8), 1); c = im[v]
+                    if c == 2: p = cv2.resize(p, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
+                    q = cv2.imencode('.jpg', p, [cv2.IMWRITE_JPEG_QUALITY, 82])[1].tobytes()
+                d['byteOffset'], d['byteLength'] = len(out), len(q); out += q + b'\0' * (-len(q) % 4)
+            j['buffers'][0]['byteLength'] = len(out); j['asset']['generator'] = 'meshmoor cars'; t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); f = f'{shelf}/vehicles/cars/{n}{x}.glb'; open(f, 'wb').write(st.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + st.pack('<II', len(t), 0x4E4F534A) + t + st.pack('<II', len(out), 0x004E4942) + out); print(os.path.basename(f), f'{os.path.getsize(f) / 1e6:.2f} MB')
+    open(shelf + '/index.json', 'w', encoding='utf8').write(json.dumps(J, ensure_ascii=False, indent=1) + '\n')
+NOTE = dict(suv_small='輪子用 suv_wheel：x=±0.775、y=0.335、z=1.29／-1.29；改顏色改 Paint')
+
+CARS = dict(suv_small=suv_small, suv_wheel=suv_wheel); LOD = dict(suv_wheel=(2600, 700))
+if __name__ == '__main__':
+    from collections import Counter
+    if sys.argv[2] == 'pack': pack(sys.argv[3:]); sys.exit()
+    n = sys.argv[2]; reset(); CARS[n](); C = Counter()
+    for o in PARTS: C[o.name.split('.')[0]] += tri(o.data)
+    print('tris', sum(C.values()), dict(C), flush=True); P = f'{OUT}/vehicles/cars/{n}'
+    if DRAFT:
+        for o in PARTS:
+            if not o.data.uv_layers: o.data.uv_layers.new(name='UVMap')
+        names = sorted({o.name.split('.')[0] for o in PARTS})
+        for o in PARTS: a = o.data.attributes.new('nid', 'INT', 'FACE'); a.data.foreach_set('value', [names.index(o.name.split('.')[0])] * len(o.data.polygons))
+        bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in PARTS]; bpy.context.view_layer.objects.active = PARTS[0]; bpy.ops.object.join(); J = bpy.context.object; J['names'] = json.dumps(names); write(P + '.glb', J, n, pivots=PIV, double=tuple(MATS)); sys.exit()
+    SIZE = 1024 if n == 'suv_wheel' else 2048; unwrap(SIZE); J = bake(list(PARTS), n, SIZE, uv=False, quality=86, margin=4); a = dict(pivots=PIV, tints={'Paint': TINT}, double=('Trim', 'Paint')); mid, far = LOD.get(n, (13500, 3500))
+    import cv2; [cv2.imwrite(f'{W}/{n}_far_{t}.jpg', cv2.resize(cv2.imread(f'{W}/{n}_{t}.jpg'), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 92]) for t in ('c', 'n', 'orm')]
+    info = {n: write(P + '.glb', J, n, **a)}; info[n]['tris_mid'] = write(P + '_mid.glb', lighter(J, mid, .03), n, decimate=.9999, **a)['tris']; info[n]['tris_far'] = write(P + '_far.glb', lighter(J, far, .09), n + '_far', decimate=.9999, **a)['tris']
+    info[n].update(pivots={k: [round(v[0], 4), round(v[2], 4), round(-v[1], 4)] for k, v in PIV.items()}); json.dump(info, open(f'{W}/info_{n}.json', 'w'))
