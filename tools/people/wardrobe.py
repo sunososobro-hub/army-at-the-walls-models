@@ -19,6 +19,9 @@ class Fit:
             q = [b.BI[n + k] for n in ('UpperArm.', 'Forearm.', 'Grip.')]; A, Z = s.J[q], s.rest[q]; R = b.between(A[1] - A[0], Z[1] - Z[0]); R2 = b.between(A[2] - A[1], Z[2] - Z[1])
             for i, r in ((0, R), (1, R2), (2, R2)): out += W[:, q[i]][:, None] * ((P - A[i]) @ r.T + Z[i])
         return out
+    def beside_arms(s, P, W):
+        """what flares out over the hips while the arms are away has to stay inside them when they hang"""
+        J = s.rest if s.rest is not None else s.J; y = P[:, 1]; x = np.abs(P[:, 0]); q = [b.BI[n + 'R'] for n in ('Grip.', 'Forearm.', 'UpperArm.')]; most = np.interp(y, [J[i][1] for i in q], [J[i][0] for i in q]) - .060 * s.k; a = .165 * s.k; most = np.maximum(most, a + .02); f = S(1.13 * s.k, 1.0 * s.k, y) * (W[:, 6:9].sum(1) + W[:, 12:15].sum(1) < .5) * S(.60 * s.k, .72 * s.k, y); n = np.where(x > a, a + (most - a) * np.tanh((x - a) / (most - a)), x); P = P.copy(); P[:, 0] = np.sign(P[:, 0]) * (x + f * (n - x)); return P
     def along(s, P, k):
         """0 at the shoulder, 1 at the elbow, 2 at the wrist"""
         a, e, h = (s.J[b.BI[n + k]] for n in ('UpperArm.', 'Forearm.', 'Grip.')); u = ((P - a) @ (e - a)) / ((e - a) @ (e - a)); w = 1 + ((P - e) @ (h - e)) / ((h - e) @ (h - e)); return np.where(w > 1, w, np.minimum(u, 1))
@@ -81,7 +84,7 @@ def piece(name, V, F, W, chart, hang, tint, neck=None, pin=None):
 
 def top(fit, name, tint, hem, sleeve, wide=.014, loose=.022, neck=0., opening=None, hug=0., stiff=8, bend=.25, mass=.18, grow=.04, frames=40, chest=0., puff=.4):
     """T-shirt, shirt or jacket. hem: metres; sleeve on the 0..2 scale of Fit.along; neck: how much lower the neck hole is; opening(y): half the gap in front, for what is open"""
-    J, k_, ny = fit.J, fit.k, fit.neck; line = fit.hip - .05 * k_                       # the shell is cut here and pulled down to the hem
+    J, k_, ny = fit.J, fit.k, fit.neck; mid = fit.X[np.unique(fit.T)]; crotch = mid[(np.abs(mid[:, 0]) < .006) & (mid[:, 1] < fit.hip + .06)][:, 1].min(); line = max(fit.hip - .05 * k_, crotch + .022)      # the shell is cut here, above where the legs part, and pulled down to the hem
     def keep(m, a):
         ok = (m[:, 1] > line) | (a.max(1) > .5)
         for q, k in enumerate('LR'): ok &= ~((a[:, q] > .5) & (fit.along(m, k) > sleeve))
@@ -104,7 +107,7 @@ def top(fit, name, tint, hem, sleeve, wide=.014, loose=.022, neck=0., opening=No
         chart = np.where((chart == q) & back, q + 4, chart)
     mark = np.isin(np.arange(len(V)), ring)
     if opening is not None: mark = np.concatenate([mark[:len(new)], mark[copy]])
-    p = piece(name, V, F, W, chart, lambda P, G, m: c.drop(P, G, fit.hits, frames, S(.1, .9, m), grow, stiff=stiff, bend=bend, mass=mass), tint, mark); lie_on(p, fit); fit.hits.append((p['V'][:p['n'][0]], p['F'][0])); return p
+    p = piece(name, V, F, W, chart, lambda P, G, m: c.drop(P, G, fit.hits, frames, S(.1, .9, m), grow, stiff=stiff, bend=bend, mass=mass), tint, mark); clean_hem(p); lie_on(p, fit); fit.hits.append((p['V'][:p['n'][0]], p['F'][0])); return p
 
 def trousers(fit, name, tint, waist, end, wide=.010, leg=.080, grow=.05, stiff=15, bend=2., mass=.35, frames=40):
     """waist, end: metres above the ground; leg: radius of a straight leg"""
@@ -119,6 +122,16 @@ def trousers(fit, name, tint, waist, end, wide=.010, leg=.080, grow=.05, stiff=1
     W = fit.W[i]; N = c.normals(V, F)[F].mean(1); m = V[F].mean(1); chart = (N[:, 2] < 0) * 1 + (m[:, 0] > 0) * 2; pin = lambda P: S(waist - .045, waist - .015, P[:, 1])
     p = piece(name, V, F, W, chart, lambda P, G, m: c.drop(P, G, fit.hits, frames, pin(P), grow, stiff=stiff, bend=bend, mass=mass), tint); fit.under = p; fit.hits.append((p['V'][:p['n'][0]], p['F'][0])); return p
 
+def clean_hem(p):
+    """no tatters: what hangs out of the line of the lower edge goes back to it"""
+    from scipy.spatial import cKDTree
+    V, F, V0 = p['V'], p['F'][-1], p['V0']
+    for L in loops(F):                                                                 # sleeves
+        if np.ptp(V0[L][:, 0]) < .2 and p['neck'][L].mean() < .3: L = np.array(L); T = tidy(V[L], True, 30); off = np.linalg.norm(V[L] - T, axis=1) > .004; V[L[off]] = T[off]; V[L] = tidy(V[L], True, 2)
+    L = np.array(min(loops(F), key=lambda L: V0[L][:, 1].mean() + (np.ptp(V0[L][:, 0]) < .15))); low = V0[L][:, 1] < V0[L][:, 1].min() + .012; whole_ = low.all()
+    if not whole_:
+        starts = np.where(low & ~np.roll(low, 1))[0]; runs = [int(np.argmin(np.r_[np.roll(low, -k), False])) for k in starts]; k, n = max(zip(starts, runs), key=lambda q: q[1]); L = np.roll(L, -k)[:n]                       # open in front: from one corner to the other
+    T = tidy(V[L], whole_, 60); off = np.linalg.norm(V[L] - T, axis=1) > .005; V[L[off]] = T[off]; V[L] = tidy(V[L], whole_, 2); t = cKDTree(V[L][:, [0, 2]]); q = np.where(V[:, 1] < V[L][:, 1].max() + .02)[0]; d, i = t.query(V[q][:, [0, 2]]); low = V[q, 1] < V[L][i, 1] - .003; V[q[low], 1] = V[L][i[low], 1]
 def lie_on(p, fit):
     """over the hips a shirt moves with the trousers under it, or they would come through at every step"""
     from scipy.spatial import cKDTree
