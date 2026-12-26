@@ -180,13 +180,156 @@
     "survivor_young_man": {
      "zh": "寫實主角・年輕男子（工作外套、T 恤、牛仔褲）",
      "file": "characters/people/survivor_young_man.glb",
-     "tris": 53222,
+     "tris": 53452,
      "size": [
-      0.62,
+      0.61,
       1.77,
       0.36
      ],
      "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架，動作用 modern 的 people_moves、people_clips；衣服可換色。由 tools/people 做"
+    },
+    "survivor_young_woman": {
+     "zh": "寫實主角・青年女",
+     "file": "characters/people/survivor_young_woman.glb",
+     "tris": 59596,
+     "size": [
+      0.53,
+      1.63,
+      0.35
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色。由 tools/people 做"
+    },
+    "survivor_middle_man": {
+     "zh": "寫實主角・中年男",
+     "file": "characters/people/survivor_middle_man.glb",
+     "tris": 54162,
+     "size": [
+      0.6,
+      1.73,
+      0.36
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色。由 tools/people 做"
+    },
+    "survivor_middle_woman": {
+     "zh": "寫實主角・中年女",
+     "file": "characters/people/survivor_middle_woman.glb",
+     "tris": 53731,
+     "size": [
+      0.52,
+      1.6,
+      0.34
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色。由 tools/people 做"
+    },
+    "survivor_old_man": {
+     "zh": "寫實主角・老年男",
+     "file": "characters/people/survivor_old_man.glb",
+     "tris": 48240,
+     "size": [
+      0.55,
+      1.66,
+      0.37
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色。由 tools/people 做"
+    },
+    "survivor_old_woman": {
+     "zh": "寫實主角・老年女",
+     "file": "characters/people/survivor_old_woman.glb",
+     "tris": 50629,
+     "size": [
+      0.5,
+      1.57,
+      0.35
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色。由 tools/people 做"
+    },
+    "student_man": {
+     "zh": "路人・年輕男（T 恤）",
+     "file": "characters/people/student_man.glb",
+     "tris": 46570,
+     "size": [
+      0.59,
+      1.75,
+      0.35
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色；另有口罩、長袖兩個網格，預設不顯示。死後的底色圖是 student_man_dead.webp。由 tools/people 做"
+    },
+    "office_woman": {
+     "zh": "路人・上班族女（襯衫）",
+     "file": "characters/people/office_woman.glb",
+     "tris": 50670,
+     "size": [
+      0.5,
+      1.62,
+      0.33
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色；另有口罩、長袖兩個網格，預設不顯示。死後的底色圖是 office_woman_dead.webp。由 tools/people 做"
+    },
+    "uncle": {
+     "zh": "路人・中年阿伯（格子衫）",
+     "file": "characters/people/uncle.glb",
+     "tris": 44397,
+     "size": [
+      0.56,
+      1.7,
+      0.35
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色；另有口罩、長袖兩個網格，預設不顯示。死後的底色圖是 uncle_dead.webp。由 tools/people 做"
+    },
+    "auntie": {
+     "zh": "路人・阿姨（花襯衫）",
+     "file": "characters/people/auntie.glb",
+     "tris": 43383,
+     "size": [
+      0.49,
+      1.59,
+      0.34
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色；另有口罩、長袖兩個網格，預設不顯示。死後的底色圖是 auntie_dead.webp。由 tools/people 做"
+    },
+    "grandpa": {
+     "zh": "路人・阿公",
+     "file": "characters/people/grandpa.glb",
+     "tris": 40051,
+     "size": [
+      0.52,
+      1.63,
+      0.33
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色；另有口罩、長袖兩個網格，預設不顯示。死後的底色圖是 grandpa_dead.webp。由 tools/people 做"
+    },
+    "grandma": {
+     "zh": "路人・阿嬤（花襯衫）",
+     "file": "characters/people/grandma.glb",
+     "tris": 48000,
+     "size": [
+      0.47,
+      1.51,
+      0.32
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色；另有口罩、長袖兩個網格，預設不顯示。由 tools/people 做"
+    },
+    "worker": {
+     "zh": "路人・工人（條紋 T 恤）",
+     "file": "characters/people/worker.glb",
+     "tris": 44212,
+     "size": [
+      0.59,
+      1.75,
+      0.35
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色；另有口罩、長袖兩個網格，預設不顯示。死後的底色圖是 worker_dead.webp。由 tools/people 做"
+    },
+    "shopkeeper": {
+     "zh": "路人・老闆娘",
+     "file": "characters/people/shopkeeper.glb",
+     "tris": 46668,
+     "size": [
+      0.5,
+      1.63,
+      0.33
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架；衣服可換色；另有口罩、長袖兩個網格，預設不顯示。由 tools/people 做"
     }
    }
   },
