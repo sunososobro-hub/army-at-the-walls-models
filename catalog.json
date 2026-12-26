@@ -50,12 +50,12 @@
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "16e461c03d3b12d79d81d3056fe429fe47f285e9",
+   "ref": "f991f0787f78df9828dd5b049ee797731f9cb5cf",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 57.4,
-   "models": 49
+   "size_mb": 57.6,
+   "models": 50
   },
   "modern-lowpoly": {
    "name_zh": "現代低模",
@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "16e461c03d3b12d79d81d3056fe429fe47f285e9",
+   "ref": "f991f0787f78df9828dd5b049ee797731f9cb5cf",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 203.9,
-   "models": 440
+   "size_mb": 204.5,
+   "models": 442
   }
  }
 }
