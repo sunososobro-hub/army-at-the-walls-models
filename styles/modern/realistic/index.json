@@ -2876,6 +2876,73 @@
       ]
      },
      "note": "輪子用 van_wheel：x=±0.735、y=0.32、z=1.42／-1.20；後門是滑門：先往外移 x ±0.07，再往後移 z -1.15；改顏色改 Paint"
+    },
+    "taxi_estate": {
+     "zh": "計程車車身（旅行車）",
+     "file": "vehicles/cars/taxi_estate.glb",
+     "mid": "vehicles/cars/taxi_estate_mid.glb",
+     "far": "vehicles/cars/taxi_estate_far.glb",
+     "tris": 56231,
+     "tris_mid": 13492,
+     "tris_far": 3463,
+     "size": [
+      2.16,
+      1.54,
+      4.69
+     ],
+     "parts": [
+      "door_fr",
+      "door_rr",
+      "door_fl",
+      "door_rl",
+      "tailgate",
+      "hood",
+      "roof_sign",
+      "steering_wheel"
+     ],
+     "pivots": {
+      "door_fr": [
+       -0.8329,
+       0.3,
+       0.7615
+      ],
+      "door_rr": [
+       -0.8359,
+       0.3,
+       -0.1785
+      ],
+      "door_fl": [
+       0.8329,
+       0.3,
+       0.7615
+      ],
+      "door_rl": [
+       0.8359,
+       0.3,
+       -0.1785
+      ],
+      "tailgate": [
+       0,
+       1.3604,
+       -1.7721
+      ],
+      "hood": [
+       0,
+       0.9515,
+       1.0
+      ],
+      "roof_sign": [
+       0,
+       1.4633,
+       -0.22
+      ],
+      "steering_wheel": [
+       0.36,
+       0.895,
+       0.3112
+      ]
+     },
+     "note": "輪子用 suv_wheel 縮小 0.955：x=±0.75、y=0.32、z=1.36／-1.36；車頂燈是節點 roof_sign（亮燈改材質 SignLamp），藏起來就是一般旅行車；改顏色改 Paint"
     }
    }
   }

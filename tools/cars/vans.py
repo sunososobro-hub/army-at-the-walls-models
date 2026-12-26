@@ -627,7 +627,7 @@ def unwrap(size):
     edit(PARTS); bpy.ops.uv.pack_islands(margin=2.5 / size, rotate=True, shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT')
 def lighter(J, q, small):
     """copy for a distance: drop loose bits under `small` metres, then thin the rest"""
-    o = J.copy(); o.data = J.data.copy(); bpy.context.scene.collection.objects.link(o); bm = bmesh.new(); bm.from_mesh(o.data); seen = set(); kill = []
+    o = J.copy(); o.data = J.data.copy(); bpy.context.scene.collection.objects.link(o); bm = bmesh.new(); bm.from_mesh(o.data); seen = set(); kill = []; nid = bm.faces.layers.int['nid']; names = json.loads(J['names'])
     for f in bm.faces:
         if f in seen: continue
         st, isl = [f], []; seen.add(f)
@@ -637,7 +637,7 @@ def lighter(J, q, small):
                 for g in e.link_faces:
                     if g not in seen: seen.add(g); st.append(g)
         P = [v.co for g in isl for v in g.verts]; d = max(max(p[i] for p in P) - min(p[i] for p in P) for i in range(3))
-        if d < small and not (d > .025 and o.data.materials[isl[0].material_index].name in ('Headlight', 'Taillight', 'Indicator')): kill += isl
+        if d < small and names[isl[0][nid]] != 'roof_sign' and not (d > .025 and o.data.materials[isl[0].material_index].name in ('Headlight', 'Taillight', 'Indicator')): kill += isl
     bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free(); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; d = o.modifiers.new('d', 'DECIMATE'); have = tri(o.data); d.ratio = min(1, q / have); bpy.ops.object.modifier_apply(modifier='d')
     bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38)); o['names'] = J['names']; return o
 
