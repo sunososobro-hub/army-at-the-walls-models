@@ -6,11 +6,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build
 from build import CONCRETE, YELLOW, lin
-from furniture import Kit, V, ring2, ramp, sin, cos, pi
+from furniture import Kit, V, ring2, sin, cos, pi
 
 ZINC, ZINC2, HEAD, FACE, HOOD, INNER = '#99a09f', '#868d8d', '#30373a', '#1d2123', '#272d2f', '#101213'
 BLACK, CABINET = '#2a2b2c', '#b3b6af'
-RED, AMBER, GREEN = '#6b201b', '#6e5317', '#17503f'        # glass with nothing behind it
+RED, AMBER, GREEN = '#521a16', '#54400f', '#143f33'        # glass with nothing behind it
 
 class Signal(Kit):
     """a Kit with parts that can be put down turned about the vertical axis"""
@@ -76,7 +76,7 @@ def traffic_light():
     m.put(walkers, (0, 2.85, .19)); m.put(walkers, (-.19, 2.85, 0), -pi / 2)
     m.block(-.19, 1.55, -.34, .19, 2.15, -.13, CABINET); m.block(-.21, 2.15, -.36, .21, 2.175, -.11, ZINC2); m.block(-.05, 1.6, -.14, .05, 1.65, -.09, ZINC2, 'zZ'); m.block(-.05, 2.02, -.14, .05, 2.07, -.09, ZINC2, 'zZ')
     m.block(-.165, 1.575, -.348, .165, 2.125, -.34, '#a7aaa3', 'Z'); m.block(.1, 1.82, -.362, .13, 1.9, -.348, BLACK, 'Z')
-    m.shade = lambda p, n: (.74 + .26 * ramp(p[1], 0, .5)) * (.72 if n[1] < -.7 else 1); return m
+    return m        # no shade(): one game looks colours up in a palette by vertex, a colour that changes inside a triangle comes out as stripes
 
 if __name__ == '__main__':
     F = os.path.join(build.OUT, 'index.json'); raw = open(F, encoding='utf8').read(); ix = json.loads(raw); items = ix['categories']['street']['items']
