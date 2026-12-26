@@ -15,6 +15,7 @@
 | `textures/surface/gunstock_wood_512_c.webp` | dark oiled gunstock wood, colour only | same |
 | `textures/surface/{rammed_earth,bamboo_poles,indigo_cloth}_1024_{c,n}.webp` | rammed earth wall, one tile = about 3 m; bamboo poles side by side; indigo-dyed homespun | same |
 | `textures/surface/wood_planks_c.jpg`, `foliage_c.jpg` | dark old planks (one tile = 2 m); dense leaves for tree crowns, 1K | same |
+| `textures/surface/floor_tile_1024_c.webp` | cream floor tiles with thin grout, one picture = 2.4 m (60 cm tiles), colour only | drawn by `tools/house/interior.py`; CC0 |
 | `textures/surface/concrete_*` | concrete | ambientCG Concrete048, CC0 |
 | `textures/surface/fabric_*` | woven cloth, normal and ORM only | ambientCG Fabric083, CC0 |
 | `textures/surface/leather_*` | leather | ambientCG Leather038, CC0 |

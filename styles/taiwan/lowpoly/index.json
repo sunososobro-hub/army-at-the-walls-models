@@ -2016,6 +2016,26 @@
       0.99
      ]
     },
+    "skirting": {
+     "zh": "踢腳板",
+     "file": "house_parts/interior/skirting.glb",
+     "tris": 10,
+     "size": [
+      1.0,
+      0.1,
+      0.01
+     ]
+    },
+    "door_frame": {
+     "zh": "室內門框",
+     "file": "house_parts/interior/door_frame.glb",
+     "tris": 52,
+     "size": [
+      1.58,
+      2.49,
+      0.04
+     ]
+    },
     "shutter_curtain": {
      "zh": "鐵捲門的門片（往上推就開）",
      "file": "house_parts/ground_floor/shutter_curtain.glb",

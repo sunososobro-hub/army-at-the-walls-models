@@ -2756,9 +2756,9 @@
      "file": "vehicles/cars/truck_canvas.glb",
      "mid": "vehicles/cars/truck_canvas_mid.glb",
      "far": "vehicles/cars/truck_canvas_far.glb",
-     "tris": 54246,
+     "tris": 53448,
      "tris_mid": 13999,
-     "tris_far": 3999,
+     "tris_far": 3996,
      "size": [
       2.17,
       2.28,
