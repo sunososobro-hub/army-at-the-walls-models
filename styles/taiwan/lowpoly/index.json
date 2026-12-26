@@ -2591,6 +2591,99 @@
      ]
     }
    }
+  },
+  "homes": {
+   "zh": "住宅",
+   "items": {
+    "townhouse": {
+     "zh": "透天厝",
+     "file": "homes/townhouse.glb",
+     "tris": 2802,
+     "size": [
+      5.27,
+      14.01,
+      8.92
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        -1.6,
+        0.0,
+        4.5,
+        100
+       ]
+      ]
+     }
+    },
+    "walkup_apartment": {
+     "zh": "老公寓",
+     "file": "homes/walkup_apartment.glb",
+     "tris": 7266,
+     "size": [
+      12.45,
+      19.43,
+      9.63
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        -5.0,
+        0.0,
+        5.1,
+        180
+       ],
+       [
+        -4.0,
+        0.0,
+        5.1,
+        180
+       ],
+       [
+        4.0,
+        0.0,
+        5.1,
+        180
+       ],
+       [
+        5.0,
+        0.0,
+        5.1,
+        180
+       ]
+      ]
+     }
+    },
+    "highrise_apartment": {
+     "zh": "電梯大樓",
+     "file": "homes/highrise_apartment.glb",
+     "tris": 9690,
+     "size": [
+      22.7,
+      43.3,
+      16.3
+     ]
+    },
+    "sanheyuan": {
+     "zh": "三合院",
+     "file": "homes/sanheyuan.glb",
+     "tris": 7626,
+     "size": [
+      22.0,
+      7.22,
+      17.79
+     ]
+    },
+    "tin_house_2f": {
+     "zh": "鐵皮屋",
+     "file": "homes/tin_house_2f.glb",
+     "tris": 2754,
+     "size": [
+      8.23,
+      9.16,
+      6.69
+     ]
+    }
+   }
   }
  }
 }
