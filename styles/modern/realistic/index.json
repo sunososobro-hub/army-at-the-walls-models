@@ -1110,6 +1110,21 @@
        1.06
       ]
      }
+    },
+    "moto_cockpit": {
+     "zh": "機車車頭（第一人稱）",
+     "file": "vehicles/moto_cockpit.glb",
+     "tris": 3297,
+     "size": [
+      0.83,
+      0.63,
+      0.97
+     ],
+     "parts": [
+      "body",
+      "handlebar"
+     ],
+     "note": "和 scooter.glb 同一套座標；handlebar 節點繞自己的 y 轉就是打龍頭"
     }
    }
   },
@@ -2167,6 +2182,21 @@
       "head"
      ],
      "note": "坐姿，手往前握方向盤；骨架跟 athletes 同一副。轉骨頭 head 就會轉頭。放進車裡：臀部在 y 約 0.87 m"
+    },
+    "hands_glove_ride": {
+     "zh": "騎車手套雙手（第一人稱）",
+     "file": "characters/hands_glove_ride.glb",
+     "tris": 12032,
+     "size": [
+      0.83,
+      0.24,
+      0.47
+     ],
+     "parts": [
+      "hand_l",
+      "hand_r"
+     ],
+     "note": "握在 moto_cockpit 的把手上；兩個節點原點在轉向軸"
     }
    }
   },

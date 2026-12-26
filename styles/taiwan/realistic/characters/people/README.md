@@ -5,3 +5,5 @@
 身體以 MakeHuman（CC0）為底，皮膚、頭髮、衣服花紋是程式畫的，沒有用任何照片。CC0 1.0。
 
 `survivor_man.glb`：固定長相的主角（有貼圖、有骨架，約 5.4 萬面，身高 1.75 m），骨頭名稱和動作跟上面同一套。衣服身體取自 `modern/realistic/characters/guest_5`（改色、加畫），頭取自 `three-kingdoms/realistic/characters/army_cloth`，短髮和背包是程式做的；改 `tools/hero/hero.py` 重跑。CC0 1.0。
+
+`survivor_young_man.glb`：寫實的一整個人（近中遠三級、底色／法線／ORM 三張貼圖、可換衣服顏色），由 `tools/people` 做，做法和怎麼加人看那裡的 README。身體網格取自 MakeHuman（CC0，用到的檔列在 `SOURCES_people.json`），衣服、頭髮、鞋和所有貼圖都是程式做的。CC0 1.0。
