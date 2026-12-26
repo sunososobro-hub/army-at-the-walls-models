@@ -1498,6 +1498,46 @@
       6.79,
       0.83
      ]
+    },
+    "street_lamp": {
+     "zh": "路燈",
+     "file": "street/street_lamp.glb",
+     "tris": 256,
+     "size": [
+      0.52,
+      8.64,
+      2.38
+     ]
+    },
+    "transformer_box": {
+     "zh": "變電箱",
+     "file": "street/transformer_box.glb",
+     "tris": 793,
+     "size": [
+      1.74,
+      1.75,
+      0.98
+     ]
+    },
+    "mailbox_pair": {
+     "zh": "郵筒（一對）",
+     "file": "street/mailbox_pair.glb",
+     "tris": 226,
+     "size": [
+      1.24,
+      1.58,
+      0.48
+     ]
+    },
+    "traffic_cone": {
+     "zh": "交通錐",
+     "file": "street/traffic_cone.glb",
+     "tris": 140,
+     "size": [
+      0.38,
+      0.7,
+      0.38
+     ]
     }
    }
   },
