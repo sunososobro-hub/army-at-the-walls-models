@@ -39,7 +39,7 @@
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "886074515996bb7cba14a9ba9d7309e3d625a166",
+   "ref": "c77a450fd15e9d6dc49f54f550f597a3ae2584b2",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "d9119ae482faeade671f867000feeef929cc604d",
+   "ref": "c77a450fd15e9d6dc49f54f550f597a3ae2584b2",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 140.8,
-   "models": 319
+   "size_mb": 145.6,
+   "models": 322
   }
  }
 }
