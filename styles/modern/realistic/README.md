@@ -116,3 +116,13 @@ A clay pot, a brown plastic pot and a polystyrene box grown full, as they stand 
 - Seats, dashboard and wheel are in `cabin` and `steering_wheel`; hide both far away.
 
 CC0 1.0, original work, all made by code.
+
+## Big and official cars: city bus, coach, ambulance, patrol car, fire engine
+
+`vehicles/cars/`, made by `tools/cars/service.py`, CC0. Our own designs: no real make, badge, unit name or plate; the ambulance has no protected emblem. Letters (救護車, 警察, 消防車) sit in node `marking` and can be hidden.
+
+- `bus_city`, `coach`, `ambulance`, `police_car`, `fire_engine` come without wheels. `index.json` -> `wheels` says which wheel goes where (`file`, and `file_rear` where the back axle has twin tyres; places are for the left side, put a second one at -x turned 180 degrees about y). Wheels turn about x: `service_wheel_large` (front of big ones), `service_wheel_dual` (twin, behind), `service_wheel_small`.
+- Recolour with materials `Paint` and `Accent` (second colour); their pictures are white.
+- Flashing lights are nodes: `beacon_l`, `beacon_r` (roof bar), and `beacon_front_*`, `beacon_side_*`, `beacon_rear_*` where fitted. They share materials `Beacon_red` / `Beacon_blue`: clone the material before making one node glow. Lamps: `headlight_*`, `taillight_*`, `indicator_*`; `worklight` on the ambulance and fire engine.
+- Doors, `steering_wheel`, `monitor` (water cannon), `stretcher`, `hood` turn or move about the pivots in `index.json`. Route signs of the bus: `sign_front`, `sign_side`, `sign_rear`.
+- Use `_mid` beyond about 20 m and `_far` beyond about 60 m.

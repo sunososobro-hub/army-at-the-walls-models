@@ -2366,6 +2366,116 @@
       ]
      },
      "note": "輪子用 suv_wheel 放大 1.09：x=±0.80、y=0.365、z=1.38／-1.38；改顏色改 Paint"
+    },
+    "service_wheel_large": {
+     "zh": "大車輪子（前，單胎）",
+     "file": "vehicles/cars/service_wheel_large.glb",
+     "mid": "vehicles/cars/service_wheel_large_mid.glb",
+     "far": "vehicles/cars/service_wheel_large_far.glb",
+     "tris": 7328,
+     "tris_mid": 3062,
+     "tris_far": 344,
+     "size": [
+      0.3,
+      0.95,
+      0.95
+     ],
+     "parts": []
+    },
+    "service_wheel_dual": {
+     "zh": "大車輪子（後，雙胎）",
+     "file": "vehicles/cars/service_wheel_dual.glb",
+     "mid": "vehicles/cars/service_wheel_dual_mid.glb",
+     "far": "vehicles/cars/service_wheel_dual_far.glb",
+     "tris": 11488,
+     "tris_mid": 4254,
+     "tris_far": 588,
+     "size": [
+      0.61,
+      0.95,
+      0.95
+     ],
+     "parts": []
+    },
+    "service_wheel_small": {
+     "zh": "公務車輪子",
+     "file": "vehicles/cars/service_wheel_small.glb",
+     "mid": "vehicles/cars/service_wheel_small_mid.glb",
+     "far": "vehicles/cars/service_wheel_small_far.glb",
+     "tris": 6636,
+     "tris_mid": 2662,
+     "tris_far": 344,
+     "size": [
+      0.22,
+      0.67,
+      0.67
+     ],
+     "parts": []
+    },
+    "bus_city": {
+     "zh": "市區公車車身",
+     "file": "vehicles/cars/bus_city.glb",
+     "mid": "vehicles/cars/bus_city_mid.glb",
+     "far": "vehicles/cars/bus_city_far.glb",
+     "tris": 59090,
+     "tris_mid": 15848,
+     "tris_far": 3365,
+     "size": [
+      2.82,
+      3.0,
+      11.92
+     ],
+     "parts": [
+      "door_1a",
+      "door_1b",
+      "door_2a",
+      "door_2b",
+      "steering_wheel"
+     ],
+     "pivots": {
+      "door_1a": [
+       -1.22,
+       0.335,
+       5.411
+      ],
+      "door_1b": [
+       -1.22,
+       0.335,
+       4.114
+      ],
+      "door_2a": [
+       -1.22,
+       0.335,
+       0.736
+      ],
+      "door_2b": [
+       -1.22,
+       0.335,
+       -0.736
+      ],
+      "steering_wheel": [
+       0.72,
+       1.1,
+       5.06
+      ]
+     },
+     "wheels": {
+      "file": "vehicles/cars/service_wheel_large.glb",
+      "file_rear": "vehicles/cars/service_wheel_dual.glb",
+      "radius": 0.478,
+      "front": [
+       1.085,
+       0.478,
+       3.25
+      ],
+      "rear": [
+       1.085,
+       0.478,
+       -2.7
+      ],
+      "scale": 1.0
+     },
+     "note": "輪子放 wheels 寫的位置，右邊轉 180 度；改顏色改 Paint（上半）和 Accent（下半）；車門 door_1a…door_2b 往外開"
     }
    }
   }
