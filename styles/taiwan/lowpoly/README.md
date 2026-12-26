@@ -20,6 +20,7 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 | `outdoor/` | 戶外家具 | bench, railing, tables, tent, telescope, basketball hoop |
 | `handheld/` | 手持小物 | broom, umbrella, camera, helmet, street snacks |
 | `street/`, `machines/` | 路邊設施、機具 | utility pole, wires, bus stop, cranes, wind turbine; `tools/street/build.py`, `tools/street/machines.py` |
+| `construction/` | 蓋房子 | half-built steel high-rise floors to stack, site fence; `tools/street/site.py` |
 | `house_parts/` | 房屋零件 | townhouse (透天厝) in pieces: arcade, shutters, walls, windows, air conditioners, tin roofs, water tanks; `tools/house/build.py` |
 | `doors/` | 房門 | one wooden leaf, narrow and wide; origin at the hinge on the floor, the leaf runs along +x, same on both sides |
 | `signs/` | 店招牌 | 16 shop signs with made-up names: a board over the arcade and a blade sign; placed like a townhouse (front wall z = 0, faces +z), 4.5 m wide. Lettering outlines from Noto Sans CJK TC Black (SIL OFL 1.1) |
