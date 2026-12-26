@@ -7,7 +7,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kitbash import REAL, lin
 from apocalypse import register
 
-CARS = os.path.join(REAL, 'vehicles/cars')
+# traffic.py can supply a staging folder with the chosen source LODs.
+staging = sys.argv[2] if len(sys.argv) == 3 and sys.argv[1] == '--stage' else None
+CARS = staging or os.path.join(REAL, 'vehicles/cars')
 SIZE = {5120: 'i1', 5121: 'u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}; WIDE = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
 def load(path):
@@ -135,7 +137,8 @@ lo = np.min([a['min'] for a in accs if 'min' in a], axis=0); hi = np.max([a['max
 j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/street/wreck.py'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'meshes': meshes, 'materials': mats, 'textures': textures, 'samplers': body['samplers'], 'images': imgs, 'accessors': accs, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
 for k in ('extensionsUsed',):
     if k in body: j[k] = body[k]
-s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); path = os.path.join(REAL, 'vehicles/wrecks/sedan_wrecked.glb')
+s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); path = os.path.join(staging or os.path.join(REAL, 'vehicles/wrecks'), 'sedan_wrecked.glb')
 open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(blob)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
 info = {'file': 'vehicles/wrecks/sedan_wrecked.glb', 'tris': tris, 'size': [round(float(v), 2) for v in hi - lo]}; print(info, 'low', lo[1], os.path.getsize(path) // 1024, 'KB')
-register('sedan_wrecked', 'vehicles/wrecks', '撞毀轎車', info, '由 sedan_body_mid 改：車頭撞凹、玻璃破、鏽斑、右前輪沒氣')
+if not staging:
+    register('sedan_wrecked', 'vehicles/wrecks', '撞毀轎車', info, '由 sedan_body_mid 改：車頭撞凹、玻璃破、鏽斑、右前輪沒氣')

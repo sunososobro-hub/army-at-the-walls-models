@@ -4354,7 +4354,11 @@
       4.5
      ],
      "parts": [],
-     "note": "由 sedan_body_mid 改：車頭撞凹、玻璃破、鏽斑、右前輪沒氣"
+     "note": "由 sedan_body_mid 改：車頭撞凹、玻璃破、鏽斑、右前輪沒氣",
+     "mid": "vehicles/wrecks/sedan_wrecked_mid.glb",
+     "tris_mid": 16178,
+     "far": "vehicles/wrecks/sedan_wrecked_far.glb",
+     "tris_far": 6613
     }
    }
   },
