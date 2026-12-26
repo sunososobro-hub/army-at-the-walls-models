@@ -128,6 +128,8 @@
 		"bat": "styles/modern/lowpoly/sports_gear/bat.glb",
 		"service_pistol": "styles/modern/realistic/weapons/service_pistol.glb",
 		"service_rifle": "styles/modern/realistic/weapons/service_rifle.glb",
+		"worn_pistol": "styles/modern/realistic/weapons/worn_pistol.glb",
+		"worn_carbine": "styles/modern/realistic/weapons/worn_carbine.glb",
 		"bar_counter": "styles/modern/realistic/furniture/dining/bar_counter.glb",
 		"bar_shelf": "styles/modern/realistic/furniture/dining/bar_shelf.glb",
 		"bookcase": "styles/modern/realistic/furniture/cabin/bookcase.glb",
