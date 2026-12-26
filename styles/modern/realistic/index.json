@@ -453,6 +453,111 @@
       0.67
      ],
      "parts": []
+    },
+    "bank_grass_a": {
+     "zh": "邊坡長草",
+     "file": "nature/bank/bank_grass_a.glb",
+     "mid": "nature/bank/bank_grass_a_mid.glb",
+     "far": "nature/bank/bank_grass_a_far.glb",
+     "tris": 144,
+     "tris_mid": 48,
+     "tris_far": 39,
+     "size": [
+      1.62,
+      0.65,
+      1.6
+     ],
+     "parts": []
+    },
+    "bank_grass_b": {
+     "zh": "貼地長草",
+     "file": "nature/bank/bank_grass_b.glb",
+     "mid": "nature/bank/bank_grass_b_mid.glb",
+     "far": "nature/bank/bank_grass_b_far.glb",
+     "tris": 144,
+     "tris_mid": 48,
+     "tris_far": 39,
+     "size": [
+      1.33,
+      0.32,
+      1.21
+     ],
+     "parts": []
+    },
+    "bank_grass_c": {
+     "zh": "抽穗長草",
+     "file": "nature/bank/bank_grass_c.glb",
+     "mid": "nature/bank/bank_grass_c_mid.glb",
+     "far": "nature/bank/bank_grass_c_far.glb",
+     "tris": 149,
+     "tris_mid": 47,
+     "tris_far": 37,
+     "size": [
+      1.56,
+      1.27,
+      1.43
+     ],
+     "parts": []
+    },
+    "bank_sweep": {
+     "zh": "一片長草（遠看用）",
+     "file": "nature/bank/bank_sweep.glb",
+     "mid": "nature/bank/bank_sweep_mid.glb",
+     "far": "nature/bank/bank_sweep_far.glb",
+     "tris": 144,
+     "tris_mid": 32,
+     "tris_far": 26,
+     "size": [
+      3.26,
+      0.88,
+      3.04
+     ],
+     "parts": []
+    },
+    "bank_boulder": {
+     "zh": "半埋大石",
+     "file": "nature/bank/bank_boulder.glb",
+     "mid": "nature/bank/bank_boulder_mid.glb",
+     "far": "nature/bank/bank_boulder_far.glb",
+     "tris": 1634,
+     "tris_mid": 690,
+     "tris_far": 106,
+     "size": [
+      1.65,
+      0.9,
+      1.18
+     ],
+     "parts": []
+    },
+    "bank_slab": {
+     "zh": "半埋石板",
+     "file": "nature/bank/bank_slab.glb",
+     "mid": "nature/bank/bank_slab_mid.glb",
+     "far": "nature/bank/bank_slab_far.glb",
+     "tris": 1038,
+     "tris_mid": 494,
+     "tris_far": 68,
+     "size": [
+      1.32,
+      0.31,
+      0.83
+     ],
+     "parts": []
+    },
+    "bank_shard": {
+     "zh": "碎石",
+     "file": "nature/bank/bank_shard.glb",
+     "mid": "nature/bank/bank_shard_mid.glb",
+     "far": "nature/bank/bank_shard_far.glb",
+     "tris": 386,
+     "tris_mid": 196,
+     "tris_far": 24,
+     "size": [
+      0.43,
+      0.13,
+      0.34
+     ],
+     "parts": []
     }
    }
   },

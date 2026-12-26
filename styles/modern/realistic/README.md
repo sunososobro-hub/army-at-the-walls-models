@@ -90,6 +90,10 @@ Lorries as they are seen in Taiwanese streets. Our own designs: no real make, ba
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
 
+## Bank beside a road (7): `nature/bank/`
+
+What covers a slope beside a road: knee-high grass, low grass that lies over the kerb, grass with seeds, a patch 2.7 m wide for further away, and three slate stones (boulder, slab, shard) that sit half in the earth. The grass is bent blades coloured by their corners, 144 triangles near, 32 to 48 `_mid`, 26 to 39 `_far`, no picture; base at 0. `TEXCOORD_0.y` and `TEXCOORD_1.x` = how much a corner moves in the wind. The stones share one picture, `tex/bank_stone_c.webp`, so all of them fit in one draw call. Made by `tools/nature/bank.py`; laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
+
 ## Hill wood (13): `nature/forest/`
 
 Trees and undergrowth of a warm, wet hill wood, made to be drawn by the thousand: two slim broadleaf trees with bare limbs, two round ones, two Japanese cedars, two saplings, a clump of bamboo, a wild shrub, roadside weeds with small white flowers, a fern, a giant taro. `nature/silvergrass` goes with them.
