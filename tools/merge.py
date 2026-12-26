@@ -138,7 +138,8 @@ if __name__=='__main__':
             g,_=parse(path)
             prims=sum(len(m['primitives']) for m in g.get('meshes',[]))
             if prims<4 or prims<=len(g.get('meshes',[])): continue
-            print(key,merge(path,path+'.tmp')); os.replace(path+'.tmp',path); done+=1
+            r=merge(path,path+'.tmp'); print(key,r)
+            if os.path.exists(path+'.tmp'): os.replace(path+'.tmp',path); done+=1
         print('merged',done,'models')
     else:
         print(merge(sys.argv[1],sys.argv[2]))
