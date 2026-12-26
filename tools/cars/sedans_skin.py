@@ -26,7 +26,7 @@ def spline(P, step=.05):
     g = Akima1DInterpolator(d, P, method='makima'); return g(np.linspace(0, d[-1], max(2, int(math.ceil(d[-1] / step)) + 1)))
 def corner(P, r, step=.05, closed=True, n=5):
     """straight outline, corners rounded (r: one radius or a list), dense"""
-    P = [np.array(p, float) for p in P]; N = len(P); R = r if isinstance(r, (list, tuple)) else [r] * N; out = []
+    P = [np.array(p, float) for p in P]; N = len(P); R = list(r) + [0] * N if isinstance(r, (list, tuple)) else [r] * N; out = []
     for i in range(N):
         p = P[i]
         if R[i] <= 0 or not closed and i in (0, N - 1): out.append(p); continue
