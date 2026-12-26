@@ -2842,6 +2842,61 @@
      ]
     }
    }
+  },
+  "construction": {
+   "zh": "蓋房子",
+   "items": {
+    "site_floor_net": {
+     "zh": "鋼骨樓層（防塵網）",
+     "file": "construction/site_floor_net.glb",
+     "tris": 544,
+     "size": [
+      18.7,
+      3.36,
+      12.7
+     ]
+    },
+    "site_floor_slab": {
+     "zh": "鋼骨樓層（灌好樓板）",
+     "file": "construction/site_floor_slab.glb",
+     "tris": 768,
+     "size": [
+      18.0,
+      4.51,
+      12.0
+     ]
+    },
+    "site_floor_frame": {
+     "zh": "鋼骨樓層（只有鋼架）",
+     "file": "construction/site_floor_frame.glb",
+     "tris": 372,
+     "size": [
+      17.94,
+      3.27,
+      11.94
+     ]
+    },
+    "site_top": {
+     "zh": "鋼骨樓頂",
+     "file": "construction/site_top.glb",
+     "tris": 168,
+     "size": [
+      17.94,
+      2.4,
+      11.94
+     ]
+    },
+    "site_fence": {
+     "zh": "工地圍籬",
+     "file": "construction/site_fence.glb",
+     "tris": 1536,
+     "size": [
+      23.12,
+      4.5,
+      17.12
+     ]
+    }
+   }
   }
  }
 }
