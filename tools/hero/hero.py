@@ -3,19 +3,35 @@ body and clothes of modern/realistic/characters/guest_5 (recoloured), head of th
 plus short hair, backpack and straps made here. One mesh, one picture, the 15 bones of people_clips, so games pose it like every other person here.
   python3 tools/hero/hero.py          needs numpy scipy opencv; writes styles/taiwan/realistic/characters/people/survivor_man.glb
 Change a colour in LOOK or a shape below and run it again."""
-import json, struct, os, numpy as np, cv2
+import json, struct, os, numpy as np, cv2, argparse
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 MODERN = LIB + '/styles/modern/realistic/'; ARMY = LIB + '/styles/three-kingdoms/realistic/characters/'
-OUT = LIB + '/styles/taiwan/realistic/characters/people/survivor_man.glb'
+OUT_DEFAULT = LIB + '/styles/taiwan/realistic/characters/people/survivor_man.glb'
 HEIGHT = 1.75
+
+def get_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--seed', type=int, default=7)
+    parser.add_argument('--lod', type=int, default=0, help='0: high (54k tris), 1: mid (13k tris, no subdivision)')
+    parser.add_argument('--out', type=str, default=OUT_DEFAULT)
+    return parser.parse_args()
+
+args = get_args()
+rng = np.random.RandomState(args.seed)
+
 # colours in RGB
 LOOK = dict(jacket=(84, 92, 66), shirt=(168, 168, 164), jeans=(52, 68, 96), shoe=(62, 62, 66), sole=(208, 204, 196), pack=(52, 50, 48), strap=(34, 33, 32), hair=(26, 21, 18))
+if args.seed != 7:
+    # Randomize some colours if seed is different
+    LOOK['jacket'] = tuple(rng.randint(40, 120, 3))
+    LOOK['shirt'] = tuple(rng.randint(150, 220, 3))
+    LOOK['jeans'] = tuple(rng.randint(30, 80, 3))
+
 SIZE = 2048
 BROW = [(56, 182), (78, 170), (108, 166), (146, 181)]   # from the middle of the doubled face picture to the end of an eyebrow
-rng = np.random.RandomState(7)
 
 CT = {5121: 'u1', 5123: 'u2', 5125: 'u4', 5126: 'f4'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 def load(f):
@@ -282,17 +298,21 @@ AT = {n: (p - [0, floor, 0]) * scale if UP.get(n) is not None else p for n, p in
 UV = np.clip(UV / SIZE, .0005, .9995)
 
 # every triangle into four, the new points bulged along the normals (PN triangles), so heads, shoulders and legs are round
-dense = np.zeros((len(P), len(NAMES))); np.add.at(dense, (np.arange(len(P))[:, None], J), W)
-edges, faces = np.unique(np.sort(F[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0, return_inverse=True)
-a, b = edges[:, 0], edges[:, 1]; d = P[b] - P[a]
-bend = lambda i, v: (v * N[i]).sum(1)[:, None] * N[i]
-mid = (P[a] + P[b]) / 2 - .125 * (bend(a, d) + bend(b, -d))
-mn = N[a] + N[b]; mn /= np.linalg.norm(mn, axis=1, keepdims=True) + 1e-12
-m = len(P) + faces.reshape(-1, 3); x, y, z = F.T; p, q, r = m.T
-F = np.concatenate([np.stack(t, 1) for t in ((x, p, r), (p, y, q), (r, q, z), (p, q, r))])
-P = np.concatenate([P, mid]); N = np.concatenate([N, mn]); UV = np.concatenate([UV, (UV[a] + UV[b]) / 2]); dense = np.concatenate([dense, (dense[a] + dense[b]) / 2])
-J = np.argsort(-dense, axis=1)[:, :4]; W = np.take_along_axis(dense, J, 1); J = np.where(W > 0, J, 0)
-W = W / W.sum(1, keepdims=True); W8 = np.round(W * 255).astype(int); W8[np.arange(len(W8)), W8.argmax(1)] += 255 - W8.sum(1)
+if args.lod == 0:
+    dense = np.zeros((len(P), len(NAMES))); np.add.at(dense, (np.arange(len(P))[:, None], J), W)
+    edges, faces = np.unique(np.sort(F[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0, return_inverse=True)
+    a, b = edges[:, 0], edges[:, 1]; d = P[b] - P[a]
+    bend = lambda i, v: (v * N[i]).sum(1)[:, None] * N[i]
+    mid = (P[a] + P[b]) / 2 - .125 * (bend(a, d) + bend(b, -d))
+    mn = N[a] + N[b]; mn /= np.linalg.norm(mn, axis=1, keepdims=True) + 1e-12
+    m = len(P) + faces.reshape(-1, 3); x, y, z = F.T; p, q, r = m.T
+    F = np.concatenate([np.stack(t, 1) for t in ((x, p, r), (p, y, q), (r, q, z), (p, q, r))])
+    P = np.concatenate([P, mid]); N = np.concatenate([N, mn]); UV = np.concatenate([UV, (UV[a] + UV[b]) / 2]); dense = np.concatenate([dense, (dense[a] + dense[b]) / 2])
+    J = np.argsort(-dense, axis=1)[:, :4]; W = np.take_along_axis(dense, J, 1); J = np.where(W > 0, J, 0)
+    W = W / W.sum(1, keepdims=True); W8 = np.round(W * 255).astype(int); W8[np.arange(len(W8)), W8.argmax(1)] += 255 - W8.sum(1)
+else:
+    W8 = np.round(W * 255).astype(int); W8[np.arange(len(W8)), W8.argmax(1)] += 255 - W8.sum(1)
+
 assert len(P) < 65536
 ok, jpg = cv2.imencode('.jpg', atlas.astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])
 blob, views, accs = bytearray(), [], []
@@ -322,5 +342,5 @@ doc = dict(asset=dict(version='2.0', generator='meshmoor tools/hero/hero.py'), s
 while len(blob) % 4: blob.append(0)
 doc['buffers'][0]['byteLength'] = len(blob)
 j = json.dumps(doc, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4)
-open(OUT, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(j) + len(blob)) + struct.pack('<I4s', len(j), b'JSON') + j + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
-print(OUT, len(F), 'tris', len(P), 'points', os.path.getsize(OUT) // 1024, 'KB', {k: int((K == k).sum()) for k in set(K)})
+open(args.out, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(j) + len(blob)) + struct.pack('<I4s', len(j), b'JSON') + j + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+print(args.out, len(F), 'tris', len(P), 'points', os.path.getsize(args.out) // 1024, 'KB', {k: int((K == k).sum()) for k in set(K)})
