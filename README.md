@@ -34,7 +34,7 @@
 ![現代・低模的模型照片](docs/shots/modern-lowpoly.webp)
 
 </details>
-<details><summary><b>現代・寫實</b>　150 個</summary><br>
+<details><summary><b>現代・寫實</b>　152 個</summary><br>
 
 ![現代・寫實的模型照片](docs/shots/modern-realistic.webp)
 
