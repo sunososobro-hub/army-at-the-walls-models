@@ -251,7 +251,7 @@
 			"streetLampPower": 90,
 			"streetPoolStrength": 0.28
 		},
-		"choose": {"shade": 0, "standX": 0, "standBottom": 4.5, "standSize": 1, "personX": 0, "personY": 0, "personSize": 1}
+		"choose": {"shade": 0, "standX": 0, "standBottom": 4.5, "standSize": 1, "personX": 0, "personY": 0, "personSize": 1, "panelWidth": 42, "panelDark": 0.92}
 	},
 	"materials": {
 		"terrain": {"roughness": 1, "normal": 1},
