@@ -39,29 +39,29 @@
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "6b2243f8524c31f0058b1fbe0d610c9ce2afce72",
+   "ref": "74325729813be69406a5ed2f5be12a23ae728a5a",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 29.8,
+   "size_mb": 24.2,
    "models": 295
   },
   "taiwan-realistic": {
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "6b2243f8524c31f0058b1fbe0d610c9ce2afce72",
+   "ref": "74325729813be69406a5ed2f5be12a23ae728a5a",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 13.6,
-   "models": 27
+   "size_mb": 16.2,
+   "models": 28
   },
   "modern-lowpoly": {
    "name_zh": "現代低模",
    "look": "low-poly, baseball gear and ballpark",
    "path": "styles/modern/lowpoly",
-   "ref": "6b2243f8524c31f0058b1fbe0d610c9ce2afce72",
+   "ref": "74325729813be69406a5ed2f5be12a23ae728a5a",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -72,14 +72,14 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "ef0695c72fb7b416b21a9b70269ab25bd1c8427a",
+   "ref": "74325729813be69406a5ed2f5be12a23ae728a5a",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 184.6,
+   "size_mb": 181.1,
    "models": 388
   }
  }
