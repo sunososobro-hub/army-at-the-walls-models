@@ -160,6 +160,17 @@
       1.08,
       2.52
      ]
+    },
+    "billhook": {
+     "zh": "柴刀",
+     "file": "weapons/billhook.glb",
+     "tris": 532,
+     "size": [
+      0.04,
+      0.48,
+      0.08
+     ],
+     "note": "舊柴刀，刀尖下勾，握把底在原點，刃口朝 +Z；貼圖在檔案裡。由 tools/billhook.py 產生"
     }
    }
   },
