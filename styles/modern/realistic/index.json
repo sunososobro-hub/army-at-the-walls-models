@@ -1977,6 +1977,18 @@
      "parts": [],
      "note": "只有動作：Idle、Walk、Run、Fear、ZIdle、ZWalk、ZBite、Turn（倒地變殭屍再爬起來，2.6 秒）"
     },
+    "people_moves": {
+     "zh": "人物日常動作",
+     "file": "characters/people_moves.glb",
+     "tris": 0,
+     "size": [
+      0,
+      0,
+      0
+     ],
+     "parts": [],
+     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/moves/moves.py"
+    },
     "driver_man": {
      "zh": "坐著開車的男人",
      "file": "characters/driver_man.glb",
