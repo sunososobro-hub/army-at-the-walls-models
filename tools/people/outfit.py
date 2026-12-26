@@ -99,7 +99,7 @@ ys = np.linspace(eye - .028, eye - .112, 13); th = np.linspace(-1., 1., 17); ax 
 for j, y in enumerate(ys):
     s = face[np.abs(face[:, 1] - y) < .008]; r = np.hypot(s[:, 0], s[:, 2] - ax); ang = np.arctan2(s[:, 0], s[:, 2] - ax)
     R = np.array([r[np.abs(ang - a) < .2].max() if (np.abs(ang - a) < .2).any() else np.median(r) for a in th]); R = np.maximum(R, np.convolve(np.pad(R, 2, 'edge'), np.ones(5) / 5, 'valid'))
-    pleat = .004 * ((j % 3) == 1) - .001 * ((j % 3) == 2); R = R + .006 + pleat * np.cos(th * 1.2); rows.append(np.stack([R * np.sin(th), np.full(len(th), y), ax + R * np.cos(th)], 1))
+    pleat = .004 * ((j % 3) == 1) - .001 * ((j % 3) == 2); R = R + .014 + pleat * np.cos(th * 1.2); rows.append(np.stack([R * np.sin(th), np.full(len(th), y), ax + R * np.cos(th)], 1))
 rows = np.array(rows)
 for k in range(12): grid(rows[k:k + 2], BLACK if k % 3 else DARK, H, 3, False, out=np.tile([0, eye - .07, ax], (34, 1)))
 for sx, col in ((-1, 0), (1, 16)):
