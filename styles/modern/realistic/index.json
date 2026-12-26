@@ -4238,6 +4238,30 @@
   "weapons": {
    "zh": "槍",
    "items": {
+    "worn_carbine": {
+     "zh": "舊卡賓槍",
+     "file": "weapons/worn_carbine.glb",
+     "tris": 13672,
+     "size": [
+      0.052,
+      0.281,
+      0.886
+     ],
+     "parts": [],
+     "note": "紅點鏡、纏繩膠帶護木、垂直握把、槍托纏布；槍口朝 +z，原點在握把中間，左手握把 z 0.26；通用外型，沒有廠牌字樣；tools/firearms_worn.py"
+    },
+    "worn_pistol": {
+     "zh": "舊手槍",
+     "file": "weapons/worn_pistol.glb",
+     "tris": 7222,
+     "size": [
+      0.03,
+      0.146,
+      0.217
+     ],
+     "parts": [],
+     "note": "下掛槍燈、握把纏布、螺紋槍口；同 worn_carbine"
+    },
     "service_pistol": {
      "zh": "制式手槍",
      "file": "weapons/service_pistol.glb",
