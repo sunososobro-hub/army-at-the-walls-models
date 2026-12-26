@@ -7,7 +7,24 @@ for d in ('street', 'shops'): sys.path.insert(0, os.path.join(os.path.dirname(os
 import numpy as np
 from build import Mesh, OUT
 from food_drink import poly, oval, rect, pot, WHITE, CREAM, BEIGE, STONE, CEMENT, FLOOR, STEEL, DARK, FRAME, WOOD, DWOOD, PAPER, LEAF
-from meals_retail import glazing, parapet, aircon, GLASS, SILVER
+# glazing, parapet and aircon lived in shops/meals_retail.py until it was rewritten
+BRICK, MORTAR, TERRA, GLASS, SILVER, RED, BLUE = '#a8553d', '#c9b7a3', '#a5624a', '#47636b', '#c3c8ca', '#b23a2c', '#34495e'
+def parapet(m, x, back, front, y, wall, cap):
+    m.box(-x + .15, y, back + .15, x - .15, y + .04, front - .15, CEMENT)
+    for x0, x1, z0, z1 in ((-x, x, back, back + .18), (-x, x, front - .18, front), (-x, -x + .18, back + .18, front - .18), (x - .18, x, back + .18, front - .18)):
+        m.box(x0, y, z0, x1, y + .5, z1, wall); m.box(x0 - .05, y + .5, z0 - .05, x1 + .05, y + .6, z1 + .05, cap)
+def aircon(m, x, y, z, side):
+    """outdoor unit on a side wall (side = +1 right, -1 left)"""
+    m.box(min(x, x + side * .3), y, z - .4, max(x, x + side * .3), y + .55, z + .4, WHITE)
+    for r, c, d in ((.2, FRAME, .31), (.07, DARK, .32)): m.rod((x + side * .29, y + .27, z), (x + side * d, y + .27, z), r, c, k=12)
+def glazing(m, x0, x1, y0, y1, z, n, col=GLASS):
+    """dark glass with frames and two thin highlights per pane, so it reads as a window from afar"""
+    m.box(x0, y0, z - .04, x1, y1, z, col); w = (x1 - x0) / n
+    for i in range(n):
+        a = x0 + i * w
+        poly(m, [(a + w * .18, y0 + .1), (a + w * .28, y0 + .1), (a + w * .62, y1 - .1), (a + w * .52, y1 - .1)], z + .004, '#6f8d94')
+    for i in range(n + 1): x = x0 + i * w; m.box(x - .035, y0, z - .02, x + .035, y1, z + .06, FRAME)
+    for y in (y0, y1): m.box(x0 - .035, y - .035, z - .02, x1 + .035, y + .035, z + .065, FRAME)
 
 BRICK, MORTAR, TERRA, GRANITE, TRIM, ROOF, RED, BLUE, GOLD, WASH = '#a65a44', '#c9b7a3', '#a5624a', '#c4bfb3', '#ddd6c6', '#6f665e', '#b23a2c', '#35537a', '#c9a44c', '#b7b1a4'
 TILEW = '#e6e3da'
@@ -80,223 +97,276 @@ def roof_kit(m, y, spots, tank=None):
             for v in (-.3, .3): m.rod((x + u, y, z + v), (x + u, y + .35, z + v), .03, FRAME, k=5)
         m.rod((x, y + .35, z), (x, y + 1.3, z), .45, SILVER, k=12); m.rod((x, y + 1.3, z), (x, y + 1.42, z), .46, STEEL, .1, 12)
 
-# ---------------------------------------------------------------- post office
-def envelope(m, x, y, z, w=1.0, h=.62):
-    rect(m, x - w / 2, y - h / 2, x + w / 2, y + h / 2, z, PAPER)
-    for a, b in (((-w / 2, h / 2), (0, -.02)), ((w / 2, h / 2), (0, -.02)), ((-w / 2, -h / 2), (-.12, .06)), ((w / 2, -h / 2), (.12, .06))):
-        m.beam((x + a[0], y + a[1], z + .006), (x + b[0], y + b[1], z + .006), .04, DARK, .004, up=(0, 0, 1))
+# ---------------------------------------------------------------- shared by the realistic fronts (#277 style: tiles, weathering)
+def mix(h, k): return '#' + ''.join('%02x' % max(0, min(255, int(int(h[i:i + 2], 16) * k))) for i in (1, 3, 5))
 
-def parcel(m, x, y, z):
-    poly(m, [(x - .38, y - .31), (x + .2, y - .31), (x + .2, y + .17), (x - .38, y + .17)], z, '#c08a52')
-    poly(m, [(x - .38, y + .17), (x + .2, y + .17), (x + .4, y + .33), (x - .18, y + .33)], z, '#d9a86c')
-    poly(m, [(x + .2, y - .31), (x + .4, y - .14), (x + .4, y + .33), (x + .2, y + .17)], z, '#9a6b41')
-    rect(m, x - .15, y - .31, x - .03, y + .17, z + .004, PAPER)
+def tiles(m, x0, x1, y0, y1, z, col, tw, th, stagger=True, seed=1):
+    # wall tiles a hair in front of a wall of mortar colour; each a slightly different shade, darker near the ground
+    r = np.random.default_rng(seed); ny = max(1, round((y1 - y0) / th)); th = (y1 - y0) / ny; nx = max(1, round((x1 - x0) / tw)); tw = (x1 - x0) / nx
+    for j in range(ny):
+        o = tw / 2 if stagger and j % 2 else 0
+        for i in range(nx + 1):
+            a, b = max(x0, x0 + i * tw - o), min(x1, x0 + (i + 1) * tw - o)
+            if b - a > .03: rect(m, a, y0 + j * th, b - .016, y0 + (j + 1) * th - .016, z, mix(col, (.93 + .11 * r.random()) * (.9 if j == 0 else 1)))
+
+def block(m, x0, x1, y0, y1, z0, z1, col, tw=.3, th=.2, stagger=True, faces='fblr', seed=1):
+    # a tiled box: mortar body, tiles on the named faces (front, back, left, right)
+    m.box(x0, y0, z0, x1, y1, z1, mix(col, .78))
+    for face, deg, w, x, z in (('f', 0, x1 - x0, (x0 + x1) / 2, z1), ('b', 180, x1 - x0, (x0 + x1) / 2, z0), ('r', 90, z1 - z0, x1, (z0 + z1) / 2), ('l', -90, z1 - z0, x0, (z0 + z1) / 2)):
+        if face in faces:
+            sub = Mesh(); tiles(sub, -w / 2, w / 2, y0, y1, .006, col, tw, th, stagger, seed + deg % 7); put(m, sub, deg, x, 0, z)
+
+def rail(m, a, b, h=.7, col=STEEL, gap=.4):
+    a, b = np.array(a, float), np.array(b, float); n = max(1, round(np.linalg.norm(b - a) / gap)); up = np.array((0, h, 0.))
+    for i in range(n + 1): p = a + (b - a) * i / n; m.rod(tuple(p), tuple(p + up), .02, col, k=4)
+    m.beam(tuple(a + up), tuple(b + up), .06, col, .05); m.beam(tuple(a + up * .5), tuple(b + up * .5), .03, col, .03)
+
+def ac(m, x, y, z):
+    # air conditioner hung on a front wall
+    m.box(x - .34, y, z, x + .34, y + .42, z + .24, '#d8d6cd'); disc(m, x - .1, y + .21, .15, z + .245, '#5f656a', 10)
+    for k in range(4): m.box(x + .12, y + .08 + k * .08, z + .24, x + .3, y + .11 + k * .08, z + .246, '#8c9094')
+
+def pipe(m, x, z, y0, y1): m.rod((x, y0, z), (x, y1, z), .05, '#8d9092', k=6); m.box(x - .1, y1, z - .08, x + .1, y1 + .16, z + .08, '#8d9092')
+
+def tall_window(m, x0, x1, y0, y1, z, trim, bars=3, glass='#35434b'):
+    rect(m, x0, y0, x1, y1, z + .02, glass)
+    for i in range(1, bars + 1): x = x0 + (x1 - x0) * i / (bars + 1); m.box(x - .018, y0, z + .02, x + .018, y1, z + .06, DARK)
+    y = y0 + (y1 - y0) * .7; m.box(x0, y - .025, z + .02, x1, y + .025, z + .065, DARK)
+    for x in (x0, x1): m.box(x - .05, y0, z, x + .05, y1, z + .09, trim)
+    m.box(x0 - .1, y0 - .12, z, x1 + .1, y0, z + .15, trim); m.box(x0 - .08, y1, z, x1 + .08, y1 + .1, z + .12, trim)
+
+# ---------------------------------------------------------------- post office
+def envelope(m, x, y, z, w=1.0, h=.62, col=PAPER):
+    rect(m, x - w / 2, y - h / 2, x + w / 2, y + h / 2, z, col)
+    for a, b in (((-w / 2, h / 2), (0, -.02)), ((w / 2, h / 2), (0, -.02)), ((-w / 2, -h / 2), (-.12, .03)), ((w / 2, -h / 2), (.12, .03))):
+        m.beam((x + a[0], y + a[1], z + .006), (x + b[0], y + b[1], z + .006), .025, '#9b9484', .004, up=(0, 0, 1))
 
 def mailbox(m, x, z, col):
-    """our own street letter box: square body, rounded hood, two legs (not the real post colours)"""
-    for u in (-.17, .17): m.box(x + u - .04, .1, z - .06, x + u + .04, .42, z + .06, DARK)
-    m.box(x - .26, .42, z - .2, x + .26, 1.2, z + .2, col)
-    m.rod((x - .27, 1.2, z), (x + .27, 1.2, z), .2, col, k=12)
-    m.box(x - .16, 1.0, z + .2, x + .16, 1.07, z + .215, DARK); m.box(x - .15, .6, z + .2, x + .15, .86, z + .212, PAPER)
+    m.rod((x, .1, z), (x, .55, z), .07, mix(col, .8), k=8); m.box(x - .17, .1, z - .14, x + .17, .16, z + .14, mix(col, .7))
+    m.box(x - .28, .55, z - .2, x + .28, 1.38, z + .2, col); m.box(x - .31, 1.38, z - .23, x + .31, 1.46, z + .23, mix(col, 1.15))
+    m.box(x - .19, 1.2, z + .2, x + .19, 1.25, z + .212, DARK); rect(m, x - .16, .8, x + .16, 1.05, z + .205, PAPER)
 
 def post_office():
-    m = Mesh(); f, b, h = .9, -2.6, 3.4; pad(m, 7.2, 5.6, 2.0)
-    wall = '#ded5c2'
-    m.box(-3.3, .1, b, 3.3, h, f, wall); m.box(-3.33, -1, b - .03, 3.33, .7, f + .02, WASH)
-    # arcade: four tiled columns, beam, pent roof of clay tiles
-    for x in (-3.2, -1.25, 1.25, 3.2):
-        m.box(x - .18, .1, 1.7, x + .18, 2.75, 2.06, TERRA); m.box(x - .24, .1, 1.66, x + .24, .6, 2.12, WASH); m.box(x - .23, 2.55, 1.67, x + .23, 2.75, 2.11, TRIM)
-        for y in (1.0, 1.45, 1.9, 2.3): m.box(x - .185, y, 1.695, x + .185, y + .025, 2.065, MORTAR)
-    m.box(-3.45, 2.75, 1.66, 3.45, 3.05, 2.1, TRIM)
-    for s in (-1, 1): m.box(s * 3.2 - .12, 2.75, f, s * 3.2 + .12, 3.0, 1.7, TRIM)
-    hi, lo = (3.75, .9), (3.05, 2.45)
-    for c in ((((-3.55, lo[0], lo[1]), (3.55, lo[0], lo[1]), (3.55, hi[0], hi[1]), (-3.55, hi[0], hi[1]))),):
-        m.quad(*c, TERRA); m.quad(*[(x, y - .06, z) for x, y, z in c[::-1]], DWOOD)
-    for i in range(29): x = -3.5 + i * .25; m.beam((x, hi[0] + .03, hi[1]), (x, lo[0] + .03, lo[1]), .09, ('#b56a4c', '#a15a40')[i % 2], .07)
-    m.box(-3.58, 2.97, 2.4, 3.58, 3.07, 2.5, '#8a4f3c')
-    for x in (-3.55, 3.55): m.tri((x, 3.05, 2.45), (x, 3.05, .9), (x, 3.75, .9), wall); m.tri((x, 3.05, 2.45), (x, 3.75, .9), (x, 3.05, .9), wall)
-    # front: two display windows with arched heads and a glass double door
-    for x in (-2.25, 2.25): arch_window(m, x, .95, 2.0, .68, f, WASH, key=False)
-    glazing(m, -.85, .85, .12, 2.5, f + .03, 2); m.box(-.98, 2.55, f, .98, 2.68, f + .12, WASH)
-    for x in (-.14, .14): m.box(x - .02, 1.0, f + .09, x + .02, 1.45, f + .14, SILVER)
-    # upper wall, parapet, sign with envelope and parcel
-    m.box(-3.35, h, b - .05, 3.35, h + .5, f + .05, wall); parapet(m, 3.45, b - .08, f + .1, h + .5, wall, WASH)
-    m.box(-2.0, 3.72, f + .12, 2.0, 4.85, f + .32, '#8a4f3c'); rect(m, -1.85, 3.85, 1.85, 4.72, f + .325, '#f1d79a')
-    envelope(m, -.7, 4.28, f + .332); parcel(m, .75, 4.27, f + .332)
-    for x, l in ((-1.55, .3), (-1.42, .22)):
-        for y in (4.12, 4.3, 4.48): rect(m, x - l / 2, y, x + l / 2, y + .05, f + .333, TERRA)
-    roof_kit(m, 3.94, [(2.3, -1.6)], (-2.3, -1.6))
-    side_windows(m, 3.3, (-1.6, -.2), 1.1, 2.4, .85); back_windows(m, b, (-1.9,), 1.2, 2.3)
-    m.box(1.0, .1, b - .05, 1.9, 2.2, b, DWOOD); aircon(m, -3.3, 2.5, -.9, -1); aircon(m, 3.3, 2.5, -.9, 1)
-    mailbox(m, -2.55, 2.45, '#d39a2c'); mailbox(m, -1.85, 2.45, '#4d6470')
-    pot(m, -3.3, 2.4); pot(m, 1.45, 1.45); pot(m, -1.45, 1.45)
+    m = Mesh(); f, b, h = .7, -2.6, 3.15; pad(m, 7.2, 5.6, 2.0)
+    wall, teal, orange = '#c2b89f', '#2c5f53', '#c48d42'
+    m.box(-3.15, -1, b - .03, 3.15, .12, 1.95, '#8f8a80')
+    block(m, -3.1, 3.1, .12, h, b, f, wall, .26, .16, faces='blr')
+    # front wall of the shop: tiled ends and a wide glass front with shelves behind it
+    block(m, -3.1, -2.35, .12, h, f - .1, f, wall, .26, .16, faces='f'); block(m, 2.35, 3.1, .12, h, f - .1, f, wall, .26, .16, faces='f')
+    rect(m, -2.35, .12, 2.35, 2.5, f + .012, '#46555a')
+    for x0 in (-2.15, -1.05, .2):
+        for y in (.95, 1.3, 1.65):
+            rect(m, x0, y, x0 + .85, y + .04, f + .018, '#b9a98c')
+            for i in range(5): rect(m, x0 + .04 + i * .16, y + .04, x0 + .16 + i * .16, y + .2 + .06 * ((i + int(y * 9)) % 3), f + .019, ('#c9a878', '#9fb0b5', '#d7cfbb', '#8f6f4d', '#a5624a')[(i + int(x0 * 7)) % 5])
+    rect(m, -2.35, .12, 1.3, .78, f + .022, '#a89f8c')
+    for x in (-2.35, -1.2, -.05, 1.3, 1.85, 2.35): m.box(x - .035, .12, f, x + .035, 2.5, f + .07, DARK)
+    for y in (.78, 2.05, 2.5): m.box(-2.35, y - .03, f, 2.35, y + .03, f + .08, DARK)
+    for x in (1.76, 1.94): m.box(x - .02, 1.0, f + .08, x + .02, 1.45, f + .11, SILVER)
+    # arcade: two tiled piers carrying the sign front
+    for s in (-1, 1): block(m, s * 2.85 - .25, s * 2.85 + .25, .12, h, 1.5, 1.95, wall, .2, .16)
+    block(m, -3.2, 3.2, h, 4.45, b - .04, 1.98, wall, .26, .16)
+    m.box(-3.28, 4.45, b - .1, 3.28, 4.57, 2.06, '#a9a08c'); m.box(-3.0, 4.571, b + .2, 3.0, 4.58, 1.75, CEMENT)
+    # sign board: teal with orange corner and letters
+    rect(m, -2.85, 3.38, 2.85, 4.28, 2.0, teal)
+    poly(m, [(-2.85, 3.38), (-1.75, 3.38), (-.95, 4.28), (-2.85, 4.28)], 2.006, PAPER); poly(m, [(-2.85, 3.38), (-2.0, 3.38), (-2.85, 4.0)], 2.012, orange)
+    poly(m, [(1.6, 3.38), (2.85, 3.38), (2.85, 4.1)], 2.006, mix(teal, 1.3))
+    envelope(m, -2.0, 3.98, 2.018, .72, .46, '#efe6d0'); envelope(m, -1.5, 3.68, 2.026, .5, .32, '#e4d7b8')
+    for y0, y1 in ((3.32, 3.38), (4.28, 4.34)): m.box(-2.9, y0, 1.98, 2.9, y1, 2.04, '#8d877a')
+    # striped awning with a scalloped edge
+    for i in range(24):
+        x0, x1 = -3.05 + i * .2542, -3.05 + (i + 1) * .2542; col = (teal, PAPER, orange, PAPER)[i % 4]
+        q = [(x0, 3.22, 1.98), (x0, 2.68, 2.55), (x1, 2.68, 2.55), (x1, 3.22, 1.98)]; m.quad(*q, col); m.quad(*q[::-1], mix(col, .7))
+        xm = (x0 + x1) / 2
+        for a, c, d in (((x0, 2.68), (x0, 2.54), (xm, 2.48)), ((x0, 2.68), (xm, 2.48), (x1, 2.54)), ((x0, 2.68), (x1, 2.54), (x1, 2.68))):
+            t = [(*a, 2.551), (*c, 2.551), (*d, 2.551)]; m.tri(*t, col); m.tri(*t[::-1], mix(col, .7))
+    # roof plant, pipes, side fittings
+    roof_kit(m, 4.58, [(-2.2, .6), (.3, -.4)], (2.3, -1.5)); pipe(m, 3.16, 1.4, .12, 3.9); pipe(m, -3.16, -2.2, .12, 3.9)
+    aircon(m, 3.1, 2.2, -.6, 1)
+    for x, y in ((3.11, 1.5), (-3.11, 1.5)): m.box(x - .03, y, -1.9, x + .03, y + .9, -1.0, DWOOD)
+    side_windows(m, 3.1, (.0,), 1.2, 2.3, .7); back_windows(m, b, (-1.9, 1.9), 1.3, 2.3)
+    m.box(-.45, .12, b - .05, .45, 2.2, b, '#5d6468'); m.box(2.62, 1.3, f, 2.92, 1.75, f + .1, '#70777b')
+    mailbox(m, -2.05, 2.3, '#356b45'); mailbox(m, -1.3, 2.3, '#b23a2c')
+    # hand trolley with two parcels
+    for x in (.65, 1.15): m.rod((x, .12, 2.05), (x, 1.05, 1.85), .025, DARK, k=5); m.rod((x - .04, .22, 2.12), (x + .04, .22, 2.12), .1, DARK, k=8)
+    m.box(.62, .14, 2.05, 1.18, .19, 2.4, STEEL); m.box(.66, .19, 2.07, 1.14, .55, 2.38, '#b88a55'); m.box(.74, .55, 2.1, 1.08, .82, 2.34, '#c99b64'); rect(m, .86, .19, .94, .55, 2.385, PAPER)
     return m
 
 # ---------------------------------------------------------------- bank
-def column(m, x, z, y0, y1, r=.2):
-    m.box(x - r - .09, y0, z - r - .09, x + r + .09, y0 + .14, z + r + .09, TRIM); m.rod((x, y0 + .14, z), (x, y0 + .24, z), r + .06, TRIM, k=12)
-    m.rod((x, y0 + .24, z), (x, y1 - .24, z), r, TRIM, r * .86, 12, False)
-    m.rod((x, y1 - .24, z), (x, y1 - .14, z), r * .86, TRIM, r + .07, 12); m.box(x - r - .1, y1 - .14, z - r - .1, x + r + .1, y1, z + r + .1, TRIM)
-
-def coin_mark(m, x, y, z, s=1.):
-    """our own emblem: a square-holed old coin"""
-    disc(m, x, y, .34 * s, z, '#8a6d2f'); disc(m, x, y, .28 * s, z + .004, GOLD); rect(m, x - .1 * s, y - .1 * s, x + .1 * s, y + .1 * s, z + .008, '#8a6d2f')
-    for dx, dy in ((0, .19), (0, -.19), (.19, 0), (-.19, 0)): rect(m, x + (dx - .03) * s, y + (dy - .03) * s, x + (dx + .03) * s, y + (dy + .03) * s, z + .009, '#8a6d2f')
-
 def atm(m, x, z):
-    m.box(x - .34, .1, z, x + .34, 1.65, z + .34, STEEL); m.box(x - .39, 1.65, z - .02, x + .39, 1.82, z + .44, '#3f6b62')
-    rect(m, x - .22, 1.05, x + .22, 1.45, z + .345, '#24404a'); rect(m, x - .17, 1.2, x + .12, 1.26, z + .35, '#8fd0c0')
-    m.box(x - .24, .82, z + .34, x + .24, .92, z + .44, SILVER); m.box(x - .14, .62, z + .34, x + .14, .66, z + .352, DARK)
+    m.box(x - .42, .1, z, x + .42, 2.05, z + .12, '#8f969b'); m.box(x - .34, .62, z + .12, x + .34, 1.75, z + .2, '#c4c9cc')
+    rect(m, x - .24, 1.18, x + .24, 1.62, z + .205, '#2f5d8a'); rect(m, x - .17, 1.36, x + .14, 1.42, z + .21, '#9fd0e8')
+    m.box(x - .28, .92, z + .2, x + .28, 1.04, z + .34, SILVER); m.box(x - .15, .74, z + .2, x + .15, .78, z + .212, DARK); m.box(x - .46, 2.05, z, x + .46, 2.18, z + .42, '#3d5a73')
+
+def camera(m, x, y, z): m.beam((x, y, z), (x, y, z + .2), .05, SILVER, .05); m.box(x - .08, y - .1, z + .14, x + .08, y + .02, z + .38, '#e6e3da'); disc(m, x, y - .04, .045, z + .385, DARK, 8)
 
 def bank():
-    m = Mesh(); f, b = 1.3, -3.2; pad(m, 9.2, 7.6, 2.8)
-    wall, base = GRANITE, '#8d887e'; h = 4.7
-    m.box(-4.2, .1, b, 4.2, h, f, wall); m.box(-4.27, -1, b - .07, 4.27, .85, f + .07, base)
-    for y in (1.45, 2.05, 2.65, 3.25, 3.85):
-        for s in (-1, 1): m.box(s * 4.2 - .02, y, b, s * 4.2 + .02, y + .03, f, '#aaa59a'); m.box(min(s * 4.2, s * 2.3), y, f, max(s * 4.2, s * 2.3), y + .03, f + .015, '#aaa59a')
-    for x in (-4.1, -2.35, 2.35, 4.1): m.box(x - .2, .85, f, x + .2, 4.3, f + .12, TRIM); m.box(x - .26, 4.3, f, x + .26, 4.5, f + .18, TRIM)
-    for x in (-3.22, 3.22): arch_window(m, x, 1.35, 3.25, .55, f)
-    # entrance: platform, steps, four columns, entablature, pediment
-    m.box(-2.25, .1, f, 2.25, .7, 2.35, wall); steps(m, -1.9, 1.9, 2.35, 4, .15, .25)
-    for x in (-2.0, -.95, .95, 2.0): column(m, x, 2.05, .7, 4.25)
-    m.box(-2.4, 4.25, f, 2.4, 4.7, 2.35, TRIM); m.box(-2.3, 4.45, 2.35, 2.3, 4.5, 2.37, base)
-    gable(m, -2.45, 2.45, 4.78, 6.0, f, 2.33, wall, TRIM); coin_mark(m, 0, 5.22, 2.34)
-    arch_window(m, 0, .7, 2.85, .68, f, TRIM, '#4a3327', bars=1, key=False)
-    for x in (-.12, .12): m.box(x - .02, 1.5, f + .05, x + .02, 1.95, f + .12, GOLD)
-    for x in (-1.48, 1.48): glazing(m, x - .28, x + .28, 1.3, 3.1, f + .03, 1); m.box(x - .36, 3.2, f, x + .36, 3.34, f + .14, TRIM)
-    # cornice, parapet, plant
-    m.box(-4.35, h - .2, b - .15, 4.35, h, f + .15, TRIM)
-    for i in range(27): x = -4.2 + i * .32; m.box(x, h - .32, f + .02, x + .14, h - .2, f + .13, TRIM)
-    parapet(m, 4.3, b - .1, f + .1, h, wall, TRIM); roof_kit(m, h + .04, [(-2.6, -1.9), (-1.3, -1.9), (2.6, -.6)])
-    for x in (-4.3, 4.3): m.box(x - .12, h + .5, f - .1, x + .12, h + .85, f + .14, TRIM)
-    for z in (-2.2, -.4):
+    m = Mesh(); f, b = 1.5, -3.2; pad(m, 9.2, 7.6, 2.9)
+    stone, base, trim, navy, gold = '#ab9b82', '#877a66', '#b8ab93', '#2b3348', '#a98a55'; h = 6.6
+    block(m, -4.2, 4.2, .1, h, b, f, stone, .62, .36, seed=3)
+    m.box(-4.27, -1, b - .07, 4.27, .12, f + .07, base); block(m, -4.24, 4.24, .12, 1.15, b - .04, f + .04, base, .55, .34, faces='blr')
+    block(m, -4.24, -1.9, .12, 1.15, f - .1, f + .05, base, .5, .34, faces='f'); block(m, 1.9, 4.24, .12, 1.15, f - .1, f + .05, base, .5, .34, faces='f')
+    # pilasters with inset brown diamonds
+    for x in (-3.95, -1.95, 1.95, 3.95):
+        m.box(x - .28, .1, f, x + .28, 1.15, f + .24, base); m.box(x - .23, 1.15, f, x + .23, 5.55, f + .16, trim); m.box(x - .3, 5.55, f, x + .3, 5.8, f + .24, trim)
+        for y in (3.05,):
+            poly(m, [(x, y - .22), (x + .15, y), (x, y + .22), (x - .15, y)], f + .166, '#8d6a50')
+    # upper floor: barred windows in pairs
+    for x in (-3.3, -2.55, -1.2, -.4, .4, 1.2, 2.55, 3.3): tall_window(m, x - .27, x + .27, 3.85, 5.3, f, trim, 2)
+    for x in (-2.95, 2.95): block(m, x - .62, x + .62, 3.3, 3.62, f, f + .08, '#a8846a', 1.3, .4, faces='f')
+    # left tall window, entrance with wooden frame, glass doors
+    tall_window(m, -3.3, -2.55, 1.35, 3.05, f, trim, 4)
+    m.box(-2.1, 2.95, f, 2.1, 3.35, f + .85, trim); m.box(-2.18, 3.35, f, 2.18, 3.48, f + .95, trim)
+    m.box(-1.5, .6, f, 1.5, 2.95, f + .05, '#7a5a42'); rect(m, -1.3, .6, 1.3, 2.75, f + .055, '#4a5a60')
+    for x in (-1.3, -.65, 0, .65, 1.3): m.box(x - .03, .6, f + .05, x + .03, 2.75, f + .1, '#8a8578')
+    m.box(-1.3, 2.25, f + .05, 1.3, 2.33, f + .11, '#8a8578')
+    for x in (-.14, .14): m.box(x - .02, 1.15, f + .1, x + .02, 1.7, f + .14, SILVER)
+    for x in (-1.75, 1.75): m.box(x - .09, 1.9, f, x + .09, 2.35, f + .14, DARK); rect(m, x - .06, 1.97, x + .06, 2.27, f + .145, '#f3d99a')
+    m.box(-1.6, .1, f, 1.6, .6, f + .6, GRANITE); steps(m, -1.5, 1.5, f + .6, 3, .165, .28)
+    for x in (-1.55, .5, 1.55):
+        m.rod((x, .1, 2.95), (x, .95, 2.95), .025, SILVER, k=6); m.rod((x, .6, 2.1), (x, 1.45, 2.1), .025, SILVER, k=6); m.beam((x, .95, 2.95), (x, 1.45, 2.1), .05, SILVER)
+    atm(m, 3.0, f + .06); camera(m, -4.0, 2.9, f + .16); camera(m, 4.0, 2.9, f + .16)
+    # frieze: navy band with a lattice of diamonds
+    m.box(-4.3, 5.8, b - .1, 4.3, 5.95, f + .2, trim); block(m, -4.22, 4.22, 5.95, 6.75, b - .02, f + .02, stone, .7, .4)
+    rect(m, -3.85, 6.02, 3.85, 6.68, f + .035, navy)
+    def line(a, c): m.beam((a[0], a[1], f + .045), (c[0], c[1], f + .045), .045, gold, .006, up=(0, 0, 1))
+    for i in range(12):
+        x = -3.85 + i * .642; line((x, 6.08), (x + .321, 6.62)); line((x + .321, 6.62), (x + .642, 6.08)); line((x, 6.62), (x + .321, 6.08)); line((x + .321, 6.08), (x + .642, 6.62))
+    for x in (-1.3, 0, 1.3): poly(m, [(x, 6.1), (x + .28, 6.35), (x, 6.6), (x - .28, 6.35)], f + .055, gold); poly(m, [(x, 6.2), (x + .16, 6.35), (x, 6.5), (x - .16, 6.35)], f + .06, navy)
+    m.box(-4.36, 6.75, b - .16, 4.36, 6.95, f + .18, trim); m.box(-4.1, 6.951, b + .2, 4.1, 6.96, f - .2, CEMENT)
+    # roof: stair house, railing, plant
+    block(m, -3.6, -1.7, 6.95, 8.15, -2.6, -.9, stone, .5, .3, seed=8); m.box(-3.68, 8.15, -2.68, -1.62, 8.28, -.82, trim); m.box(-3.0, 6.96, -.9, -2.3, 7.85, -.86, '#5d6468')
+    rail(m, (-1.7, 6.96, -2.9), (4.0, 6.96, -2.9), .65); rail(m, (4.0, 6.96, -2.9), (4.0, 6.96, -1.2), .65)
+    roof_kit(m, 6.96, [(1.2, -1.7), (2.2, -1.7)], (3.3, -1.9))
+    # sides and back
+    for z in (-2.3, -.9, .5):
         for s in (-1, 1):
-            sub = Mesh(); arch_window(sub, 0, 1.35, 3.25, .5, 0); put(m, sub, 90 * s, s * 4.2, 0, z)
-    back_windows(m, b, (-2.6, 0, 2.6), 1.6, 3.2, 1.1)
-    atm(m, -3.6, f + .12); atm(m, -2.85, f + .12)
-    for x in (-4.3, -1.6 - .7, 2.3, 4.3): bollard(m, x, 3.55)
+            for y0, y1 in ((1.45, 2.9), (3.85, 5.3)):
+                sub = Mesh(); tall_window(sub, -.32, .32, y0, y1, 0, trim, 2); put(m, sub, 90 * s, s * 4.2, 0, z)
+    back_windows(m, b, (-2.6, 0, 2.6), 1.6, 3.0, 1.1); back_windows(m, b, (-2.6, 0, 2.6), 3.9, 5.3, 1.1)
+    aircon(m, 4.2, 2.9, -1.6, 1); pipe(m, -4.3, -2.9, .12, 6.4); pipe(m, 4.3, -2.9, .12, 6.4)
     return m
 
 # ---------------------------------------------------------------- train station
-def train_icon(m, x, y, z, s=1.):
-    """our own mark: a plain loco seen from the front"""
-    poly(m, [(x - .2 * s, y - .16 * s), (x + .2 * s, y - .16 * s), (x + .2 * s, y + .16 * s), (x + .12 * s, y + .24 * s), (x - .12 * s, y + .24 * s), (x - .2 * s, y + .16 * s)], z, PAPER)
-    rect(m, x - .14 * s, y + .02 * s, x + .14 * s, y + .14 * s, z + .004, DWOOD)
-    for u in (-.1, .1): disc(m, x + u * s, y - .08 * s, .035 * s, z + .005, DWOOD, 8); m.beam((x + u * s, y - .16 * s, z + .002), (x + u * 2 * s, y - .28 * s, z + .002), .04 * s, PAPER, .004, up=(0, 0, 1))
-
 def clock(m, x, y, r, z):
-    disc(m, x, y, r + .12, z, TRIM); disc(m, x, y, r, z + .006, '#4a3327'); disc(m, x, y, r - .06, z + .01, PAPER)
+    disc(m, x, y, r + .1, z, '#5b564c', 24); disc(m, x, y, r, z + .006, PAPER, 24)
     for i in range(12):
-        a = i * math.pi / 6; m.beam((x + (r - .18) * math.sin(a), y + (r - .18) * math.cos(a), z + .015), (x + (r - .09) * math.sin(a), y + (r - .09) * math.cos(a), z + .015), .03, DARK, .004, up=(0, 0, 1))
-    m.beam((x, y, z + .022), (x - r * .42, y + r * .25, z + .022), .055, DARK, .004, up=(0, 0, 1)); m.beam((x, y, z + .026), (x + r * .35, y + r * .58, z + .026), .035, DARK, .004, up=(0, 0, 1))
+        a = i * math.pi / 6; m.beam((x + (r - .14) * math.sin(a), y + (r - .14) * math.cos(a), z + .015), (x + (r - .05) * math.sin(a), y + (r - .05) * math.cos(a), z + .015), .03, DARK, .004, up=(0, 0, 1))
+    m.beam((x, y, z + .022), (x - r * .45, y + r * .28, z + .022), .05, DARK, .004, up=(0, 0, 1)); m.beam((x, y, z + .026), (x + r * .38, y + r * .6, z + .026), .032, DARK, .004, up=(0, 0, 1))
 
-def hip_roof(m, x0, x1, z0, z1, y0, y1, col, inset):
-    zc = (z0 + z1) / 2; a, b, c, d = (x0, y0, z1), (x1, y0, z1), (x1, y0, z0), (x0, y0, z0); e, f = (x0 + inset, y1, zc), (x1 - inset, y1, zc)
-    m.quad(a, b, f, e, col); m.quad(c, d, e, f, col); m.tri(b, c, f, col); m.tri(d, a, e, col)
-    m.beam(e, f, .2, '#564f48', .14)
-    for u, v in ((a, e), (d, e), (b, f), (c, f)): m.beam(u, v, .14, '#564f48', .1)
+def slab_roof(m, x0, x1, z0, z1, y, trim, deck=CEMENT):
+    m.box(x0 - .25, y, z0 - .25, x1 + .25, y + .2, z1 + .25, trim); m.box(x0 - .1, y + .2, z0 - .1, x1 + .1, y + .38, z1 + .1, mix(trim, .85)); m.box(x0, y + .381, z0, x1, y + .39, z1, deck)
 
-def bricklines(m, x0, x1, y0, y1, z, step=.3):
-    y = y0 + step
-    step *= 1.25
-    while y < y1: m.box(x0, y, z - .02, x1, y + .022, z + .008, MORTAR); y += step
+def shed(m, x0, x1, z0, z1, y, posts, col='#77756c'):
+    # thin metal canopy on posts, ribs running front to back, sloping down to the front
+    q = [(x0, y - .12, z1), (x1, y - .12, z1), (x1, y + .12, z0), (x0, y + .12, z0)]; m.quad(*q, col); m.quad(*q[::-1], mix(col, .7))
+    n = int((x1 - x0) / .35)
+    for i in range(n + 1): x = x0 + (x1 - x0) * i / n; m.beam((x, y + .15, z0), (x, y - .09, z1), .05, mix(col, 1.15), .05)
+    m.box(x0 - .03, y - .26, z1 - .06, x1 + .03, y - .1, z1 + .02, mix(col, .75))
+    for x, z in posts: m.rod((x, .1, z), (x, y - .1, z), .055, '#55595a', k=8); m.box(x - .1, .1, z - .1, x + .1, .3, z + .1, '#8f8a80')
 
 def station():
-    m = Mesh(); f, b = 1.0, -3.6; pad(m, 14.4, 9.2, 3.0)
-    m.box(-3.0, .1, b, 3.0, 6.0, f, BRICK); m.box(-3.07, -1, b - .07, 3.07, .9, f + .07, STONE)
+    m = Mesh(); f, b = 1.0, -3.4; pad(m, 14.4, 9.2, 3.2)
+    wall, trim, frame, slate = '#b7ab8c', '#a9a089', '#4f5550', '#6c6a64'
+    m.box(-6.6, -1, b - .06, 6.6, .45, f + .06, '#8f8a80')
+    # wings, one storey with flat roofs
     for s in (-1, 1):
-        x0, x1 = sorted((s * 3.0, s * 6.6))
-        m.box(x0, .1, b + .4, x1, 4.2, f - .4, BRICK); m.box(x0, -1, b + .33, x1 + .05 * (s > 0), .9, f - .33, STONE)
-        bricklines(m, x0, x1, .9, 3.8, f - .4)
-        for x in (s * 3.95, s * 5.45): arch_window(m, x, 1.25, 2.7, .5, f - .4)
-        m.box(x0 - .1, 3.85, b + .3, x1 + .1, 4.05, f - .3, TRIM); parapet_w = (x0, x1)
-        for q0, q1, z0, z1 in ((x0, x1, f - .55, f - .4), (x0, x1, b + .4, b + .55), (s * 6.45 - .075 + 0, s * 6.45 + .075, b + .55, f - .55)):
-            m.box(min(q0, q1), 4.2, z0, max(q0, q1), 4.65, z1, BRICK); m.box(min(q0, q1) - .04, 4.65, z0 - .04, max(q0, q1) + .04, 4.77, z1 + .04, TRIM)
-        m.box(x0, 4.2, b + .55, x1, 4.24, f - .55, CEMENT)
-        for x in (s * 3.18, s * 6.5):                                                  # quoins on the wing corners
-            for i in range(8): m.box(x - .14 - .05 * (i % 2), .95 + i * .36, f - .42, x + .14 + .05 * (i % 2), 1.17 + i * .36, f - .36, TRIM)
-        for x in (s * 2.75, s * 6.5): m.box(x - .2, 4.77 if abs(x) > 4 else 6.0, f - .6 if abs(x) > 4 else f - .25, x + .2, 5.3 if abs(x) > 4 else 7.0, f - .3 if abs(x) > 4 else f + .12, TRIM)
-        for z in (-2.3, -.7):
-            sub = Mesh(); arch_window(sub, 0, 1.25, 2.7, .5, 0); put(m, sub, 90 * s, s * 6.6, 0, z)
-    # centre block: great arched window, cornice, gable with the clock
-    bricklines(m, -3.0, -2.2, .9, 5.6, f); bricklines(m, 2.2, 3.0, .9, 5.6, f)
+        x0, x1 = sorted((s * 3.0, s * 6.5))
+        block(m, x0, x1, .45, 3.3, b + .5, f - .4, wall, .42, .22, seed=5 + s); slab_roof(m, x0, x1, b + .5, f - .4, 3.3, trim)
+        for x in (s * 4.0, s * 5.6): tall_window(m, x - .45, x + .45, 1.35, 2.55, f - .4, frame, 3); m.box(x - .6, 2.75, f - .4, x + .6, 2.83, f - .05, trim)
+        for z in (-2.0, -.5):
+            sub = Mesh(); tall_window(sub, -.4, .4, 1.35, 2.55, 0, frame, 2); put(m, sub, 90 * s, s * 6.5, 0, z)
+    m.box(-4.95, .45, f - .4, -4.65, 2.6, f - .34, '#6a5140')
+    # centre hall, two storeys, gable to the front
+    block(m, -3.0, 3.0, .45, 6.0, b, f, wall, .42, .22, seed=2)
+    for x in (-3.0, -2.1, 2.1, 3.0): m.box(x - .13, .45, f, x + .13, 5.9, f + .12, trim)
+    m.box(-3.15, 3.55, b - .1, 3.15, 3.72, f + .18, trim)
+    for x in (-1.3, 0, 1.3): tall_window(m, x - .56, x + .56, 3.95, 5.55, f, frame, 2)
+    # gable and pitched tile roof, ridge front to back
+    za, zb = b - .25, f + .25; ye, yr, hw = 6.0, 7.75, 3.35
+    for z, s in ((f + .02, 1), (b - .02, -1)):
+        t = [(-3.0, ye, z), (3.0, ye, z), (0, yr - .18, z)]; m.tri(*(t if s > 0 else t[::-1]), wall)
     for s in (-1, 1):
-        for i in range(14): m.box(s * 2.88 - .14 - .05 * (i % 2), .95 + i * .36, f - .02, s * 2.88 + .14 + .05 * (i % 2), 1.17 + i * .36, f + .06, TRIM)
-    arch_window(m, 0, 3.35, 3.85, 1.85, f, k=18, bars=6)
-    for a in (30, 60, 90, 120, 150): m.beam((0, 3.85, f + .06), (1.78 * math.cos(math.radians(a)), 3.85 + 1.78 * math.sin(math.radians(a)), f + .06), .05, FRAME, .04, up=(0, 0, 1))
-    m.box(-3.15, 5.95, b - .12, 3.15, 6.22, f + .2, TRIM)
-    gable(m, -2.3, 2.3, 6.25, 7.75, f - .4, f + .1, BRICK, TRIM); clock(m, 0, 6.82, .46, f + .11)
-    hip_roof(m, -3.0, 3.0, b, f - .4, 6.22, 7.5, ROOF, 1.6)
-    back_windows(m, b, (-1.8, 0, 1.8), 1.3, 3.0, 1.1); back_windows(m, b, (-1.8, 0, 1.8), 3.9, 5.3, 1.1)
-    back_windows(m, b + .4, (-5.3, -4.0, 4.0, 5.3), 1.3, 3.0, .9)
-    # doors and canopy
-    for x in (-1.7, 0, 1.7): glazing(m, x - .68, x + .68, .14, 2.45, f + .03, 2); m.box(x - .8, 2.5, f, x + .8, 2.62, f + .1, TRIM)
-    m.box(-3.3, 2.75, f, 3.3, 2.95, 2.55, '#5b4636'); m.box(-3.35, 2.95, f, 3.35, 3.05, 2.6, ROOF)
-    for i in range(22): x = -3.3 + i * .3; m.box(x, 2.6, 2.5, x + .2, 2.75, 2.56, '#5b4636')
-    for x in (-3.15, -.85, .85, 3.15): m.rod((x, .1, 2.35), (x, 2.75, 2.35), .065, DARK, k=8); m.box(x - .12, .1, 2.23, x + .12, .35, 2.47, DARK)
-    m.box(-1.5, 3.05, 2.3, 1.5, 3.75, 2.5, '#5b4636'); rect(m, -1.38, 3.13, 1.38, 3.67, 2.505, '#8a5a36')
-    train_icon(m, -.85, 3.42, 2.512, .95)
-    for x in (-.35, .15, .65): poly(m, [(x, 3.28), (x + .28, 3.4), (x, 3.52), (x + .1, 3.4)], 2.512, PAPER)
-    for x in (-3.9, 3.9, -6.3, 6.3): lamp(m, x, 2.2)
+        q = [(s * hw, ye - .05, zb), (s * hw, ye - .05, za), (0, yr, za), (0, yr, zb)]
+        if s < 0: q = q[::-1]
+        m.quad(*q, slate); m.quad(*q[::-1], mix(slate, .7))
+        for i in range(1, 8):
+            k = i / 8; x, y = s * hw * (1 - k), ye - .05 + (yr - ye + .05) * k; m.beam((x, y + .03, za), (x, y + .03, zb), .06, mix(slate, .82), .035, up=(0, 1, 0))
+        for i in range(17): z = za + (zb - za) * i / 16; m.beam((s * hw, ye - .02, z), (0, yr + .03, z), .045, mix(slate, 1.12), .04, up=(0, 0, 1))
+        for z in (za, zb): m.beam((s * (hw + .03), ye - .09, z), (0, yr - .02, z), .16, trim, .1, up=(0, 0, 1))
+    m.beam((0, yr + .06, za - .05), (0, yr + .06, zb + .05), .24, mix(slate, .75), .16); m.box(-.14, yr, zb - .1, .14, yr + .32, zb + .08, mix(slate, .75))
+    for s in (-1, 1): m.box(min(s * 3.3, s * 1.0), 5.9, f, max(s * 3.3, s * 1.0), 6.05, f + .2, trim)
+    clock(m, 0, 6.6, .5, f + .06)
+    # entrance: glass doors, metal canopy on posts, wide steps and a ramp rail
+    rect(m, -2.0, .45, 2.0, 2.65, f + .012, '#3d4a50')
+    for i in range(7): x = -2.0 + i * 4.0 / 6; m.box(x - .035, .45, f, x + .035, 2.65, f + .08, DARK)
+    for y in (2.15, 2.65): m.box(-2.0, y - .04, f, 2.0, y + .04, f + .09, DARK)
+    shed(m, -3.5, 3.5, f + .05, 2.75, 3.15, [(x, 2.6) for x in (-3.3, -1.3, 1.3, 3.3)])
+    m.box(-3.4, .1, f, 3.4, .45, 2.8, GRANITE); steps(m, -3.0, 3.0, 2.8, 2, .12, .32)
+    rail(m, (3.5, .1, 2.4), (6.3, .1, 2.4), .8, '#55595a'); rail(m, (3.5, .1, 1.9), (6.3, .1, 1.9), .8, '#55595a')
+    # platform canopies reaching out behind the wings
     for s in (-1, 1):
-        for x in (s * 4.5, s * 5.9): m.box(x - .4, .1, .9, x + .4, .55, 1.3, WASH); m.ball((x, .72, 1.1), .3, LEAF, 6, 4, .8, .3, int(abs(x) * 3))
+        x0, x1 = sorted((s * 4.6, s * 7.0))
+        shed(m, x0, x1, b - .9, b + 1.1, 3.95, [(s * 6.85, b - .8), (s * 6.85, b + .6)])
+        for i in range(7): x = x0 + (x1 - x0) * i / 6; m.rod((x, 3.9, b - .9), (x, 4.35, b - .9), .02, DARK, k=4)
+        m.beam((x0, 4.35, b - .9), (x1, 4.35, b - .9), .05, DARK)
+    roof_kit(m, 3.69, [(-5.0, -.9)], (5.2, -1.2)); aircon(m, -6.5, 2.0, -1.3, -1); aircon(m, 6.5, 2.0, -1.3, 1)
+    back_windows(m, b, (-1.8, 0, 1.8), 1.3, 2.8, 1.1); back_windows(m, b, (-1.8, 0, 1.8), 3.95, 5.4, 1.1); back_windows(m, b + .5, (-5.2, 5.2), 1.3, 2.6, .9)
+    for x in (-2.6, 2.6): pipe(m, x, f + .2, .45, 3.3)
+    for x in (-6.7, 6.7): m.rod((x, .1, 2.9), (x, .7, 2.9), .14, '#8f8a80', k=8)
     return m
 
 # ---------------------------------------------------------------- metro entrance
 def metro():
-    m = Mesh(); frame, glass, H = '#6d8288', '#a9c4c8', .9
+    m = Mesh(); frame, glass, stone, H = '#4d565c', '#93b0b2', '#a9a296', .75
     pad(m, 6.4, 7.6, 2.9)
-    # raised floor (flood step) with a stair well in it: well x -1.5..1.5, z -2.2..0.9
-    for x0, x1, z0, z1 in ((-2.6, -1.5, -3.0, 1.8), (1.5, 2.6, -3.0, 1.8), (-1.5, 1.5, -3.0, -2.2), (-1.5, 1.5, .9, 1.8)): m.box(x0, .1, z0, x1, H, z1, GRANITE)
-    steps(m, -1.7, 1.7, 1.8, 5, (H - .1) / 5, .22)
-    for x in (-1.7, 0, 1.7): m.beam((x, H + .9, 1.75), (x, 1.0, 2.9), .05, SILVER); m.rod((x, H, 1.75), (x, H + .9, 1.75), .025, SILVER, k=6); m.rod((x, .1, 2.9), (x, 1.0, 2.9), .025, SILVER, k=6)
-    # inside the well: left half escalator, right half stairs, both going down to the back
-    for i in range(9):
-        z1 = .9 - i * .31; y = H - .02 - (i + 1) * .085; k = 1 - i * .085                 # darker the deeper it goes
-        shade = lambda h, k=k: '#' + ''.join('%02x' % int(int(h[j:j + 2], 16) * k) for j in (1, 3, 5))
-        m.box(.1, .1, z1 - .31, 1.45, y, z1, shade(('#b9b5aa', '#a8a49a')[i % 2])); m.box(.1, y - .02, z1 - .06, 1.45, y + .008, z1, shade('#e2b830'))
-        m.box(-1.35, .1, z1 - .31, -.25, y, z1, shade(('#565c60', '#767d81')[i % 2])); m.box(-1.35, y - .02, z1 - .06, -.25, y + .008, z1, shade('#e2b830'))
-    m.box(-1.5, .1, -2.2, 1.5, .12, -1.89, '#22262a')
-    for x in (-1.45, -.15):                                                            # escalator sides with black handrails
-        a, c = (x, H - .1, .9), (x, .15, -1.9); m.beam((x, H + .2, .9), (x, .5, -1.9), .1, STEEL, .5); m.beam((x, H + .49, .9), (x, .79, -1.9), .14, DARK, .09)
-        for p in ((x, H + .34, .9), (x, .64, -1.9)): m.rod((p[0] - .07, p[1], p[2]), (p[0] + .07, p[1], p[2]), .2, DARK, k=12)
-    m.beam((.75, H + .85, .9), (.75, 1.1, -1.9), .05, SILVER); m.rod((.75, H, .9), (.75, H + .85, .9), .025, SILVER, k=6)
-    for x0, z0, x1, z1 in ((-1.55, -2.25, -1.55, .9), (1.55, -2.25, 1.55, .9), (-1.55, -2.25, 1.55, -2.25)):   # guard round the well
-        m.beam((x0, H + .95, z0), (x1, H + .95, z1), .07, '#2f6470'); n = 5
-        for i in range(n + 1): x, z = x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n; m.rod((x, H, z), (x, H + .95, z), .025, SILVER, k=5)
-    # walls: tinted lower panels, open frame above
-    def wall(length, n, y_top0, y_top1):
-        w = Mesh()
-        for i in range(n + 1):
-            x = -length / 2 + length * i / n; y = y_top0 + (y_top1 - y_top0) * i / n; w.box(x - .045, H, -.045, x + .045, y, .045, frame)
-        w.box(-length / 2, H, -.02, length / 2, H + 1.0, .0, glass); w.box(-length / 2, H + 1.0, -.05, length / 2, H + 1.08, .05, frame); w.box(-length / 2, H, -.06, length / 2, H + .14, .06, frame)
-        for i in range(n):
-            a = -length / 2 + length * i / n; L = length / n
-            for s, z in ((1, .004), (-1, -.024)):
-                t = [(a + L * .2, H + .2, z), (a + L * .32, H + .2, z), (a + L * .7, H + .92, z), (a + L * .58, H + .92, z)]; w.quad(*(t if s > 0 else t[::-1]), '#cfe0e2')
-        return w
-    y_at = lambda z: 3.35 + (z + 2.95) * (4.15 - 3.35) / 4.6
-    put(m, wall(4.6, 4, y_at(-2.95), y_at(1.65)), -90, -2.05, 0, -.65); put(m, wall(4.6, 4, y_at(1.65), y_at(-2.95)), 90, 2.05, 0, -.65)
-    put(m, wall(4.1, 4, y_at(-2.95), y_at(-2.95)), 180, 0, 0, -2.95)
-    # glass roof rising to the front
-    xs = np.linspace(-2.4, 2.4, 5); zs = np.linspace(-3.25, 2.1, 5)
-    R = lambda x, z: (x, y_at(z) + .08, z)
+    for x0, x1, z0, z1 in ((-2.3, -1.75, -3.1, 1.5), (1.75, 2.3, -3.1, 1.5), (-1.75, 1.75, -3.1, -2.45)): block(m, x0, x1, .1, H, z0, z1, stone, .5, .24)
+    m.box(-1.75, .1, -2.45, 1.75, .11, 1.5, '#1d2024')
+    # landing and front steps
+    m.box(-1.75, .1, 1.0, 1.75, H, 1.5, GRANITE); steps(m, -1.75, 1.75, 1.5, 4, (H - .1) / 4, .24)
+    # escalators on the left two thirds, stairs on the right, going down to the back
+    for i in range(10):
+        z1 = 1.0 - i * .33; y = H - (i + 1) * .062; k = 1 - i * .075
+        m.box(.45, .1, z1 - .33, 1.7, y, z1, mix('#bcb7ab', k * (1, .9)[i % 2])); m.box(.45, y - .02, z1 - .07, 1.7, y + .008, z1, mix('#d9ae35', k))
+        for x0, x1 in ((-1.55, -.95), (-.55, .05)): m.box(x0, .1, z1 - .33, x1, y, z1, mix('#70777b', k * (1, .78)[i % 2]))
+    for x in (-1.65, -.85, -.65, .15):
+        m.beam((x, H + .12, 1.0), (x, .28, -2.4), .1, SILVER, .36); m.beam((x, H + .36, 1.0), (x, .52, -2.4), .12, '#202326', .09)
+        for y, z in ((H + .22, 1.0), (.38, -2.4)): m.rod((x - .06, y, z), (x + .06, y, z), .17, '#202326', k=10)
+    for x in (.45, 1.68): m.beam((x, H + .85, 1.0), (x, .95, -2.3), .05, SILVER); m.rod((x, H, 1.0), (x, H + .85, 1.0), .025, SILVER, k=6)
+    # walls: glass in a dark frame up to the roof
+    arc = lambda x: 3.15 + .75 * (1 - (x / 2.55) ** 2)
+    for s in (-1, 1):
+        x = s * 2.02; top = arc(x) - .1
+        for i in range(5):
+            z0, z1 = -3.0 + i * .9, -3.0 + (i + 1) * .9
+            q = [(x, H + .1, z0), (x, H + .1, z1), (x, top, z1), (x, top, z0)]; m.quad(*q, glass); m.quad(*q[::-1], glass)
+        for i in range(6): z = -3.0 + i * .9; m.box(x - .07, H, z - .045, x + .07, top + .05, z + .045, frame)
+        for y in (H + .05, H + 1.15, top): m.box(x - .06, y - .05, -3.0, x + .06, y + .05, 1.5, frame)
+        m.box(x - .13, H, 1.42, x + .13, top + .1, 1.68, frame)
+        m.beam((x, 2.2, 1.6), (s * 2.6, arc(2.45) - .05, 2.15), .09, frame, .12)
+        pipe(m, s * 2.42, 1.3, .1, 2.75)
+    for i in range(6):
+        x0, x1 = -2.02 + i * 4.04 / 6, -2.02 + (i + 1) * 4.04 / 6
+        q = [(x0, H, -3.0), (x1, H, -3.0), (x1, arc(x1) - .05, -3.0), (x0, arc(x0) - .05, -3.0)]; m.quad(*q, glass); m.quad(*q[::-1], glass)
+        m.box(x0 - .04, H, -3.05, x0 + .04, arc(x0) - .03, -2.95, frame)
+    m.box(-2.02, H + 1.1, -3.06, 2.02, H + 1.2, -2.94, frame)
+    # barrel roof: glass panes between curved ribs
+    xs = np.linspace(-2.55, 2.55, 11); zs = np.linspace(-3.3, 2.15, 6)
     for x0, x1 in zip(xs, xs[1:]):
-        for z0, z1 in zip(zs, zs[1:]):
-            q = [R(x0, z1), R(x1, z1), R(x1, z0), R(x0, z0)]; m.quad(*q, '#8fb0b8'); m.quad(*q[::-1], '#b9d0d3')
-    for x in xs: m.beam(R(x, -3.3), R(x, 2.15), .09, frame, .14)
-    for z in zs: m.beam(R(-2.45, z), R(2.45, z), .09, frame, .14)
-    for x in (-2.05, 2.05):
-        m.rod((x, H, 1.65), (x, y_at(1.65), 1.65), .09, frame, k=8); m.beam((x, H, 2.0), (x * 1.04, y_at(2.0), 2.1), .16, frame, .1)
-    m.box(-1.0, y_at(1.65) - .62, 1.62, 1.0, y_at(1.65) - .22, 1.7, '#2f6470')
-    for x in (-.6, -.1, .4): rect(m, x, y_at(1.65) - .46, x + .3, y_at(1.65) - .38, 1.705, PAPER)
-    # sign post: square panel with a down arrow over two rails
-    m.rod((-2.75, .1, 2.6), (-2.75, 2.5, 2.6), .06, STEEL, k=8); m.box(-3.12, 2.5, 2.54, -2.38, 3.25, 2.66, '#2f6470')
-    for face, ang in ((0, 0), (1, 180)):
-        s = Mesh(); poly(s, [(-.09, -.02), (.09, -.02), (.09, .27), (-.09, .27)], .066, PAPER); poly(s, [(-.22, -.02), (0, -.26), (.22, -.02)], .066, PAPER)
-        put(m, s, ang, -2.75, 2.9, 2.6)
-    for x in (-3.0, -2.2, 2.2, 3.0): bollard(m, x, 3.45)
-    for i in range(3): x = 2.95; z = -1.6 + i * .7; m.rod((x, .1, z - .2), (x, .65, z - .2), .025, SILVER, k=6); m.rod((x, .1, z + .2), (x, .65, z + .2), .025, SILVER, k=6); m.rod((x, .65, z - .2), (x, .65, z + .2), .025, SILVER, k=6)
+        for i, (z0, z1) in enumerate(zip(zs, zs[1:])):
+            q = [(x0, arc(x0), z1), (x1, arc(x1), z1), (x1, arc(x1), z0), (x0, arc(x0), z0)]
+            m.quad(*q, mix('#7f9da4', 1 + .05 * (i % 2))); m.quad(*q[::-1], '#b4c9cc')
+        for z in zs: m.beam((x0, arc(x0) + .04, z), (x1, arc(x1) + .04, z), .11, frame, .1)
+        m.beam((x0, arc(x0) - .14, 2.12), (x1, arc(x1) - .14, 2.12), .2, frame, .08)
+    for x in (-2.55, -1.02, 1.02, 2.55): m.beam((x, arc(x) + .04, -3.34), (x, arc(x) + .04, 2.19), .12, frame, .1)
+    # paving: tactile strip, rails, sign pylon
+    for i in range(12): z = 2.5 + i * .11; m.box(-.35, .113, z, .35, .128, z + .08, '#d9ae35')
+    for i in range(15): x = -2.6 + i * .35; m.box(x, .113, 3.35, x + .3, .126, 3.6, '#d9ae35')
+    rail(m, (-2.75, .1, 1.4), (-2.75, .1, 3.2), .9, SILVER, .6); rail(m, (-2.75, .1, 1.4), (-2.05, .1, 1.4), .9, SILVER, .35)
+    m.box(2.45, .1, 2.45, 2.95, .25, 2.75, frame); m.box(2.5, .25, 2.5, 2.9, 2.7, 2.7, '#d8dbd8'); m.box(2.48, 2.7, 2.48, 2.92, 2.8, 2.72, frame)
+    for z, s in ((2.706, 1), (2.494, -1)):
+        sub = Mesh(); rect(sub, -.16, 2.3, .16, 2.55, 0, '#2f5d8a'); rect(sub, -.16, 2.15, .16, 2.2, 0, RED); rect(sub, -.16, 2.07, .16, 2.12, 0, GOLD)
+        for k in range(6): rect(sub, -.14, .7 + k * .2, .1 - .03 * (k % 3), .76 + k * .2, 0, '#8c9094')
+        put(m, sub, 0 if s > 0 else 180, 2.7, 0, z)
     return m
 
 # ---------------------------------------------------------------- police station
@@ -354,54 +424,78 @@ def police():
     return m
 
 # ---------------------------------------------------------------- fire station
-def drop_mark(m, x, y, z, s=1.):
-    """our own badge: a water drop in a ring (no flames, no cross)"""
-    disc(m, x, y, .55 * s, z, GOLD); disc(m, x, y, .46 * s, z + .005, PAPER)
-    disc(m, x, y - .08 * s, .24 * s, z + .01, BLUE); poly(m, [(x - .208 * s, y + .04 * s), (x + .208 * s, y + .04 * s), (x, y + .38 * s)], z + .01, BLUE)
-    oval(m, x - .09 * s, y - .06 * s, .045 * s, .09 * s, z + .015, PAPER, 8, -.3)
-
-def roller_door(m, x, y1, z):
-    m.box(x - 1.15, .1, z - .02, x + 1.15, y1, z + .04, '#b23a2c')
-    y = .3
-    while y < y1 - .65: m.box(x - 1.15, y, z + .04, x + 1.15, y + .035, z + .065, '#8c2c22'); y += .24
-    for i in range(5):
-        a = x - 1.05 + i * .42; rect(m, a, y1 - .55, a + .36, y1 - .22, z + .045, GLASS)
-    for s in (-1, 1): m.box(x + s * 1.21 - .06, .1, z - .02, x + s * 1.21 + .06, y1 + .06, z + .14, TRIM)
-    m.box(x - 1.27, y1, z - .02, x + 1.27, y1 + .14, z + .16, TRIM)
+def shutter(m, x0, x1, y1, z, drop):
+    # garage bay: dark inside, red roller shutter pulled `drop` metres down
+    rect(m, x0, .12, x1, y1, z + .012, '#2b2d2e')
+    for k in range(3): rect(m, x0 + .2 + k * .55, .12, x0 + .55 + k * .55, 1.1 + .25 * (k % 2), z + .016, '#3b3f42')
+    y = y1
+    while y > y1 - drop: m.box(x0, max(y - .16, y1 - drop), z, x1, y, z + .07, '#a23b30'); m.box(x0, y - .03, z + .07, x1, y, z + .085, '#7e2c24'); y -= .17
+    m.box(x0, y1 - drop - .07, z, x1, y1 - drop, z + .1, DARK); m.box(x0 - .02, y1, z, x1 + .02, y1 + .22, z + .16, '#8c2c22')
 
 def fire():
     m = Mesh(); f, b = .8, -3.6; pad(m, 11.6, 9.4, 1.0)
-    wall = '#d9cbb0'
-    m.box(-4.9, .1, b, 4.9, 5.8, f, wall); m.box(-4.95, -1, b - .05, 4.95, .5, f + .03, '#8f8a80')
-    for y in (.95, 1.4, 1.85, 2.3, 2.75, 4.0, 4.45, 4.9, 5.35):
-        for s in (-1, 1): m.box(s * 4.9 - .008, y, b, s * 4.9 + .008, y + .016, f, '#bfb097')
-        m.box(-4.9, y, f, 4.9, y + .016, f + .006, '#bfb097')
-    for x in (-3.0, 0, 3.0): roller_door(m, x, 2.9, f + .02)
-    m.box(-5.0, 3.25, b - .1, 5.0, 3.55, f + .15, '#a8453a')
-    for x in (-3.9, -2.4, 2.4, 3.9): put(m, window(-.48, 3.95, .48, 5.3, 2), 0, x, 0, f + .02)
-    m.box(-1.2, 3.55, f, 1.2, 6.3, f + .14, '#a8453a'); m.box(-1.3, 6.3, f - .15, 1.3, 6.45, f + .24, TRIM); drop_mark(m, 0, 4.9, f + .15, 1.35)
-    m.box(-5.0, 5.8, b - .1, 5.0, 5.98, f + .12, TRIM); parapet(m, 4.95, b - .05, f + .08, 5.95, wall, '#a8453a')
-    # hose-drying tower at the back right
-    m.box(2.9, 5.95, -3.2, 4.6, 8.3, -1.5, wall); m.box(2.8, 8.3, -3.3, 4.7, 8.5, -1.4, '#a8453a')
-    put(m, window(-.35, 6.9, .35, 7.8, 1), 0, 3.75, 0, -1.48); put(m, window(-.35, 6.9, .35, 7.8, 1), 90, 4.62, 0, -2.35)
-    roof_kit(m, 5.99, [(-3.3, -1.0), (-1.8, -1.0)], (-3.6, -2.5))
-    m.rod((0, 6.45, f), (0, 6.7, f), .12, DARK, k=8); m.ball((0, 6.82, f), .17, '#d0392b', 10, 5)
-    side_windows(m, 4.9, (-2.5, -.6), 1.3, 2.6); side_windows(m, 4.9, (-2.5, -.6), 3.95, 5.3)
-    back_windows(m, b, (-3.6, -1.2, 1.2, 3.6), 3.95, 5.3); back_windows(m, b, (-3.6, -1.2), 1.3, 2.6)
-    m.box(2.0, .1, b - .05, 3.0, 2.3, b, '#8c2c22')
-    for x in (-4.55, 4.55):
-        put_lamp = (x, 2.45, f + .12); m.box(x - .1, 2.3, f, x + .1, 2.6, f + .18, DARK); m.ball(put_lamp, .1, '#ffe9b0', 8, 4)
-    # apron: driveway with lane lines, hydrant
-    m.box(-4.45, .113, 1.0, 4.45, .122, 4.6, '#8c8b86')
-    for x in (-4.4, -1.5, 1.5, 4.4): m.box(x - .05, .123, 1.0, x + .05, .13, 4.6, '#d9b23a')
-    m.rod((-5.3, .1, 1.5), (-5.3, .75, 1.5), .14, RED, k=10); m.ball((-5.3, .75, 1.5), .15, RED, 10, 5)
-    for s in (-1, 1): m.rod((-5.3, .5, 1.5), (-5.3 + s * .24, .5, 1.5), .06, SILVER, k=8)
-    for x in (-5.35, 5.35): bollard(m, x, 4.3)
+    brick, conc, trim = '#94594a', '#a6a196', '#bab4a6'; x0, x1 = -5.2, 2.7; fy = 3.9; h = 9.3
+    m.box(x0 - .06, -1, b - .06, x1 + .06, .12, f + .06, '#8f8a80')
+    block(m, x0, x1, .12, h, b, f, brick, .62, .26, faces='blr')
+    block(m, x0, x1, fy, h, f - .1, f, brick, .62, .26, faces='f', seed=4)
+    # ground floor: three bays between concrete piers with warning stripes
+    block(m, x0, x1, .12, fy, f - .1, f, conc, .5, .3, faces='f')
+    for k, (a, c) in enumerate(((-4.85, -2.75), (-2.3, -.2), (.25, 2.35))): shutter(m, a, c, 2.95, f, (1.0, .7, 1.25)[k])
+    for x in (-5.0, -2.52, .02, 2.52):
+        block(m, x - .22, x + .22, .12, 3.2, f, f + .45, brick, .22, .15)
+        for i in range(6): m.box(x - .235, .12 + i * .2, f - .005, x + .235, .32 + i * .2, f + .465, ('#d9ae35', '#2b2d2e')[i % 2])
+    # sign band, left blank
+    m.box(x0 - .1, 3.2, b - .1, x1 + .1, 3.95, f + .55, trim); rect(m, -3.6, 3.32, 1.1, 3.83, f + .556, '#8d877a'); rect(m, -3.53, 3.39, 1.03, 3.76, f + .562, PAPER)
+    # two floors of rooms behind balconies
+    for y in (4.2, 6.6):
+        for x in (-4.3, -2.85, -1.25, .2, 1.75):
+            put(m, window(-.5, y + .55, .5, y + 1.75, 2, trim), 0, x, 0, f + .02)
+        for a, c in ((-5.0, -2.15), (.95, 2.55)):
+            block(m, a, c, y - .12, y + .72, f, f + .6, conc, .3, .18); m.box(a - .05, y + .72, f, c + .05, y + .8, f + .66, trim)
+        for x in (-1.5, -.1): ac(m, x, y, f + .02)
+        for x in (-4.3, 1.75): ac(m, x, y + 1.85, f + .02)
+        rail(m, (-2.15, y - .05, f + .4), (.95, y - .05, f + .4), .6); m.box(-2.2, y - .15, f, 1.0, y - .05, f + .45, trim)
+    for x in (x0 + .12, -2.15, .95, x1 - .12): m.box(x - .12, fy, f, x + .12, h, f + .14, mix(brick, 1.08))
+    m.box(x0 - .1, 6.2, b - .08, x1 + .08, 6.34, f + .16, trim); m.box(x0 - .14, h, b - .14, x1 + .1, h + .2, f + .2, trim)
+    m.box(x0, h + .201, b, x1, h + .21, f, CEMENT)
+    rail(m, (x0, h + .2, f + .05), (x1, h + .2, f + .05), .7); rail(m, (x0, h + .2, b), (x1, h + .2, b), .7); rail(m, (x0, h + .2, b), (x0, h + .2, f), .7)
+    # roof: stair house, plant, tank, aerial
+    block(m, -5.0, -3.7, h + .2, h + 1.25, -3.3, -1.7, conc, .4, .25); m.box(-5.08, h + 1.25, -3.38, -3.62, h + 1.35, -1.62, trim)
+    roof_kit(m, h + .21, [(-2.4, -1.0), (-1.3, -1.0)], (.8, -2.4)); m.rod((-4.4, h + 1.35, -2.5), (-4.4, h + 2.4, -2.5), .025, DARK, k=4)
+    # training tower at the right: open concrete floors with stairs
+    tx0, tx1, tz0, tz1 = 2.75, 5.05, -2.4, .5; step = 2.35; top = .12 + step * 5
+    for x in (tx0 + .14, tx1 - .14):
+        for z in (tz0 + .14, tz1 - .14): m.box(x - .14, .12, z - .14, x + .14, top, z + .14, conc)
+    block(m, tx0, tx1, .12, top, tz0, tz0 + .15, mix(conc, .92), .6, .4)
+    block(m, tx1 - .12, tx1, .12, 2.6, tz0, tz1, conc, .5, .3)
+    for k in range(1, 6):
+        y = .12 + k * step
+        m.box(tx0 - .06, y - .18, tz0 - .06, tx1 + .06, y, tz1 + .06, trim)
+        if k < 5:
+            rail(m, (tx0, y, tz1 - .08), (tx1, y, tz1 - .08), .8, '#6f7476', .35); rail(m, (tx1 - .08, y, tz0), (tx1 - .08, y, tz1), .8, '#6f7476', .5)
+    for k in range(5):
+        y = .12 + k * step; a, c = (tx0 + .3, tx1 - .3) if k % 2 == 0 else (tx1 - .3, tx0 + .3)
+        m.beam((a, y, -.7), (c, y + step - .18, -.7), .7, '#8f8b82', .16, up=(0, 0, 1))
+        m.beam((a, y + .85, -.33), (c, y + step + .67, -.33), .05, '#55595a', .05)
+    rail(m, (tx0, top, tz1), (tx1, top, tz1), .85, '#6f7476', .35); rail(m, (tx0, top, tz0), (tx1, top, tz0), .85, '#6f7476', .35); rail(m, (tx1, top, tz0), (tx1, top, tz1), .85, '#6f7476', .5); rail(m, (tx0, top, tz0), (tx0, top, tz1), .85, '#6f7476', .5)
+    m.rod((4.6, top, -2.0), (4.6, top + 1.5, -2.0), .025, DARK, k=4)
+    # sides and back, pipes
+    for y0, y1 in ((1.3, 2.6), (4.75, 5.95), (7.15, 8.35)):
+        for z in (-2.5, -.7):
+            put(m, window(-.45, y0, .45, y1, 2, trim), -90, x0 - .03, 0, z)
+        put(m, window(-.45, y0, .45, y1, 2, trim), 180, -3.6, 0, b - .03); put(m, window(-.45, y0, .45, y1, 2, trim), 180, -1.2, 0, b - .03); put(m, window(-.45, y0, .45, y1, 2, trim), 180, 1.2, 0, b - .03)
+    pipe(m, x0 - .08, f - .3, .12, 8.8); aircon(m, -5.2, 5.0, -1.6, -1)
+    # apron with yellow lane lines, hose reel
+    m.box(-5.1, .113, 1.0, 2.65, .122, 4.6, '#8c8b86')
+    for x in (-4.85, -2.52, .02, 2.45): m.box(x - .05, .123, 1.3, x + .05, .13, 4.5, '#d9ae35')
+    for a, c in ((-4.4, -2.95), (-1.9, -.45), (.6, 2.0)): m.box(a, .123, 3.9, c, .13, 4.0, '#d9ae35')
+    m.rod((3.3, .65, .62), (3.3, .65, .8), .38, '#2b2d2e', k=12); m.rod((3.3, .65, .78), (3.3, .65, .82), .14, RED, k=10)
+    put(m, window(-.3, .5, .3, 1.6, 1, trim), 0, 4.4, 0, tz1 + .02)
     return m
 
 MODELS = [(post_office, '郵局', {'vehicles/scooter': [[2.45, .11, 2.45, 80]]}),
           (bank, '銀行', {'street/bench_park': [[3.3, .11, 2.6, 0]]}),
-          (station, '火車站', {'street/bench_park': [[x, .11, 2.1, 0] for x in (-5.2, -2.0, 2.0, 5.2)]}),
+          (station, '火車站', {'street/bench_park': [[x, .11, 3.6, 0] for x in (-5.9, -4.2, 4.2, 5.9)]}),
           (metro, '捷運出入口', {}),
           (police, '派出所', {'vehicles/scooter': [[x, .12, 3.1, 180] for x in (-4.5, -3.1, 3.1, 4.5)]}),
           (fire, '消防隊', {})]
