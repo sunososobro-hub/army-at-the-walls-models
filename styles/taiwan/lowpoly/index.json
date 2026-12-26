@@ -1428,6 +1428,36 @@
       2.08,
       5.83
      ]
+    },
+    "store_front_a": {
+     "zh": "超商店面（暖色）",
+     "file": "street/store_front_a.glb",
+     "tris": 1511,
+     "size": [
+      8.1,
+      5.2,
+      2.5
+     ]
+    },
+    "store_front_b": {
+     "zh": "超商店面（冷色）",
+     "file": "street/store_front_b.glb",
+     "tris": 1341,
+     "size": [
+      8.1,
+      5.2,
+      2.5
+     ]
+    },
+    "store_shell": {
+     "zh": "超商後殼",
+     "file": "street/store_shell.glb",
+     "tris": 22,
+     "size": [
+      8.12,
+      5.14,
+      4.06
+     ]
     }
    }
   },
