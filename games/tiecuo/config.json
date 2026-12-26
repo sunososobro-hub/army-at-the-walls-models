@@ -248,5 +248,21 @@
 			"streetLampPower": 90,
 			"streetPoolStrength": 0.28
 		}
+	},
+	"materials": {
+		"terrain": {"roughness": 1, "normal": 1},
+		"ground": {"roughness": 1, "normal": 1},
+		"road": {"roughness": 1, "normal": 1},
+		"paint": {"roughness": 1},
+		"water": {"roughness": 1, "normal": 1},
+		"house": {"roughness": 1, "metalness": 1, "normal": 1},
+		"model": {"roughness": 1},
+		"foliage": {"roughness": 1},
+		"tree": {"roughness": 1},
+		"wire": {"roughness": 1},
+		"car": {"roughness": 1, "metalness": 1, "normal": 1},
+		"glass": {"roughness": 1},
+		"person": {"roughness": 1, "normal": 1},
+		"hands": {"roughness": 1}
 	}
 }
