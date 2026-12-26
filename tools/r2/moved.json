@@ -82,5 +82,6 @@
 ["styles/modern/realistic/", "styles/modern-realistic/"],
 ["styles/taiwan/realistic/", "styles/taiwan-realistic/"],
 ["styles/taiwan/lowpoly/", "styles/taiwan-lowpoly/"],
-["styles/three-kingdoms/lowpoly/", "styles/three-kingdoms-lowpoly/"]
+["styles/three-kingdoms/lowpoly/", "styles/three-kingdoms-lowpoly/"],
+["base/sfx/battle/", "base/sfx/"]
 ]
