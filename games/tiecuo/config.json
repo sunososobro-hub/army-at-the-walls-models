@@ -21,6 +21,11 @@
 		"bananaFar": "styles/taiwan/lowpoly/nature/banana_far.glb",
 		"flowerPot": "styles/taiwan/lowpoly/nature/flower_pot_large_mid.glb",
 		"windTurbine": "styles/taiwan/lowpoly/machines/wind_turbine.glb",
+		"steelFloorNet": "styles/taiwan/lowpoly/construction/site_floor_net.glb",
+		"steelFloorSlab": "styles/taiwan/lowpoly/construction/site_floor_slab.glb",
+		"steelFloorFrame": "styles/taiwan/lowpoly/construction/site_floor_frame.glb",
+		"steelTop": "styles/taiwan/lowpoly/construction/site_top.glb",
+		"siteFence": "styles/taiwan/lowpoly/construction/site_fence.glb",
 		"scooter": "styles/taiwan/lowpoly/vehicles/scooter.glb",
 		"helmet": "styles/taiwan/lowpoly/handheld/helmet.glb",
 		"stoolRed": "styles/taiwan/lowpoly/outdoor/stool_red.glb",
@@ -172,5 +177,25 @@
 		"sealed_shopfront": "styles/modern/realistic/street/sealed_shopfront.glb",
 		"military_backpack": "styles/modern/realistic/props/military_backpack.glb",
 		"arm_bandage": "styles/modern/realistic/props/arm_bandage.glb"
-	}
+	},
+	"notWired": [
+		"scooter_fallen",
+		"scooter_burnt",
+		"sedan_wrecked",
+		"litter_bricks",
+		"litter_glass",
+		"litter_paper",
+		"dumpster",
+		"trash_bags",
+		"sign_fallen",
+		"pole_fallen",
+		"footbridge",
+		"fire_escape",
+		"vending_machine",
+		"barricade",
+		"supply_stack",
+		"sealed_shopfront",
+		"military_backpack",
+		"arm_bandage"
+	]
 }
