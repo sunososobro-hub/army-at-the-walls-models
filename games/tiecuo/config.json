@@ -248,7 +248,8 @@
 			"windowGlow": 1.5,
 			"streetLampPower": 90,
 			"streetPoolStrength": 0.28
-		}
+		},
+		"choose": {"shade": 0, "standX": 0, "standBottom": 4.5, "standSize": 1, "personX": 0, "personY": 0, "personSize": 1}
 	},
 	"materials": {
 		"terrain": {"roughness": 1, "normal": 1},
