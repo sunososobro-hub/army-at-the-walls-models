@@ -3,7 +3,7 @@
 import json, os, shutil, sys
 OUT, W, SHELF = sys.argv[1:4]
 ZH = dict(sedan_body='四門轎車車身', hatchback_body='五門掀背車車身', citycar_body='小型都會車車身', coupe_body='雙門跑車車身', sedan_90s_body='九〇年代老轎車車身', car_wheel_alloy='小客車輪子（鋁圈）', car_wheel_cap='小客車輪子（鐵圈加蓋）')
-f = SHELF + '/index.json'; J = json.load(open(f, encoding='utf8')); C = J['categories'].setdefault('vehicles', dict(zh='交通工具', items={}))['items']; os.makedirs(SHELF + '/vehicles/cars', exist_ok=True)
+f = SHELF + '/index.json'; J = json.load(open(f, encoding='utf8')); C = J['categories'].setdefault('vehicles/cars', dict(zh='汽車', items={}))['items']; [J['categories'].get('vehicles', dict(items={}))['items'].pop(n, None) for n in ZH]; os.makedirs(SHELF + '/vehicles/cars', exist_ok=True)
 for n, zh in ZH.items():
     p = f'{W}/info_{n}.json'
     if not os.path.exists(p): continue
