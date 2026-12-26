@@ -86,3 +86,10 @@ Trees and undergrowth of a warm, wet hill wood, made to be drawn by the thousand
 - Remake: `python3 tools/forest/atlas.py`, `python3 tools/forest/trees.py`, `node tools/forest/bake.mjs`, `python3 tools/forest/trees.py far`.
 
 CC0 1.0, original work, all drawn by code; no photograph and nobody else's model.
+
+## Street pots (3): `nature/pots/`
+
+A clay pot, a brown plastic pot and a polystyrene box grown full, as they stand along Taiwanese house fronts. `<name>` 140 to 240 triangles (up to about 20 m), `<name>_mid` 74 to 120.
+
+- One mesh, one material, one shared picture `tex/pots_c.webp` (its leaves are cut from the hill wood's). Draw them like the hill wood: cut-out, both sides, do not turn the normal round; `COLOR_0` is how much light gets in.
+- Metres, foot at y = 0. CC0 1.0, made by `tools/nature/pots_real.py`.

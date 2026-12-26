@@ -414,6 +414,45 @@
       2.01
      ],
      "parts": []
+    },
+    "pot_clay": {
+     "zh": "陶盆闊葉",
+     "file": "nature/pots/pot_clay.glb",
+     "mid": "nature/pots/pot_clay_mid.glb",
+     "tris": 236,
+     "tris_mid": 120,
+     "size": [
+      0.91,
+      0.79,
+      1.02
+     ],
+     "parts": []
+    },
+    "pot_plastic": {
+     "zh": "塑膠盆蕨",
+     "file": "nature/pots/pot_plastic.glb",
+     "mid": "nature/pots/pot_plastic_mid.glb",
+     "tris": 184,
+     "tris_mid": 90,
+     "size": [
+      1.04,
+      0.69,
+      0.94
+     ],
+     "parts": []
+    },
+    "foam_box": {
+     "zh": "保麗龍箱盆栽",
+     "file": "nature/pots/foam_box.glb",
+     "mid": "nature/pots/foam_box_mid.glb",
+     "tris": 144,
+     "tris_mid": 74,
+     "size": [
+      0.94,
+      0.53,
+      0.67
+     ],
+     "parts": []
     }
    }
   },
