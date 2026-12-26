@@ -610,7 +610,7 @@ def outward(J):
     bm.free(); [me.polygons[i].flip() for i in bad]; me.update(); print('turned', len(bad), flush=True)
 def lighter(J, lvl, target):
     """copy for a distance: small things gone, the rest simplified down to `target` triangles"""
-    v = np.empty(len(J.data.polygons), int); J.data.attributes['lvl'].data.foreach_get('value', v); out = []; act = lambda o: (bpy.ops.object.select_all(action='DESELECT'), o.select_set(True), setattr(bpy.context.view_layer.objects, 'active', o))
+    v = np.empty(len(J.data.polygons), int); J.data.attributes['lvl'].data.foreach_get('value', v); flat = {i for i, m in enumerate(J.data.materials) if m.name in ('boxskin', 'plywood')}; v = np.array([-1 if k == 0 and p.material_index in flat else k for k, p in zip(v, J.data.polygons)]); out = []; act = lambda o: (bpy.ops.object.select_all(action='DESELECT'), o.select_set(True), setattr(bpy.context.view_layer.objects, 'active', o))
     for want in (v < 0, (v >= 0) & (v < 3 - lvl)):
         if not want.any(): continue
         o = J.copy(); o.data = J.data.copy(); bpy.context.scene.collection.objects.link(o); bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[f for f in bm.faces if not want[f.index]], context='FACES'); bm.to_mesh(o.data); bm.free(); out.append(o)

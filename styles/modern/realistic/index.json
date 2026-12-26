@@ -3233,6 +3233,154 @@
       }
      },
      "note": "後輪是雙輪。藏起 canvas 節點就只剩棚架 bows；車身改 Paint、帆布改 Canvas"
+    },
+    "truck_box": {
+     "zh": "3.5 噸箱型貨車",
+     "file": "vehicles/cars/truck_box.glb",
+     "mid": "vehicles/cars/truck_box_mid.glb",
+     "far": "vehicles/cars/truck_box_far.glb",
+     "tris": 46982,
+     "tris_mid": 14000,
+     "tris_far": 3781,
+     "size": [
+      2.42,
+      2.91,
+      6.17
+     ],
+     "parts": [
+      "cabin",
+      "cargo_door_l",
+      "cargo_door_r",
+      "deflector",
+      "door_l",
+      "door_r",
+      "glass_rear",
+      "headlight_l",
+      "headlight_r",
+      "hood",
+      "marker_lamps",
+      "plate_f",
+      "plate_r",
+      "roof",
+      "side_door",
+      "steering_wheel",
+      "tail_lift",
+      "taillight_l",
+      "taillight_r",
+      "windshield"
+     ],
+     "pivots": {
+      "door_l": [
+       0.95,
+       0.8,
+       2.41
+      ],
+      "door_r": [
+       -0.95,
+       0.8,
+       2.41
+      ],
+      "hood": [
+       0,
+       1.34,
+       2.86
+      ],
+      "cargo_door_l": [
+       1.006,
+       0.98,
+       -3.114
+      ],
+      "cargo_door_r": [
+       -1.006,
+       0.98,
+       -3.114
+      ],
+      "side_door": [
+       -1.04,
+       0.98,
+       -0.945
+      ],
+      "tail_lift": [
+       0,
+       0.62,
+       -2.1
+      ],
+      "steering_wheel": [
+       0.44,
+       1.425,
+       2.1
+      ]
+     },
+     "wheel": "vehicles/cars/truck_wheel.glb",
+     "wheels": {
+      "wheel_fl": {
+       "at": [
+        0.775,
+        0.38,
+        2.1
+       ],
+       "scale": 0.95
+      },
+      "wheel_rl": {
+       "at": [
+        0.865,
+        0.38,
+        -1.62
+       ],
+       "turn": 180,
+       "scale": 0.95
+      },
+      "wheel_rl_in": {
+       "at": [
+        0.605,
+        0.38,
+        -1.62
+       ],
+       "scale": 0.95
+      },
+      "wheel_fr": {
+       "at": [
+        -0.775,
+        0.38,
+        2.1
+       ],
+       "turn": 180,
+       "scale": 0.95
+      },
+      "wheel_rr": {
+       "at": [
+        -0.865,
+        0.38,
+        -1.62
+       ],
+       "scale": 0.95
+      },
+      "wheel_rr_in": {
+       "at": [
+        -0.605,
+        0.38,
+        -1.62
+       ],
+       "turn": 180,
+       "scale": 0.95
+      }
+     },
+     "note": "後輪是雙輪。車頭改 Paint、車廂改 Box；cargo_door_l、cargo_door_r、side_door 可開，裡面是空的"
+    },
+    "truck_wheel": {
+     "zh": "貨車輪子",
+     "file": "vehicles/cars/truck_wheel.glb",
+     "mid": "vehicles/cars/truck_wheel_mid.glb",
+     "far": "vehicles/cars/truck_wheel_far.glb",
+     "tris": 8940,
+     "tris_mid": 1700,
+     "tris_far": 699,
+     "size": [
+      0.24,
+      0.8,
+      0.8
+     ],
+     "parts": []
     }
    }
   }
