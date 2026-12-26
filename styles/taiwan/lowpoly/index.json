@@ -2055,6 +2055,74 @@
       2.75,
       0.24
      ]
+    },
+    "room_open": {
+     "zh": "一樓空屋（沒有東西，天花板留樓梯口）",
+     "file": "house_parts/ground_floor/room_open.glb",
+     "tris": 360,
+     "size": [
+      4.5,
+      3.6,
+      8.82
+     ],
+     "sockets": {
+      "window_half": [
+       [
+        1.1,
+        1.0,
+        -12.0,
+        180
+       ]
+      ],
+      "stairs": [
+       [
+        1.635,
+        0.15,
+        -7.6,
+        180
+       ]
+      ]
+     }
+    },
+    "stairs": {
+     "zh": "室內樓梯（磨石子，一層）",
+     "file": "house_parts/interior/stairs.glb",
+     "tris": 568,
+     "size": [
+      1.0,
+      3.3,
+      3.62
+     ]
+    },
+    "stair_rail": {
+     "zh": "樓梯扶手（鐵欄杆、木扶手）",
+     "file": "house_parts/interior/stair_rail.glb",
+     "tris": 416,
+     "size": [
+      0.08,
+      4.13,
+      3.56
+     ]
+    },
+    "floor_rail": {
+     "zh": "樓梯口欄杆（1 公尺）",
+     "file": "house_parts/interior/floor_rail.glb",
+     "tris": 144,
+     "size": [
+      1.02,
+      0.95,
+      0.06
+     ]
+    },
+    "rail_post": {
+     "zh": "欄杆柱",
+     "file": "house_parts/interior/rail_post.glb",
+     "tris": 74,
+     "size": [
+      0.08,
+      1.04,
+      0.08
+     ]
     }
    }
   },
