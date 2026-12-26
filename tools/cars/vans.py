@@ -547,6 +547,37 @@ def van_box():
     s.screen_(); s.under([(a, 1.108) for a in [lerp(-aD, aD, i / 24) for i in range(25)]], f, .03, -.018)
     s.floor(-2.02, 2.05, .58); s.dash(-1.70, 1.12, drop=.52, sy=.22, tilt=38, wide=.72); s.seats(-.93, .93, (-.38, .38), .50, .62, n=18); s.seats(.30, .90, (-.44, 0, .44), .46, .54, -14, bench=True, n=14); s.belts(-.84, 1.66, .7); box((0, -1.30, .72), (1.50, .80, .26), carpet, 'cabin', .03); s.boot(.46, .60, black); [box((x, 1.36, .608), (.05, 1.70, .014), black, 'cabin', 0) for x in (-.5, -.25, 0, .25, .5)]
 
+def taxi_estate():
+    """計程車: a low, long estate car in yellow, falling roof line, sloping rear window, rubbing strips, light box on the roof (it only says TAXI)"""
+    mats([.80, .42, .012], 1.6); A0, A1 = (-.94, .958), (-.12, 1.392); belt = curve([(-.94, .958), (0, .966), (1.0, .990), (2.3, 1.035)]); rail = curve([(-.12, 1.392), (.35, 1.428), (.9, 1.425), (1.55, 1.375), (2.1, 1.31)]); ft = curve([(-2.35, .690), (-2.2, .752), (-1.9, .830), (-1.6, .882), (-1.36, .912), (-.94, .958)])
+    def press(y, z):
+        zc = .790 + .020 * y / 2; d = z - zc; return .010 * (1 - sstep(d, 0, .045)) * sstep(d, -.15, 0) * sstep(y, -1.75, -1.1) - .010 * sstep(z, .36, .43) * (1 - sstep(z, .48, .60)) * sstep(y, -1.0, -.75) * (1 - sstep(y, .75, 1.05)) + .010 * sum(math.exp(-((y - q) / .42) ** 2) for q in (-1.36, 1.36)) * sstep(z, .3, .55) * (1 - sstep(z, .72, .88))
+    sk = Skin(curve([(.15, .800), (.27, .842), (.45, .860), (.65, .864), (.82, .852), (.94, .832), (1.02, .802), (1.2, .738), (1.42, .650)]), curve([(.15, -2.20), (.26, -2.295), (.42, -2.345), (.56, -2.350), (.66, -2.320), (.74, -2.25), (.85, -2.08)]), curve([(.15, 2.18), (.27, 2.275), (.45, 2.32), (.70, 2.315), (.90, 2.285), (1.00, 2.245), (1.2, 2.06), (1.42, 1.80)]), -1.52, 1.50, 2.9, 3.4, ft, rail, A0[0], A1[0], press, .018)
+    ra, rw = .362, .32; Y = (-1.36, 1.36); cl = arc(Y[1], rw, ra + .065, 176, 120, 10); D = soft([(-.77, .30), (.90, .30)] + cl + [(1.170, .985), (1.120, 1.270), (1.010, 1.368), (.4, 1.380), (-.02, 1.345), (-.775, .963)], [.03, .02] + [0] * 11 + [.03, .06, .06, .2, .06, 0], 4)
+    s = Car(**{**STD, **dict(skin=sk, yw=Y, rw=rw, ra=ra, sill=.30, belt=belt, rail=rail, ft=ft, A=(A0, A1), door=D, yb=.165, y0=-2.34, lines=(.40, .45, .50, .56, .73, .76, .785, .81, .84), hz=lambda y: belt(y) - .125, belt_mat=black, grip=paint, hoodc=.030, crn=.040, abow=.014, b0=.18, hoodp=lambda x, y: .010 * (1 - sstep(abs(abs(x) - .33 + .06 * (y + 1)), 0, .10)), hoodcuts=(-.4, -.33, 0, .33, .4))}); f, r = sk.front, sk.rear; U = sk.u1; s.chassis()
+    uS, low = -1.755, .50; ru = lambda z: U - lerp(.70, .54, sstep(z, .95, 1.36)); lampP = soft([(U - .715, .745), (U - 1.10, .770), (U - 1.06, .905), (U - .90, .955), (U - .715, .945)], [.02, .05, .05, .06, .02], 3); qw = soft([(1.245, 1.045), (1.93, 1.085), (1.60, 1.272), (1.195, 1.318)], [.03, .04, .10, .03], 3)
+    sides(s, ru, .56, uS, low, lampP, [qw], (-.01, .985), clad=.022, clad_mat=paint, clad_off=.005, mirror_at=(-.645, 1.000), rock=.16, msize=(.205, .135))
+    for k in (-1, 1):
+        g = sk.side(k); L = 'l' if k > 0 else 'r'
+        for n, a, b in (('door_f' + L, -.755, .150), ('door_r' + L, .180, .945)): m = 9; s.strip_([(lerp(a, b, i / m), .520) for i in range(m + 1)], .042, g, n, black, .013, .015)
+    HL = soft([(.500, .575), (.78, .580), (.99, .655), (1.05, .735), (.80, .705), (.500, .655)], [.02, .08, .05, .02, .08, .015], 3); GR = soft([(-.455, .578), (.455, .578), (.440, .650), (-.440, .650)], .012, 2); LO = soft([(-.50, .265), (.50, .265), (.57, .400), (-.57, .400)], .03, 3); FG = soft([(.70, .285), (.88, .300), (.90, .400), (.73, .385)], .025, 3)
+    under = s.nose_(uS, low, .15, lambda a: .215 + .02 * sstep(abs(a), .6, 1.), [HL, mir(HL), GR, LO, FG, mir(FG)]); sheet(ccw(sym(clean(under + [(0, .15)]))), f, black, 'body', .03, off=.002, du=.06, dv=.05); s.grille(LO, f, .04, (('h', .030), ('v', .16))); s.grille(GR, f, .028, (('v', .030),), black, .008); ring(GR, f, ((-.007, -.002), (-.005, .005), (.003, .006), (.006, -.010)), chrome); s.plate(.485, f, w=.165, h=.05)
+    [s.strip_([(q * lerp(.25, 1.06, i / 9), .455) for i in range(10)], .034, f, 'body', black, .010, .014) for q in (-1, 1)]; [s.strip_([(q * lerp(0, 1.08, i / 11), .455) for i in range(12)], .034, r, 'body', black, .010, .014) for q in (-1, 1)]
+    def lights(m, k, L):
+        n = 'headlight_' + L; s.pocket(m(HL), f, n, .055, chrome); s.reflector(k * .600, .618, .046, f, n, .042); s.reflector(k * .745, .632, .046, f, n, .042); s.strip_(m([(.855, .650), (.95, .680), (1.005, .710)]), .036, f, n, amber, -.018); s.cover(m(HL), f, n); s.pocket(m(FG), f, n, .035, black); s.reflector(k * .805, .345, .036, f, n, .030)
+        n = 'taillight_' + L; q = [(k * (U - u), z) for u, z in lampP]; s.pocket(q, r, n, .045, redin, .94); s.strip_([(k * b, .905) for b in (.735, .85, .95, 1.02)], .050, r, n, tail, -.010); s.strip_([(k * b, .838) for b in (.735, .85, .95, 1.04)], .040, r, n, amber, -.014); s.strip_([(k * b, .787) for b in (.735, .85, .95, 1.03)], .030, r, n, lamp, -.014); s.cover(q, r, n, plain('TailGlass', (.50, .012, .014), .04, 0., .45))
+    both(lights); dk = s.tail_(.56, .16, lambda b: .235); sheet(ccw(sym(clean(dk + [(0, .16)]))), r, black, 'body', .03, off=.002, du=.06, dv=.05); [sheet(rr(q * .78, .335, .16, .034, .010), r, tail, 'body', .006, off=.008, du=.05) for q in (-1, 1)]
+    win = soft([(-.610, 1.045), (.610, 1.045), (.485, 1.330), (-.485, 1.330)], .06, 4); pl = soft([(-.27, .690), (.27, .690), (.25, .835), (-.25, .835)], .025, 3); s.gate(lambda z: lerp(.70, .54, sstep(z, .95, 1.36)), .56, win, [pl]); s.pocket(pl, r, 'tailgate', .02, paint, .93, paint); s.plate(.760, lambda a, b: (lambda P, N: (P - N * .02, N))(*r(a, b)), 'tailgate', .165, .05); s.strip_([(b, .880) for b in [i * .07 - .56 for i in range(17)]], .026, r, 'tailgate', chrome, .008, .014)
+    s.roof_(paint, s.rim_()); s.spoiler(.53, .10, paint); s.hood_(); s.screen_()
+    # light box on the roof
+    n = 'roof_sign'; y0 = .22; base = s.H(0, y0).z; sign = plain('SignLamp', (.93, .88, .70), .30); PIV[n] = (0, y0, base); [box((x, y0, base + .012), (.05, .12, .030), rubber, n, .006) for x in (-.20, .20)]; ov = lambda w, d, z: [(x, y0 + y, base + z) for x, y in rr(0, 0, w, d, .045, 4)]
+    loft([ov(.52, .150, .026), ov(.54, .165, .032), ov(.54, .165, .046), ov(.525, .152, .050)], black, n, closed=True, cap=True, angle=40); loft([ov(.520, .148, .050), ov(.508, .138, .100), ov(.488, .118, .150), ov(.465, .098, .164), ov(.42, .060, .170)], sign, n, closed=True, cap=True, angle=50)
+    for q in (-1, 1):
+        c = bpy.data.curves.new('t', 'FONT'); c.body = 'TAXI'; c.size = .118; c.align_x, c.align_y = 'CENTER', 'CENTER'; c.space_character = 1.12; c.offset = .0022; c.resolution_u = 2; c.extrude = .0015; o = bpy.data.objects.new('t', c); bpy.context.scene.collection.objects.link(o); me = bpy.data.meshes.new_from_object(o); bpy.data.objects.remove(o); lean = math.degrees(math.atan2(.010, .05)); me.transform(Matrix.Translation((0, y0 + q * .0695, base + .100)) @ (rot('Z', 180) if q > 0 else Matrix()) @ rot('X', 90 - lean)); me.uv_layers.new(name='UVMap') if not me.uv_layers else None; add(me, gloss, n, 0, smooth=False)
+    # cabin, with a fare meter on the dashboard
+    s.floor(-.9, .95, .29); s.dash(-.46, .930); s.seats(.20, .60, (-.36, .36), .50, .56); s.seats(1.08, .62, (-.35, 0, .35), .44, .52, -18, bench=True, n=14); s.belts(.175, 1.28, .42); s.boot(1.18, .60); box((-.24, -.60, .985), (.17, .10, .060), black, 'cabin', .008); box((-.24, -.548, .987), (.145, .003, .042), screen, 'cabin', 0); box((-.28, -.546, .987), (.050, .002, .022), tail, 'cabin', 0); box((-.215, -.546, .987), (.030, .002, .022), tail, 'cabin', 0)
+    tube([Vector((.42, 1.45, s.H(.42, 1.45).z - .01)), Vector((.42, 1.80, s.H(.42, 1.6).z + .30))], lambda t: .0045 - .0025 * t, gloss, fil=0, seg=5)
+
 def van_wheel():
     """painted steel wheel 0.64 m with a plain hub cap: turns about x, outside towards +x"""
     mats([1, 1, 1]); R = .32; n = 'wheel'; sc = lambda P: [(x, y) for x, y in P]; tyre = rubber if DRAFT else kit.surface('tyre', (.016, .016, .0165), .84, 0., vary=.15, fn=lambda g, c, r, me, b: (g.mix(g.m('MULTIPLY', g.step(g.noise(6, 7, .65), .45, .75), .34), c, (.10, .094, .085)), r, me, b)); P = [(-.080, .196), (-.094, .206), (-.101, .240), (-.099, .278), (-.090, .304), (-.076, .316)]
@@ -610,7 +641,7 @@ def lighter(J, q, small):
     bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free(); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; d = o.modifiers.new('d', 'DECIMATE'); have = tri(o.data); d.ratio = min(1, q / have); bpy.ops.object.modifier_apply(modifier='d')
     bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38)); o['names'] = J['names']; return o
 
-ZH = dict(suv_small='小型休旅車身', suv_family='中型休旅車身', mpv='七人座車身', van_box='方頭廂型車車身', van_wheel='廂型車輪子', suv_wheel='休旅車輪子')
+ZH = dict(suv_small='小型休旅車身', suv_family='中型休旅車身', mpv='七人座車身', van_box='方頭廂型車車身', van_wheel='廂型車輪子', taxi_estate='計程車車身（旅行車）', suv_wheel='休旅車輪子')
 def pack(names):
     import cv2, shutil, struct as st
     shelf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'styles/modern/realistic'); os.makedirs(shelf + '/vehicles/cars', exist_ok=True); J = json.load(open(shelf + '/index.json', encoding='utf8')); its = J['categories'].setdefault('vehicles/cars', dict(zh='汽車', items={}))['items']
@@ -632,9 +663,9 @@ def pack(names):
                 d['byteOffset'], d['byteLength'] = len(out), len(q); out += q + b'\0' * (-len(q) % 4)
             j['buffers'][0]['byteLength'] = len(out); j['asset']['generator'] = 'meshmoor cars'; t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); f = f'{shelf}/vehicles/cars/{n}{x}.glb'; open(f, 'wb').write(st.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + st.pack('<II', len(t), 0x4E4F534A) + t + st.pack('<II', len(out), 0x004E4942) + out); print(os.path.basename(f), f'{os.path.getsize(f) / 1e6:.2f} MB')
     open(shelf + '/index.json', 'w', encoding='utf8').write(json.dumps(J, ensure_ascii=False, indent=1) + '\n')
-NOTE = dict(suv_small='輪子用 suv_wheel：x=±0.775、y=0.335、z=1.29／-1.29；改顏色改 Paint', suv_family='輪子用 suv_wheel 放大 1.09：x=±0.80、y=0.365、z=1.38／-1.38；改顏色改 Paint', mpv='輪子用 suv_wheel：x=±0.79、y=0.335、z=1.46／-1.46；後門是滑門：先往外移 x ±0.07，再往後移 z -0.80；改顏色改 Paint', van_box='輪子用 van_wheel：x=±0.735、y=0.32、z=1.42／-1.20；後門是滑門：先往外移 x ±0.07，再往後移 z -1.15；改顏色改 Paint')
+NOTE = dict(suv_small='輪子用 suv_wheel：x=±0.775、y=0.335、z=1.29／-1.29；改顏色改 Paint', suv_family='輪子用 suv_wheel 放大 1.09：x=±0.80、y=0.365、z=1.38／-1.38；改顏色改 Paint', mpv='輪子用 suv_wheel：x=±0.79、y=0.335、z=1.46／-1.46；後門是滑門：先往外移 x ±0.07，再往後移 z -0.80；改顏色改 Paint', van_box='輪子用 van_wheel：x=±0.735、y=0.32、z=1.42／-1.20；後門是滑門：先往外移 x ±0.07，再往後移 z -1.15；改顏色改 Paint', taxi_estate='輪子用 suv_wheel 縮小 0.955：x=±0.75、y=0.32、z=1.36／-1.36；車頂燈是節點 roof_sign（亮燈改材質 SignLamp），藏起來就是一般旅行車；改顏色改 Paint')
 
-CARS = dict(suv_small=suv_small, suv_family=suv_family, mpv=mpv, van_box=van_box, van_wheel=van_wheel, suv_wheel=suv_wheel); LOD = dict(suv_wheel=(2600, 700), van_wheel=(2600, 700))
+CARS = dict(suv_small=suv_small, suv_family=suv_family, mpv=mpv, van_box=van_box, taxi_estate=taxi_estate, van_wheel=van_wheel, suv_wheel=suv_wheel); LOD = dict(suv_wheel=(2600, 700), van_wheel=(2600, 700))
 if __name__ == '__main__':
     from collections import Counter
     if sys.argv[2] == 'pack': pack(sys.argv[3:]); sys.exit()

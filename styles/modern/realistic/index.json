@@ -2806,6 +2806,76 @@
       0.58
      ],
      "parts": []
+    },
+    "van_wheel": {
+     "zh": "廂型車輪子",
+     "file": "vehicles/cars/van_wheel.glb",
+     "mid": "vehicles/cars/van_wheel_mid.glb",
+     "far": "vehicles/cars/van_wheel_far.glb",
+     "tris": 6716,
+     "tris_mid": 2597,
+     "tris_far": 697,
+     "size": [
+      0.21,
+      0.64,
+      0.64
+     ],
+     "parts": []
+    },
+    "van_box": {
+     "zh": "方頭廂型車車身",
+     "file": "vehicles/cars/van_box.glb",
+     "mid": "vehicles/cars/van_box_mid.glb",
+     "far": "vehicles/cars/van_box_far.glb",
+     "tris": 59434,
+     "tris_mid": 13495,
+     "tris_far": 3466,
+     "size": [
+      2.13,
+      1.75,
+      4.84
+     ],
+     "parts": [
+      "door_fr",
+      "door_rr",
+      "door_fl",
+      "door_rl",
+      "tailgate",
+      "steering_wheel"
+     ],
+     "pivots": {
+      "door_fr": [
+       -0.8049,
+       0.345,
+       1.9615
+      ],
+      "door_rr": [
+       -0.8129,
+       0.345,
+       0.8465
+      ],
+      "door_fl": [
+       0.8049,
+       0.345,
+       1.9615
+      ],
+      "door_rl": [
+       0.8129,
+       0.345,
+       0.8465
+      ],
+      "tailgate": [
+       0,
+       1.8622,
+       -2.1526
+      ],
+      "steering_wheel": [
+       0.36,
+       1.085,
+       1.5636
+      ]
+     },
+     "note": "輪子用 van_wheel：x=±0.735、y=0.32、z=1.42／-1.20；後門是滑門：先往外移 x ±0.07，再往後移 z -1.15；改顏色改 Paint"
     }
    }
   }

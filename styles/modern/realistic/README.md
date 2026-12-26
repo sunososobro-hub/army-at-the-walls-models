@@ -123,6 +123,8 @@ A clay pot, a brown plastic pot and a polystyrene box grown full, as they stand 
 - Bodies come without wheels. A wheel turns about x, outside towards +x; turn it 180 degrees about y for the right side.
 - Recolour with the colour of material `Paint` (white picture underneath). Number plates are blank.
 - Moves: `door_fl`, `door_rl` (left, about y, open = -1.0 rad), `door_fr`, `door_rr` (right, +1.0), `tailgate` (about x, open = +1.2), `hood` (about x, open = -0.7), `steering_wheel`.
+- `mpv` and `van_box` have sliding rear doors: move `door_rl` / `door_rr` 0.07 out in x, then back in z (`note` says how far). `van_box` has no `hood`.
+- `taxi_estate`: `roof_sign` is the light box (material `SignLamp`); hide it for an ordinary estate car.
 - Lamps are nodes of their own (`headlight_l`, `headlight_r`, `taillight_l`, `taillight_r`): light up their materials `Headlight`, `Taillight`, `Indicator`.
 - Seats, dashboard and wheel are in `cabin` and `steering_wheel`; hide both far away.
 
