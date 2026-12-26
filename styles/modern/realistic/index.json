@@ -2250,7 +2250,7 @@
      "file": "vehicles/cars/suv_small.glb",
      "mid": "vehicles/cars/suv_small_mid.glb",
      "far": "vehicles/cars/suv_small_far.glb",
-     "tris": 57966,
+     "tris": 57952,
      "tris_mid": 13495,
      "tris_far": 3468,
      "size": [
@@ -2305,6 +2305,67 @@
       ]
      },
      "note": "輪子用 suv_wheel：x=±0.775、y=0.335、z=1.29／-1.29；改顏色改 Paint"
+    },
+    "suv_family": {
+     "zh": "中型休旅車身",
+     "file": "vehicles/cars/suv_family.glb",
+     "mid": "vehicles/cars/suv_family_mid.glb",
+     "far": "vehicles/cars/suv_family_far.glb",
+     "tris": 57708,
+     "tris_mid": 13494,
+     "tris_far": 3474,
+     "size": [
+      2.33,
+      1.57,
+      4.73
+     ],
+     "parts": [
+      "door_fr",
+      "door_rr",
+      "door_fl",
+      "door_rl",
+      "tailgate",
+      "hood",
+      "steering_wheel"
+     ],
+     "pivots": {
+      "door_fr": [
+       -0.8756,
+       0.38,
+       0.8485
+      ],
+      "door_rr": [
+       -0.8768,
+       0.38,
+       -0.1435
+      ],
+      "door_fl": [
+       0.8756,
+       0.38,
+       0.8485
+      ],
+      "door_rl": [
+       0.8768,
+       0.38,
+       -0.1435
+      ],
+      "tailgate": [
+       0,
+       1.6287,
+       -1.9655
+      ],
+      "hood": [
+       0,
+       1.0975,
+       1.08
+      ],
+      "steering_wheel": [
+       0.36,
+       1.05,
+       0.4512
+      ]
+     },
+     "note": "輪子用 suv_wheel 放大 1.09：x=±0.80、y=0.365、z=1.38／-1.38；改顏色改 Paint"
     }
    }
   }
