@@ -176,6 +176,17 @@
       0.48
      ],
      "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/hero/hero.py 用庫裡的零件組成"
+    },
+    "survivor_young_man": {
+     "zh": "寫實主角・年輕男子（工作外套、T 恤、牛仔褲）",
+     "file": "characters/people/survivor_young_man.glb",
+     "tris": 53222,
+     "size": [
+      0.62,
+      1.77,
+      0.36
+     ],
+     "note": "近中遠三級在同一個檔，底色／法線／ORM，15 根骨架，動作用 modern 的 people_moves、people_clips；衣服可換色。由 tools/people 做"
     }
    }
   },

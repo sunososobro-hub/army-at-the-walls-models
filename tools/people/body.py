@@ -45,6 +45,12 @@ def target(name):
             a = l.split(); I.append(int(a[0])); D.append([float(x) for x in a[1:4]])
         _c[name] = (np.array(I, int), np.array(D).reshape(-1, 3))
     return _c[name]
+def mirror():
+    """the point on the other side, for every point"""
+    if 'm' not in _c:
+        from scipy.spatial import cKDTree
+        V = base()[0]; _c['m'] = cKDTree(V).query(V * [-1, 1, 1])[1]
+    return _c['m']
 def macro(muscle, weight, age, sex):
     """muscle and weight 0..1 (.5 is average); age 0 = 25 years, 1 = old"""
     tri = lambda v, n: {f'min{n}': max(0, 1 - 2 * v), f'average{n}': 1 - abs(2 * v - 1), f'max{n}': max(0, 2 * v - 1)}; T = {}
@@ -65,6 +71,14 @@ def touched(name, n):
     d = np.zeros(n)
     for k in both({name: 1}): i, D = target(k); d[i] = np.maximum(d[i], np.linalg.norm(D, axis=1))
     return d / d.max()
+def ears():
+    """points of the two ears, found by their places in MakeHuman's picture"""
+    T, U = quads('body'); m = base()[1][U].mean(1); k = (np.hypot(m[:, 0] - .846, m[:, 1] - .625) < .024) | (np.hypot(m[:, 0] - .846, m[:, 1] - .342) < .024); return np.unique(T[k])
+def on_ear(X, P, grow=1.):
+    """which of the points P lie on an ear"""
+    e = X[ears()]; out = np.zeros(P.shape[:-1], bool)
+    for sx in (-1, 1): E = e[e[:, 0] * sx > 0]; lo, hi = E.min(0), E.max(0); c = (lo + hi) / 2; r = (hi - lo) / 2 * grow; out |= (((P[..., 1] - c[1]) / r[1]) ** 2 + ((P[..., 2] - c[2]) / r[2]) ** 2 < 1) & (P[..., 0] * sx > lo[0] if sx > 0 else P[..., 0] < hi[0])
+    return out
 def shape(sex, height, muscle=.5, weight=.5, age=0., face={}):
     V = base()[0].copy(); T = macro(muscle, weight, age, sex)
     if sex == 'female': T.update({f'breast/female-{"young" if age < .5 else "old"}-averagemuscle-averageweight-averagecup-averagefirmness': 1.} if os.path.exists(f'{MH}/targets/breast/female-young-averagemuscle-averageweight-averagecup-averagefirmness.target') else {})

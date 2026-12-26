@@ -1,0 +1,169 @@
+{
+ "repo": "https://github.com/makehumancommunity/makehuman",
+ "commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+ "folder": "makehuman/data",
+ "license": "CC0 1.0 (LICENSE.md section C)",
+ "note": "Base mesh, rig, weights and sliders only. Clothes, hair, shoes and every picture are made by tools/people.",
+ "files": [
+  {
+   "file": "3dobjs/base.obj",
+   "bytes": 1749303,
+   "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+  },
+  {
+   "file": "rigs/default.mhskel",
+   "bytes": 117790,
+   "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24"
+  },
+  {
+   "file": "rigs/default_weights.mhw",
+   "bytes": 897521,
+   "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625"
+  },
+  {
+   "file": "targets/cheek/l-cheek-bones-incr.target",
+   "bytes": 1519,
+   "sha256": "244ffa39d2d2db94ff15130719346b4cae2236bf2a309c5682eac352da06be50"
+  },
+  {
+   "file": "targets/cheek/l-cheek-volume-decr.target",
+   "bytes": 3619,
+   "sha256": "527d19395f33c02caf3b32254e78702156cdf63c17e4c0e3dd79cca004fa27be"
+  },
+  {
+   "file": "targets/cheek/r-cheek-bones-incr.target",
+   "bytes": 1514,
+   "sha256": "a393f67acce21568ab832091daadab267685d464492647cb0c4e8cb5af58c4c9"
+  },
+  {
+   "file": "targets/cheek/r-cheek-volume-decr.target",
+   "bytes": 3274,
+   "sha256": "3a356f2f6434ccefa633981dff1b7866ce1feb8427918f35f81b6adffa4599b5"
+  },
+  {
+   "file": "targets/chin/chin-prominent-incr.target",
+   "bytes": 2338,
+   "sha256": "d2493ca5f69aabeb8557d77a56c49cfcf2062ff90c0cad03073d87990d11448b"
+  },
+  {
+   "file": "targets/chin/chin-width-decr.target",
+   "bytes": 2853,
+   "sha256": "ac081bd1652c203fc8973f20988a868a423a49f1fe6449cb974727fd46c26af1"
+  },
+  {
+   "file": "targets/ears/l-ear-scale-incr.target",
+   "bytes": 11526,
+   "sha256": "8112e638fb6ecc46569c527494f5b20acd0c5544d891dbf09c7876402eac384c"
+  },
+  {
+   "file": "targets/ears/r-ear-scale-incr.target",
+   "bytes": 10827,
+   "sha256": "4fa34a2a4d7254fdb5ac514b85b755b8ed0d73ed21450778b2dcb64275a3619d"
+  },
+  {
+   "file": "targets/eyebrows/eyebrows-trans-down.target",
+   "bytes": 6641,
+   "sha256": "38f7de378d535d51f2e50dc2568121a8769445f9a62423bd0a5e688c47ea3225"
+  },
+  {
+   "file": "targets/eyes/l-eye-bag-incr.target",
+   "bytes": 1584,
+   "sha256": "fd3fc50d640d510ffee64862bac239d81495e6f57eae1a5772375f4973ca04cb"
+  },
+  {
+   "file": "targets/eyes/l-eye-scale-incr.target",
+   "bytes": 13397,
+   "sha256": "f35550dc3170ca1c0aacae0b598ca139e4f1f913f2ccea146ec6ea5b4e050dbb"
+  },
+  {
+   "file": "targets/eyes/r-eye-bag-incr.target",
+   "bytes": 1274,
+   "sha256": "60bdf910850f5cc89bccb2950b5f1a63fa5960e79ec42746cf5f486719e3662f"
+  },
+  {
+   "file": "targets/eyes/r-eye-scale-incr.target",
+   "bytes": 12192,
+   "sha256": "e1f4cb48575b60a46589635b99a8b87587ba82d7524a8ac1445ace0ba002e918"
+  },
+  {
+   "file": "targets/head/head-oval.target",
+   "bytes": 36452,
+   "sha256": "a17cd3a600588a344babe520fbd4d4edcb096db3328051fe692dfb997a1a678d"
+  },
+  {
+   "file": "targets/head/head-scale-horiz-decr.target",
+   "bytes": 81690,
+   "sha256": "cadb55b340cb94e96131860beb68b2e46204fccc7ee8f963f66cc9d22b03af0c"
+  },
+  {
+   "file": "targets/macrodetails/asian-male-old.target",
+   "bytes": 427966,
+   "sha256": "36dc5a3a135ded33885e814806b0e3668ca5bf44bddcebdee48ae75ae68bc3d3"
+  },
+  {
+   "file": "targets/macrodetails/asian-male-young.target",
+   "bytes": 421040,
+   "sha256": "ed2e8c191cb6b87b4a2d97c80486acb2604fa549316c7aa2a738a5d5a14334dc"
+  },
+  {
+   "file": "targets/macrodetails/universal-male-old-averagemuscle-averageweight.target",
+   "bytes": 604,
+   "sha256": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+  },
+  {
+   "file": "targets/macrodetails/universal-male-old-averagemuscle-minweight.target",
+   "bytes": 148768,
+   "sha256": "dd7cae80610fc806b424f0b26d43994060053c9dd15f141001ca4e60479ddd5e"
+  },
+  {
+   "file": "targets/macrodetails/universal-male-old-maxmuscle-averageweight.target",
+   "bytes": 149874,
+   "sha256": "6385a3125af0dbc445b8f2a10100166ba93a7c62ac2d49a13557feb3791f2c74"
+  },
+  {
+   "file": "targets/macrodetails/universal-male-old-maxmuscle-minweight.target",
+   "bytes": 150982,
+   "sha256": "bfe62f32e70f1e178af19437c0e86af21a68afaaaffd0f255b5679d72545420b"
+  },
+  {
+   "file": "targets/macrodetails/universal-male-young-averagemuscle-averageweight.target",
+   "bytes": 604,
+   "sha256": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+  },
+  {
+   "file": "targets/macrodetails/universal-male-young-averagemuscle-minweight.target",
+   "bytes": 147071,
+   "sha256": "fac0d53b7051f4d1f06230d0b419e916eb5bae5ce67c031a9998fdde05229755"
+  },
+  {
+   "file": "targets/macrodetails/universal-male-young-maxmuscle-averageweight.target",
+   "bytes": 147110,
+   "sha256": "c171ff9cc95e96273beb3e3b1969a01988c2d4982ebc6fe04bf81cf72ee3b295"
+  },
+  {
+   "file": "targets/macrodetails/universal-male-young-maxmuscle-minweight.target",
+   "bytes": 150179,
+   "sha256": "5873f11edc96fde72a79ec35fa1d292a6a1a594b5eadfd82d59faf48834561de"
+  },
+  {
+   "file": "targets/mouth/mouth-lowerlip-volume-incr.target",
+   "bytes": 3585,
+   "sha256": "dbdaf045b00c67bf8672d53bc8cf94eb3e3dea316de6fe18a278f7080564c65d"
+  },
+  {
+   "file": "targets/mouth/mouth-upperlip-volume-incr.target",
+   "bytes": 3600,
+   "sha256": "b124cbd9b9be318264f61a143da603b42e0357ed92b4b6afd1b31a83daaf8568"
+  },
+  {
+   "file": "targets/nose/nose-hump-incr.target",
+   "bytes": 6836,
+   "sha256": "87f167e76cc908e8f28fed8623cf55e737f59499e8338cfe78f5d635382a5191"
+  },
+  {
+   "file": "targets/nose/nose-scale-horiz-decr.target",
+   "bytes": 5074,
+   "sha256": "1227e6f513d202585e40045fe4234778597bb591ac492e7f9313347cd9a9f2ec"
+  }
+ ]
+}

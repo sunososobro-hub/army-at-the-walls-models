@@ -1,7 +1,7 @@
 """Clothes that hang and crease by themselves: a piece is cut out of the tight-fitting shell of the body, made wider, and dropped on the body with
 Blender's cloth (pip install bpy). Meshes are split level by level, so the points of the coarse mesh are the first points of the fine one: the
 coarse one is what the game draws, the fine one is where the creases in its normal picture come from."""
-import numpy as np, bpy
+import os, pickle, hashlib, functools, numpy as np, bpy
 
 def split(F, *C):
     """one level finer: F quads; C lists of corner values (n,4,k). -> weights of new points (a,b,c,d), new quads, new corner values"""
@@ -16,7 +16,7 @@ def relax(V, F, times, k=.5, hold=None):
     """evens the points out; borders only along themselves"""
     E = np.unique(edges_of(F), axis=0); B = rim(F); isb = np.zeros(len(V), bool); isb[B] = True; keep = np.ones(len(V)) if hold is None else 1 - hold; e = E[~(isb[E[:, 0]] | isb[E[:, 1]]) | ~(isb[E[:, 0]] & isb[E[:, 1]])]
     for _ in range(times):
-        S, n = np.zeros_like(V), np.zeros(len(V))
+        S, n = np.zeros_like(V, float), np.zeros(len(V))
         for a, b in ((0, 1), (1, 0)): np.add.at(S, e[:, a], V[e[:, b]]); np.add.at(n, e[:, a], 1)
         S[isb] = 0; n[isb] = 0
         for a, b in ((0, 1), (1, 0)): np.add.at(S, B[:, a], V[B[:, b]]); np.add.at(n, B[:, a], 1)
@@ -28,6 +28,17 @@ def normals(V, F):
     return N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12)
 def compact(F, *V): i, inv = np.unique(F, return_inverse=True); return (inv.reshape(F.shape), i) + tuple(v[i] for v in V)
 
+def kept(f):
+    """with PEOPLE_CACHE=<folder> the same cloth is not dropped twice"""
+    @functools.wraps(f)
+    def g(*a, **k):
+        d = os.environ.get('PEOPLE_CACHE')
+        if not d: return f(*a, **k)
+        p = os.path.join(d, hashlib.sha1(pickle.dumps((a, sorted(k.items())))).hexdigest() + '.npy')
+        if not os.path.exists(p): os.makedirs(d, exist_ok=True); np.save(p, f(*a, **k))
+        return np.load(p)
+    return g
+@kept
 def drop(V, F, solids, frames=40, pin=None, grow=.05, stiff=12., bend=.6, mass=.25, gap=.004, quality=7, pressure=0., self_hit=False, rest=None, gravity=1., friction=12):
     """V, F: the cloth; solids: [(V, F)] it may not go through; pin 0..1 per point; grow: how much wider than cut. -> the points where it came to rest"""
     bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; col = S.collection

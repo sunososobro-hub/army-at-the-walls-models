@@ -4,7 +4,7 @@ from skin import hairline
 def comb(X, F, ey, style, sex, recede=0., seed=1, density=1.):
     """-> (V, F, corner values 0..1 [across the strip picture, root to tip], shade per point). style: see STYLES"""
     T = np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]]); T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; i, inv = np.unique(T, return_inverse=True); M = trimesh.Trimesh(X[i], inv.reshape(-1, 3), process=False); r = np.random.default_rng(seed); P, f = trimesh.sample.sample_surface_even(M, 60000, seed=seed); N = M.face_normals[f]
-    ear = np.array([b.touched('ears/*-ear-scale-incr', len(X))]).T[T[f]].mean((1, 2)); h = hairline(P, ey, sex, recede); ok = (h > style.get('edge', .001)) & (ear < .25) & (P[:, 1] < 9); P, N, h = P[ok], N[ok], h[ok]
+    ear = b.on_ear(X, P, 1.08); h = hairline(P, ey, sex, recede); ok = (h > style.get('edge', .001)) & ~ear & (P[:, 1] < 9); P, N, h = P[ok], N[ok], h[ok]
     top = X[i][:, 1].max(); C = np.array([style.get('whorl', .012), top - .012, P[:, 2].min() + .055]); W = style['w']; keep = []; order = r.permutation(len(P)); G = {}; gap = style['gap'] / np.sqrt(density)      # evenly spread roots
     for q in order:
         c = tuple((P[q] // gap).astype(int)); near = [G.get((c[0] + a, c[1] + d, c[2] + e)) for a in (-1, 0, 1) for d in (-1, 0, 1) for e in (-1, 0, 1)]
