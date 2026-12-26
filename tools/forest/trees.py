@@ -182,7 +182,7 @@ def index():
     f = os.path.join(OUT, '../../index.json'); J = json.load(open(f, encoding='utf8')); it = J['categories']['nature']['items']
     for name, (zh, make, tree) in KINDS.items():
         a, b, c = make(''), make('_mid'), far(list(KINDS).index(name), name, tree); P = np.concatenate(a.P); it[name] = dict(zh=zh, file=f'nature/forest/{name}.glb', mid=f'nature/forest/{name}_mid.glb', far=f'nature/forest/{name}_far.glb', tris=a.tris(), tris_mid=b.tris(), tris_far=c.tris(), size=[round(float(v), 2) for v in np.ptp(np.maximum(P, [-99, 0, -99]), 0)], parts=[])
-    open(f, 'w', encoding='utf8').write(json.dumps(J, ensure_ascii=False, indent=1))
+    s = json.dumps(J, ensure_ascii=False, indent=1) + '\n'; open(f, 'w', encoding='utf8').write(s)
 if __name__ == '__main__':
     only = [a for a in sys.argv[1:] if a in KINDS]; J = {}
     for i, (name, (zh, make, tree)) in enumerate(KINDS.items()):

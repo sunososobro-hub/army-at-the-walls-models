@@ -105,7 +105,7 @@ def fern():
         for i in range(n):
             t = .14 + .86 * i / n; k = min(38, int(t * 39)); p = rib[k] + (rib[k + 1] - rib[k]) * (t * 39 - k); l = .235 * math.sin(math.pi * min(1, .10 + .90 * t)) ** .75 * (1.02 - .25 * t) + .008
             for sg in (-1, 1):
-                a = sg * (1.42 - .55 * t) + r.normal(0, .05); c = np.array([74, 108, 44.]) * r.uniform(.82, 1.18) * (1.06 if sg > 0 else .92); q, _ = way(p, a, l, 8, r, .02, .25); g.stick(q, .0016, .0008, c * 1.2)
+                a = sg * (1.42 - .55 * t) + r.normal(0, .05); c = np.array([86, 104, 52.]) * r.uniform(.82, 1.18) * (1.06 if sg > 0 else .92); q, _ = way(p, a, l, 8, r, .02, .25); g.stick(q, .0016, .0008, c * 1.2)
                 m = max(3, int(l / .013))
                 for j in range(m):
                     u = (j + .4) / m; kk = min(7, int(u * 8)); b = q[kk] + (q[kk + 1] - q[kk]) * (u * 8 - kk); ll = .030 * (1 - .72 * u) * (.55 + .45 * l / .235)
@@ -114,7 +114,7 @@ def fern():
 
 def taro():
     """one big arrow-shaped leaf, stalk at the notch, veins light"""
-    g = Page(51); r = g.r; base = np.array([70, 108, 48.]); O = [(0, .27), (.06, .13), (.15, .035), (.26, .05), (.36, .14), (.42, .27), (.43, .41), (.39, .56), (.31, .70), (.20, .83), (.09, .93), (0, .985)]
+    g = Page(51); r = g.r; base = np.array([82, 106, 56.]); O = [(0, .27), (.06, .13), (.15, .035), (.26, .05), (.36, .14), (.42, .27), (.43, .41), (.39, .56), (.31, .70), (.20, .83), (.09, .93), (0, .985)]
     from scipy.interpolate import PchipInterpolator as Pc
     t = np.arange(len(O)); T = np.linspace(0, len(O) - 1, 90); X, Y = Pc(t, [o[0] for o in O])(T), Pc(t, [o[1] for o in O])(T); X = X * (1 + .02 * np.sin(T * 9))
     for sg in (-1, 1):
