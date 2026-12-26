@@ -989,7 +989,7 @@
      "far": "vehicles/cars/sedan_body_far.glb",
      "tris": 49872,
      "tris_mid": 13497,
-     "tris_far": 3372,
+     "tris_far": 3536,
      "size": [
       2.13,
       1.28,
@@ -1092,7 +1092,7 @@
      "far": "vehicles/cars/hatchback_body_far.glb",
      "tris": 50370,
      "tris_mid": 13497,
-     "tris_far": 3411,
+     "tris_far": 3603,
      "size": [
       2.12,
       1.31,
@@ -1194,7 +1194,7 @@
      "far": "vehicles/cars/citycar_body_far.glb",
      "tris": 49814,
      "tris_mid": 13498,
-     "tris_far": 3560,
+     "tris_far": 3656,
      "size": [
       1.83,
       1.69,
@@ -1281,7 +1281,7 @@
      "far": "vehicles/cars/coupe_body_far.glb",
      "tris": 45704,
      "tris_mid": 13497,
-     "tris_far": 3682,
+     "tris_far": 3780,
      "size": [
       1.99,
       1.18,
@@ -1348,6 +1348,94 @@
        -1.26
       ],
       "scale": 1.0469
+     }
+    },
+    "sedan_90s_body": {
+     "zh": "九〇年代老轎車車身",
+     "file": "vehicles/cars/sedan_90s_body.glb",
+     "mid": "vehicles/cars/sedan_90s_body_mid.glb",
+     "far": "vehicles/cars/sedan_90s_body_far.glb",
+     "tris": 55434,
+     "tris_mid": 13498,
+     "tris_far": 4046,
+     "size": [
+      2.03,
+      1.41,
+      4.45
+     ],
+     "parts": [
+      "body",
+      "bumper_front",
+      "bumper_rear",
+      "cabin",
+      "door_fl",
+      "door_fr",
+      "door_rl",
+      "door_rr",
+      "glass_rear",
+      "headlight_l",
+      "headlight_r",
+      "hood",
+      "plate_f",
+      "plate_r",
+      "roof",
+      "steering_wheel",
+      "taillight_l",
+      "taillight_r",
+      "trunk",
+      "windshield"
+     ],
+     "pivots": {
+      "door_fl": [
+       0.82,
+       0.3,
+       0.74
+      ],
+      "door_fr": [
+       -0.82,
+       0.3,
+       0.74
+      ],
+      "door_rl": [
+       0.84,
+       0.3,
+       -0.176
+      ],
+      "door_rr": [
+       -0.84,
+       0.3,
+       -0.176
+      ],
+      "hood": [
+       0,
+       0.89,
+       0.89
+      ],
+      "trunk": [
+       0,
+       0.93,
+       -1.44
+      ],
+      "steering_wheel": [
+       0.35,
+       0.85,
+       0.44
+      ]
+     },
+     "wheels": {
+      "file": "vehicles/cars/car_wheel_cap.glb",
+      "radius": 0.3,
+      "front": [
+       0.745,
+       0.3,
+       1.32
+      ],
+      "rear": [
+       0.745,
+       0.3,
+       -1.25
+      ],
+      "scale": 0.9375
      }
     }
    }

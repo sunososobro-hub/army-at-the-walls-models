@@ -1,6 +1,6 @@
 """Five everyday cars of our own design (no real make, no badge; the plates are blank): saloon, five-door hatchback, boxy city car, two-door coupe, nineties saloon.
-  python3 tools/cars/sedans.py <out folder> <sedan|hatchback|citycar|coupe|sedan90|wheel_alloy|wheel_cap> [--look | --again]
-Needs bpy, opencv-python-headless, scipy. Files go to <out folder>/vehicles/cars. Then: python3 tools/cars/sedans_pack.py"""
+  python3 tools/cars/sedans.py <out folder> <sedan|hatchback|citycar|coupe|sedan90|wheel_alloy|wheel_cap> [--look | --again | --far]
+--again: write the files again from the saved bake; --far: only the far copy. Needs bpy, opencv-python-headless, scipy. Files go to <out folder>/vehicles/cars. Then: python3 tools/cars/sedans_pack.py"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sedans_skin import *
 from kit import *
@@ -592,7 +592,7 @@ def far_away(target):
     keep = sum(tri(o.data) for o in PARTS if 'exact' in o); left = max(target - keep, 500); T = np.array([tri(o.data) for o in free], float); w = np.array([np.linalg.norm(o.dimensions) for o in free]) ** .7; w = w / w.sum() * left
     for o, a, n in zip(free, w, T):
         if a >= n: continue
-        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; m = o.modifiers.new('t', 'WELD'); m.merge_threshold = .0005; bpy.ops.object.modifier_apply(modifier='t'); bpy.ops.mesh.customdata_custom_splitnormals_clear(); d = o.modifiers.new('d', 'DECIMATE'); d.ratio = min(1., max(a, 36 if o.name.startswith(('headlight', 'taillight')) else 8) / n); bpy.ops.object.modifier_apply(modifier='d'); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(50))
+        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; m = o.modifiers.new('t', 'WELD'); m.merge_threshold = .0005; bpy.ops.object.modifier_apply(modifier='t'); bpy.ops.mesh.customdata_custom_splitnormals_clear(); d = o.modifiers.new('d', 'DECIMATE'); d.ratio = min(1., max(a, 60 if o.name.startswith('plate') else 36 if o.name.startswith(('headlight', 'taillight')) else 8) / n); bpy.ops.object.modifier_apply(modifier='d'); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(50))
     print('far:', keep, 'on the skin,', sum(tri(o.data) for o in PARTS) - keep, 'other', flush=True)
 def lighter(J, s, target, level):
     """copy for a distance: small things go, the rest is thinned out, and the shine is taken from the skin again"""
@@ -613,15 +613,17 @@ if __name__ == '__main__':
     print('tris', sum(C_.values()), dict(C_), 'rays that missed', getattr(s, 'miss', 0), flush=True)
     if LOOK: draft(f'{W}/{WHICH}_draft.glb', COL); sys.exit()
     SIZE = int(os.environ.get('SIZE', 1024 if wheel else 2048)); BAKED = {k for k, v in MATS.items() if v['slot']}
-    if '--again' in sys.argv: bpy.ops.wm.open_mainfile(filepath=KEEP); J = next(o for o in bpy.data.objects if 'names' in o); MATS.clear(); MATS.update({m.name: dict(m=m, slot=m.get('slot')) for m in bpy.data.materials})
-    else: unwrap(SIZE); J = bake(list(PARTS), n, SIZE, uv=False, quality=86, margin=4, ao_dist=.25); bpy.ops.wm.save_as_mainfile(filepath=KEEP)
     import cv2; half = lambda a, b, k, q: cv2.imwrite(b, cv2.resize(cv2.imread(a), (k, k), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, q])
-    if cv2.imread(f'{W}/{n}_orm.jpg').shape[0] == SIZE: half(f'{W}/{n}_orm.jpg', f'{W}/{n}_orm.jpg', SIZE // 2, 88)
     a = dict(double=('Paint', 'Trim')); P = f'{OUT}/vehicles/cars/{n}'
     if not wheel: a.update(pivots=dict(s.piv, steering_wheel=s.sw), tints={'Paint': s.tint})
-    info = {n: write(P + '.glb', J, n, **a)}; names = json.loads(J['names']); info[n]['tris_mid'] = write(P + '_mid.glb', lighter(J, s, 3000 if wheel else 13500, 1), n, decimate=.9999, **a)['tris']
+    if '--far' in sys.argv: info = json.load(open(f'{W}/info_{n}.json')); names = info[n]['nodes']
+    else:
+        if '--again' in sys.argv: bpy.ops.wm.open_mainfile(filepath=KEEP); J = next(o for o in bpy.data.objects if 'names' in o); MATS.clear(); MATS.update({m.name: dict(m=m, slot=m.get('slot')) for m in bpy.data.materials})
+        else: unwrap(SIZE); J = bake(list(PARTS), n, SIZE, uv=False, quality=86, margin=4, ao_dist=.25); bpy.ops.wm.save_as_mainfile(filepath=KEEP)
+        if cv2.imread(f'{W}/{n}_orm.jpg').shape[0] == SIZE: half(f'{W}/{n}_orm.jpg', f'{W}/{n}_orm.jpg', SIZE // 2, 88)
+        info = {n: write(P + '.glb', J, n, **a)}; names = json.loads(J['names']); info[n]['tris_mid'] = write(P + '_mid.glb', lighter(J, s, 3000 if wheel else 13500, 1), n, decimate=.9999, **a)['tris']
     if wheel: [half(f'{W}/{n}_{t}.jpg', f'{W}/{n}_far_{t}.jpg', SIZE // 2, 92) for t in ('c', 'n', 'orm')]; info[n]['tris_far'] = write(P + '_far.glb', lighter(J, s, 800, 2), n + '_far', decimate=.9999, **a)['tris']
     else: reset(); mats(); COARSE[0] = True; s = CARS[WHICH](); far_away(3700); unwrap(640); J = bake(list(PARTS), n + '_far', 640, uv=False, quality=84, margin=3, ao_dist=.25); info[n]['tris_far'] = write(P + '_far.glb', J, n + '_far', **a)['tris']
     if not wheel:
-        [finish(P + e + '.glb', s) for e in ('', '_mid', '_far')]; info[n].update(pivots={k: [round(v[0], 4), round(v[2], 4), round(-v[1], 4)] for k, v in a['pivots'].items()}, wheels=dict(file='vehicles/cars/' + s.wheel + '.glb', radius=s.R, front=[s.tr, s.R, -s.YF], rear=[s.tr, s.R, -s.YR], scale=round(s.R / .32, 4)), nodes=names)
+        [finish(P + e + '.glb', s) for e in (('_far',) if '--far' in sys.argv else ('', '_mid', '_far'))]; info[n].update(pivots={k: [round(v[0], 4), round(v[2], 4), round(-v[1], 4)] for k, v in a['pivots'].items()}, wheels=dict(file='vehicles/cars/' + s.wheel + '.glb', radius=s.R, front=[s.tr, s.R, -s.YF], rear=[s.tr, s.R, -s.YR], scale=round(s.R / .32, 4)), nodes=names)
     json.dump(info, open(f'{W}/info_{n}.json', 'w'))
