@@ -1953,6 +1953,30 @@
      "parts": [],
      "note": "原點在手腕，手指朝 -z；左手左右翻轉就好"
     },
+    "hands_human_grip": {
+     "zh": "第一人稱的手（握拳拿東西）",
+     "file": "characters/hands_human_grip.glb",
+     "tris": 3856,
+     "size": [
+      0.14,
+      0.14,
+      0.47
+     ],
+     "parts": [],
+     "note": "同 hands_human，只彎手指；握著的東西沿 x 軸穿過 (0, -0.038, -0.088)，拇指在 -x 端；tools/cruise/hand_grips.py"
+    },
+    "hands_human_trigger": {
+     "zh": "第一人稱的手（食指扣扳機）",
+     "file": "characters/hands_human_trigger.glb",
+     "tris": 3856,
+     "size": [
+      0.14,
+      0.15,
+      0.52
+     ],
+     "parts": [],
+     "note": "同 hands_human_grip，食指往前"
+    },
     "hands_zombie": {
      "zh": "第一人稱的手（殭屍，右手）",
      "file": "characters/hands_zombie.glb",
@@ -4037,6 +4061,35 @@
       }
      },
      "note": "三軸，後輪是雙輪。滾筒 drum 繞自己的 Z 軸轉；車頭改 Paint、滾筒改 Drum、螺旋色帶改 Stripe；chute 是出料槽，可左右擺"
+    }
+   }
+  },
+  "weapons": {
+   "zh": "槍",
+   "items": {
+    "service_pistol": {
+     "zh": "制式手槍",
+     "file": "weapons/service_pistol.glb",
+     "tris": 3822,
+     "size": [
+      0.03,
+      0.139,
+      0.19
+     ],
+     "parts": [],
+     "note": "槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/firearms.py"
+    },
+    "service_rifle": {
+     "zh": "制式步槍",
+     "file": "weapons/service_rifle.glb",
+     "tris": 10022,
+     "size": [
+      0.049,
+      0.245,
+      0.884
+     ],
+     "parts": [],
+     "note": "同上；左手握護木 z 0.25"
     }
    }
   }
