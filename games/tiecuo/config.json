@@ -106,6 +106,7 @@
 		"male": "styles/taiwan/realistic/characters/people/male.bin",
 		"female": "styles/taiwan/realistic/characters/people/female.bin",
 		"survivor_man": "styles/taiwan/realistic/characters/people/survivor_man.glb",
+		"survivor_young_man": "styles/taiwan/realistic/characters/people/survivor_young_man.glb",
 		"people_clips": "styles/modern/realistic/characters/people_clips.glb",
 		"people_moves": "styles/modern/realistic/characters/people_moves.glb",
 		"hands_human": "styles/modern/realistic/characters/hands_human.glb",
