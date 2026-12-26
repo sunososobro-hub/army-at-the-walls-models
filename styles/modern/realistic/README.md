@@ -67,3 +67,22 @@ CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pick
 - All made by `tools/drowned/build.mjs`: change a line in `PEOPLE` and run it again. The driver's clothes, boots, cap and hair come from `tools/drowned/driver.py`: run it after, on the file `build.mjs` made.
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
+
+## Hill wood (13): `nature/forest/`
+
+Trees and undergrowth of a warm, wet hill wood, made to be drawn by the thousand: two slim broadleaf trees with bare limbs, two round ones, two Japanese cedars, two saplings, a clump of bamboo, a wild shrub, roadside weeds with small white flowers, a fern, a giant taro. `nature/silvergrass` goes with them.
+
+| | triangles | use |
+|---|---|---|
+| `<name>` | trees 900 to 2,100, undergrowth 100 to 260 | up to about 30 m |
+| `<name>_mid` | trees 180 to 450, undergrowth 20 to 46 | 30 to 85 m |
+| `<name>_far` | trees 48, undergrowth 6 | beyond: pictures of the near one, three from the sides and one from above |
+
+- One mesh and one material each. All near and mid files share `tex/forest_c.webp` and `forest_n.webp`, all far ones `tex/forest_far_c.webp`: load each picture once and draw with instancing.
+- Normals point out from the crown, so a tree is lit as one round thing. For the best look do not turn the normal round on the back of a leaf, and fade a card that is seen from its edge.
+- `COLOR_0` is how much light gets in there. `TEXCOORD_1`: x = how much it moves in the wind (0 is wood, above 0.05 is leaf), y = a number per branch.
+- Small copies of a cut-out picture lose their leaves: lower the alpha cut-off with distance.
+- Metres, foot at y = 0 (trunks go 0.35 m into the ground), +y up. Scale 0.75 to 1.25 for more sizes.
+- Remake: `python3 tools/forest/atlas.py`, `python3 tools/forest/trees.py`, `node tools/forest/bake.mjs`, `python3 tools/forest/trees.py far`.
+
+CC0 1.0, original work, all drawn by code; no photograph and nobody else's model.

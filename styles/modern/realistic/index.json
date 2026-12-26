@@ -219,6 +219,201 @@
       "leaf_R"
      ],
      "note": "長 1.5 m、高約 1.8 m，後面躲得下人；左右兩邊的葉子是獨立零件 leaf_L、leaf_R，往兩邊撥"
+    },
+    "tree_slim_a": {
+     "zh": "高瘦闊葉樹（細葉）",
+     "file": "nature/forest/tree_slim_a.glb",
+     "mid": "nature/forest/tree_slim_a_mid.glb",
+     "far": "nature/forest/tree_slim_a_far.glb",
+     "tris": 1866,
+     "tris_mid": 376,
+     "tris_far": 48,
+     "size": [
+      6.33,
+      15.6,
+      7.68
+     ],
+     "parts": []
+    },
+    "tree_slim_b": {
+     "zh": "高瘦闊葉樹（斜）",
+     "file": "nature/forest/tree_slim_b.glb",
+     "mid": "nature/forest/tree_slim_b_mid.glb",
+     "far": "nature/forest/tree_slim_b_far.glb",
+     "tris": 1770,
+     "tris_mid": 352,
+     "tris_far": 48,
+     "size": [
+      7.38,
+      13.89,
+      4.96
+     ],
+     "parts": []
+    },
+    "tree_round_a": {
+     "zh": "圓冠闊葉樹",
+     "file": "nature/forest/tree_round_a.glb",
+     "mid": "nature/forest/tree_round_a_mid.glb",
+     "far": "nature/forest/tree_round_a_far.glb",
+     "tris": 2112,
+     "tris_mid": 454,
+     "tris_far": 48,
+     "size": [
+      8.19,
+      12.97,
+      8.32
+     ],
+     "parts": []
+    },
+    "tree_round_b": {
+     "zh": "圓冠闊葉樹（矮寬）",
+     "file": "nature/forest/tree_round_b.glb",
+     "mid": "nature/forest/tree_round_b_mid.glb",
+     "far": "nature/forest/tree_round_b_far.glb",
+     "tris": 2020,
+     "tris_mid": 390,
+     "tris_far": 48,
+     "size": [
+      9.16,
+      10.34,
+      9.8
+     ],
+     "parts": []
+    },
+    "cryptomeria_a": {
+     "zh": "柳杉",
+     "file": "nature/forest/cryptomeria_a.glb",
+     "mid": "nature/forest/cryptomeria_a_mid.glb",
+     "far": "nature/forest/cryptomeria_a_far.glb",
+     "tris": 1548,
+     "tris_mid": 340,
+     "tris_far": 48,
+     "size": [
+      6.03,
+      20.88,
+      6.16
+     ],
+     "parts": []
+    },
+    "cryptomeria_b": {
+     "zh": "柳杉（瘦、下枝少）",
+     "file": "nature/forest/cryptomeria_b.glb",
+     "mid": "nature/forest/cryptomeria_b_mid.glb",
+     "far": "nature/forest/cryptomeria_b_far.glb",
+     "tris": 1250,
+     "tris_mid": 216,
+     "tris_far": 48,
+     "size": [
+      5.05,
+      17.81,
+      5.74
+     ],
+     "parts": []
+    },
+    "sapling_a": {
+     "zh": "小樹",
+     "file": "nature/forest/sapling_a.glb",
+     "mid": "nature/forest/sapling_a_mid.glb",
+     "far": "nature/forest/sapling_a_far.glb",
+     "tris": 1016,
+     "tris_mid": 194,
+     "tris_far": 48,
+     "size": [
+      2.79,
+      5.35,
+      3.25
+     ],
+     "parts": []
+    },
+    "sapling_b": {
+     "zh": "小樹（細葉、歪）",
+     "file": "nature/forest/sapling_b.glb",
+     "mid": "nature/forest/sapling_b_mid.glb",
+     "far": "nature/forest/sapling_b_far.glb",
+     "tris": 900,
+     "tris_mid": 180,
+     "tris_far": 48,
+     "size": [
+      3.32,
+      4.67,
+      2.42
+     ],
+     "parts": []
+    },
+    "bamboo_clump": {
+     "zh": "竹叢",
+     "file": "nature/forest/bamboo_clump.glb",
+     "mid": "nature/forest/bamboo_clump_mid.glb",
+     "far": "nature/forest/bamboo_clump_far.glb",
+     "tris": 1260,
+     "tris_mid": 348,
+     "tris_far": 48,
+     "size": [
+      7.45,
+      10.85,
+      6.69
+     ],
+     "parts": []
+    },
+    "shrub_wild": {
+     "zh": "野生灌木",
+     "file": "nature/forest/shrub_wild.glb",
+     "mid": "nature/forest/shrub_wild_mid.glb",
+     "far": "nature/forest/shrub_wild_far.glb",
+     "tris": 184,
+     "tris_mid": 46,
+     "tris_far": 6,
+     "size": [
+      2.73,
+      1.46,
+      2.79
+     ],
+     "parts": []
+    },
+    "weed_flower": {
+     "zh": "野花雜草",
+     "file": "nature/forest/weed_flower.glb",
+     "mid": "nature/forest/weed_flower_mid.glb",
+     "far": "nature/forest/weed_flower_far.glb",
+     "tris": 104,
+     "tris_mid": 20,
+     "tris_far": 6,
+     "size": [
+      2.05,
+      0.87,
+      1.92
+     ],
+     "parts": []
+    },
+    "fern_clump": {
+     "zh": "蕨叢",
+     "file": "nature/forest/fern_clump.glb",
+     "mid": "nature/forest/fern_clump_mid.glb",
+     "far": "nature/forest/fern_clump_far.glb",
+     "tris": 260,
+     "tris_mid": 36,
+     "tris_far": 6,
+     "size": [
+      1.99,
+      0.43,
+      2.06
+     ],
+     "parts": []
+    },
+    "giant_taro": {
+     "zh": "姑婆芋",
+     "file": "nature/forest/giant_taro.glb",
+     "mid": "nature/forest/giant_taro_mid.glb",
+     "far": "nature/forest/giant_taro_far.glb",
+     "tris": 216,
+     "tris_mid": 42,
+     "tris_far": 6,
+     "size": [
+      1.79,
+      1.35,
+      2.01
+     ],
+     "parts": []
     }
    }
   },
