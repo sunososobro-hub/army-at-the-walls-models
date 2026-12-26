@@ -147,3 +147,7 @@ CC0 1.0, original work, all made by code.
 ## Townhouse furniture (`furniture/home/`)
 
 `sofa`, `coffee_table`, `tv_cabinet`, `fridge`: a living room and kitchen of today. Metres, base at y = 0, front +z, centred (put the -z side against the wall), shared textures in `tex/`, soft shadows in `COLOR_0`. The family altar is `../../taiwan/realistic/furniture/altar_table.glb`. CC0 1.0, all made by code: `python3 tools/house/furniture.py`.
+
+## Ruined-city street pieces
+
+`street/`, `vehicles/wrecks/` and two things in `props/` (military backpack, arm bandage). Metres, front +z; `fire_escape` has its back at z = 0, its drop ladder ends 0.9 m above y = 0; `pole_fallen` starts at its stump (origin) and runs towards +x; `litter_*` are patches meant to be repeated and turned. One shared picture, `tex/debris_c.jpg` (16 tiles), with tint and soft shadow in `COLOR_0`. All made by code: `python3 tools/street/apocalypse.py [name ...]` (needs numpy, scipy, pillow). No text, no logo.

@@ -862,6 +862,30 @@
       "loop"
      ],
      "note": "扁織帶拖車繩，尾端縫成細長環；原點在環的上緣，繩子往上 5.5 m；環斜 38 度，沿 +z 看得到開口和帶面；微微自發光，水裡看得到"
+    },
+    "military_backpack": {
+     "zh": "軍用後背包",
+     "file": "props/military_backpack.glb",
+     "tris": 4376,
+     "size": [
+      0.48,
+      0.57,
+      0.38
+     ],
+     "parts": [],
+     "note": "背帶朝 -z"
+    },
+    "arm_bandage": {
+     "zh": "手臂包紮帶",
+     "file": "props/arm_bandage.glb",
+     "tris": 4298,
+     "size": [
+      0.13,
+      0.14,
+      0.13
+     ],
+     "parts": [],
+     "note": "套上臂，內徑 11.6 cm"
     }
    }
   },
@@ -4260,6 +4284,147 @@
      ],
      "parts": [],
      "note": "雙門，高 1.74 m，靠牆"
+    }
+   }
+  },
+  "wrecks": {
+   "zh": "毀損車輛",
+   "items": {
+    "scooter_fallen": {
+     "zh": "倒地機車",
+     "file": "vehicles/wrecks/scooter_fallen.glb",
+     "tris": 3781,
+     "size": [
+      2.06,
+      0.74,
+      1.85
+     ],
+     "parts": [],
+     "note": "側倒、散落碎片"
+    },
+    "scooter_burnt": {
+     "zh": "燒毀機車",
+     "file": "vehicles/wrecks/scooter_burnt.glb",
+     "tris": 2561,
+     "size": [
+      2.35,
+      0.75,
+      1.82
+     ],
+     "parts": [],
+     "note": "只剩鐵架和輪框"
+    }
+   }
+  },
+  "street": {
+   "zh": "街道殘骸",
+   "items": {
+    "litter_bricks": {
+     "zh": "碎磚碎石",
+     "file": "street/litter_bricks.glb",
+     "tris": 2262,
+     "size": [
+      2.49,
+      0.19,
+      2.45
+     ],
+     "parts": [],
+     "note": "約 2.6 m 一片，可轉向重複撒"
+    },
+    "litter_glass": {
+     "zh": "碎玻璃",
+     "file": "street/litter_glass.glb",
+     "tris": 1955,
+     "size": [
+      1.87,
+      0.03,
+      2.06
+     ],
+     "parts": [],
+     "note": "約 2 m 一片，可重複撒"
+    },
+    "litter_paper": {
+     "zh": "紙屑紙板",
+     "file": "street/litter_paper.glb",
+     "tris": 2754,
+     "size": [
+      2.46,
+      0.07,
+      2.69
+     ],
+     "parts": [],
+     "note": "約 2.6 m 一片，可重複撒"
+    },
+    "dumpster": {
+     "zh": "子母車",
+     "file": "street/dumpster.glb",
+     "tris": 7048,
+     "size": [
+      2.08,
+      1.9,
+      1.18
+     ],
+     "parts": [],
+     "note": "一蓋半開"
+    },
+    "trash_bags": {
+     "zh": "黑垃圾袋堆",
+     "file": "street/trash_bags.glb",
+     "tris": 3354,
+     "size": [
+      2.22,
+      0.94,
+      1.44
+     ],
+     "parts": []
+    },
+    "sign_fallen": {
+     "zh": "倒下的路牌",
+     "file": "street/sign_fallen.glb",
+     "tris": 4199,
+     "size": [
+      5.13,
+      0.34,
+      1.66
+     ],
+     "parts": [],
+     "note": "綠底、無文字"
+    },
+    "pole_fallen": {
+     "zh": "倒下的電線桿",
+     "file": "street/pole_fallen.glb",
+     "tris": 5376,
+     "size": [
+      8.59,
+      1.01,
+      4.03
+     ],
+     "parts": [],
+     "note": "斷樁在原點，桿往 +x，電線拖地"
+    },
+    "footbridge": {
+     "zh": "天橋",
+     "file": "street/footbridge.glb",
+     "tris": 21124,
+     "size": [
+      18.5,
+      7.77,
+      10.88
+     ],
+     "parts": [],
+     "note": "橋面沿 x 長 18.4 m，橋下淨高 4.6 m，兩端樓梯往 +z"
+    },
+    "fire_escape": {
+     "zh": "鐵製防火梯",
+     "file": "street/fire_escape.glb",
+     "tris": 10436,
+     "size": [
+      3.09,
+      9.11,
+      1.12
+     ],
+     "parts": [],
+     "note": "背面 z = 0 貼牆，三層平台"
     }
    }
   }
