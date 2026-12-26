@@ -26,7 +26,7 @@ def paint(CO, reg, S, mouth, eyes, uv, seed_=1):
                 m = np.clip(sm(1.3, .5, r + .35 * fbm(h, w, 9 * k)) + gf(drip, 1.2 * k), 0, 1); b = mix(b, mix(np.broadcast_to(OLD, (h, w, 3)), BLOOD, np.clip(.5 + .4 * fbm(h, w, 8 * k), 0, 1)), .88 * m); t = stains(h, w, k * 1.4, .30, seed_ + 5); b = mix(b, OLD, .7 * t)
             else: b = mix(b, mix(np.broadcast_to(OLD, (h, w, 3)), BLOOD, np.clip(.5 + .4 * fbm(h, w, 8 * k), 0, 1)), .85 * stains(h, w, k, 1.0, seed_ + 6))
             A[s] = b
-        elif q == 'eye': Y, X = (np.mgrid[0:h, 0:w] + .5) / h * 2 - 1; r = np.hypot(X, Y); b = mix(a, col(196, 200, 186), .80 * sm(.62, .40, r)); b = mix(b, col(176, 120, 104), .5 * sm(.5, 1., r)); A[s] = b
+        elif q == 'eye': Y, X = (np.mgrid[0:h, 0:w] + .5) / h * 2 - 1; r = np.hypot(X, Y); b = mix(a, col(186, 190, 176), .62 * sm(.62, .40, r)); b = mix(b, col(176, 120, 104), .5 * sm(.5, 1., r)); A[s] = b
         elif q == 'hair': A[s] = mix(a, a.mean(-1, keepdims=True) * col(200, 186, 160) + .02, np.full((h, w), .5))
         elif q in ('lash',): pass
         else:

@@ -70,7 +70,7 @@ def build(o, out, S=2048):
         F, i, V = c.compact(b.quads(f'helper-{s}-eye')[0], X); F = F[V[F][:, :, 2].min(1) > e[2] + ER * .1]; n = V - (e - [0, 0, .004]); n /= np.linalg.norm(n, axis=1, keepdims=True); put(0, 'eye', V, F, (.5 + (V - e)[:, :2] * [1, -1] / (ER * 2.05))[F], 'eye', W[i] * 0 + np.eye(15)[2], '#ffffff', n, np.clip(1.02 - .5 * ink.sm(e[1] + ER * .10, e[1] + ER * .55, V[:, 1]), 0, 1), keep=True)
     charts['eye'] = [1, 1]; ladies = sex == 'female'
     for s in 'lr':
-        for q in ('1', '2') if ladies else ():
+        for q in ('2',) if ladies else ():
             F, i, V = c.compact(b.quads(f'helper-{s}-eyelashes-{q}')[0], X); d = np.linalg.norm(V - EC['lr'.index(s)], axis=1); t = np.clip((d - d.min()) / np.ptp(d), 0, 1); a = np.arctan2(V[:, 0] - EC['lr'.index(s)][0], V[:, 2] - EC['lr'.index(s)][2]); n = V - EC['lr'.index(s)]; n /= np.linalg.norm(n, axis=1, keepdims=True); V = V - n * (.35 if not ladies else .1) * (t * .006)[:, None]; put(0, 'lash', V, F, np.stack([np.clip((a - a.min()) / np.ptp(a), 0, 1), t], 1)[F], 'lash', W[i] * 0 + np.eye(15)[2], '#ffffff', n, keep=True)
     charts['lash'] = [1, 1]
     # arms and hands
@@ -91,19 +91,35 @@ def build(o, out, S=2048):
     for k in 'LR':
         for l in (0, 1):
             for s in shoes[k][l]: put(l, s['name'], s['V'], s['F'], s['U'], s['chart'], s['W'], o['shoes'] if s['name'] == 'shoe' else '#ffffff' if s['chart'] == 'sole' else '#777777')
+    # worn by some, some of the time: meshes of their own
+    extra = []
+    if o.get('extras'):
+        mc = X[np.maximum(b.touched('mouth/mouth-lowerlip-volume-incr', len(X)), b.touched('mouth/mouth-upperlip-volume-incr', len(X))) > .6].mean(0); HR = Rays(HV, tri(HF)[0]); nu, nv = 15, 9; low, lid = mc[1] - .046 * k_, ey - .021 * k_; ax = mc[2] - .085 * k_; th = np.linspace(-1.12, 1.12, nu); G = np.zeros((nv, nu)); Yv = np.array([[(lid - .018 * k_ * min(abs(a) / .5, 1) ** 1.5) * (1 - t) + (low + .030 * k_ * (abs(a) / 1.12) ** 1.6) * t for a in th] for t in np.linspace(0, 1, nv)])
+        for j_, a in enumerate(th): d = np.array([np.sin(a), 0, np.cos(a)]); G[:, j_] = .5 - HR.first(np.stack([0 * Yv[:, j_] + d[0] * .5, Yv[:, j_], ax + 0 * Yv[:, j_] + d[2] * .5], 1), np.tile(-d, (nv, 1)))
+        from scipy.ndimage import maximum_filter, gaussian_filter
+        G = np.where(np.isfinite(G), G, np.nanmedian(np.where(np.isfinite(G), G, np.nan))); E_ = np.maximum(gaussian_filter(maximum_filter(G, 3), (1.2, .9), mode='nearest'), G) + .0045; V = np.stack([np.sin(th) * E_, Yv, ax + np.cos(th) * E_], -1); s_ = w.strip('mask', V, np.tile(np.eye(15)[2], (nu, 1)), '#ffffff', False, 'mask'); s_ = w.facing(s_, 4, np.stack([np.sin(th), 0 * th, np.cos(th)], 1)); extra.append(0); put(0, 'mask', s_['V'], s_['F'], s_['U'], 'mask', s_['W'], '#ffffff', keep=True); V = V.reshape(-1, 3)
+        for sx in (-1, 1):                                                           # loops round the ears
+            e = X[b.ears()]; e = e[e[:, 0] * sx > 0]; m_ = V.reshape(nv, nu, 3)[1, -1 if sx > 0 else 0]; back = np.array([sx * (np.abs(e[:, 0]).min() + .004), e[:, 1].max() - .006, e[:, 2].min() + .006]); t = np.linspace(0, 1, 9)[:, None]; P1 = m_ * (1 - t) + back * t + [sx * .006, 0, 0] * np.sin(np.pi * t); rows = np.stack([P1, P1 - [0, .0028, 0]]); s_ = w.strip('mask', rows, np.tile(np.eye(15)[2], (9, 1)), '#ffffff', False, 'mask'); put(0, 'mask', s_['V'], s_['F'], s_['U'] * .2 + [.01, .001], 'mask', s_['W'], '#ffffff', keep=True)
+        if sleeve < 1.2:                                                               # long sleeves under the short ones
+            q = (arm[BT].min(1) > .5) & (np.minimum(fit2.along(X[BT].mean(1), 'L'), 9) > sleeve - .35) & (X[BT][:, :, 0].mean(1) < 0) & (fit2.along(X[BT].mean(1), 'L') < 1.97); F, i, V = c.compact(BT[q], X); V = c.relax(V, F, 6, .5); n = c.normals(V, F); al = fit2.along(V, 'L'); r = np.random.default_rng(o.get('seed', 1)); crease = sum(np.sin(al * q_ + V[:, 2] * 40 * r.normal() + r.uniform(0, 6)) for q_ in (17, 29, 43)) / 3; V = V + n * (.010 + .0035 * crease * ink.sm(sleeve - .3, 1., al) - .003 * ink.sm(1.75, 1.95, al))[:, None]; a = np.arctan2(V[:, 2] - np.interp(al, [0, 1, 2], [J[6][2], J[7][2], J[8][2]]), -(V[:, 0] - np.interp(al, [0, 1, 2], [J[6][0], J[7][0], J[8][0]]))); u = np.stack([(a + np.pi) * .045, al * .26], 1)[F]; wrap = np.ptp(u[..., 0], axis=1) > .14; u[wrap, :, 0] = np.where(u[wrap, :, 0] < .14, u[wrap, :, 0] + .2827, u[wrap, :, 0]); u -= [0, u[..., 1].min()]
+            for f_, sx in ((F, 1), (F[:, ::-1], -1)): put(0, 'sleeves', V * [sx, 1, 1], f_, u if sx > 0 else u[:, ::-1], 'sleeves', W[i] if sx > 0 else W[b.mirror()[i]], o['wear_tints'].get('tee', '#cccccc'), keep=True)
     # hair
-    st = dict(hair.STYLES[o['hair']]); st.update(o.get('hair_', {})); locks = [hair.comb(X, BT[hd | (X[BT][:, :, 1].min(1) > ny)], ey, st, sex, o.get('recede', 0), o.get('seed', 1))]
+    st = dict(hair.STYLES[o['hair']]); st.update(o.get('hair_', {})); shoulders = []
+    if 'cap' in st and P:
+        q = list(P.values())[-1]; f = q['F'][0]; n_ = q['V'][:q['n'][0]]; f = f[n_[f][:, :, 1].min(1) > ny - .38 * k_]; F, i, V = c.compact(f, n_); shoulders.append((V, np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]])))
+        for r_ in [p for p in parts[1] if p['name'].endswith('_collar') or p['name'].endswith('_crew')]: shoulders.append((r_['V'], r_['T']))
+    locks = [hair.comb(X, BT[hd | (X[BT][:, :, 1].min(1) > ny)], ey, st, sex, o.get('recede', 0), o.get('seed', 1), over=shoulders)]
     if o['hair'] == 'tied': locks.append(hair.tail(HV))
     for V, F, U, N, sh in locks:
         Wh = np.tile(np.eye(15)[2], (len(V), 1)); t = ink.sm(ny + .0, ny - .10 * k_, V[:, 1]); Wh[:, 2] = 1 - t * .7; Wh[:, 1] = t * .7; put(0, 'hair', V, F, U, 'hair', Wh, '#ffffff', N, sh, keep=True)
     charts['hair'] = [1, 1]; log('parts', sum(len(p['T']) for p in parts[0]))
     # ---- what nobody can see goes: rays from every face, and a margin round what they reach
-    solid = lambda l: [p for p in parts[l] if p['name'] not in ('hair', 'lash')]
+    solid = lambda l: [p for p in parts[l] if p['name'] not in ('hair', 'lash', 'mask', 'sleeves')]
     def scene(ps): o_ = np.cumsum([0] + [len(p['V']) for p in ps]); return np.concatenate([p['V'] for p in ps]), np.concatenate([p['T'] + k for p, k in zip(ps, o_)])
     R0 = Rays(*scene(solid(0)))
     for l in (0, 1):
         for p in parts[l]:
-            if p['keep'] and p['name'] in ('hair', 'lash', 'eye'): continue
+            if p['name'] in ('hair', 'lash', 'eye', 'mask', 'sleeves'): continue
             m = p['V'][p['T']].mean(1); n = np.cross(p['V'][p['T'][:, 1]] - p['V'][p['T'][:, 0]], p['V'][p['T'][:, 2]] - p['V'][p['T'][:, 0]]); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12; D = around(n, dome(40)); t = R0.first(np.repeat(m + n * .003, 40, 0), D.reshape(-1, 3)).reshape(-1, 40); seen = (t > .5).sum(1) >= 1
             if 'lip' in p['name']: seen |= (R0.first(np.repeat(m - n * .003, 40, 0), -D.reshape(-1, 3)).reshape(-1, 40) > .5).any(1)
             near = cKDTree(m[seen]).query(m, distance_upper_bound=.10 if p['name'] == 'tee' else .032 if p['name'] == 'jeans' else .05 if 'lip' not in p['name'] else .01)[0] if seen.any() else np.full(len(m), np.inf); k = np.isfinite(near)
@@ -113,7 +129,7 @@ def build(o, out, S=2048):
     log('seen', sum(len(p['T']) for p in parts[0]))
     # ---- places in the picture
     fixed = {'head': (0, 0, S // 2, S // 2), 'hair': (S // 2, 0, S // 4, S // 4), 'eye': (S // 2 + S // 4, 0, S // 8, S // 8), 'lash': (S // 2 + S // 4, S // 8, S // 8, S // 32)}; blocked = [(0, 0, S, S // 4), (0, S // 4, S // 2, S // 2)]; blocked = [(0, 0, S // 2, S // 2), (S // 2, 0, S // 2 + S // 4, S // 4), (S // 2 + S // 4, 0, S // 2 + S // 4 + S // 8, S // 8 + S // 32)]
-    dens = {'hand': 1.5, 'arm': 1.05, 'shoe': 1.25, 'sole': .7, 'lip': .35, 'crew': 1.2, 'collar': 1.1}; used = [q for q in charts if q not in fixed and any(p['chart'] == q for p in parts[0])]
+    dens = {'mask': 1., 'sleeves': .7, 'hand': 1.5, 'arm': 1.05, 'shoe': 1.25, 'sole': .7, 'lip': .35, 'crew': 1.2, 'collar': 1.1}; used = [q for q in charts if q not in fixed and any(p['chart'] == q for p in parts[0])]
     lo, hi_ = 100., 3000.
     for _ in range(22):
         px = (lo + hi_) / 2; bx = [(int(np.ceil(charts[q][0] * px * dens.get(q, o.get('dens', {}).get(q.rstrip('0123456789'), 1)))) + 24, int(np.ceil(charts[q][1] * px * dens.get(q, o.get('dens', {}).get(q.rstrip('0123456789'), 1)))) + 24) for q in used]; r = pack(bx, S, blocked)
@@ -146,19 +162,20 @@ def build(o, out, S=2048):
             f = lv - 1; m = p['chart'][f] == q; Fl = p['F'][f][m]; Vl = p['V'][:p['n'][f]]; Nl = NF[:p['n'][f]]; T, U = tri(Fl, p['U'][f][m] * sc); e1, e2 = Vl[T[:, 1]] - Vl[T[:, 0]], Vl[T[:, 2]] - Vl[T[:, 0]]; d1, d2 = U[:, 1] - U[:, 0], U[:, 2] - U[:, 0]; det = d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]; det = np.where(np.abs(det) < 1e-9, 1e-9, det)[:, None]; tu = (e1 * d2[:, 1:] - e2 * d1[:, 1:]) / det; tv = (e2 * d1[:, :1] - e1 * d2[:, :1]) / det
             L, ok2, _ = ink.raster(U, np.concatenate([Nl[T], np.repeat(tu[:, None], 3, 1), np.repeat(-tv[:, None], 3, 1)], 2), ww, hh); inside = ok & ok2; M, L = ink.fill(M, inside), ink.fill(L, inside); unit = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-12); nl = unit(L[..., :3]); tt = unit(L[..., 3:6] - nl * (L[..., 3:6] * nl).sum(-1, keepdims=True)); bb = unit(L[..., 6:] - nl * (L[..., 6:] * nl).sum(-1, keepdims=True)); nh = unit(M[..., 3:6]); n_ = np.stack([(nh * tt).sum(-1), (nh * bb).sum(-1), np.maximum((nh * nl).sum(-1), .2)], -1); n_ = unit(n_)
             edge = ink.edt(np.pad(inside, 1))[1:-1, 1:-1] / sc.mean() * 1000; look = dict(P=M[..., :3], edge=edge, mm=1000 / sc.mean(), cav=M[..., 7], ao=M[..., 6], chart=int(q), fit=fit2, k=k_, front=int(q) in (0, 4) or None); co, h_, ro = p['paint'](look); lay(tag, co * (.78 + .22 * M[..., 6:7]) * (1 + .05 * M[..., 7:8]), ink.add_n(n_, ink.nrm(h_, look['mm'])), ro, .3 + .7 * M[..., 6])
-    for q in ('crew', 'collar', 'shoe', 'sole', 'lip'):
+    for q in ('crew', 'collar', 'shoe', 'sole', 'lip', 'mask', 'sleeves'):
         if q in reg: x, y, ww, hh = reg[q]; e = charts[q]; co, h_, ro = getattr(paint, q)(ww, hh, e, 1000 * e[0] / ww, o); lay(q, co, ink.nrm(h_, 1000 * e[0] / ww), ro)
     j = ink.edt(~done, return_distances=False, return_indices=True); CO = CO[j[0], j[1]]; NO = NO[j[0], j[1]]; OR = OR[j[0], j[1]]
     # ---- occlusion on the points of what has no picture of its own for it
     for l in (0, 1):
         for p in parts[l]:
             if p['name'] in ('shoe', 'sole') or p['name'].split('_')[-1] in ('lip', 'crew', 'collar'): p['tint'] = p['tint'] * (.45 + .55 * occlusion(RA, p['V'], p['N'], .12, 32))[:, None]
+    more = {n: join([p for p in parts[0] if p['name'] == n], S) for n in ('mask', 'sleeves') if any(p['name'] == n for p in parts[0])}; parts[0] = [p for p in parts[0] if p['name'] not in more]
     levels = [join(parts[0], S), None, None]; cut = o.get('cuts', (.30, .075)); body_parts = [p for p in parts[0] if p['keep']]; rest1 = [p for p in parts[1] if not p['keep']]
     m1 = [thin(p, {'hair': .42, 'lash': 0, 'eye': .5, 'head': .34, 'hand': .30, 'arm': .35}[p['name']]) for p in body_parts]; levels[1] = join([p for p in m1 if p] + rest1, S)
     m2 = [thin(p, {'hair': .16, 'lash': 0, 'eye': 0, 'head': .10, 'hand': .06, 'arm': .12}[p['name']]) for p in body_parts] + [thin(p, .30) for p in rest1 if 'lip' not in p['name']]; levels[2] = join([p for p in m2 if p], S)
     log('triangles', [len(x['T']) for x in levels]); pics = [np.dstack([CO, AL]), NO * .5 + .5, OR]; os.makedirs(out, exist_ok=True)
     if o.get('dead'): import undead; mth = X[np.maximum(b.touched('mouth/mouth-lowerlip-volume-incr', len(X)), b.touched('mouth/mouth-upperlip-volume-incr', len(X))) > .6].mean(0); dd = undead.paint(CO, reg, S, mth, EC, lambda p_: skin.head_uv(p_, y0, y1), o.get('seed', 1))[j[0], j[1]]; open(os.path.join(out, o['name'] + '_dead.webp'), 'wb').write(webp(np.dstack([dd, AL]), 86, o.get('size', S)))
-    save(os.path.join(out, o['name'] + '.glb'), levels, J, pics, o.get('size', S), o); return levels, pics
+    save(os.path.join(out, o['name'] + '.glb'), levels, J, pics, o.get('size', S), o, more); return levels, pics
 
 def thin(p, f):
     """fewer triangles, same picture (Blender). Locks of hair: fewer locks, wider ones"""
@@ -182,7 +199,7 @@ def webp(I, q, size):
     I = np.clip(I, 0, 1).astype(np.float32); S = I.shape[0]
     if size != S: I = cv2.resize(I, (size, size), interpolation=cv2.INTER_AREA)
     f = io.BytesIO(); Image.fromarray((I * 255 + .5).astype(np.uint8)).save(f, 'WEBP', quality=q, method=6, exact=True); return f.getvalue()
-def save(path, levels, J, pics, size, o):
+def save(path, levels, J, pics, size, o, more={}):
     buf = bytearray(); bv, ac = [], []
     def view(x, t=None):
         while len(buf) % 4: buf.append(0)
@@ -193,13 +210,13 @@ def save(path, levels, J, pics, size, o):
         if mm: d['min'] = np.atleast_1d(a.min(0)).tolist(); d['max'] = np.atleast_1d(a.max(0)).tolist()
         ac.append(d); return len(ac) - 1
     meshes, nodes = [], []
-    for k, (name, m) in enumerate(zip(('near', 'middle', 'far'), levels)):
+    for k, (name, m) in enumerate([*zip(('near', 'middle', 'far'), levels), *more.items()]):
         ix = np.argsort(-m['W'], 1)[:, :4]; wv = np.take_along_axis(m['W'], ix, 1); wv /= wv.sum(1, keepdims=True); q = np.round(wv * 255).astype(int); q[:, 0] += 255 - q.sum(1); ix = np.where(q > 0, ix, 0); N = m['N'] / (np.linalg.norm(m['N'], axis=1, keepdims=True) + 1e-12); C = np.clip(np.c_[m['C'], np.ones(len(ix))], 0, 1)
         meshes.append({'name': name, 'extras': {'parts': m['spans']}, 'primitives': [{'attributes': {'POSITION': acc(m['V'].astype('<f4'), 5126, 'VEC3', 34962, mm=True), 'NORMAL': acc(np.c_[np.round(N * 127), np.zeros(len(N))].astype('i1'), 5120, 'VEC3', 34962, True), 'TEXCOORD_0': acc(np.round(np.clip(m['A'], 0, 1) * 65535).astype('<u2'), 5123, 'VEC2', 34962, True), 'COLOR_0': acc(np.round(C * 65535).astype('<u2'), 5123, 'VEC4', 34962, True), 'JOINTS_0': acc(ix.astype('u1'), 5121, 'VEC4', 34962), 'WEIGHTS_0': acc(q.astype('u1'), 5121, 'VEC4', 34962, True)}, 'indices': acc(m['T'].reshape(-1).astype('<u2' if len(ix) < 65536 else '<u4'), 5123 if len(ix) < 65536 else 5125, 'SCALAR', 34963), 'material': 0}]}); bv[ac[-6]['bufferView']]['byteStride'] = 4
         nodes.append({'name': name, 'mesh': k, 'skin': 0})
     z = len(nodes); ibm = np.tile(np.eye(4, dtype='<f4'), (15, 1, 1))
     for i, n in enumerate(b.BONES): nodes.append({'name': n, 'translation': [float(x) for x in J[i] - (J[b.PARENT[i]] if i else 0)], **({'children': ch} if (ch := [z + j for j in range(15) if b.PARENT[j] == i]) else {})}); ibm[i, 3, :3] = -J[i]
-    im = [webp(pics[0], 88, size), webp(pics[1], 90, size), webp(pics[2], 80, size // 2)]; ims = [{'bufferView': view(x), 'mimeType': 'image/webp', 'name': n} for x, n in zip(im, ('colour', 'normal', 'orm')) ]; tex = [{'sampler': 0, 'extensions': {'EXT_texture_webp': {'source': i}}} for i in range(3)]
+    im = [webp(pics[0], 88, size), webp(pics[1], 84, size), webp(pics[2], 80, size // 2)]; ims = [{'bufferView': view(x), 'mimeType': 'image/webp', 'name': n} for x, n in zip(im, ('colour', 'normal', 'orm')) ]; tex = [{'sampler': 0, 'extensions': {'EXT_texture_webp': {'source': i}}} for i in range(3)]
     js = {'asset': {'version': '2.0', 'generator': 'tools/people/person.py', 'copyright': 'CC0 1.0. Body: MakeHuman base mesh (CC0). Clothes, hair, pictures: made by this library.'}, 'extensionsUsed': ['EXT_texture_webp', 'KHR_mesh_quantization'], 'extensionsRequired': ['EXT_texture_webp', 'KHR_mesh_quantization'], 'scene': 0, 'scenes': [{'nodes': [0, z]}], 'nodes': nodes, 'meshes': meshes, 'skins': [{'joints': list(range(z, z + 15)), 'skeleton': z, 'inverseBindMatrices': acc(ibm.reshape(15, 16), 5126, 'MAT4')}], 'materials': [{'name': 'person', 'doubleSided': True, 'alphaMode': 'MASK', 'alphaCutoff': .4, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicRoughnessTexture': {'index': 2}, 'metallicFactor': 0}, 'normalTexture': {'index': 1}, 'occlusionTexture': {'index': 2}}], 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 33071, 'wrapT': 33071}], 'textures': tex, 'images': ims, 'extras': {'sex': o['sex'], 'height': o['height'], 'age': o.get('band', 'young'), 'dyes': {k: [[round(float(x), 3) for x in lin(hexc(c_)) / lin(hexc(o['wear_tints'][k]))] for c_ in v] for k, v in o.get('dyes', {}).items()}}}
     while len(buf) % 4: buf.append(0)
     js.update(accessors=ac, bufferViews=bv, buffers=[{'byteLength': len(buf)}]); t = json.dumps(js, separators=(',', ':'), ensure_ascii=False).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(buf)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(buf), 0x004E4942) + bytes(buf)); print(path, round((28 + len(t) + len(buf)) / 1e6, 2), 'MB', [len(x) // 1000 for x in im])
