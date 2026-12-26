@@ -1,6 +1,7 @@
 """The living first person hand closed around something, made from hands_human.glb by bending its fingers (same skin, same pictures):
-  hands_human_grip      a fist around a handle: cleaver, bat, stick, the front of a rifle
+  hands_human_grip      a fist around a handle: cleaver, bat, stick
   hands_human_trigger   the same with the first finger on a trigger
+  hands_human_support   half closed, under something 5 cm thick (x through (0, -.047, -.090)): the front of a rifle
   python3 tools/cruise/hand_grips.py          needs numpy
 Right hand, fingers to -z, back up, wrist at the origin, as in hands_human. The handle runs along x through (0, -.038, -.088), about 16 mm thick each way, the thumb is at its -x end."""
 import json, os, struct, numpy as np
@@ -15,7 +16,8 @@ WRIST = (400, 920)
 # bends at the knuckle, the middle and the last joint, degrees; then how far the finger turns sideways towards the thumb
 POSES = {
     'grip': dict(index=(50, 82, 50, 4), middle=(54, 84, 50, 0), ring=(58, 84, 50, -6), pinky=(64, 80, 48, -12), thumb=((34, 30, 0), (0, 6, 0), (0, 24, 0))),
-    'trigger': dict(index=(2, 20, 12, -3), middle=(54, 84, 50, 0), ring=(58, 84, 50, -6), pinky=(64, 80, 48, -12), thumb=((22, 10, 0), (0, -6, 0), (0, 4, 0))),
+    'trigger': dict(index=(-18, 12, 5, -3), middle=(54, 84, 50, 0), ring=(58, 84, 50, -6), pinky=(64, 80, 48, -12), thumb=((40, 4, 0), (-26, 0, 0), (-14, 0, 0))),
+    'support': dict(index=(30, 52, 34, 3), middle=(34, 54, 34, 0), ring=(38, 54, 34, -4), pinky=(44, 52, 32, -9), thumb=((44, -6, 0), (-10, 0, 0), (-6, 0, 0))),
 }
 
 

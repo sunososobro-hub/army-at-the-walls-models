@@ -1977,6 +1977,18 @@
      "parts": [],
      "note": "同 hands_human_grip，食指往前"
     },
+    "hands_human_support": {
+     "zh": "第一人稱的手（托著槍管前段）",
+     "file": "characters/hands_human_support.glb",
+     "tris": 3856,
+     "size": [
+      0.14,
+      0.16,
+      0.49
+     ],
+     "parts": [],
+     "note": "同 hands_human_grip，握得鬆，托 5 公分粗的東西"
+    },
     "hands_zombie": {
      "zh": "第一人稱的手（殭屍，右手）",
      "file": "characters/hands_zombie.glb",
