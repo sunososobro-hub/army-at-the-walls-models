@@ -2,7 +2,7 @@
   python3 tools/street/apocalypse.py [name ...] [--tex]      needs numpy, scipy, pillow
 Metres, +y up, front +z, lowest point y = 0; pieces that hang on a wall have their back at z = 0.
 Writes the models, the shared picture (with --tex or when missing) and their lines in styles/modern/realistic/index.json."""
-import json, math, os, sys
+import json, math, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kitbash import *
@@ -335,6 +335,196 @@ def arm_bandage():
     m.ground(0)
     return m
 
+def glb_tris(path):
+    """positions of another piece of ours, mesh by mesh"""
+    b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); bin_ = b[28 + n:]
+    def acc(i):
+        a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; t = {5121: 'u1', 5123: '<u2', 5125: '<u4', 5126: '<f4'}[a['componentType']]; w = {'SCALAR': 1, 'VEC3': 3}[a['type']]; off = v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride', 0) or w * np.dtype(t).itemsize
+        return np.array([np.frombuffer(bin_, t, w, off + k * st) for k in range(a['count'])])
+    for nd in j['nodes']:
+        if 'mesh' in nd:
+            for p in j['meshes'][nd['mesh']]['primitives']: yield j['materials'][p['material']]['name'], (acc(p['attributes']['POSITION']) + nd.get('translation', [0, 0, 0]))[acc(p['indices']).ravel().reshape(-1, 3)]
+
+def vending_machine():
+    m = Kit(22); B, C, D, K = '#3f7089', '#d9d5c6', '#2a2d2f', '#8f9496'
+    m.box((0, 1.0, -.06), (1.16, 1.8, .6), B, 'paint', bev=.03)                     # cabinet
+    m.box((0, 1.935, .0), (1.22, .09, .78), '#39677f', 'paint', bev=.025)
+    for x, w in ((-.545, .07), (.545, .07)): m.box((x, 1.0, .29), (w, 1.8, .12), B, 'paint', bev=.015)
+    m.box((0, .15, .29), (1.03, .1, .12), B, 'paint'); m.box((0, 1.855, .29), (1.03, .09, .12), C, 'paint')
+    # window: a lit niche with three shelves
+    m.box((-.155, 1.42, .245), (.7, .78, .012), '#eef0ea', 'flat', bev=.002)
+    for x in (-.515, .205): m.box((x, 1.42, .31), (.035, .82, .09), C, 'paint')
+    m.box((-.155, 1.815, .31), (.75, .04, .09), C, 'paint'); m.box((-.155, 1.775, .30), (.66, .02, .03), '#ffffff', 'flat', gloss=True)
+    cans = ['#b9bec2', '#b9bec2', '#b33a30', '#b33a30', '#3567a6', '#3f8a4c', '#d9802b', '#d9802b', '#b9bec2']
+    for row, y in enumerate((1.585, 1.325, 1.065)):
+        m.box((-.155, y - .012, .3), (.72, .024, .11), '#c9ccc9', 'steel'); m.box((-.155, y - .035, .357), (.72, .026, .008), '#e6e3d8', 'flat', bev=.001)
+        for i in range(9):
+            x = -.465 + i * .0775; col = cans[(i + row * 2) % 9]; m.box((x, y - .035, .363), (.028, .012, .004), '#3a3d40', 'flat', bev=.001)
+            if row == 1:
+                col = ['#cfe1e6', '#cfe1e6', '#3f8a4c', '#8a5a2e', '#c9a25c'][(i * 2 + 1) % 5]
+                m.tube([(x, y, .3), (x, y + .12, .3), (x, y + .155, .3), (x, y + .18, .3)], [.029, .029, .012, .012], col, 'flat', 10, gloss=True); m.tube([(x, y + .178, .3), (x, y + .192, .3)], .014, '#3567a6', 'flat', 8); m.tube([(x, y + .045, .3), (x, y + .095, .3)], .0298, '#e8e4d6', 'flat', 10, cap=False)
+            else: m.tube([(x, y, .3), (x, y + .145, .3), (x, y + .158, .3)], [.029, .029, .022], col, 'flat', 10, gloss=True)
+    # coin column
+    m.box((.37, 1.3, .345), (.25, 1.02, .03), C, 'paint'); m.box((.37, 1.3, .365), (.14, .5, .015), K, 'steel', bev=.02)
+    m.box((.37, 1.47, .376), (.08, .06, .008), D, 'flat'); m.box((.39, 1.36, .376), (.012, .07, .01), D, 'flat'); m.tube([(.36, 1.24, .37), (.36, 1.24, .4)], .04, '#3a3d40', 'steel', 14); m.box((.36, 1.24, .402), (.015, .07, .012), '#b9bec2', 'steel'); m.box((.37, 1.12, .378), (.07, .03, .012), D, 'flat')
+    # lower front
+    m.box((0, .77, .31), (1.03, .46, .08), C, 'paint'); m.box((-.24, .83, .355), (.44, .22, .012), '#e8e5da', 'paint', bev=.03); m.box((.2, .8, .355), (.1, .09, .02), K, 'steel'); m.box((.2, .8, .366), (.06, .05, .006), D, 'flat')
+    m.box((0, .37, .3), (1.03, .34, .07), B, 'paint'); m.box((-.1, .4, .338), (.64, .2, .012), D, 'plastic', bev=.02); m.box((-.1, .43, .355), (.58, .1, .025), K, 'steel', rot('x', -18)); m.box((.4, .42, .34), (.09, .09, .02), K, 'steel')
+    m.box((0, .56, .33), (1.03, .03, .05), '#39677f', 'paint')
+    for s in (-1, 1):
+        for y in [1.45 + i * .04 for i in range(7)] + [.4 + i * .04 for i in range(7)]: m.box((s * .582, y, -.1), (.008, .014, .3), '#254454', 'flat', bev=.001)
+        for z in (-.28, .26): m.tube([(s * .48, 0, z), (s * .48, .03, z), (s * .48, .11, z)], [.045, .025, .025], '#8a8d8f', 'steel', 10)
+    return m
+
+def bag_lump(m, c, size, col, yaw):
+    """a filled sack: pinched ends, sagging middle"""
+    R = rot('y', yaw); L, H, W = size; P = []
+    for x, k in ((-.5, .25), (-.44, .75), (-.25, 1), (.05, .93), (.3, 1), (.45, .72), (.5, .2)):
+        P.append([V(*c) + R @ V(x * L, H / 2 * k * math.copysign(abs(math.sin(t)) ** .6, math.sin(t)), W / 2 * (.55 + .45 * k) * math.copysign(abs(math.cos(t)) ** .7, math.cos(t))) for t in np.arange(12) * math.pi / 6])
+    m.rings(P, col, 'burlap')
+
+def barricade():
+    m = Kit(23); C = '#aaa79e'
+    prof = [(-.31, 0), (.31, 0), (.31, .08), (.15, .25), (.09, .92), (.07, .95), (-.07, .95), (-.09, .92), (-.15, .25), (-.31, .08)]   # (z, y)
+    m.rings([[V(x, y, z - .35) for z, y in prof] for x in (-1.3, 1.3)], C, 'concrete', smooth=False)
+    for x in (-.8, .8): m.tube([(x - .09, .94, -.35), (x - .06, 1.02, -.35), (x + .06, 1.02, -.35), (x + .09, .94, -.35)], .014, '#6f4f3c', 'rust', 8)
+    def board(y, z, L=1.5, x=.2, tilt=0):
+        h = .17; w = .045; n = 14; s = L / n
+        m.box((x, y, z), (L, h, w), '#d8d4c8', 'wood', rot('z', tilt), bev=.008)
+        R = rot('z', tilt)
+        for i in range(0, n, 2):
+            a = -L / 2 + i * s; pts = [(a, -h / 2), (a + s, -h / 2), (a + s + .1, h / 2), (a + .1, h / 2)]
+            m.poly([V(x, y, z + w / 2 + .002) + R @ V(min(px, L / 2), py, 0) for px, py in pts], '#b2382a', 'paint')
+    board(1.0, .16); board(.47, .2, tilt=1.2)
+    for x in (-.45, .85):
+        for z0 in (.42, -.08): m.box((x, .55, (z0 + .12) / 2), (.08, 1.14, .08), '#8a6e4f', 'wood', rot('x', math.degrees(math.atan2(.12 - z0, 1.1))))
+        m.box((x, .3, .15), (.07, .07, .42), '#7b6144', 'wood')
+    m.box((.2, .66, .1), (1.4, .07, .045), '#7b6144', 'wood', rot('z', 17)); m.box((.2, .66, .09), (1.4, .07, .045), '#86694a', 'wood', rot('z', -17))
+    m.box((-.15, 1.12, .15), (.12, .08, .08), '#3a3b38', 'plastic'); m.tube([(-.15, 1.22, .13), (-.15, 1.22, .2)], .075, '#e59a1c', 'flat', 18, gloss=True); m.tube([(-.15, 1.22, .125), (-.15, 1.22, .19)], .088, '#3a3b38', 'plastic', 18, cap=False)
+    for x, y, z, a in ((-1.15, .09, .12, 6), (-.62, .09, .14, -4), (-.9, .25, .12, 3), (-1.1, .09, .42, -14), (-.55, .09, .43, 9), (1.3, .09, .0, 80)):
+        bag_lump(m, (x, y, z), (.52, .18, .3), m.rng.choice(['#a89470', '#98845f', '#b3a07c']), a)
+    for i in range(30): brick(m, V(m.rng.uniform(-1.4, 1.4), 0, m.rng.uniform(-.1, .65)), tuple(m.rng.uniform(.02, .07, 3)), '#8d887f', 'concrete')
+    return m
+
+def crate(m, c, size, yaw=0, col='#83633f'):
+    w, h, d = size; R = rot('y', yaw); c = V(*c) + V(0, h / 2, 0); n = m.mark()
+    m.box((0, 0, 0), (w - .03, h - .03, d - .03), '#5c452c', 'wood')
+    for z in (-d / 2, d / 2):
+        for k in range(3): m.box((0, (k - 1) * h / 3, z * .97), (w - .02, h / 3 - .015, .025), col, 'wood', bev=.004)
+        for x in (-w / 2 + .03, w / 2 - .03): m.box((x, 0, z), (.06, h, .03), '#6b5033', 'wood')
+    for x in (-w / 2, w / 2):
+        for k in range(3): m.box((x * .97, (k - 1) * h / 3, 0), (.025, h / 3 - .015, d - .02), col, 'wood', bev=.004)
+        m.tube([(x * 1.02, .02, -.09), (x * 1.08, -.03, -.05), (x * 1.08, -.03, .05), (x * 1.02, .02, .09)], .01, '#3f3a33', 'steel', 6)
+    for k in range(4): m.box((0, h / 2 - .008, (k - 1.5) * d / 4), (w, .024, d / 4 - .012), col, 'wood', bev=.004)
+    m.move(n, R, c)
+
+def case(m, c, size, col, yaw=0):
+    w, h, d = size; n = m.mark(); dk = col
+    m.box((0, h * .39, 0), (w - .02, h * .76, d - .02), col, 'plastic', bev=.035); m.box((0, h * .88, 0), (w, h * .22, d), col, 'plastic', bev=.035); m.box((0, h * .76, 0), (w - .06, .016, d - .06), '#2b2c2a', 'rubber')
+    for x in (-w * .3, -w * .08, w * .08, w * .3): m.box((x, h * .38, d / 2 - .008), (.035, h * .7, .022), col, 'plastic')
+    for x in (-w * .28, w * .28): m.box((x, h * .76, d / 2 + .006), (.07, h * .2, .022), '#34352f', 'plastic')
+    m.box((0, h + .006, 0), (w * .7, .016, d * .6), col, 'plastic')
+    m.move(n, rot('y', yaw), c)
+
+def carton(m, c, size, yaw=0):
+    w, h, d = size; n = m.mark()
+    m.box((0, h / 2, 0), size, '#b08a58', 'cardboard', bev=.008); m.box((0, h + .001, 0), (.07, .004, d + .004), '#8c6c40', 'flat', bev=.001)
+    for z in (-d / 2, d / 2): m.box((0, h - .06, z), (.07, .12, .004), '#8c6c40', 'flat', bev=.001)
+    m.move(n, rot('y', yaw), c)
+
+def jerrycan(m, c, col, yaw=0):
+    n = m.mark(); m.box((0, .2, 0), (.3, .4, .16), col, 'plastic', bev=.05); m.box((-.03, .43, 0), (.16, .07, .09), col, 'plastic', bev=.025); m.tube([(.09, .4, 0), (.11, .47, 0)], .028, '#2b2c2a', 'plastic', 10)
+    for z in (-.082, .082): m.box((0, .19, z), (.2, .24, .008), col, 'plastic', bev=.003)
+    m.move(n, rot('y', yaw), c)
+
+def can(m, c, r=.055, h=.17, col='#8d8f8a'):
+    c = V(*c); m.tube([c, c + V(0, h, 0)], r, col, 'steel', 12)
+    for y in (.008, h * .5, h - .008): m.tube([c + V(0, y - .006, 0), c + V(0, y + .006, 0)], r + .004, '#a6a8a3', 'steel', 12, cap=False)
+
+def supply_stack():
+    m = Kit(24); O, Tn, Bl = '#5c6444', '#9a8b6a', '#38638a'
+    crate(m, (-.42, 0, -.45), (.75, .5, .5), 3); crate(m, (-.45, .5, -.47), (.7, .45, .48), -4); crate(m, (-.38, .95, -.45), (.66, .3, .45), 6)
+    case(m, (.38, 0, -.45), (.78, .44, .5), O, -3); case(m, (.34, .46, -.45), (.74, .34, .48), O, 4); carton(m, (.3, .815, -.43), (.5, .38, .4), -8)
+    case(m, (1.0, 0, -.25), (.56, .34, .45), Tn, -12); case(m, (.98, .355, -.27), (.52, .3, .4), Bl, -9); carton(m, (.95, .675, -.28), (.34, .27, .3), 10)
+    case(m, (-1.02, 0, -.12), (.62, .42, .48), Tn, 14)
+    b = V(-1.04, .44, -.1); m.tube([b, b + V(0, .36, 0)], [.15, .17], Bl, 'plastic', 20)
+    for y in (.02, .33, .365): m.tube([b + V(0, y, 0), b + V(0, y + .018, 0)], .178 if y > .2 else .157, '#2f5678', 'plastic', 20, cap=False)
+    m.tube([b + V(.17 * math.cos(a), .31 - .13 * math.sin(a), .17 * math.sin(a) * .3 + .14 * math.sin(a)) for a in np.linspace(0, math.pi, 9)], .007, '#8d8f8a', 'steel', 6)
+    for x in (-.62, -.3, .02):                                # pallet under the front crates
+        m.box((x, .03, .12), (.1, .06, .55), '#6b5033', 'wood')
+    for z in (-.1, .06, .22, .36): m.box((-.3, .075, z), (.84, .025, .13), '#83633f', 'wood')
+    crate(m, (-.3, .09, .12), (.72, .24, .46), -3); crate(m, (-.33, .33, .1), (.56, .34, .4), 5)
+    for x, z in ((-.47, .13), (-.33, .08), (-.19, .14)): can(m, (x, .675, z))
+    can(m, (-.33, .845, .08), .05, .13)
+    crate(m, (.5, 0, .2), (.58, .34, .45), 8); jerrycan(m, (.33, .345, .2), Bl, 10); jerrycan(m, (.66, .345, .15), O, -14)
+    case(m, (1.08, 0, .28), (.4, .24, .32), Tn, -20)
+    for x, z, h in ((.08, .5, .17), (.19, .6, .13), (-.02, .63, .13)): can(m, (x, 0, z), .052, h)
+    m.tube([(-1.05, .11, .5), (-.45, .11, .58)], .11, '#8a7c5e', 'canvas', 16)
+    for t in (.22, .78): p = V(-1.05, .11, .5) + V(.6, 0, .08) * t; m.tube([p, p + V(.05, 0, .007)], .117, '#4c4636', 'canvas', 16, cap=False)
+    return m
+
+def chair(m, c, R, col):
+    n = m.mark()
+    for x in (-.19, .19):
+        for z, h in ((-.19, .9), (.19, .45)): m.box((x, h / 2, z), (.045, h, .045), col, 'wood')
+        m.box((x, .2, 0), (.03, .03, .36), col, 'wood')
+    m.box((0, .45, 0), (.45, .045, .45), col, 'wood')
+    for y in (.66, .82): m.box((0, y, -.19), (.4, .08, .025), col, 'wood')
+    m.move(n, R); m.ground(n, c[1]); m.move(n, t=(c[0], 0, c[2]))
+
+def table(m, c, R, col):
+    n = m.mark(); m.box((0, .62, 0), (.85, .06, .55), col, 'wood')
+    for x in (-.37, .37):
+        for z in (-.22, .22): m.box((x, .3, z), (.06, .6, .06), col, 'wood')
+    m.box((0, .54, .22), (.74, .1, .03), col, 'wood'); m.move(n, R); m.ground(n, c[1]); m.move(n, t=(c[0], 0, c[2]))
+
+def chain(m, a, b, sag):
+    a, b = V(*a), V(*b); n = int(np.linalg.norm(b - a) / .085)
+    d = (b - a) / np.linalg.norm(b - a); side = np.cross(d, [0, 1, 0]); side /= np.linalg.norm(side)
+    for i in range(n):
+        f = (i + .5) / n; p = a + (b - a) * f - V(0, sag * 4 * f * (1 - f), 0); t = d - V(0, sag * 4 * (1 - 2 * f) / np.linalg.norm(b - a), 0); t /= np.linalg.norm(t)
+        u = side if i % 2 else np.cross(side, t)
+        m.tube([p + t * .06 * math.cos(q) + u * .03 * math.sin(q) for q in np.linspace(0, 2 * math.pi, 9)], .011, '#6a4a36', 'rust', 5, cap=False)
+
+def sealed_shopfront():
+    """a shop on the arcade, shut and barred: 3.8 m wide, front +z, the back wall at z = -0.9 (closed box, it can stand against a building)"""
+    m = Kit(25); TL, C = '#c9bfa5', '#8f8a7e'
+    m.box((0, .09, .1), (3.8, .18, 2.0), C, 'concrete'); m.box((0, .045, 1.2), (3.9, .09, .24), C, 'concrete')
+    m.box((.8, .1, 1.25), (.9, .03, .42), '#a19c90', 'concrete', rot('x', 14))
+    m.box((-1.4, .012, 1.42), (.7, .02, .14), '#3a3c3d', 'steel')
+    for x in np.arange(-1.72, -1.1, .09): m.box((x, .025, 1.42), (.03, .012, .12), '#151515', 'flat', bev=.001)
+    for x in (-1.66, 1.66):
+        m.box((x, 1.77, .72), (.46, 3.18, .46), TL, 'tile', bev=.015); m.box((x, .34, .72), (.52, .32, .52), C, 'concrete'); m.box((x, 1.77, -.58), (.46, 3.18, .62), TL, 'tile')
+    m.box((0, 3.62, .05), (3.95, .52, 2.02), TL, 'tile', bev=.015); m.box((0, 3.95, .06), (4.12, .16, 2.14), '#a7a294', 'concrete', bev=.03); m.box((0, 3.3, .72), (2.9, .14, .44), '#9a9588', 'concrete')
+    m.box((0, 1.77, -.82), (2.9, 3.18, .16), '#6f6a60', 'concrete'); m.box((0, 2.96, -.45), (2.9, .5, .2), '#77726a', 'concrete')
+    # our roller shutter, dented, as it is (scaled to the opening), with a ribbed sheet picture
+    for mat, T3 in glb_tris(os.path.join(ROOT, 'styles/taiwan/lowpoly/house_parts/ground_floor/shutter_dented.glb')):
+        for t in T3: m.tri(t * [.53, .99, 1] + [-.52, .18, -.28], '#7c7f7e' if mat == 'tint' else '#55585a', 'ribbed' if mat == 'tint' else 'rust')
+    # side door, boarded
+    m.box((.93, 1.47, -.34), (.92, 2.58, .09), '#6e5236', 'wood')
+    for x in (.45, 1.41): m.box((x, 1.47, -.28), (.07, 2.62, .08), '#5a5d5e', 'steel')
+    for y, a in ((.75, 4), (1.35, -7), (1.95, 24), (2.0, -27), (2.55, 3)): m.box((.93, y, -.24 + .02 * (a < 0)), (1.0, .17, .035), m.rng.choice(['#8a6b46', '#9a7a52', '#765937']), 'wood', rot('z', a))
+    # furniture piled against the shutter
+    wood = ['#6b4a2e', '#80603c', '#5a3d26', '#8d6c46']
+    for x, z in ((-1.05, .1), (-.2, .12), (.42, .2)): table(m, (x, .18, z), rot('y', m.rng.uniform(-18, 18)), m.rng.choice(wood))
+    crate(m, (-.65, .18, .42), (.55, .4, .42), 14); crate(m, (.95, .18, .3), (.5, .42, .4), -10); crate(m, (.1, .18, .5), (.45, .3, .36), -22)
+    for x, y, z, a, b in ((-1.05, .82, .06, 0, 14), (-.35, .84, .1, 168, -6), (.4, .82, .1, 30, 98), (-.7, .58, .42, -40, -92), (.0, .46, .52, 15, 75), (.75, .6, .22, -20, 20), (-.15, 1.25, -.02, 60, 115), (-.95, 1.3, -.05, -15, -35), (.55, .18, .62, 110, -88), (-1.2, .18, .55, 25, 0)):
+        chair(m, (x, y, z), rot('y', a) @ rot('z', b) @ rot('x', m.rng.uniform(-20, 20)), m.rng.choice(wood))
+    for x, y, a in ((-.55, 1.15, 33), (.25, 1.0, -21)): m.box((x, y, .06), (1.1, .12, .04), '#80603c', 'wood', rot('z', a))
+    for y in (1.02, .72): chain(m, (-1.42, y + .05, .93), (.05, y - .1, .9), .16); chain(m, (.05, y - .1, .9), (1.42, y, .93), .14)
+    for x in (-1.43, 1.43):
+        for y in (.74, 1.04): m.tube([(x + .06 * np.sign(x), y, .93), (x - .03 * np.sign(x), y, .93)], .03, '#55585a', 'steel', 8)
+    # air conditioner on the left pillar, meter on the right, a drain pipe
+    m.box((-1.68, 2.55, 1.13), (.72, .52, .32), '#cfccbf', 'paint', bev=.03)
+    for r in (.19, .13, .07): torus(m, (-1.79, 2.55, 1.3), r, .008, '#3a3c3d', 'steel', 20, 5, 'z')
+    m.tube([(-1.79, 2.55, 1.285), (-1.79, 2.55, 1.296)], .2, '#232425', 'flat', 20)
+    for a in range(8): t = a * math.pi / 4; m.tube([(-1.79, 2.55, 1.305), (-1.79 + .2 * math.cos(t), 2.55 + .2 * math.sin(t), 1.305)], .006, '#6a6d6e', 'steel', 5)
+    for x in (-1.95, -1.42): m.box((x, 2.26, 1.05), (.04, .04, .2), '#6b5446', 'rust')
+    m.tube([(-1.35, 2.45, 1.1), (-1.38, 2.2, .97), (-1.4, .2, .96)], .016, '#8d8a80', 'plastic', 6)
+    m.box((1.66, 1.65, .99), (.2, .3, .09), '#8d9294', 'steel', bev=.02); m.tube([(1.66, 1.69, 1.03), (1.66, 1.69, 1.05)], .06, '#d6dcda', 'flat', 16, gloss=True); m.tube([(1.66, 1.8, .99), (1.66, 3.3, .97)], .018, '#55585a', 'plastic', 8)
+    for i in range(60): brick(m, V(m.rng.uniform(-1.3, 1.3), .18, m.rng.uniform(.3, 1.0)), tuple(m.rng.uniform(.02, .08, 3)), '#8a847a', 'concrete')
+    return m
+
 # name: (folder, zh, builder, options, note)
 MODELS = {
  'scooter_fallen': ('vehicles/wrecks', '倒地機車', lambda: scooter(False), {}, '側倒、散落碎片'),
@@ -350,6 +540,10 @@ MODELS = {
  'fire_escape': ('street', '鐵製防火梯', fire_escape, {'mx': 1.3}, '背面 z = 0 貼牆，三層平台'),
  'military_backpack': ('props', '軍用後背包', military_backpack, {'mx': .09, 'grime': .25}, '背帶朝 -z'),
  'arm_bandage': ('props', '手臂包紮帶', arm_bandage, {'ao': False, 'grime': .1, 'mx': .05}, '套上臂，內徑 11.6 cm'),
+    'vending_machine': ('street', '飲料販賣機', vending_machine, {'mx': .25, 'grime': .22}, '無商標無文字'),
+    'barricade': ('street', '路障', barricade, {'grime': .4}, '紐澤西護欄、拒馬、沙包；三角錐另用 traffic_cone'),
+    'supply_stack': ('street', '物資箱堆', supply_stack, {'mx': .3, 'grime': .3}, ''),
+    'sealed_shopfront': ('street', '封死店面', sealed_shopfront, {'mx': .55}, '騎樓店面，鐵捲門沿用 shutter_dented'),
 }
 
 def register(name, folder, zh, info, note):

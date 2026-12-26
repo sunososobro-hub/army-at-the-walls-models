@@ -4313,6 +4313,18 @@
      ],
      "parts": [],
      "note": "只剩鐵架和輪框"
+    },
+    "sedan_wrecked": {
+     "zh": "撞毀轎車",
+     "file": "vehicles/wrecks/sedan_wrecked.glb",
+     "tris": 24970,
+     "size": [
+      2.18,
+      1.45,
+      4.5
+     ],
+     "parts": [],
+     "note": "由 sedan_body_mid 改：車頭撞凹、玻璃破、鏽斑、右前輪沒氣"
     }
    }
   },
@@ -4425,6 +4437,53 @@
      ],
      "parts": [],
      "note": "背面 z = 0 貼牆，三層平台"
+    },
+    "vending_machine": {
+     "zh": "飲料販賣機",
+     "file": "street/vending_machine.glb",
+     "tris": 14524,
+     "size": [
+      1.22,
+      1.98,
+      0.8
+     ],
+     "parts": [],
+     "note": "無商標無文字"
+    },
+    "barricade": {
+     "zh": "路障",
+     "file": "street/barricade.glb",
+     "tris": 3760,
+     "size": [
+      2.89,
+      1.32,
+      1.32
+     ],
+     "parts": [],
+     "note": "紐澤西護欄、拒馬、沙包；三角錐另用 traffic_cone"
+    },
+    "supply_stack": {
+     "zh": "物資箱堆",
+     "file": "street/supply_stack.glb",
+     "tris": 22576,
+     "size": [
+      2.69,
+      1.26,
+      1.44
+     ],
+     "parts": []
+    },
+    "sealed_shopfront": {
+     "zh": "封死店面",
+     "file": "street/sealed_shopfront.glb",
+     "tris": 28118,
+     "size": [
+      4.12,
+      4.03,
+      2.51
+     ],
+     "parts": [],
+     "note": "騎樓店面，鐵捲門沿用 shutter_dented"
     }
    }
   }
