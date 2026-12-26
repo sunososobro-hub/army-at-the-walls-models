@@ -19,7 +19,7 @@
 ![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
 
 </details>
-<details><summary><b>台灣・低模</b>　188 個</summary><br>
+<details><summary><b>台灣・低模</b>　194 個</summary><br>
 
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
