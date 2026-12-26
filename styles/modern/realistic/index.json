@@ -3106,6 +3106,133 @@
       ]
      },
      "note": "輪子用 suv_wheel 縮小 0.955：x=±0.75、y=0.32、z=1.36／-1.36；車頂燈是節點 roof_sign（亮燈改材質 SignLamp），藏起來就是一般旅行車；改顏色改 Paint"
+    },
+    "truck_canvas": {
+     "zh": "帆布篷小貨車",
+     "file": "vehicles/cars/truck_canvas.glb",
+     "mid": "vehicles/cars/truck_canvas_mid.glb",
+     "far": "vehicles/cars/truck_canvas_far.glb",
+     "tris": 54246,
+     "tris_mid": 13999,
+     "tris_far": 3999,
+     "size": [
+      2.17,
+      2.28,
+      5.33
+     ],
+     "parts": [
+      "bows",
+      "cabin",
+      "canvas",
+      "door_l",
+      "door_r",
+      "gate_l",
+      "gate_r",
+      "glass_rear",
+      "headlight_l",
+      "headlight_r",
+      "hood",
+      "plate_f",
+      "plate_r",
+      "roof",
+      "steering_wheel",
+      "tailgate",
+      "taillight_l",
+      "taillight_r",
+      "windshield"
+     ],
+     "pivots": {
+      "door_l": [
+       0.84,
+       0.7,
+       2.11
+      ],
+      "door_r": [
+       -0.84,
+       0.7,
+       2.11
+      ],
+      "hood": [
+       0,
+       1.15,
+       2.52
+      ],
+      "gate_l": [
+       0.925,
+       0.897,
+       -0.88
+      ],
+      "gate_r": [
+       -0.925,
+       0.897,
+       -0.88
+      ],
+      "tailgate": [
+       0,
+       0.897,
+       -2.572
+      ],
+      "steering_wheel": [
+       0.4,
+       1.31,
+       1.85
+      ]
+     },
+     "wheel": "vehicles/cars/truck_wheel_small.glb",
+     "wheels": {
+      "wheel_fl": {
+       "at": [
+        0.7,
+        0.325,
+        1.86
+       ],
+       "scale": 1.12
+      },
+      "wheel_rl": {
+       "at": [
+        0.775,
+        0.325,
+        -1.28
+       ],
+       "turn": 180,
+       "scale": 1.12
+      },
+      "wheel_rl_in": {
+       "at": [
+        0.565,
+        0.325,
+        -1.28
+       ],
+       "scale": 1.12
+      },
+      "wheel_fr": {
+       "at": [
+        -0.7,
+        0.325,
+        1.86
+       ],
+       "turn": 180,
+       "scale": 1.12
+      },
+      "wheel_rr": {
+       "at": [
+        -0.775,
+        0.325,
+        -1.28
+       ],
+       "scale": 1.12
+      },
+      "wheel_rr_in": {
+       "at": [
+        -0.565,
+        0.325,
+        -1.28
+       ],
+       "turn": 180,
+       "scale": 1.12
+      }
+     },
+     "note": "後輪是雙輪。藏起 canvas 節點就只剩棚架 bows；車身改 Paint、帆布改 Canvas"
     }
    }
   }

@@ -143,8 +143,8 @@ def cab(q, c):
         box(F(ym + .06, z1 - .16, -.085), (.055, .34, .045), M['grey'], n, .014); box(F(ym + .06, z1 - .125, -.075), (.03, .11, .012), M['plastic'], n, .004); cyl(F(ym - .10, z1 - .22, -.075), .022, .02, 'x', M['plastic'], n, 12); tube([F(ym - .10, z1 - .22, -.09), F(ym - .06, z1 - .28, -.095)], .008, M['plastic'], n, 0, 6)
     # roof: rings going in from the top edge of the skin
     S1 = q.s(yb, zt); ss = sorted({-S1 + 2 * S1 * i / 14 for i in range(15)} | set(corner)); ed = [(q.pos(s, zt), (q.at(s, zt, .1) - q.pos(s, zt))) for s in ss]; ed = [(p, V3((n.x, n.y, 0)).normalized()) for p, n in ed]; xb = ed[-1][0].x
-    ed[0] = (ed[0][0], V3((-1, 1, 0))); ed[-1] = (ed[-1][0], V3((1, 1, 0))); ed += [(V3((xb * k, yb, zt)), V3((0, 1, 0))) for k in (.6, .2, -.2, -.6)]; yc = (yb + q.yf(zt)) / 2; up = c.get('crown', .035); rings = []; r = c.get('edge', .07)
-    for a in (0, 15, 35, 55, 75, 90): t = math.radians(a); rings.append([V3((*(p - n * r * (1 - math.cos(t))).xy, zt + r * .62 * math.sin(t))) for p, n in ed])
+    ed[0] = (ed[0][0], V3((-1, 1, 0))); ed[-1] = (ed[-1][0], V3((1, 1, 0))); ed += [(V3((xb * k, yb, zt)), V3((0, 1, 0))) for k in (.6, .2, -.2, -.6)]; yc = (yb + q.yf(zt)) / 2; up = c.get('crown', .035); rings = []; r = c.get('edge', .07); rings.append([V3((*(p + n * .0025).xy, zt - .012)) for p, n in ed]); rings.append([V3((*(p + n * .0025).xy, zt)) for p, n in ed])
+    for a in (15, 35, 55, 75, 90): t = math.radians(a); rings.append([V3((*(p - n * r * (1 - math.cos(t))).xy, zt + r * .62 * math.sin(t))) for p, n in ed])
     base = rings[-1]; z_ = base[0].z
     for k in (.93, .8, .55, .25, 0): rings.append([V3((p.x * k, yc + (p.y - yc) * k, z_ + up * (1 - k ** 2.2))) for p in base])
     skinstrip([list(x) + [x[0]] for x in rings], paint, 'roof', (0, yc, zt - .5), 30)
@@ -216,8 +216,8 @@ def spare(y, z, r=.29):
 def gate(L, node, T, hinges, latch, hg=.285, ribs=5):
     """drop side: pressed panel with a rolled top, ribs, hinges below, latches at the ends. T(along, out, up)"""
     paint, zinc = M['paint'], M['zinc']; m = hg / .285; prof = [(-.004, .0), (-.004, .012), (-.004, .055 * m), (.010, .055 * m + .013), (.010, .131 * m - .013), (-.004, .131 * m), (-.004, .165 * m), (.010, .165 * m + .013), (.010, .241 * m - .013), (-.004, .241 * m), (-.004, hg - .03), (.006, hg - .025), (.008, hg - .004), (.0, hg), (-.026, hg), (-.032, hg - .006), (-.032, hg - .03), (-.022, hg - .034), (-.022, 0)]
-    o = loft([[T(a, b - .0, z) for b, z in prof] for a in np.linspace(-L / 2, L / 2, 9)], paint, node, cap=True, closed=True, angle=28)
-    for a in (-L / 2 + .02, *np.linspace(-L / 2, L / 2, ribs)[1:-1], L / 2 - .02): loft([[T(a + k, b, z) for k, b in ((-.026, -.002), (-.020, .016), (.020, .016), (.026, -.002))] for z in (.004, hg - .032)], paint, node, cap=True, closed=True, angle=30); keep(PARTS[-1])
+    keep(loft([[T(a, b, z) for b, z in prof] for a in (-L / 2, L / 2)], paint, node, cap=True, closed=True, angle=28), -1)
+    for a in (-L / 2 + .02, *np.linspace(-L / 2, L / 2, ribs)[1:-1], L / 2 - .02): loft([[T(a + k, b, z) for k, b in ((-.026, -.002), (-.020, .016), (.020, .016), (.026, -.002))] for z in (.004, hg - .032)], paint, node, cap=True, closed=True, angle=30); keep(PARTS[-1], -1)
     for a in hinges: loft([[T(a + k, b, z) for k, b in ((-.018, .012), (-.018, .021), (.018, .021), (.018, .012))] for z in (-.045, .06, .17)], zinc, node, cap=True, closed=True, angle=30); k = [T(a - .030, .016, -.012), T(a + .030, .016, -.012)]; tube(k, .013, zinc, node, 0, 8); [tube([T(a, .020, z), T(a, .027, z)], .008, zinc, node, 0, 6) for z in (.05, .13)]
     for a in latch: g = 1 if a > 0 else -1; loft([[T(a + k, b, z) for k, b in ((-.022, .014), (-.022, .026), (.022, .026), (.022, .014))] for z in (.10, .20)], zinc, node, cap=True, closed=True, angle=30); tube([T(a, .030, .19), T(a, .050, .17), T(a, .046, .08)], .008, zinc, node, .02, 6); tube([T(a, .030, .15), T(a + g * .055, .030, .15)], .007, zinc, node, 0, 6)
 
@@ -313,7 +313,7 @@ def canvas():
     top, sh, wd = 2.44, 2.20, W - .015; sec = [(W + .034, z0 + .20), (W + .034, z0 + hg + .01), (wd + .004, z0 + hg + .07), (wd, z0 + .75), (wd - .012, 1.80), (wd - .03, sh - .10)] + [(wd - .03 - .22 * (1 - math.cos(t)), sh - .10 + (top - sh + .05) * math.sin(t)) for t in [math.pi / 2 * i / 6 for i in range(1, 6)]] + [(x, top - .010 - .045 * (x / .6) ** 2) for x in (.60, .40, .20, 0)]; sec = sec + [(-x, z) for x, z in sec[-2::-1]]
     for y in bows: tube([(math.copysign(min(abs(x) * .985, wd - .035), x), min(max(y, y0 + .035), y1 - .035), z - .014) for x, z in sec], .0135, zinc, 'bows', 0, 7)
     [tube([(x, y0 + .04, z), (x, y1 - .04, z)], .011, zinc, 'bows', 0, 6) for x, z in ((0, top - .075), (wd * .95, 1.75), (-wd * .95, 1.75))]
-    rng = np.random.RandomState(4); ph = rng.rand(8) * 6.28; ring = [(x * (1.022 if abs(x) < W else 1.004) + (.004 if x > 0 else -.004 if x < 0 else 0), z + .006) for x, z in dense(sec + [(-9, 0)], .12)[:-1] if x > -8.]; ring = [p for p in ring if abs(p[0]) < 1. and p[1] > z0 + .1]; NY = 40; S = []
+    rng = np.random.RandomState(4); ph = rng.rand(8) * 6.28; ring = [(x * (1.022 if abs(x) < W else 1.004) + (.004 if x > 0 else -.004 if x < 0 else 0), z + .006) for x, z in (lambda D: D[:D.index(sec[-1]) + 1])(dense(sec, .12))]; NY = 40; S = []
     def off(y, z, x):
         t = min(max((y - bows[0]) / (bows[-1] - bows[0]) * 5, 0), 4.999); f = t - int(t); sag = math.sin(math.pi * f) ** 1.2; w = sum(math.sin(y * a + z * b + x * d + p) for a, b, d, p in ((9, 7, 5, ph[0]), (17, -11, 9, ph[1]), (27, 6, -13, ph[2]))) / 3; return sag, w * sag
     for i in range(NY + 1):
@@ -574,7 +574,7 @@ def wheel(R, W, rim, nuts, holes, hr):
 
 # ---------- files ----------
 def levels():
-    """0 always there, 1 gone far away, 2 gone at middle distance too"""
+    """-1 always there and never simplified, 0 always there, 1 gone far away, 2 gone at middle distance too"""
     for o in PARTS:
         P_ = np.array([v.co for v in o.data.vertices]); d = float(np.linalg.norm(np.ptp(P_, 0))); th = float(np.sort(np.ptp(P_, 0))[1]); lamp = not o.data.materials[0]['slot'] if 'slot' in o.data.materials[0] else True
         k = 0 if lamp and d > .06 else 2 if d < .11 else 1 if d < .34 or th < .03 or o.data.materials[0].name == 'under' and P_[:, 2].max() < .75 and d < 1.2 else 0; k = o.get('lvl', k); a = o.data.attributes.new('lvl', 'INT', 'FACE'); a.data.foreach_set('value', [k] * len(o.data.polygons))
@@ -593,10 +593,30 @@ def weigh(n, m, lo, hi):
     if n == 'cabin': return .62
     if m in ('liner',): return .4
     return 1.25 if n.startswith(('door', 'hood', 'windshield')) else 1.
+def outward(J):
+    """glass and lamps are drawn from one side only: turn closed pieces that came out inside out"""
+    me = J.data; bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); plainm = {i for i, m in enumerate(me.materials) if not m.get('slot')}; seen, bad = set(), []
+    for f in bm.faces:
+        if f.index in seen or f.material_index not in plainm: continue
+        isl, todo = [], [f]; seen.add(f.index)
+        while todo:
+            a = todo.pop(); isl.append(a)
+            for e in a.edges:
+                for b in e.link_faces:
+                    if b.index not in seen: seen.add(b.index); todo.append(b)
+        if all(e.is_manifold for a in isl for e in a.edges):
+            c = isl[0].calc_center_median(); vol = sum((v[0].co - c).cross(v[1].co - c).dot(v[2].co - c) for a in isl for i in range(1, len(a.verts) - 1) for v in [(a.verts[0], a.verts[i], a.verts[i + 1])])
+            if vol < 0: bad += [a.index for a in isl]
+    bm.free(); [me.polygons[i].flip() for i in bad]; me.update(); print('turned', len(bad), flush=True)
 def lighter(J, lvl, target):
-    o = J.copy(); o.data = J.data.copy(); bpy.context.scene.collection.objects.link(o); v = np.empty(len(o.data.polygons), int); o.data.attributes['lvl'].data.foreach_get('value', v); bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[f for f in bm.faces if v[f.index] >= 3 - lvl], context='FACES'); bm.to_mesh(o.data); bm.free(); t = tri(o.data)
-    if t > target: d = o.modifiers.new('d', 'DECIMATE'); d.ratio = target / t; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='d')
-    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38)); o['names'] = J['names']; print('level', lvl, t, '->', tri(o.data), flush=True); return o
+    """copy for a distance: small things gone, the rest simplified down to `target` triangles"""
+    v = np.empty(len(J.data.polygons), int); J.data.attributes['lvl'].data.foreach_get('value', v); out = []; act = lambda o: (bpy.ops.object.select_all(action='DESELECT'), o.select_set(True), setattr(bpy.context.view_layer.objects, 'active', o))
+    for want in (v < 0, (v >= 0) & (v < 3 - lvl)):
+        if not want.any(): continue
+        o = J.copy(); o.data = J.data.copy(); bpy.context.scene.collection.objects.link(o); bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[f for f in bm.faces if not want[f.index]], context='FACES'); bm.to_mesh(o.data); bm.free(); out.append(o)
+    o = out[-1]; t = tri(o.data); target -= tri(out[0].data) if len(out) > 1 else 0
+    if t > target: d = o.modifiers.new('d', 'DECIMATE'); d.ratio = target / t; act(o); bpy.ops.object.modifier_apply(modifier='d')
+    act(o); [x.select_set(True) for x in out]; len(out) > 1 and bpy.ops.object.join(); o = bpy.context.object; bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38)); o['names'] = J['names']; print('level', lvl, t, '->', tri(o.data), flush=True); return o
 def finish(f, spin={}, orm=.5):
     """last touches on a written file: unit normals, turned axes (spin: node -> matrix), empty wheel nodes, smaller roughness picture"""
     import cv2; b = open(f, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = bytearray(b[28 + n:])
@@ -617,7 +637,7 @@ def finish(f, spin={}, orm=.5):
     j['buffers'][0]['byteLength'] = len(out); t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(f, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(out), 0x004E4942) + out); print('  ', os.path.basename(f), f'{os.path.getsize(f) / 1e6:.2f} MB', len(j['nodes']), 'nodes')
 
 TRUCKS = dict(truck_flatbed=(flatbed, '平斗小貨車', 'truck_wheel_small', 12500, 3400),
-    truck_canvas=(canvas, '帆布篷小貨車', 'truck_wheel_small', 13500, 3700),
+    truck_canvas=(canvas, '帆布篷小貨車', 'truck_wheel_small', 14000, 4000),
     truck_box=(boxtruck, '3.5 噸箱型貨車', 'truck_wheel', 14000, 3800),
     truck_garbage=(garbage, '垃圾車', 'truck_wheel', 14500, 4000),
     truck_mixer=(mixer, '水泥預拌車', 'truck_wheel', 15000, 4000))
@@ -634,7 +654,7 @@ def main():
         if '--count' in sys.argv: Q = {}; [Q.__setitem__(k, Q.get(k, 0) + tri(o.data)) for o in PARTS for k in [(o.name.split('.')[0], o.data.materials[0].name, tri(o.data))]]; print(sorted(Q.items(), key=lambda x: -x[1])[:28]); return
         if '--look' in sys.argv: views(n); return
         levels(); unwrap(SIZE, weigh if n in TRUCKS else None); J = bake(list(PARTS), n, SIZE, uv=False, quality=86, margin=4); json.dump(info, open(f'{W}/{n}.json', 'w')); bpy.ops.wm.save_as_mainfile(filepath=keep)
-    import cv2; [cv2.imwrite(f'{W}/{n}_{k}_{t}.jpg', cv2.resize(cv2.imread(f'{W}/{n}_{t}.jpg'), None, fx=f, fy=f, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88]) for k, f in (('mid', .5), ('far', .25)) for t in ('c', 'n', 'orm')]
+    outward(J); import cv2; [cv2.imwrite(f'{W}/{n}_{k}_{t}.jpg', cv2.resize(cv2.imread(f'{W}/{n}_{t}.jpg'), None, fx=f, fy=f, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88]) for k, f in (('mid', .5), ('far', .25)) for t in ('c', 'n', 'orm')]
     a = dict(pivots=info['pivots'], tints={k: v for k, v in dict(Paint=info['tint'], **info.get('tints', {})).items() if v}, double=('Trim', 'Paint', 'Canvas', 'Body', 'Box', 'Drum', 'Stripe') if n in TRUCKS else ()); P_ = f'{OUT}/{V}/{n}'; spin = {k: Matrix(m) for k, m in info['spin'].items()}
     r = write(P_ + '.glb', J, n, **a); r['tris_mid'] = write(P_ + '_mid.glb', lighter(J, 1, mid), n + '_mid', **a)['tris']; r['tris_far'] = write(P_ + '_far.glb', lighter(J, 2, far), n + '_far', **a)['tris']; [finish(P_ + s + '.glb', spin) for s in ('', '_mid', '_far')]
     r['pivots'] = {k: [round(v[0], 4), round(v[2], 4), round(-v[1], 4)] for k, v in info['pivots'].items()}; r['nodes'] = json.loads(J['names']); r['wheels'] = {k: dict(at=[round(v[0], 4), round(v[2], 4), round(-v[1], 4)], **(dict(turn=180) if v[3] else {}), **(dict(scale=v[4]) if v[4] != 1 else {})) for k, v in info['wheel'].items()}; json.dump(r, open(f'{W}/info_{n}.json', 'w'))
