@@ -71,58 +71,6 @@ def menu(m, x0, y0, x1, y1, z):
 def lamps(m, xs, z=.3):
     for x in xs: m.box(x - .45, 3.24, z - .08, x + .45, 3.3, z + .08, '#fff6d8')
 
-def drink():
-    m = Mesh(); shell(m, CREAM, WHITE, TILE)
-    board(m, '#2f6b4f', DWOOD)
-    for x, t in ((-1.7, '#c98d4e'), (0, '#8a5a36'), (1.7, '#d9a13b')): cup(m, x, 2.92, .95, 1.825, t, x != 1.7)
-    for x, y, a in ((-2.75, 3.3, .6), (-.85, 3.55, -.5), (.85, 3.1, .5), (2.75, 3.35, -.7), (-2.45, 3.05, -.4), (2.45, 3.62, .4)):
-        oval(m, x, y, .24, .1, 1.826, '#9cc25a', 10, a)
-    side_sign(m, '#2f6b4f', '#c98d4e')
-    # counter across the front: wooden slats, stone top
-    m.box(-2.95, .1, .75, 1.55, 1.05, 1.25, WOOD)
-    for k in range(18): x = -2.9 + k * .25; m.box(x, .18, 1.25, x + .07, .95, 1.275, DWOOD)
-    m.box(-3.0, 1.05, .7, 1.6, 1.15, 1.38, STONE)
-    m.box(-2.6, 1.15, .95, -2.25, 1.45, 1.2, DARK); m.box(-2.57, 1.3, 1.2, -2.28, 1.42, 1.22, '#8fd0c0')      # till
-    for k in range(4): x = -.55 + k * .3; m.rod((x, 1.15, 1.05), (x, 1.42, 1.05), .09, PAPER, .11, 8)
-    m.rod((1.15, 1.15, 1.0), (1.15, 1.5, 1.0), .14, STEEL, k=10); m.rod((1.15, 1.5, 1.0), (1.15, 1.56, 1.0), .16, DARK, k=10)
-    # back bar: tea urns, sealing machine, shelf of jars, menu
-    m.box(-3.0, .1, -2.35, 1.7, .95, -1.75, STEEL); m.box(-3.05, .95, -2.38, 1.75, 1.02, -1.7, '#c3c8ca')
-    for x in (-2.55, -1.95, -1.35): m.rod((x, 1.02, -2.05), (x, 1.68, -2.05), .24, STEEL, k=12); m.rod((x, 1.68, -2.05), (x, 1.76, -2.05), .26, DARK, k=12); m.box(x - .03, 1.1, -1.82, x + .03, 1.18, -1.74, DARK)
-    m.box(-.6, 1.02, -2.3, .1, 1.75, -1.8, '#b8433a'); m.box(-.5, 1.2, -1.8, 0, 1.5, -1.76, DARK)
-    for k in range(5): x = .35 + k * .27; m.rod((x, 1.02, -2.05), (x, 1.34, -2.05), .1, ('#c98d4e', '#8a5a36', '#d9a13b', '#7a9a44', '#e3d3ae')[k], k=8)
-    menu(m, -2.3, 1.82, .9, 2.46, -2.33)
-    m.box(2.05, .1, -2.4, 2.9, 2.2, -2.3, DWOOD); m.box(2.7, 1.1, -2.3, 2.76, 1.18, -2.26, STEEL)             # back door
-    lamps(m, (-1.6, 1.0))
-    return m
-
-def breakfast():
-    m = Mesh(); shell(m, WHITE, CREAM, '#8d948c')
-    board(m, '#e2a32b', '#b23a2c')
-    for x in (-2.95, 2.95): poly(m, [(x - .3, 2.75), (x + .1, 2.75), (x + .3, 3.85), (x - .1, 3.85)], 1.824, '#b23a2c')
-    # fried egg, sandwich, cup of soy milk
-    for x, y, r in ((-1.75, 3.3, .34), (-1.98, 3.2, .2), (-1.52, 3.44, .2), (-1.55, 3.14, .17)): oval(m, x, y, r * 1.15, r, 1.826 + r * .004, PAPER)
-    oval(m, -1.73, 3.31, .15, .15, 1.834, '#f29b1d')
-    for y, h, c in ((3.02, .13, '#d9a35c'), (3.15, .06, '#6f9b3c'), (3.21, .06, '#c9483a'), (3.27, .07, '#f4cf4a'), (3.34, .2, '#e8bd7c')): poly(m, [(-.45, y), (.45, y), (.45 - (.08 if y > 3.3 else 0), y + h), (-.45 + (.08 if y > 3.3 else 0), y + h)], 1.828, c)
-    poly(m, [(1.5, 3.02), (1.95, 3.02), (2.02, 3.45), (1.43, 3.45)], 1.826, PAPER); oval(m, 2.06, 3.25, .12, .13, 1.825, PAPER); oval(m, 2.05, 3.25, .06, .07, 1.827, '#e2a32b')
-    for x in (1.6, 1.8): poly(m, [(x, 3.52), (x + .06, 3.52), (x + .1, 3.72), (x + .04, 3.72)], 1.828, PAPER)
-    side_sign(m, '#b23a2c', '#f29b1d')
-    # griddle station in front, left; hood above
-    m.box(-2.95, .1, .55, -.35, .92, 1.3, STEEL); m.box(-3.0, .92, .5, -.3, .99, 1.38, '#c3c8ca')
-    m.box(-2.75, .99, .62, -1.35, 1.05, 1.22, DARK)
-    for x, z in ((-2.5, .8), (-2.15, 1.02), (-1.75, .78)): m.rod((x, 1.05, z), (x, 1.075, z), .12, PAPER, k=10); m.rod((x, 1.075, z), (x, 1.095, z), .045, '#f29b1d', k=8)
-    for k in range(3): x = -1.15 + k * .25; m.box(x, .99, .7, x + .19, 1.14 + .05 * (k % 2), 1.1, ('#d9a35c', '#e8bd7c', '#c9483a')[k])
-    for x in (-2.85, -1.6, -.45): m.box(x - .02, .2, 1.3, x + .02, .82, 1.32, FRAME)
-    for a, b in zip([(-2.85, 2.1, .5), (-1.15, 2.1, .5), (-1.15, 2.1, 1.38), (-2.85, 2.1, 1.38)], [(-1.15, 2.1, .5), (-1.15, 2.1, 1.38), (-2.85, 2.1, 1.38), (-2.85, 2.1, .5)]):
-        t = lambda p: (-2.0 + (p[0] + 2.0) * .65, 2.45, .94 + (p[2] - .94) * .65); m.quad(b, a, t(a), t(b), STEEL); m.quad(a, b, t(b), t(a), '#7f8588')
-    m.box(-2.9, 2.06, .46, -1.1, 2.1, 1.42, STEEL); m.rod((-2.0, 2.45, .94), (-2.0, 3.3, .94), .17, STEEL, k=10)
-    # drink barrels on a back counter, menu, fridge
-    m.box(-.6, .1, -2.35, 1.7, .9, -1.75, WOOD); m.box(-.65, .9, -2.38, 1.75, .97, -1.7, STONE)
-    for x, c in ((-.2, '#8a5a36'), (.45, '#e3d3ae'), (1.1, '#a5522f')): m.rod((x, .97, -2.05), (x, 1.55, -2.05), .25, c, k=12); m.rod((x, 1.55, -2.05), (x, 1.64, -2.05), .27, DARK, k=12)
-    m.box(2.05, .1, -2.4, 2.95, 2.05, -1.8, WHITE); m.box(2.13, .35, -1.8, 2.87, 1.9, -1.78, '#5b7f8a'); m.box(2.16, .9, -1.78, 2.84, .93, -1.77, STEEL); m.box(2.16, 1.4, -1.78, 2.84, 1.43, -1.77, STEEL)
-    menu(m, -.5, 1.75, 1.75, 2.48, -2.33); menu(m, -2.9, 1.7, -1.1, 2.4, -2.33)
-    lamps(m, (-.4, 1.8))
-    return m
-
 def pot(m, x, z, r=.17, h=.34):
     m.rod((x, .1, z), (x, .1 + h, z), r * .75, '#a85b3c', r, 8)
     for i, (dx, dy, dz, k) in enumerate(((0, .2, 0, 1.15), (.09, .37, .03, .8), (-.08, .43, -.04, .7))): m.ball((x + dx, .1 + h + dy, z + dz), r * k, (LEAF, '#659647', '#3f6b32')[i], 7, 4, 1., .3, i)
@@ -136,58 +84,243 @@ def chair(m, x, z, turn):
     for u in (-.13, .13): m.rod(P(u, .55, .14), P(u, .95, .18), .018, FRAME, k=5)
     m.beam(P(-.17, .9, .175), P(.17, .9, .175), .04, DWOOD, .13)
 
-def coffee():
-    m = Mesh(); shell(m, BEIGE, '#c8a67e', '#8a8378', front=1.3)
-    # window wall: frames only, the room behind shows through; half-height tiled sill, door in the middle-right
-    for x0, x1 in ((-2.95, .2), (1.6, 2.95)):
-        m.box(x0, .1, 1.05, x1, .62, 1.3, '#6f4a36'); m.box(x0, .62, 1.02, x1, .69, 1.36, STONE)
-        m.box(x0, 2.28, 1.12, x1, 2.34, 1.2, FRAME)
-        n = max(1, round((x1 - x0) / 1.05))
-        for i in range(n + 1): x = x0 + (x1 - x0) * i / n; m.box(x - .035, .69, 1.12, x + .035, 2.65, 1.2, FRAME)
-    m.box(-2.95, 2.65, 1.05, 2.95, 3.3, 1.3, BEIGE)
-    for x in (.2, .9, 1.6): m.box(x - .04, .1, 1.12, x + .04, 2.65, 1.22, DWOOD)
-    for y in (.1, .55, 2.3): m.box(.2, y, 1.12, 1.6, y + (.45 if y == .1 else .08), 1.2, DWOOD)
-    for x in (.8, 1.0): m.box(x - .02, 1.05, 1.22, x + .02, 1.4, 1.26, '#c9a44c')
-    # a window in the right side wall, and a wall lamp on each pier
-    m.box(3.4, .95, -1.85, 3.43, 2.35, .35, '#3f5a60')
-    for y in (.95, 1.95, 2.35): m.box(3.4, y - .04, -1.89, 3.47, y + .04, .39, DWOOD)
-    for z in (-1.85, -.75, .35): m.box(3.4, .95, z - .04, 3.47, 2.35, z + .04, DWOOD)
-    for x in (-3.2, 3.2): m.box(x - .09, 1.75, 1.4, x + .09, 2.02, 1.5, '#ffe3a0'); m.box(x - .12, 2.02, 1.4, x + .12, 2.07, 1.52, FRAME)
-    # inside: counter with the espresso machine, shelves, a bench and table
-    m.box(.3, .1, -1.55, 2.9, 1.05, -.95, DWOOD); m.box(.25, 1.05, -1.6, 2.95, 1.12, -.9, WOOD)
-    m.box(1.7, 1.12, -1.45, 2.45, 1.55, -1.05, STEEL); m.box(1.65, 1.55, -1.48, 2.5, 1.62, -1.02, DARK)
-    for x in (1.9, 2.25): m.box(x - .05, 1.28, -1.05, x + .05, 1.38, -.98, DARK); m.rod((x, 1.12, -1.0), (x, 1.22, -1.0), .05, PAPER, k=8)
-    m.rod((.75, 1.12, -1.25), (.75, 1.45, -1.25), .12, DARK, .15, 8)
-    for y in (1.75, 2.25):
-        m.box(.4, y, -2.38, 2.8, y + .05, -2.18, DWOOD)
-        for k in range(8): x = .52 + k * .29; m.rod((x, y + .05, -2.28), (x, y + .27, -2.28), .075, (PAPER, '#8a3b2e', '#40645a', '#c9a44c')[(k + int(y)) % 4], k=7)
-    menu(m, -2.7, 1.65, -.6, 2.45, -2.33)
-    m.box(-3.2, .1, -2.35, -.7, .5, -1.85, '#6d7f5e'); m.box(-3.2, .5, -2.4, -.7, 1.15, -2.2, '#6d7f5e')
-    for x in (-2.5, -1.3): m.rod((x, .1, -1.35), (x, .72, -1.35), .04, FRAME, k=6); m.rod((x, .72, -1.35), (x, .77, -1.35), .33, WOOD, k=12)
-    lamps(m, (-1.7, 1.4), -.3)
-    # striped awning, both faces, with a valance
-    n = 16
+# ---- tiled street front: one-bay shop with a tall tiled parapet, after the realistic reference pictures (2026-12-26) ----
+TAN, TGROUT, RAW, STAIN, SHUT, INOX, INOXD, BLACKM = '#b7ad98', '#7d7566', '#a5a196', '#99958a', '#8f9396', '#b9bfc2', '#80878b', '#26282a'
+
+def quadz(m, a, b, c, d, col):                  # both faces
+    m.quad(a, b, c, d, col); m.quad(b, a, d, c, col)
+
+def tiles(m, x0, y0, x1, y1, z, w=.26, h=.14, seed=1):
+    """grout grid and a few darker tiles on a face that looks to +z"""
+    nx, ny = max(1, round((x1 - x0) / w)), max(1, round((y1 - y0) / h)); dx, dy = (x1 - x0) / nx, (y1 - y0) / ny
+    for k in range(nx * ny // 11):
+        i, j = (seed * 7 + k * 13) % nx, (seed * 3 + k * 5) % ny
+        rect(m, x0 + i * dx, y0 + j * dy, x0 + (i + 1) * dx, y0 + (j + 1) * dy, z + .002, ('#a2977f', '#c2b9a5', '#998f7c')[k % 3])
+    for i in range(1, nx): rect(m, x0 + i * dx - .008, y0, x0 + i * dx + .008, y1, z + .004, TGROUT)
+    for j in range(1, ny): rect(m, x0, y0 + j * dy - .008, x1, y0 + j * dy + .008, z + .005, TGROUT)
+
+def sidetiles(m, x, z0, z1, y0, y1, s, h=.14, w=.26):
+    """the same grout grid on a face that looks to s * x"""
+    X = x + s * .004
+    def q(a, b, c, d): m.quad(*((a, b, c, d) if s > 0 else (b, a, d, c)), TGROUT)
+    for i in range(1, max(1, round((z1 - z0) / w))):
+        z = z0 + i * (z1 - z0) / round((z1 - z0) / w); q((X, y0, z + .008), (X, y0, z - .008), (X, y1, z - .008), (X, y1, z + .008))
+    for j in range(1, round((y1 - y0) / h)):
+        y = y0 + j * (y1 - y0) / round((y1 - y0) / h); q((X, y - .008, z1), (X, y - .008, z0), (X, y + .008, z0), (X, y + .008, z1))
+
+def paving(m):
+    m.box(-3.6, -1, -2.8, 3.6, .1, 2.8, '#8f8d86')
+    for i in range(8):
+        for j in range(2): m.box(-3.55 + i * .89, .1, 1.56 + j * .62, -3.55 + i * .89 + .86, .115, 1.56 + j * .62 + .59, ('#aaa79e', '#a19e95', '#b1aea5')[(i + 2 * j) % 3])
+
+def tilehouse(m, inner='#8d8a82', top=4.95):
+    paving(m)
+    m.box(-3.45, -1, -2.65, 3.45, top - .35, -2.4, RAW); m.box(-3.2, .1, -2.4, 3.2, 2.85, -2.38, inner)
+    for s in (-1, 1):
+        a, b = sorted((s * 3.45, s * 3.2))
+        m.box(a, -1, -2.4, b, top - .35, 1.1, RAW)                       # side wall, bare render
+        x = s * 3.45
+        for k, (z, y, w, h) in enumerate(((-2.0, .1, .5, 1.1), (-.7, 2.6, .7, 1.4), (.35, .1, .35, .7), (-1.5, 3.3, .3, 1.2))):   # damp stains
+            X = x + s * .004; p = [(X, y, z + w), (X, y, z), (X, y + h, z + w * .25), (X, y + h * .7, z + w)]
+            m.quad(*(p if s > 0 else p[::-1]), STAIN)
+        a, b = sorted((s * 3.45, s * 2.85))
+        m.box(a, -1, 1.1, b, 2.85, 1.6, TAN)                             # tiled pier
+        tiles(m, a, .5, b, 2.85, 1.6, .2, .14, s + 2); sidetiles(m, x, 1.1, 1.6, .5, 2.85, s, .14, .25)
+        sidetiles(m, s * 2.85, 1.1, 1.6, .5, 2.85, -s, .28, .25)
+        m.box(a - .03, -1, 1.07, b + .03, .5, 1.63, '#8a857a')
+    m.box(-3.45, 2.85, 1.1, 3.45, top, 1.6, TAN)                          # parapet front
+    tiles(m, -3.45, 2.85, 3.45, top, 1.6, .27, .14, 4)
+    for s in (-1, 1): sidetiles(m, s * 3.45, 1.1, 1.6, 2.85, top, s, .14, .25)
+    m.box(-3.52, top, 1.04, 3.52, top + .12, 1.68, '#a9a498')
+    for s in (-1, 1):
+        a, b = sorted((s * 3.47, s * 3.2)); m.box(a, top - .35, -2.67, b, top - .25, 1.1, '#a9a498')
+    m.box(-3.47, top - .35, -2.67, 3.47, top - .25, -2.4, '#a9a498')
+    m.box(-3.2, 2.85, -2.4, 3.2, 3.0, 1.1, '#a7a398'); m.box(-3.2, top - .6, -2.4, 3.2, top - .55, 1.1, '#8b8981')   # ceiling, roof deck
+    m.box(.7, top - .55, -1.9, 1.7, top - .1, -1.2, INOXD); m.rod((-2.0, top - .55, -1.6), (-2.0, top + .25, -1.6), .42, INOX, k=12)
+    # meter boxes and pipes on the right pier, conduit on the left
+    for y in (1.55, 2.0):
+        m.box(3.02, y, 1.6, 3.3, y + .34, 1.72, '#7f8589'); m.rod((3.16, y + .19, 1.72), (3.16, y + .19, 1.75), .09, '#c5d2d6', k=10)
+    m.rod((3.38, .2, 1.65), (3.38, 2.85, 1.65), .025, '#6d7175', k=5); m.rod((3.16, 1.55, 1.66), (3.16, .5, 1.66), .02, '#6d7175', k=5)
+    m.rod((-3.36, .2, 1.65), (-3.36, 2.85, 1.65), .02, '#6d7175', k=5)
+
+def shutter(m, x0, x1, y1=2.5, z=-2.36):
+    m.box(x0 - .06, .1, z - .02, x1 + .06, y1 + .22, z, '#6e7275'); m.box(x0 - .04, y1, z, x1 + .04, y1 + .2, z + .12, SHUT)
+    n = int((y1 - .1) / .13)
+    for k in range(n): y = .1 + k * (y1 - .1) / n; m.box(x0, y, z, x1, y + .09, z + .03, SHUT)
+
+def awning(m, cols, y_top=3.3, y_edge=2.78, z0=1.62, z1=2.55, half=3.4, n=15):
     for i in range(n):
-        x0, x1 = -3.1 + 6.2 * i / n, -3.1 + 6.2 * (i + 1) / n; col = '#8e3b32' if i % 2 == 0 else '#eadfc4'
-        a, b, c, d = (x0, 2.32, 2.2), (x1, 2.32, 2.2), (x1, 2.78, 1.32), (x0, 2.78, 1.32)
-        m.quad(a, b, c, d, col); m.quad(b, a, d, c, col)
-        e, f = (x0, 2.17, 2.2), (x1, 2.17, 2.2); m.quad(e, f, b, a, col); m.quad(f, e, a, b, col)
-    for x in (-3.1, 3.1): m.tri((x, 2.32, 2.2), (x, 2.78, 1.32), (x, 2.32, 1.32), '#8e3b32'); m.tri((x, 2.32, 2.2), (x, 2.32, 1.32), (x, 2.78, 1.32), '#8e3b32')
-    board(m, '#4a3327', '#c9a44c', 2.87, 3.87, 1.6 + .2)
-    cup_y = 3.12
-    poly(m, [(-.24, cup_y), (.24, cup_y), (.34, cup_y + .42), (-.34, cup_y + .42)], 1.806, PAPER)
-    oval(m, .36, cup_y + .24, .15, .14, 1.804, PAPER); oval(m, .36, cup_y + .24, .08, .07, 1.808, '#4a3327'); rect(m, -.45, cup_y - .09, .45, cup_y - .03, 1.806, PAPER)
-    for x in (-.12, .09): poly(m, [(x, 3.58), (x + .06, 3.58), (x + .12, 3.78), (x + .06, 3.78)], 1.806, PAPER)
-    for x, y, a in ((-2.6, 3.4, .7), (-1.85, 3.2, -.6), (-1.15, 3.52, .4), (1.15, 3.2, -.5), (1.85, 3.52, .8), (2.6, 3.34, -.3)):
-        oval(m, x, y, .2, .14, 1.806, '#b98552', 12, a); m.beam((x - .15 * math.cos(a), y - .15 * math.sin(a), 1.808), (x + .15 * math.cos(a), y + .15 * math.sin(a), 1.808), .022, '#4a3327', .006, up=(0, 0, 1))
-    side_sign(m, '#4a3327', '#8a5a36')
-    # terrace: one round table with two chairs, planters and pots
-    m.rod((-1.75, .11, 2.3), (-1.75, .14, 2.3), .2, FRAME, k=10); m.rod((-1.75, .14, 2.3), (-1.75, .78, 2.3), .035, FRAME, k=6); m.rod((-1.75, .78, 2.3), (-1.75, .82, 2.3), .36, WOOD, k=14)
-    chair(m, -2.45, 2.3, -math.pi / 2); chair(m, -1.05, 2.3, math.pi / 2)
-    for x0 in (1.75,):
-        m.box(x0, .1, 1.45, x0 + 1.15, .48, 1.8, DWOOD)
-        for i in range(5): m.ball((x0 + .14 + i * .22, .62, 1.62), .17, (LEAF, '#659647')[i % 2], 7, 4, 1., .35, i + 3)
-    pot(m, -.05, 1.55); pot(m, 3.25, 1.85, .2, .4)
+        x0, x1 = -half + 2 * half * i / n, -half + 2 * half * (i + 1) / n; c = cols[i % len(cols)]
+        quadz(m, (x0, y_edge, z1), (x1, y_edge, z1), (x1, y_top, z0), (x0, y_top, z0), c)
+        quadz(m, (x0, y_edge - .14, z1), (x1, y_edge - .14, z1), (x1, y_edge, z1), (x0, y_edge, z1), c)
+        oval_pts = [(x0 + (x1 - x0) * t / 4, y_edge - .14 - .05 * math.sin(math.pi * t / 4), z1) for t in range(5)]
+        for a, b in zip(oval_pts[1:], oval_pts[2:]): m.tri(oval_pts[0], a, b, c); m.tri(oval_pts[0], b, a, c)
+    for x in (-half, half):
+        m.tri((x, y_edge, z1), (x, y_top, z0), (x, y_edge, z0), cols[0]); m.tri((x, y_edge, z1), (x, y_edge, z0), (x, y_top, z0), cols[0])
+        m.rod((x, y_edge, z1 - .02), (x, 2.3, z0), .022, FRAME, k=5)
+    m.rod((-half, y_edge, z1), (half, y_edge, z1), .025, FRAME, k=5)
+
+def signbox(m, col, y0=3.55, y1=4.65, half=3.0):
+    m.box(-half - .09, y0 - .09, 1.6, half + .09, y1 + .09, 1.68, '#74706a')
+    m.box(-half, y0, 1.66, half, y1, 1.72, col)
+    return 1.722
+
+def menuboard(m, x0, x1, y0, y1, z, seed=0):
+    """lit menu panels hanging over the counter"""
+    m.box(x0 - .05, y0 - .05, z - .08, x1 + .05, y1 + .05, z, BLACKM)
+    n = max(1, round((x1 - x0) / .45))
+    for i in range(n):
+        a, b = x0 + i * (x1 - x0) / n + .025, x0 + (i + 1) * (x1 - x0) / n - .025
+        rect(m, a, y0 + .03, b, y1 - .03, z + .004, '#f3ecd6')
+        rect(m, a + .03, y1 - .14, b - .03, y1 - .07, z + .008, ('#d9762b', '#3d8a5a', '#2b8fa6', '#b8433a')[(i + seed) % 4])
+        for r in range(4): y = y1 - .22 - r * (y1 - y0 - .28) / 4; rect(m, a + .04, y, b - .06 - .05 * ((r + i) % 3), y + .025, z + .008, '#6f6a62')
+
+def cabinet(m, x0, x1, z0, z1, h=.95):
+    """stainless counter with door seams on the front"""
+    m.box(x0, .18, z0, x1, h, z1, INOX); m.box(x0 - .04, h, z0 - .04, x1 + .04, h + .07, z1 + .06, '#d0d4d6')
+    n = max(1, round((x1 - x0) / .7))
+    for i in range(n + 1):
+        x = x0 + i * (x1 - x0) / n; rect(m, x - .012, .2, x + .012, h - .04, z1 + .004, INOXD)
+    for i in range(n): x = x0 + (i + .5) * (x1 - x0) / n; m.box(x - .12, h - .2, z1, x + .12, h - .16, z1 + .03, INOXD)
+    for x in (x0 + .06, x1 - .06):
+        for z in (z0 + .06, z1 - .06): m.box(x - .03, .1, z - .03, x + .03, .18, z + .03, INOXD)
+
+def drink():
+    m = Mesh(); tilehouse(m)
+    z = signbox(m, '#3ba3b4')
+    for base, amp, ph, col, dz in ((4.05, .2, .0, '#f2c23a', .002), (3.78, .15, 2.2, '#f08f2e', .004), (3.6, .08, 4.0, '#f6d35a', .006)):
+        n = 24; top = [(-3.0 + 6.0 * i / n, base + amp * math.sin(i * .5 + ph)) for i in range(n + 1)]
+        for (ax, ay), (bx, by) in zip(top, top[1:]): poly(m, [(ax, 3.55), (bx, 3.55), (bx, by), (ax, ay)], z + dz, col)
+    for x, y, r in ((-2.6, 4.35, .13), (-2.3, 4.5, .07), (-2.75, 4.05, .06), (1.0, 4.4, .06), (-.6, 3.85, .05)): oval(m, x, y, r, r, z + .009, PAPER, 10); oval(m, x, y, r * .6, r * .6, z + .011, '#3ba3b4', 10)
+    for x0, y0, x1, y1, x2, y2 in ((1.15, 3.95, 2.3, 4.05, 1.85, 4.42), (1.6, 4.05, 2.55, 4.0, 2.4, 4.34), (1.0, 3.9, 1.7, 4.05, 1.3, 4.26)):
+        poly(m, [(x0, y0), (x1, y1), (x2, y2)], z + .010, '#1f86b8')
+    for x, y, r in ((1.85, 4.45, .07), (2.45, 4.38, .055), (1.27, 4.3, .045), (2.15, 4.5, .04), (2.68, 4.2, .04), (1.55, 4.46, .035)): oval(m, x, y, r, r * 1.25, z + .012, '#1f86b8', 8)
+    awning(m, ('#377aab', '#dfb647', '#538f5e', '#dfb647'))
+    shutter(m, 1.35, 3.05)
+    menuboard(m, -2.45, .95, 1.86, 2.4, .9)
+    cabinet(m, -2.75, .85, .35, 1.0)
+    # counter top: till, sealing machine, cup stacks, shaker
+    m.box(-2.55, 1.02, .55, -2.2, 1.32, .85, BLACKM); m.box(-2.52, 1.2, .85, -2.23, 1.3, .87, '#8fd0c0')
+    m.box(.1, 1.02, .45, .6, 1.55, .85, '#3c4043'); m.box(.18, 1.18, .85, .52, 1.36, .88, '#b8433a')
+    for k in range(5): x = -1.75 + k * .2; m.rod((x, 1.02, .72), (x, 1.24 + .05 * (k % 3), .72), .06, PAPER, .08, 8)
+    m.rod((-.45, 1.02, .7), (-.45, 1.32, .7), .09, INOX, .11, 10)
+    # back bar: two rows of tea urns
+    cabinet(m, -3.05, 1.05, -2.3, -1.75, .9)
+    for k in range(5):
+        x = -2.7 + k * .72; m.rod((x, .97, -2.02), (x, 1.62, -2.02), .24, BLACKM, k=12); m.rod((x, 1.62, -2.02), (x, 1.72, -2.02), .26, INOX, k=12)
+        rect(m, x - .1, 1.2, x + .1, 1.42, -1.775, '#e8e0c8'); m.box(x - .025, 1.0, -1.79, x + .025, 1.07, -1.7, INOX)
+    for k in range(9): x = -2.85 + k * .46; m.rod((x, 1.75, -2.22), (x, 2.02, -2.22), .08, ('#e3d3ae', '#8a5a36', '#d9a13b')[k % 3], k=7)
+    m.box(-3.0, 1.71, -2.38, 1.05, 1.75, -2.12, INOXD)
+    lamps(m, (-1.6, .6), -.4)
+    return m
+
+def breakfast():
+    m = Mesh(); tilehouse(m)
+    z = signbox(m, '#e2571f')
+    n = 24
+    for base, amp, ph, col, dz in ((4.3, .14, 1.0, '#f08a22', .002), (3.98, .18, 2.6, '#f6b22c', .004)):
+        top = [(-3.0 + 6.0 * i / n, base + amp * math.sin(i * .33 + ph)) for i in range(n + 1)]
+        for (ax, ay), (bx, by) in zip(top, top[1:]): poly(m, [(ax, 3.55), (bx, 3.55), (bx, by), (ax, ay)], z + dz, col)
+    for x, y, r in ((-2.15, 4.05, .3), (-2.4, 3.92, .2), (-1.95, 4.2, .2), (-1.92, 3.9, .17)): oval(m, x, y, r * 1.15, r, z + .008 + r * .004, PAPER)
+    oval(m, -2.13, 4.06, .15, .15, z + .014, '#f29b1d')
+    poly(m, [(-1.55, 3.82), (-1.02, 3.74), (-.95, 4.22), (-1.48, 4.3)], z + .009, '#b8742f')
+    poly(m, [(-1.49, 3.88), (-1.08, 3.82), (-1.02, 4.16), (-1.43, 4.22)], z + .011, '#f6dfae')
+    for x, y, r in ((-1.25, 4.25, .13), (-1.45, 4.24, .11), (-1.08, 4.2, .11)): oval(m, x, y, r, r, z + .0105, '#f6dfae', 10)
+    poly(m, [(1.75, 3.82), (2.3, 3.82), (2.45, 4.2), (1.6, 4.2)], z + .009, PAPER)
+    oval(m, 2.48, 4.04, .15, .12, z + .008, PAPER); oval(m, 2.48, 4.04, .08, .06, z + .012, '#f08a22'); oval(m, 2.02, 3.78, .55, .05, z + .009, PAPER)
+    for x in (1.85, 2.1):
+        for k, dx in enumerate((0, .08, 0)): poly(m, [(x + dx, 4.27 + k * .1), (x + dx + .05, 4.27 + k * .1), (x + (.08 if k != 1 else 0) + .05, 4.37 + k * .1), (x + (.08 if k != 1 else 0), 4.37 + k * .1)], z + .009, PAPER)
+    for dx, dy in ((-.62, .1), (-.55, .27), (-.5, -.05), (.6, .12), (.55, .28)): poly(m, [(-2.0 + dx * 1.2, 4.05 + dy), (-1.93 + dx * 1.2, 4.03 + dy), (-1.9 + dx * 1.2, 4.12 + dy)], z + .013, PAPER)
+    awning(m, ('#cb4a31', '#e6b53a'), n=19)
+    shutter(m, 1.2, 3.05)
+    menuboard(m, -.55, 1.35, 1.82, 2.38, .1, 1)
+    # griddle cart in front on the left, with the flat hood and its duct
+    m.box(-2.9, .25, .45, -.75, .92, 1.35, INOX); m.box(-2.95, .92, .4, -.7, 1.0, 1.42, '#d0d4d6')
+    for x in (-2.2, -1.45): rect(m, x - .012, .27, x + .012, .88, 1.354, INOXD)
+    for k in range(3): x = -2.55 + k * .73; m.box(x - .15, .72, 1.35, x + .15, .76, 1.39, INOXD)
+    for x in (-2.82, -.83):
+        for z_ in (.53, 1.27): m.rod((x, .2, z_), (x, .26, z_), .03, INOXD, k=6); m.rod((x - .03, .16, z_), (x + .03, .16, z_), .06, BLACKM, k=8)
+    m.box(-2.7, 1.0, .55, -1.6, 1.07, 1.25, BLACKM)
+    for x, zz in ((-2.45, .75), (-2.1, 1.02), (-1.85, .72)): m.rod((x, 1.07, zz), (x, 1.09, zz), .12, PAPER, k=10); m.rod((x, 1.09, zz), (x, 1.11, zz), .045, '#f29b1d', k=8)
+    for k in range(3): x = -1.45 + k * .22; m.box(x, 1.0, .65, x + .17, 1.14 + .05 * (k % 2), .95, ('#d9a35c', '#e8bd7c', '#c9483a')[k])
+    for k, c in enumerate(('#b8433a', '#e2a32b', '#4c7f3c')): x = -1.35 + k * .2; m.rod((x, 1.0, 1.2), (x, 1.22, 1.2), .05, c, k=7)
+    low, high = [(-2.95, 1.86, .35), (-1.05, 1.86, .35), (-1.05, 1.86, 1.4), (-2.95, 1.86, 1.4)], [(-2.55, 2.18, .6), (-1.45, 2.18, .6), (-1.45, 2.18, 1.15), (-2.55, 2.18, 1.15)]
+    for i in range(4): quadz(m, low[i], low[(i + 1) % 4], high[(i + 1) % 4], high[i], (INOXD, INOX, INOX, INOXD)[i])
+    m.quad(*high[::-1], INOX); m.box(-2.97, 1.8, .33, -1.03, 1.87, 1.42, '#d0d4d6')
+    m.rod((-2.0, 2.18, .88), (-2.0, 2.62, .88), .16, INOX, k=12); m.rod((-2.0, 2.55, .88), (-2.0, 2.66, .6), .17, INOX, k=12); m.rod((-2.0, 2.66, .6), (-2.0, 2.7, -.4), .16, INOXD, k=12)
+    for x in (-2.9, -1.1): m.rod((x, 1.0, .45), (x, 1.82, .4), .025, INOXD, k=5)
+    # back kitchen: counter, soy milk pots, red warmer, shelf
+    cabinet(m, -3.05, .8, -2.3, -1.75, .9)
+    for x, c, r, h in ((-2.6, INOX, .25, .5), (-1.95, '#b0342b', .24, .62), (-1.35, '#b0342b', .2, .52), (-.7, INOX, .22, .4), (-.05, INOXD, .18, .35)):
+        m.rod((x, .97, -2.02), (x, .97 + h, -2.02), r, c, k=12); m.rod((x, .97 + h, -2.02), (x, 1.04 + h, -2.02), r + .02, BLACKM if c != INOX else INOXD, k=12)
+    m.box(-3.0, 1.85, -2.38, .8, 1.9, -2.1, INOXD)
+    for k in range(10): x = -2.8 + k * .36; m.box(x, 1.9, -2.32, x + .24, 2.05 + .08 * (k % 3), -2.16, (PAPER, '#d9a35c', INOX)[k % 3])
+    m.box(2.55, .1, -1.2, 3.15, 1.6, -.5, '#d5d8d8'); rect(m, 2.6, .9, 3.1, .93, -.495, INOXD)
+    lamps(m, (-.4, 1.6), -.2)
+    return m
+
+def bush(m, x, z, r, h, seed):
+    m.rod((x, .1, z), (x, .1 + h, z), r * .7, ('#a85b3c', '#b9b3a6', '#7d5a48')[seed % 3], r, 10)
+    for i, (dx, dy, dz, k) in enumerate(((0, .28, 0, 1.3), (.13, .55, .04, .95), (-.12, .66, -.05, .9), (.02, .9, 0, .7))):
+        m.ball((x + dx * r * 4, .1 + h + dy * r * 4, z + dz * r * 4), r * k, (LEAF, '#659647', '#3f6b32', '#557f3a')[(i + seed) % 4], 6, 3, 1., .55, i + seed)
+
+def coffee():
+    m = Mesh(); tilehouse(m, inner='#b08d63')
+    # upper facade: a band of dark roof-light panels on a ledge
+    m.box(-3.45, 4.55, 1.6, 3.45, 4.62, 1.66, '#a9a498')
+    for i in range(5):
+        x = -2.95 + i * 1.19; m.box(x, 5.07, 1.2, x + 1.1, 5.42, 1.27, '#3d4b52'); rect(m, x + .06, 5.12, x + 1.04, 5.37, 1.272, '#566a73')
+    for i in range(6): x = -2.99 + i * 1.19; m.box(x, 5.07, 1.16, x + .06, 5.46, 1.24, BLACKM)
+    # brown awning with green bands and round orange marks
+    awning(m, ('#8a4a2c', '#8a4a2c', '#8a4a2c', '#4f6b45', '#4f6b45'), 3.55, 2.78, half=3.3, n=15)
+    slope = lambda x, t, lift: (x, 2.78 + (3.55 - 2.78) * t + lift, 2.55 - (2.55 - 1.62) * t + lift)
+    for cx in (-2.5, -.2, 2.2):
+        for r, col, l in ((.34, '#c9773a', .006), (.26, '#8a4a2c', .010), (.17, '#d99a55', .014), (.09, '#8a4a2c', .018)):
+            ring = [slope(cx + r * 1.1 * math.cos(2 * math.pi * i / 14), .5 + r * math.sin(2 * math.pi * i / 14), l) for i in range(14)]
+            for a, b in zip(ring, ring[1:] + ring[:1]): m.tri(slope(cx, .5, l), a, b, col)
+    # shop window wall: black frames, door in the middle-left, wooden sill counter
+    for x0, x1 in ((-2.85, -.75), (.55, 2.85)):
+        m.box(x0, .1, 1.12, x1, .55, 1.3, '#6b655c'); m.box(x0, .55, 1.12, x1, .62, 1.3, BLACKM)
+    for x in (-2.82, -1.8, -.75, -.1, .55, 1.3, 2.1, 2.82): m.box(x - .035, .1 if x in (-.75, -.1, .55) else .62, 1.16, x + .035, 2.85, 1.24, BLACKM)
+    for y in (2.28, 2.78): m.box(-2.85, y, 1.16, 2.85, y + .07, 1.24, BLACKM)
+    m.box(-.75, .1, 1.16, .55, .28, 1.22, BLACKM)
+    for x in (-.19, -.04): m.box(x - .015, 1.05, 1.24, x + .015, 1.45, 1.28, '#c9a44c')
+    m.box(.6, .9, 1.24, 2.82, .97, 1.5, WOOD)
+    for x in (.8, 2.6): m.box(x - .02, .62, 1.3, x + .02, .9, 1.34, BLACKM)
+    # inside: counter, espresso machine, cake case, shelves, pendant lamps, pictures, stools
+    m.box(-.4, .1, -1.0, 2.9, 1.02, -.45, DWOOD)
+    for k in range(13): x = -.3 + k * .25; m.box(x, .15, -.45, x + .07, .95, -.425, '#5a3a26')
+    m.box(-.45, 1.02, -1.05, 2.95, 1.09, -.4, WOOD)
+    m.box(.2, 1.09, -.9, 1.05, 1.52, -.55, INOX); m.box(.16, 1.52, -.93, 1.09, 1.6, -.52, BLACKM)
+    for x in (.4, .85): m.box(x - .06, 1.25, -.55, x + .06, 1.36, -.48, BLACKM); m.rod((x, 1.09, -.5), (x, 1.19, -.5), .05, PAPER, k=8)
+    m.box(1.55, 1.09, -.9, 2.75, 1.5, -.55, '#d9e4e2'); m.box(1.53, 1.5, -.92, 2.77, 1.55, -.53, DWOOD)
+    for k in range(5): x = 1.65 + k * .22; m.box(x, 1.14, -.55, x + .15, 1.24, -.53, ('#d9a35c', '#c9483a', '#8a5a36')[k % 3])
+    for y in (1.55, 2.0):
+        m.box(-.2, y, -2.38, 2.9, y + .05, -2.15, DWOOD)
+        for k in range(10): x = -.08 + k * .3; m.rod((x, y + .05, -2.27), (x, y + .3, -2.27), .075, (PAPER, '#8a3b2e', '#40645a', '#c9a44c')[(k + int(y * 2)) % 4], k=7)
+    for x in (-1.9, .2, 1.9): m.rod((x, 2.85, .2), (x, 2.45, .2), .008, BLACKM, k=4); m.rod((x, 2.45, .2), (x, 2.25, .2), .06, '#4a3327', .17, 10); m.ball((x, 2.24, .2), .07, '#ffe3a0', 6, 4)
+    for x, w, h in ((-2.75, .5, .65), (-2.05, .65, .5), (-1.2, .4, .55)): m.box(x, 1.5, -2.38, x + w, 1.5 + h, -2.34, DWOOD); rect(m, x + .06, 1.56, x + w - .06, 1.44 + h, -2.338, '#e8dfc8'); oval(m, x + w / 2, 1.5 + h / 2, w * .2, h * .2, -2.335, '#8a6a48', 8)
+    m.box(-3.2, .1, -.9, -2.75, .5, .9, '#6d7f5e'); m.box(-3.2, .5, -.9, -3.05, 1.1, .9, '#6d7f5e')
+    for x, zz in ((-2.25, .0), (-1.45, -.5)): m.rod((x, .1, zz), (x, .75, zz), .035, BLACKM, k=6); m.rod((x, .75, zz), (x, .8, zz), .3, WOOD, k=12)
+    lamps(m, (-1.7, 1.4), -.9)
+    # hanging light box with a cup, high on the right pier
+    m.box(3.45, 4.35, 1.3, 3.62, 4.43, 1.42, FRAME); m.box(3.45, 3.75, 1.3, 3.62, 3.83, 1.42, FRAME)
+    m.box(3.6, 3.62, 1.2, 4.0, 4.58, 1.52, '#5a4332'); m.box(3.64, 3.68, 1.18, 3.96, 4.52, 1.54, '#f3e7c4')
+    for Z, s in ((1.542, 1), (1.178, -1)):
+        for pts in ([(3.69, 4.16), (3.88, 4.16), (3.85, 3.96), (3.72, 3.96)], [(3.86, 4.11), (3.93, 4.11), (3.93, 4.02), (3.86, 4.02)], [(3.67, 3.89), (3.92, 3.89), (3.92, 3.93), (3.67, 3.93)], [(3.75, 4.22), (3.78, 4.22), (3.82, 4.36), (3.79, 4.36)]):
+            P = [(x, y, Z) for x, y in pts]; m.quad(*(P[::-1] if (s > 0) == (pts[1][1] == pts[0][1] and pts[2][1] < pts[0][1]) else P), '#6b4327') ; m.quad(*(P if (s > 0) == (pts[1][1] == pts[0][1] and pts[2][1] < pts[0][1]) else P[::-1]), '#6b4327')
+    # air conditioner on the right wall
+    m.box(3.45, 2.3, -.3, 3.85, 2.95, .65, '#d8d8d2'); m.rod((3.85, 2.62, .02), (3.88, 2.62, .02), .25, INOXD, k=14); m.rod((3.88, 2.62, .02), (3.89, 2.62, .02), .07, '#d8d8d2', k=8)
+    for y in (2.45, 2.62, 2.79): m.box(3.885, y - .008, -.24, 3.9, y + .008, .28, '#5f656a')
+    for z_ in (-.2, .55): m.box(3.45, 2.24, z_ - .03, 3.8, 2.3, z_ + .03, FRAME)
+    # pavement: potted plants at both ends, A-board, one table and two chairs
+    for x, zz, r, h, s in ((-3.2, 2.05, .24, .36, 0), (-2.7, 2.35, .18, .28, 1), (-2.55, 1.85, .2, .5, 2), (3.2, 2.3, .22, .34, 3), (2.95, 1.9, .2, .48, 4)): bush(m, x, zz, r, h, s)
+    a, b, c, d = (-.55, .12, 2.55), (.05, .12, 2.55), (.05, .95, 2.36), (-.55, .95, 2.36)
+    m.quad(a, b, c, d, WOOD); m.quad(b, a, d, c, WOOD); e, f = (-.55, .12, 2.17), (.05, .12, 2.17); m.quad(f, e, d, c, DWOOD); m.quad(e, f, c, d, DWOOD)
+    on = lambda x, y: (x, y, 2.55 - (y - .12) / .83 * .19 + .006); m.quad(on(-.49, .2), on(-.01, .2), on(-.01, .88), on(-.49, .88), PAPER)
+    m.rod((1.35, .11, 2.3), (1.35, .14, 2.3), .2, BLACKM, k=10); m.rod((1.35, .14, 2.3), (1.35, .78, 2.3), .035, BLACKM, k=6); m.rod((1.35, .78, 2.3), (1.35, .82, 2.3), .36, WOOD, k=14)
+    m.rod((1.35, .82, 2.3), (1.35, .94, 2.3), .07, '#a85b3c', k=8); m.ball((1.35, 1.0, 2.3), .09, LEAF, 6, 4, 1., .5, 2)
+    chair(m, .65, 2.3, -math.pi / 2); chair(m, 2.05, 2.3, math.pi / 2)
     return m
 
 SHOPS = [(drink, 'drink_shop', '飲料店', {'vehicles/scooter': [[2.55, .11, 2.25, 75]]}),

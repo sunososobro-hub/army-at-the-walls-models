@@ -2144,10 +2144,10 @@
     "drink_shop": {
      "zh": "飲料店",
      "file": "shops/drink_shop.glb",
-     "tris": 1918,
+     "tris": 3317,
      "size": [
-      7.92,
-      5.45,
+      7.2,
+      6.2,
       5.6
      ],
      "sockets": {
@@ -2164,10 +2164,10 @@
     "breakfast_shop": {
      "zh": "早餐店",
      "file": "shops/breakfast_shop.glb",
-     "tris": 1652,
+     "tris": 3571,
      "size": [
-      7.92,
-      5.45,
+      7.2,
+      6.2,
       5.6
      ],
      "sockets": {
@@ -2236,10 +2236,10 @@
     "coffee_shop": {
      "zh": "咖啡店",
      "file": "shops/coffee_shop.glb",
-     "tris": 3248,
+     "tris": 4806,
      "size": [
-      7.92,
-      5.45,
+      7.6,
+      6.46,
       5.6
      ]
     },
