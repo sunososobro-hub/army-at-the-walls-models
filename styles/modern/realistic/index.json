@@ -2537,6 +2537,53 @@
       ]
      },
      "note": "輪子用 suv_wheel：x=±0.79、y=0.335、z=1.46／-1.46；後門是滑門：先往外移 x ±0.07，再往後移 z -0.80；改顏色改 Paint"
+    },
+    "coach": {
+     "zh": "遊覽車車身",
+     "file": "vehicles/cars/coach.glb",
+     "mid": "vehicles/cars/coach_mid.glb",
+     "far": "vehicles/cars/coach_far.glb",
+     "tris": 51924,
+     "tris_mid": 15240,
+     "tris_far": 3581,
+     "size": [
+      2.8,
+      3.24,
+      12.22
+     ],
+     "parts": [
+      "door_front",
+      "steering_wheel"
+     ],
+     "pivots": {
+      "door_front": [
+       -1.23,
+       0.34,
+       5.472
+      ],
+      "steering_wheel": [
+       0.66,
+       1.6,
+       5.0
+      ]
+     },
+     "wheels": {
+      "file": "vehicles/cars/service_wheel_large.glb",
+      "file_rear": "vehicles/cars/service_wheel_dual.glb",
+      "radius": 0.478,
+      "front": [
+       1.085,
+       0.478,
+       3.3
+      ],
+      "rear": [
+       1.085,
+       0.478,
+       -3.05
+      ],
+      "scale": 1.0
+     },
+     "note": "輪子放 wheels 寫的位置，右邊轉 180 度；改顏色改 Paint 和 Accent（波浪）；車門 door_front"
     }
    }
   }
