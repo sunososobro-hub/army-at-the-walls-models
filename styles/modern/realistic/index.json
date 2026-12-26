@@ -2476,6 +2476,67 @@
       "scale": 1.0
      },
      "note": "輪子放 wheels 寫的位置，右邊轉 180 度；改顏色改 Paint（上半）和 Accent（下半）；車門 door_1a…door_2b 往外開"
+    },
+    "mpv": {
+     "zh": "七人座車身",
+     "file": "vehicles/cars/mpv.glb",
+     "mid": "vehicles/cars/mpv_mid.glb",
+     "far": "vehicles/cars/mpv_far.glb",
+     "tris": 60123,
+     "tris_mid": 13470,
+     "tris_far": 3477,
+     "size": [
+      2.35,
+      1.62,
+      4.8
+     ],
+     "parts": [
+      "door_fr",
+      "door_rr",
+      "door_fl",
+      "door_rl",
+      "tailgate",
+      "hood",
+      "steering_wheel"
+     ],
+     "pivots": {
+      "door_fr": [
+       -0.8811,
+       0.32,
+       0.9715
+      ],
+      "door_rr": [
+       -0.8852,
+       0.32,
+       -0.2135
+      ],
+      "door_fl": [
+       0.8811,
+       0.32,
+       0.9715
+      ],
+      "door_rl": [
+       0.8852,
+       0.32,
+       -0.2135
+      ],
+      "tailgate": [
+       0,
+       1.6994,
+       -1.9919
+      ],
+      "hood": [
+       0,
+       1.0599,
+       1.48
+      ],
+      "steering_wheel": [
+       0.36,
+       1.02,
+       0.534
+      ]
+     },
+     "note": "輪子用 suv_wheel：x=±0.79、y=0.335、z=1.46／-1.46；後門是滑門：先往外移 x ±0.07，再往後移 z -0.80；改顏色改 Paint"
     }
    }
   }
