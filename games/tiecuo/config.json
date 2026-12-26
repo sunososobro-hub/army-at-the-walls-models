@@ -250,6 +250,7 @@
 			"haze": 1,
 			"mist": 1,
 			"windowGlow": 1.5,
+			"glassGlow": 0.7,
 			"streetLampPower": 90,
 			"streetPoolStrength": 0.28
 		},
