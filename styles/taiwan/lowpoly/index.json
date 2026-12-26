@@ -244,6 +244,16 @@
      ],
      "mid": "nature/river_rocks_mid.glb",
      "far": "nature/river_rocks_far.glb"
+    },
+    "grass_tuft": {
+     "zh": "草叢（一叢，白底，鋪整片用）",
+     "file": "nature/grass_tuft.glb",
+     "tris": 30,
+     "size": [
+      0.23,
+      0.3,
+      0.27
+     ]
     }
    }
   },
@@ -2004,6 +2014,26 @@
       2.1,
       1.55,
       0.99
+     ]
+    },
+    "shutter_curtain": {
+     "zh": "鐵捲門的門片（往上推就開）",
+     "file": "house_parts/ground_floor/shutter_curtain.glb",
+     "tris": 1176,
+     "size": [
+      3.6,
+      2.56,
+      0.1
+     ]
+    },
+    "shutter_frame": {
+     "zh": "鐵捲門的捲箱和軌道",
+     "file": "house_parts/ground_floor/shutter_frame.glb",
+     "tris": 210,
+     "size": [
+      3.8,
+      2.75,
+      0.24
      ]
     }
    }
